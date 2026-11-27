@@ -179,7 +179,7 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 7. **C1 delež:** 24 od 142; MOD-07 (`slog_in_sopomenke`) **nima nobene C1** naloge, MOD-04/05/06 po eno. Kandidat za paket 10–12 C1 nalog.
 8. **Tehnični dolg:** `tmp/preveri-puzzle.cjs` ni v gitu (mapa `tmp/`); predlog: `scripts/preveri-puzzle.cjs` + `npm run preveri:naloge`, da imata Claude in Codex eno samo preverbo. `.ai-tasks/` je gitignored — potrdi, ali naj ostane lokalno.
 9. **Statistika napredka:** lokalno shranjeni rezultati že omogočajo pregled uspešnosti po kategorijah; dodati le, če Aljona želi.
-10. **Ritual:** pred delom preberi ta indeks, preveri lock datoteke, po delu sanity check (git status/diff, shema `naloge.json`, lock, build); `git push` **samo** po izrecni potrditvi uporabnika.
+10. **Ritual:** pred delom preberi ta indeks, preveri lock datoteke, po delu sanity check (git status/diff, shema `naloge.json`, lock, build); `git push` **samo** po izrecni potrditvi uporabnika. **Dogovor o bloku »Prompt za Codex/Claude Code« (27. 11. 2026):** blok se doda v odgovor le, kadar je v `.ai-tasks/` nova ali vsebinsko spremenjena naloga, ki še ni opravljena; pri zaključevanju in arhiviranju opravljene naloge se izpusti (stanje je zabeleženo v sami datoteki `.ai-tasks/`).
 
 ### Hitri začetek jutri
 ```text
