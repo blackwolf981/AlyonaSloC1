@@ -101,10 +101,12 @@ const vTipu = (n: Naloga) => tipFilter === 'vse' || n.tip_naloge === tipFilter;
 const zdruziSestavine = (n: Naloga, izbor: number[]) => izbor.map((i) => n.moznosti[i]).join(' ');
 /** Za prikaz: brez presledka pred vejico in dvopičjem. */
 const brezPresledkaPredLocilom = (s: string) => s.replace(/\s+([,:])/g, '$1');
-const prikazSestave = (n: Naloga, izbor: number[]) => brezPresledkaPredLocilom(zdruziSestavine(n, izbor));
+const koncnoLocilo = (n: Naloga) => n.pravilni_odgovor.match(/[.!?…]+$/)?.[0] ?? '';
+const prikazSestave = (n: Naloga, izbor: number[]) =>
+  brezPresledkaPredLocilom(zdruziSestavine(n, izbor)) + koncnoLocilo(n);
 /** Zapisan odgovor za prikaz (»Vaš odgovor«, povzetek kviza); pri drugih tipih nespremenjen. */
 const prikazOdgovora = (n: Naloga, odgovor: string) =>
-  n.tip_naloge === 'stavcni_puzzle' ? brezPresledkaPredLocilom(odgovor) : odgovor;
+  n.tip_naloge === 'stavcni_puzzle' ? brezPresledkaPredLocilom(odgovor) + koncnoLocilo(n) : odgovor;
 
 /** Trenutni izbor sestavin; če ga ni (npr. po osvežitvi strani), ga rekonstruira iz zapisanega odgovora. */
 function sestava(n: Naloga, odgovor: string): number[] {
@@ -277,6 +279,27 @@ function vstavkiZaVrzeli(n: Naloga, odgovor: string): string[] {
   return steviloVrzeli(n) > 1 ? odgovor.split(';').map((s) => s.trim()) : [odgovor.trim()];
 }
 
+/* ---------- branje povedi (speechSynthesis, sl-SI) ---------- */
+const ttsNaVoljo = typeof window !== 'undefined' && 'speechSynthesis' in window;
+const besediloZaBranje = (n: Naloga): string => {
+  if (n.tip_naloge === 'stavcni_puzzle') return n.pravilni_odgovor;
+  const stVrzeli = steviloVrzeli(n);
+  if (!stVrzeli) return n.kontekst; // parafraza / popravek napake: beri izhodiščno poved
+  const vstavki = vstavkiZaVrzeli(n, n.pravilni_odgovor);
+  return n.kontekst.split(VRZEL).map((d, i) => d + (i < vstavki.length ? vstavki[i] : '')).join('');
+};
+function izgovori(n: Naloga) {
+  if (!ttsNaVoljo) return;
+  const s = window.speechSynthesis;
+  s.cancel();
+  const u = new SpeechSynthesisUtterance(besediloZaBranje(n));
+  u.lang = 'sl-SI';
+  u.rate = 0.95;
+  const glas = s.getVoices().find((v) => v.lang?.toLowerCase().startsWith('sl'));
+  if (glas) u.voice = glas;
+  s.speak(u);
+}
+
 function kontekstHtml(n: Naloga, odgovor: string, napacno = false): string {
   if (n.tip_naloge === 'stavcni_puzzle') return ''; // kontekst je prazen; sestavine so v odgovorHtml
   const deli = n.kontekst.split(VRZEL);
@@ -310,7 +333,7 @@ function odgovorHtml(n: Naloga, odgovor: string, rez: Rezultat | undefined): str
               : `<button type="button" class="sestavina" data-akcija="sestavina-odstrani" data-pozicija="${poz}"
                          aria-label="Odstrani »${b}« iz povedi">${b}</button>`;
           })
-          .join('')
+          .join('') + `<span class="sestavljeno-locilo" aria-hidden="true">${esc(koncnoLocilo(n))}</span>`
       : '<span class="sestavljeno-prazno">Dotaknite se besed spodaj …</span>';
     const ponujene = n.moznosti
       .map((m, idx) => {
@@ -492,6 +515,7 @@ function kartica(n: Naloga): string {
       ${odzivHtml(n, rez)}
       <div class="mt-4 flex flex-wrap gap-2">
         ${gumbi}
+        ${ttsNaVoljo ? `<button type="button" class="gumb gumb-tih gumb-mali" data-akcija="izgovori" aria-label="Izgovori poved"><span aria-hidden="true">🔊</span> Izgovori</button>` : ''}
         <button type="button" class="gumb gumb-tih" data-akcija="razlaga" aria-expanded="${razlagaOdprta}">
           <span aria-hidden="true">💡</span> ${razlagaOdprta ? 'Skrij razlago' : 'Prikaži razlago'}
         </button>
@@ -917,6 +941,9 @@ app.addEventListener('click', (e) => {
       break;
     case 'znova':
       if (n) znova(n);
+      break;
+    case 'izgovori':
+      if (n) izgovori(n);
       break;
     case 'razlaga':
       if (n) {
