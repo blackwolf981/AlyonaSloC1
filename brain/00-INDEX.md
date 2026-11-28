@@ -21,6 +21,13 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📝 Dnevnik dela (Work Log)
+### [28. 11. 2026] — DeepSeek (Predaja: končno ločilo + TTS → Claude Code; 8 sestavljank → Codex)
+* **Stanje ob začetku:** delovno drevo čisto, ni lock datotek, `origin/main` = `361986a`, `HEAD` = `efa9b55` (1 dokumentacijski commit pred objavo). Baza 142 nalog (30 sestavljank), objavljeno.
+* **Predano v delo (vzporedno, ločeni datoteki):** Claude Code (`.ai-tasks/1-claude.md`) — prikaz končnega ločila pri »Sestavi poved« + gumb TTS (`speechSynthesis`, `sl-SI`); Codex (`.ai-tasks/2-codex.md`) — 8 novih sestavljank `stavcni_puzzle` (B2) z mešanimi vrstami povedi (vprašanja z `Ali`, vprašalnice, velelniki, želelni) → baza 150 nalog / 38 sestavljank.
+* **Razporeditev novih sestavljank:** VEZ-022, ROD-022, FRA-021, VID-021, DVO-021, SKL-021, SLO-021, SLO-022 (kategorije po vnosu 21–22).
+* **Naslednji korak:** sanity check po obeh predajah (git status/diff, shema, lock, build) + integracijski preizkus (novi `?` sestavljanki se prikažeta s končnim ločilom); objava šele po izrecni potrditvi uporabnika.
+
+
 ### [27. 11. 2026, večer] — DeepSeek (Objava 142 nalog + načrt za naslednjo sejo)
 * **Objava:** po izrecni potrditvi uporabnika `git push origin main` → `4fc049c..3a320a0` (4 commiti: `0cf886d`, `cd4d494`, `9c4f23c`, `3a320a0`). GitHub Actions objavil posodobljeni `naloge.json`.
 * **Živo preverjanje (`https://blackwolf981.github.io/AlyonaSloC1/`):** `naloge.json` = **142 nalog**, **30 sestavljank**, 0 podvojenih ID-jev, min **20**/kategorijo, UTF-8 brez BOM; vsi novi ID-ji prisotni (`C1-VEZ-021`, `C1-ROD-021`, `C1-FRA-020`, `C1-VID-020`, `C1-DVO-020`, `C1-SKL-020`, `C1-SLO-020`); paket `index-C-COV7AK.js` (nespremenjen — spremenjeni so samo podatki).

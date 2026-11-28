@@ -1,3 +1,55 @@
+# 📥 NOVA NALOGA (28. 11. 2026) — 8 novih sestavljank `stavcni_puzzle` (B2) z mešanimi vrstami povedi
+
+Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`). Pred delom preveri lock datoteke, ustvari `codexprevajam.lock`, po koncu validacija + `npm run build`, izbriši lock in lokalni commit (brez `git push`).
+
+## Cilj
+Dodaj 8 novih sestavljank, vse `raven: "B2"`, `tip_naloge: "stavcni_puzzle"`, `kontekst: ""`, natanko 13 polj. Trenutno je 30 sestavljank in nobena ni neposredno vprašanje. Po vnosu: **150 nalog**, **38 sestavljank**, vse kategorije 21–22 nalog.
+
+## Obvezna razporeditev (ID, kategorija, vrsta povedi)
+| ID | kategorija | vrsta povedi |
+| :--- | :--- | :--- |
+| C1-VEZ-022 | vezljivost_in_predlogi | vprašanje z `Ali` + naslonski niz |
+| C1-ROD-022 | rodilnik_zanikanja | vprašanje z `Ali` + naslonski niz |
+| C1-FRA-021 | frazeologija_in_pregovori | vprašalnica (`Kdaj`/`Zakaj`/`Kako`) |
+| C1-VID-021 | glagolski_vid | vprašanje z `Ali` + naslonski niz |
+| C1-DVO-021 | dvojina | velelnik (2. oseba dvojine) |
+| C1-SKL-021 | skladnja_in_slog | vprašalnica (`Kdaj`/`Zakaj`/`Kako`) |
+| C1-SLO-021 | slog_in_sopomenke | želelni / vljudna prošnja |
+| C1-SLO-022 | slog_in_sopomenke | velelnik / vljudno-velelni |
+
+ID-je uporabi **natanko tako**, v tem vrstnem redu, brez lukenj. Skupna mešanica: 3× vprašanje z `Ali`, 2× vprašalnica, 2× velelnik, 1× želelni.
+
+## Pravila za vsako sestavljanko (kot za dosedanjih 30, glej `brain/02-SLOVENSCINA.md`)
+1. 7–9 sestavin, premešane; vsaka = ena beseda ali eno ločilo, **brez presledkov**; končno ločilo (`. ? !`) **ni** med sestavinami.
+2. Vse sestavine med seboj **različne**; natanko **ena** z veliko začetnico.
+3. `pravilni_odgovor` = sestavine v pravem vrstnem redu, en presledek med njimi, končno ločilo na koncu (`?` pri vprašanjih; `!` ali `.` pri velelniku/želelnem). Pred vejico ni presledka, za njo je.
+4. **Enoličnost:** vprašalnice in velelniki pogosto dopuščajo več vrstnih redov — če je kak vrstni red resnično sprejemljiv, ga navedi v `alternativni_odgovori`; sicer sestavine izberi tako, da je rešitev enolična (naslonski niz, zveza z veznikom). `slovnicna_razlaga` naj pove, kateri del vrstnega reda je vezan in kateri prost.
+5. `slovnicna_razlaga`: 1–2 kratka stavka v vsakdanji slovenščini + praktični zgled; `tipicna_napaka`: konkretna napaka pri tej sestavljanki; `oznake`: natanko 3 nizi `["MOD-0X", "<tema_v_snake_case>", "stavcni_puzzle"]`.
+6. Vsebina B2, zanimiva (služba/študij/potovanje/vsakdanja situacija), 7–12 besed; brez banalnih primerov.
+
+## Vrstni red in preverjanje
+- Nove naloge dodaj **na konec** polja `naloge` po vrstnem redu tabele; obstoječih **142 nalog ne spreminjaj** (niti vsebine niti vrstnega reda niti presledkov).
+- `node tmp/preveri-puzzle.cjs` → pričakovano **38 sestavljank, vse OK** (skripta preveri sestavine, eno veliko začetnico, sestavljivost odgovorov in alternativ, brez podvojenih rešitev).
+- Shema: `skupaj 150 | podvojeni 0 | manjkajoca polja 0 | min/kategorijo 21`.
+- UTF-8 brez BOM; `npm run build` uspešen.
+
+## 🚫 Prepovedi
+- Ne posegaj v `src/`, `brain/`, `napredek.md`, `.ai-tasks/`.
+- Ne spreminjaj sheme (13 polj), ne dodajaj polj, ne briši nalog.
+- Ne izvajaj `git push`.
+
+## 📤 Obvezni Feedback
+```text
+[Feedback za Cline]
+- Narejeno: 8 novih sestavljank stavcni_puzzle (B2) z mesanimi vrstami povedi, baza 150 nalog
+- Spremenjene datoteke: naloge.json
+- Stanje lock: ni aktivnih lock datotek (lock izbrisan)
+- Opozorila / Vprašanja: [št. po kategorijah; izid tmp/preveri-puzzle.cjs; potrditev, da obstojecih 142 nalog nisi spreminjal]
+```
+Zaključi: `git add naloge.json` → `git commit -m "[Codex]: 8 novih sestavljank z mesanimi vrstami povedi (baza 150 nalog)"` — brez `git push`.
+
+---
+
 # [OPRAVLJENO] 27. 11. 2026 — Vnos 5 nalog tipa stavcni_puzzle
 
 - Na konec polja `naloge` prenesenih 5 potrjenih objektov 1:1: C1-SKL-016, C1-DVO-016, C1-VID-016, C1-FRA-016, C1-SLO-016; obstoječih 112 nalog je nespremenjenih.
