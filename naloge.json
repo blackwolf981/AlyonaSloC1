@@ -2892,6 +2892,239 @@
         "sopomenka_v_kontekstu",
         "stavcni_puzzle"
       ]
+    },
+    {
+      "id": "C1-VEZ-022",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "vezljivost_glagolov",
+      "raven": "B2",
+      "tip_naloge": "stavcni_puzzle",
+      "navodilo": "Sestavite pravilno poved iz ponujenih besed in ločil. Vsako sestavino uporabite natanko enkrat; ničesar ne dodajajte ali spreminjajte. Začnite z besedo z veliko začetnico in uporabite nevtralen besedni red.",
+      "kontekst": "",
+      "moznosti": [
+        "mesto",
+        "razpisano",
+        "prijavila",
+        "si",
+        "Ali",
+        "se",
+        "na",
+        "delovno"
+      ],
+      "pravilni_odgovor": "Ali si se prijavila na razpisano delovno mesto?",
+      "alternativni_odgovori": [
+        "Ali si se na razpisano delovno mesto prijavila?"
+      ],
+      "slovnicna_razlaga": "Za »Ali« stoji »si se«, za »prijaviti se« pa zveza z »na«; primer: »Ali si se prijavila na tečaj?«",
+      "tipicna_napaka": "Ne zamenjajte vrstnega reda »si se« v »se si«; zveza »na razpisano delovno mesto« ostane skupaj.",
+      "oznake": [
+        "MOD-01",
+        "vezljivost_glagolov",
+        "stavcni_puzzle"
+      ]
+    },
+    {
+      "id": "C1-ROD-022",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "zanikanje_glavnega_stavka",
+      "raven": "B2",
+      "tip_naloge": "stavcni_puzzle",
+      "navodilo": "Sestavite pravilno poved iz ponujenih besed in ločil. Vsako sestavino uporabite natanko enkrat; ničesar ne dodajajte ali spreminjajte. Začnite z besedo z veliko začetnico in uporabite nevtralen besedni red.",
+      "kontekst": "",
+      "moznosti": [
+        "podpisane",
+        "poslala",
+        "mu",
+        "Ali",
+        "nisi",
+        "kopije",
+        "pogodbe"
+      ],
+      "pravilni_odgovor": "Ali mu nisi poslala kopije podpisane pogodbe?",
+      "alternativni_odgovori": [
+        "Ali mu kopije podpisane pogodbe nisi poslala?"
+      ],
+      "slovnicna_razlaga": "Za »Ali« stoji »mu«, ob zanikanju pa uporabimo rodilnik: »Nisi poslala kopije.« Zveza »kopije podpisane pogodbe« lahko stoji pred »nisi poslala« ali za njo.",
+      "tipicna_napaka": "Ne postavite »mu« za »nisi«; ob zanikanju je pravilno »kopije«, ne »kopijo«.",
+      "oznake": [
+        "MOD-02",
+        "zanikanje_glavnega_stavka",
+        "stavcni_puzzle"
+      ]
+    },
+    {
+      "id": "C1-FRA-021",
+      "kategorija": "frazeologija_in_pregovori",
+      "podkategorija": "frazem_v_povedi",
+      "raven": "B2",
+      "tip_naloge": "stavcni_puzzle",
+      "navodilo": "Sestavite pravilno poved iz ponujenih besed in ločil. Vsako sestavino uporabite natanko enkrat; ničesar ne dodajajte ali spreminjajte. Začnite z besedo z veliko začetnico in uporabite nevtralen besedni red.",
+      "kontekst": "",
+      "moznosti": [
+        "koruzo",
+        "puško",
+        "in",
+        "si",
+        "Zakaj",
+        "obupal",
+        "vrgel",
+        "v"
+      ],
+      "pravilni_odgovor": "Zakaj si obupal in vrgel puško v koruzo?",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za »Zakaj« stoji »si«, besede frazema pa ostanejo skupaj: »Vrgla je puško v koruzo« pomeni, da je obupala.",
+      "tipicna_napaka": "Ne razdružite zveze »vrgel puško v koruzo«; »si« postavite takoj za »Zakaj«.",
+      "oznake": [
+        "MOD-03",
+        "frazem_v_povedi",
+        "stavcni_puzzle"
+      ]
+    },
+    {
+      "id": "C1-VID-021",
+      "kategorija": "glagolski_vid",
+      "podkategorija": "vid_v_kontekstu",
+      "raven": "B2",
+      "tip_naloge": "stavcni_puzzle",
+      "navodilo": "Sestavite pravilno poved iz ponujenih besed in ločil. Vsako sestavino uporabite natanko enkrat; ničesar ne dodajajte ali spreminjajte. Začnite z besedo z veliko začetnico in uporabite nevtralen besedni red.",
+      "kontekst": "",
+      "moznosti": [
+        "izposojeni",
+        "že",
+        "si",
+        "Ali",
+        "ji",
+        "vrnila",
+        "učbenik"
+      ],
+      "pravilni_odgovor": "Ali si ji že vrnila izposojeni učbenik?",
+      "alternativni_odgovori": [
+        "Ali si ji izposojeni učbenik že vrnila?",
+        "Ali si ji že izposojeni učbenik vrnila?"
+      ],
+      "slovnicna_razlaga": "Vrstni red »si ji« je stalen, položaj zveze »izposojeni učbenik« pa je prostejši. »Vrnila« označuje zaključeno dejanje, na primer: »Učbenik sem že vrnila.«",
+      "tipicna_napaka": "Ne zamenjajte »si ji« v »ji si«; »izposojeni« naj stoji ob »učbenik«.",
+      "oznake": [
+        "MOD-04",
+        "vid_v_kontekstu",
+        "stavcni_puzzle"
+      ]
+    },
+    {
+      "id": "C1-DVO-021",
+      "kategorija": "dvojina",
+      "podkategorija": "ujemanje_v_dvojini",
+      "raven": "B2",
+      "tip_naloge": "stavcni_puzzle",
+      "navodilo": "Sestavite pravilno poved iz ponujenih besed in ločil. Vsako sestavino uporabite natanko enkrat; ničesar ne dodajajte ali spreminjajte. Začnite z besedo z veliko začetnico in uporabite nevtralen besedni red.",
+      "kontekst": "",
+      "moznosti": [
+        "stran",
+        "podpišita",
+        "pogodbe",
+        "oba",
+        "Preglejta",
+        "izvoda",
+        "in",
+        "vsako"
+      ],
+      "pravilni_odgovor": "Preglejta oba izvoda pogodbe in podpišita vsako stran.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Obliki »preglejta« in »podpišita« nagovarjata dve osebi, vrstni red pa sledi opraviloma. Primer: »Preberita navodila in izpolnita obrazec.«",
+      "tipicna_napaka": "Za dve osebi uporabimo »preglejta« in »podpišita«, ne množinskih oblik »preglejte« in »podpišite«.",
+      "oznake": [
+        "MOD-05",
+        "ujemanje_v_dvojini",
+        "stavcni_puzzle"
+      ]
+    },
+    {
+      "id": "C1-SKL-021",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naslonski_niz",
+      "raven": "B2",
+      "tip_naloge": "stavcni_puzzle",
+      "navodilo": "Sestavite pravilno poved iz ponujenih besed in ločil. Vsako sestavino uporabite natanko enkrat; ničesar ne dodajajte ali spreminjajte. Začnite z besedo z veliko začetnico in uporabite nevtralen besedni red.",
+      "kontekst": "",
+      "moznosti": [
+        "pomoč",
+        "zahvalili",
+        "mu",
+        "bi",
+        "Kako",
+        "se",
+        "lahko",
+        "za"
+      ],
+      "pravilni_odgovor": "Kako bi se mu lahko zahvalili za pomoč?",
+      "alternativni_odgovori": [
+        "Kako bi se mu za pomoč lahko zahvalili?",
+        "Kako bi se mu lahko za pomoč zahvalili?"
+      ],
+      "slovnicna_razlaga": "Za »Kako« stoji niz »bi se mu«, zveza »za pomoč« pa lahko spremeni mesto. Primer: »Kako bi se ji lahko zahvalili?«",
+      "tipicna_napaka": "Ne zamenjajte vrstnega reda »bi se mu« v »bi mu se«.",
+      "oznake": [
+        "MOD-06",
+        "naslonski_niz",
+        "stavcni_puzzle"
+      ]
+    },
+    {
+      "id": "C1-SLO-021",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "vljudna_prosnja",
+      "raven": "B2",
+      "tip_naloge": "stavcni_puzzle",
+      "navodilo": "Sestavite pravilno poved iz ponujenih besed in ločil. Vsako sestavino uporabite natanko enkrat; ničesar ne dodajajte ali spreminjajte. Začnite z besedo z veliko začetnico in uporabite nevtralen besedni red.",
+      "kontekst": "",
+      "moznosti": [
+        "podaljšanje",
+        "prositi",
+        "bi",
+        "Želela",
+        "vas",
+        "za",
+        "roka"
+      ],
+      "pravilni_odgovor": "Želela bi vas prositi za podaljšanje roka.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Želela bi vas prositi« je vljuden uvod v prošnjo, »bi vas« pa stoji za »Želela«. Primer: »Želela bi vas prositi za pomoč.«",
+      "tipicna_napaka": "Ne zamenjajte »bi vas« v »vas bi«; zvezo »za podaljšanje roka« postavite za »prositi«.",
+      "oznake": [
+        "MOD-07",
+        "vljudna_prosnja",
+        "stavcni_puzzle"
+      ]
+    },
+    {
+      "id": "C1-SLO-022",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "vljudna_prosnja",
+      "raven": "B2",
+      "tip_naloge": "stavcni_puzzle",
+      "navodilo": "Sestavite pravilno poved iz ponujenih besed in ločil. Vsako sestavino uporabite natanko enkrat; ničesar ne dodajajte ali spreminjajte. Začnite z besedo z veliko začetnico in uporabite nevtralen besedni red.",
+      "kontekst": "",
+      "moznosti": [
+        "apartmaja",
+        "oba",
+        "rezervacijo",
+        "nam",
+        "Pošljite",
+        "potrjeno",
+        "za",
+        "hotelska"
+      ],
+      "pravilni_odgovor": "Pošljite nam potrjeno rezervacijo za oba hotelska apartmaja.",
+      "alternativni_odgovori": [
+        "Pošljite nam za oba hotelska apartmaja potrjeno rezervacijo."
+      ],
+      "slovnicna_razlaga": "»Pošljite« je vljuden velelnik, za njim stoji »nam«, zveza »za oba hotelska apartmaja« pa lahko spremeni mesto. Primer: »Pošljite nam potrdilo o plačilu.«",
+      "tipicna_napaka": "»Nam« postavite takoj za »Pošljite«; besede »oba hotelska apartmaja« naj ostanejo skupaj.",
+      "oznake": [
+        "MOD-07",
+        "vljudna_prosnja",
+        "stavcni_puzzle"
+      ]
     }
   ]
 }
