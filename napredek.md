@@ -2,7 +2,7 @@
 
 **Zadnja posodobitev:** 27. november 2026  
 **Vsebina in uredniški pregled:** Codex & Gemini/DeepSeek; **vmesnik:** Claude Code  
-**Status projekta:** 🟢 Objavljeno (Faza 4: 150 nalog / 38 sestavljank; TTS + končno ločilo objavljeni 28. 11. 2026)
+**Status projekta:** 🟢 Objavljeno (Faza 4: 450 nalog / 338 sestavljank; kviz »Sestavi poved« + TTS + končno ločilo)
 
 ---
 
@@ -10,10 +10,10 @@
 
 | Metrika | Vrednost | Cilj |
 | :--- | :--- | :--- |
-| **Nalog v bazi B2–C1** | `150 / 110` (126 B2, 24 C1) | `≥ 110` |
-| **Vsebinsko potrjenih nalog** | `150 / 150` (126 B2, 24 C1; 38 nalog tipa `stavcni_puzzle`, pregledanih 28. 11. 2026) | `150 / 150` |
-| **Tematski moduli z nalogami** | `7 / 7` (vse kategorije vsaj 21 nalog ✅) | `7 / 7` |
-| **Spletni vmesnik (Frontend)** | 🟢 Polno interaktivna vadnica + 🎯 Kviz + filter B2/C1 + ponastavitev naloge/izbora + nov tip »Sestavi poved« (`stavcni_puzzle`) + prikaz končnega ločila + gumb »🔊 Izgovori« (TTS `sl-SI`) | Delujoča interaktivna aplikacija |
+| **Nalog v bazi B2–C1** | `450 / 110` (426 B2, 24 C1) | `≥ 110` |
+| **Vsebinsko potrjenih nalog** | `450 / 450` (426 B2, 24 C1; 338 nalog tipa `stavcni_puzzle`, pregledanih 28. 11. 2026) | `450 / 450` |
+| **Tematski moduli z nalogami** | `7 / 7` (vse kategorije vsaj 64 nalog ✅) | `7 / 7` |
+| **Spletni vmesnik (Frontend)** | 🟢 Polno interaktivna vadnica + 🎯 Kviz + filter B2/C1 + ponastavitev naloge/izbora + nov tip »Sestavi poved« (`stavcni_puzzle`) + prikaz končnega ločila + gumb »🔊 Izgovori« (TTS `sl-SI`) + kviz »🧩 Sestavi poved« (samo nerešene) | Delujoča interaktivna aplikacija |
 
 ---
 
@@ -79,6 +79,10 @@ Razvrstitev je začetna uredniška ocena zahtevnosti posamezne naloge, ne uradna
 ---
 
 ## 📝 Dnevnik sprememb in aktivnosti (Changelog)
+### [28. 11. 2026, zvečer]
+* **Claude Code (kviz »Sestavi poved«, `54b1796`):** tretji pogled `'sestavljanke'` — gumb »🧩 Sestavi poved (N)«; kviz do 10 naključnih **nerešenih** sestavljank, pravilna rešitev zmanjša bazen, ob praznem bazenu »To je to, naredila si vse.«; navadni kviz nespremenjen. Samo `src/main.ts` (+69/−11).
+* **Codex (300 sestavljank, `a1d0c95`):** v `naloge.json` dodanih 300 sestavljank `stavcni_puzzle` (B2) po razporeditvi (VEZ/ROD +43, FRA/VID/DVO/SKL +43, SLO +42). Baza **450 nalog** (426 B2 / 24 C1), **338 sestavljank**, kategorije 64–65. Samo `naloge.json` (+9140, 0 izbrisov); prvih 150 nalog JSON-identičnih.
+* **DeepSeek (orkestrator, sanity check + objava):** oba commita preverjena (git show --stat, shema 450/338/0/0/64, `tmp/preveri-puzzle.cjs` 338/338, UTF-8 brez BOM, build, brez lock); integracijski preizkus — gumb »Sestavi poved (338)«, 450 kartic. Po izrecni potrditvi uporabnika `git push origin main`.
 ### [28. 11. 2026]
 * **Claude Code (UI — končno ločilo + TTS, `0a264ac`):** Pri »Sestavi poved« se končno ločilo iz `pravilni_odgovor` (`.` `?` `!`) zdaj izriše v »Vaša poved«/sr-only/»Vaš odgovor«/povzetku (preverjanje `normaliziraj` nespremenjeno); dodan gumb »🔊 Izgovori« (`speechSynthesis`, `sl-SI`, brez API-ja se ne izriše). Build OK; spremenjena samo `src/main.ts`, `src/style.css`.
 * **Codex (vsebina — 8 sestavljank, `f972a7f`):** V `naloge.json` dodanih 8 sestavljank `stavcni_puzzle` (B2) z mešanimi vrstami povedi: `C1-VEZ-022`, `C1-ROD-022`, `C1-FRA-021`, `C1-VID-021`, `C1-DVO-021`, `C1-SKL-021`, `C1-SLO-021`, `C1-SLO-022`. Baza: **150 nalog** (126 B2 / 24 C1), **38 sestavljank**, kategorije 21–22.
