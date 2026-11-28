@@ -1,4 +1,60 @@
-# 📥 NOVA NALOGA (28. 11. 2026) — 8 novih sestavljank `stavcni_puzzle` (B2) z mešanimi vrstami povedi
+# [OPRAVLJENO] 28. 11. 2026 — 300 novih sestavljank `stavcni_puzzle` (B2) (commit `a1d0c95`, sanity check DeepSeek OK — baza 450 nalog / 338 sestavljank)
+
+Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`). Pred delom preveri lock (ustavi se, če lock zaseda tvojo domeno ali skupno datoteko), ustvari `codexprevajam.lock`, po koncu validacija + `npm run build`, izbriši lock in lokalni commit (brez `git push`).
+
+## Cilj
+Dodaj **300 novih** sestavljank, vse `raven: "B2"`, `tip_naloge: "stavcni_puzzle"`, `kontekst: ""`, natanko 13 polj. Trenutno: **150 nalog / 38 sestavljank**. Po vnosu: **450 nalog / 338 sestavljank**.
+
+Delo razdeli na **serije po kategorijah** (tabela spodaj) in vsako serijo sproti preveri s skripto; **commit naredi enkrat na koncu** (vseh 300 skupaj).
+
+## Obvezna razporeditev
+| Kategorija | Novi ID-ji (od–do) | Št. | Skupaj v kategoriji |
+| :--- | :--- | :---: | :---: |
+| `vezljivost_in_predlogi` | C1-VEZ-023 … C1-VEZ-065 | 43 | 65 |
+| `rodilnik_zanikanja` | C1-ROD-023 … C1-ROD-065 | 43 | 65 |
+| `frazeologija_in_pregovori` | C1-FRA-022 … C1-FRA-064 | 43 | 64 |
+| `glagolski_vid` | C1-VID-022 … C1-VID-064 | 43 | 64 |
+| `dvojina` | C1-DVO-022 … C1-DVO-064 | 43 | 64 |
+| `skladnja_in_slog` | C1-SKL-022 … C1-SKL-064 | 43 | 64 |
+| `slog_in_sopomenke` | C1-SLO-023 … C1-SLO-064 | 42 | 64 |
+
+ID-je uporabi zaporedno brez lukenj, v tem vrstnem redu (VEZ → ROD → FRA → VID → DVO → SKL → SLO). Skupaj natanko 300.
+
+## Pravila (enako kot za dosedanjih 38 — glej `brain/02-SLOVENSCINA.md` §2.5)
+1. 7–9 sestavin, premešane; vsaka = ena beseda ali eno ločilo, **brez presledkov**; končno ločilo (`. ? !`) **ni** med sestavinami, ampak samo v `pravilni_odgovor`.
+2. Vse sestavine med seboj **različne**; natanko **ena** z veliko začetnico (začetek povedi). Brez lastnih imen sredi povedi.
+3. `pravilni_odgovor` = sestavine v pravem vrstnem redu, en presledek med njimi, končno ločilo na koncu; pred vejico ni presledka, za njo je.
+4. **Enoličnost:** iz sestavin mora biti mogoče sestaviti natanko eno poved (oz. le navedene alternative). Pred vnosom sestavine premešaj in poskusi sestaviti napačno poved; če je mogoča, zamenjaj/dodaj besedo.
+5. **Raznolikost vrst povedi** (ključno pri 300): mešaj povedne, vprašanja z `Ali` + naslonski niz, vprašalnice (`Kdaj`/`Zakaj`/`Kako`), velelnike, želelne, zanikanje, dvojino, odvisnike. **Noben `pravilni_odgovor` se ne sme podvojiti** (niti z obstoječimi 38).
+6. `slovnicna_razlaga`: 1–2 kratka stavka v vsakdanji slovenščini + praktični zgled; `tipicna_napaka`: konkretna napaka pri tej sestavljanki; `oznake`: natanko 3 nizi `["MOD-0X", "<tema_v_snake_case>", "stavcni_puzzle"]`.
+7. Vsebina B2, zanimiva (služba/študij/potovanje/vsakdanja situacija), 7–12 besed; brez banalnih primerov.
+
+## Vrstni red in preverjanje
+- Nove naloge dodajaj **na konec** polja `naloge`, po kategorijah, znotraj kategorije naraščajoče po ID.
+- Obstoječih **150 nalog ne spreminjaj** (niti vsebine niti vrstnega reda niti presledkov).
+- `node tmp/preveri-puzzle.cjs` → **338 sestavljank, vse OK** (brez `FAIL`).
+- Shema: `skupaj 450 | podvojeni 0 | manjkajoca polja 0 | min/kategorijo 64`.
+- UTF-8 brez BOM; `npm run build` uspešen.
+
+## 🚫 Prepovedi
+- Ne posegaj v `src/`, `brain/`, `napredek.md`, `.ai-tasks/`.
+- Ne spreminjaj sheme (13 polj), ne dodajaj polj, ne briši nalog.
+- Ne izvajaj `git push`.
+
+## 📤 Obvezni Feedback
+```text
+[Feedback za Cline]
+- Narejeno: 300 novih sestavljank stavcni_puzzle (B2), baza 450 nalog / 338 sestavljank
+- Spremenjene datoteke: naloge.json
+- Stanje lock: ni aktivnih lock datotek (lock izbrisan)
+- Opozorila / Vprašanja: [št. po kategorijah; izid tmp/preveri-puzzle.cjs; potrditev, da obstojecih 150 nalog nisi spreminjal]
+```
+
+Zaključi: `git add naloge.json` → `git commit -m "[Codex]: 300 novih sestavljank stavcni_puzzle (baza 450 nalog, 338 sestavljank)"` — brez `git push`.
+
+---
+
+# [OPRAVLJENO] 28. 11. 2026 — 8 novih sestavljank `stavcni_puzzle` (B2) z mešanimi vrstami povedi (commit `f972a7f`, sanity check DeepSeek OK — baza 150 nalog / 38 sestavljank)
 
 Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`). Pred delom preveri lock datoteke, ustvari `codexprevajam.lock`, po koncu validacija + `npm run build`, izbriši lock in lokalni commit (brez `git push`).
 
