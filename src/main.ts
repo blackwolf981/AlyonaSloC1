@@ -79,11 +79,15 @@ interface Kviz {
   izbor: string; // opis filtra, iz katerega so naloge
   koncan: boolean;
 }
-type Pogled = 'seznam' | 'kviz';
+/** 'sestavljanke': kviz »Sestavi poved« iz še nerešenih sestavljank (brez filtrov). */
+type Pogled = 'seznam' | 'kviz' | 'sestavljanke';
 let pogled: Pogled = 'seznam';
 let kviz: Kviz | null = null;
 const VELIKOST_KVIZA = 10;
-const vKvizu = () => pogled === 'kviz' && !!kviz && !kviz.koncan;
+const vKvizu = () => pogled !== 'seznam' && !!kviz && !kviz.koncan;
+/** Bazen kviza »Sestavi poved«: vse sestavljanke, ki še niso rešene pravilno (ne glede na filtre in raven). */
+const nereseneSestavljanke = () => naloge.filter((n) => n.tip_naloge === 'stavcni_puzzle' && !napredek[n.id]?.pravilno);
+const KONEC_SESTAVLJANK = 'To je to, naredila si vse.';
 /** Rezultat, ki velja v trenutnem pogledu: v kvizu šteje le odgovor iz tega kviza. */
 const rezultatZa = (n: Naloga): Rezultat | undefined => (vKvizu() ? kviz!.rezultati.get(n.id) : napredek[n.id]);
 
@@ -563,6 +567,17 @@ function zacniKviz() {
   kviz = { ids, indeks: 0, rezultati: new Map(), izbor: opisIzbora(), koncan: false };
 }
 
+/** Do 10 naključnih še nerešenih sestavljank; pravilno rešene (napredek) bazen zmanjšajo. */
+function zacniKvizSestavljanke() {
+  const ids = premesaj(nereseneSestavljanke()).slice(0, VELIKOST_KVIZA).map((n) => n.id);
+  for (const id of ids) {
+    osnutki.delete(id);
+    sestavljanja.delete(id);
+    odprteRazlage.delete(id);
+  }
+  kviz = { ids, indeks: 0, rezultati: new Map(), izbor: 'Sestavi poved — nerešene', koncan: false };
+}
+
 /** Po kvizu: osnutki in odprte razlage iz kviza ne smejo ostati v seznamu. */
 function pospraviKviz() {
   for (const id of kviz?.ids ?? []) {
@@ -592,6 +607,20 @@ function kvizGlavaVsebina(k: Kviz): string {
       <p class="text-sm text-[var(--muted)]">Izbor: ${esc(k.izbor)}</p>
     </div>
     ${trakKviza(k)}`;
+}
+
+const besediloBazena = () => `Še nerešenih sestavljank: ${nereseneSestavljanke().length}`;
+
+/** Zaključno sporočilo, ko v bazenu ni več nobene nerešene sestavljanke. */
+function konecSestavljankHtml(zNaslovom = true): string {
+  const vseh = naloge.filter((n) => n.tip_naloge === 'stavcni_puzzle').length;
+  return `
+    <div class="povzetek-glava" role="status">
+      <h2 ${zNaslovom ? 'id="povzetek-naslov" tabindex="-1" ' : ''}class="povzetek-rezultat">
+        <span aria-hidden="true">🎉🏆</span> ${esc(KONEC_SESTAVLJANK)}
+      </h2>
+      <p class="povzetek-sporocilo">Vse sestavljanke (${vseh}) so rešene pravilno.</p>
+    </div>`;
 }
 
 function sporociloZaUspeh(odstotek: number): string {
@@ -635,9 +664,11 @@ function povzetekHtml(k: Kviz): string {
   const skupaj = k.ids.length;
   const pravilne = k.ids.filter((id) => k.rezultati.get(id)?.pravilno).length;
   const odstotek = Math.round((pravilne / skupaj) * 100);
-  const naslednji = Math.min(VELIKOST_KVIZA, izbraneNaloge().length);
+  const sestavljanke = pogled === 'sestavljanke';
+  const naslednji = Math.min(VELIKOST_KVIZA, sestavljanke ? nereseneSestavljanke().length : izbraneNaloge().length);
   return `
     <section class="povzetek" aria-labelledby="povzetek-naslov">
+      ${sestavljanke && !naslednji ? konecSestavljankHtml(false) : ''}
       <div class="povzetek-glava">
         <p class="kviz-oznaka">Kviz zaključen · ${esc(k.izbor)}</p>
         <h2 id="povzetek-naslov" class="povzetek-rezultat" tabindex="-1">
@@ -645,6 +676,7 @@ function povzetekHtml(k: Kviz): string {
         </h2>
         <p class="povzetek-odstotek">${odstotek} % uspešnost</p>
         <p class="povzetek-sporocilo">${sporociloZaUspeh(odstotek)}</p>
+        ${sestavljanke && naslednji ? `<p class="text-sm text-[var(--muted)]">${esc(besediloBazena())}</p>` : ''}
         ${trakKviza(k)}
       </div>
       <ol class="povzetek-seznam" aria-label="Pregled odgovorov">
@@ -668,6 +700,13 @@ function povzetekHtml(k: Kviz): string {
 function kvizHtml(): string {
   if (!kviz) return '';
   const k = kviz;
+  if (!k.ids.length && pogled === 'sestavljanke') {
+    return `
+      ${konecSestavljankHtml()}
+      <div class="povzetek-gumbi mt-4">
+        <button type="button" class="gumb gumb-glavni" data-akcija="kviz-izhod"><span aria-hidden="true">✕</span> Nazaj na celotno vadnico</button>
+      </div>`;
+  }
   if (!k.ids.length) {
     return `
       <div class="povzetek-glava">
@@ -680,13 +719,14 @@ function kvizHtml(): string {
   if (k.koncan) return povzetekHtml(k);
   return `
     <div id="kviz-glava" class="kviz-glava" tabindex="-1">${kvizGlavaVsebina(k)}</div>
+    ${pogled === 'sestavljanke' ? `<p id="kviz-bazen" class="text-sm text-[var(--muted)]" role="status" aria-live="polite">${esc(besediloBazena())}</p>` : ''}
     ${kartica(poId(k.ids[k.indeks])!)}
     <div id="kviz-orodja" class="flex flex-wrap justify-center gap-2">${kvizOrodja()}</div>`;
 }
 
 function kvizOrodja(): string {
   return `
-    ${gumbPonastaviIzbor()}
+    ${pogled === 'sestavljanke' ? '' : gumbPonastaviIzbor()}
     <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="kviz-izhod">
       <span aria-hidden="true">✕</span> Prekini kviz
     </button>`;
@@ -697,10 +737,23 @@ function preklopnik(): string {
     <button type="button" class="preklop-gumb" data-akcija="pogled" data-vrednost="${v}" aria-pressed="${pogled === v}">
       <span aria-hidden="true">${ikona}</span> ${oznaka}
     </button>`;
+  const st = nereseneSestavljanke().length;
   return `
-    <div id="preklopnik" class="preklopnik" role="group" aria-label="Način vadbe">
-      ${gumb('seznam', '📋', 'Vse naloge')}${gumb('kviz', '🎯', `Kviz (${VELIKOST_KVIZA} nalog)`)}
+    <div id="preklopnik" class="preklopnik preklopnik-3" role="group" aria-label="Način vadbe">
+      ${gumb('seznam', '📋', 'Vse naloge')}${gumb('kviz', '🎯', `Kviz (${VELIKOST_KVIZA} nalog)`)}${gumb(
+        'sestavljanke',
+        '🧩',
+        `<span>Sestavi poved (<span data-st-sestavljank>${st}</span>)</span>`, // en flex-otrok: gap ne vrine presledkov okoli števca
+      )}
     </div>`;
+}
+
+/** Po vsakem rezultatu posodobi števce nerešenih sestavljank (samo besedilo, fokus ostane). */
+function osveziStevecSestavljank() {
+  const st = String(nereseneSestavljanke().length);
+  document.querySelectorAll<HTMLElement>('[data-st-sestavljank]').forEach((el) => (el.textContent = st));
+  const bazen = document.getElementById('kviz-bazen');
+  if (bazen) bazen.textContent = besediloBazena();
 }
 
 /** Izpostavljen izbirnik ravni (B2 / vse) v glavi; velja za seznam in kviz. */
@@ -727,7 +780,7 @@ function izrisiPogled() {
   if (rp) rp.outerHTML = ravenPreklop();
   const nn = document.getElementById('nadnaslov');
   if (nn) nn.textContent = BESEDILA_RAVEN.nadnaslov[ravenFilter];
-  el.classList.toggle('postavitev-kviz', pogled === 'kviz');
+  el.classList.toggle('postavitev-kviz', pogled !== 'seznam');
   if (pogled === 'seznam') {
     el.innerHTML = `
       <aside id="plosca" class="plosca" aria-label="Napredek in filtri"></aside>
@@ -741,6 +794,7 @@ function izrisiPogled() {
 }
 
 function osveziKvizGlavo() {
+  osveziStevecSestavljank();
   const el = document.getElementById('kviz-glava');
   if (el && kviz) el.innerHTML = kvizGlavaVsebina(kviz);
   const orodja = document.getElementById('kviz-orodja');
@@ -766,6 +820,7 @@ const elSeznam = () => document.getElementById('seznam');
 const elKartica = (id: string) => document.getElementById(`naloga-${id}`);
 
 function osveziPlosco() {
+  osveziStevecSestavljank();
   const el = elPlosca();
   if (el) el.innerHTML = plosca();
 }
@@ -1001,11 +1056,13 @@ app.addEventListener('click', (e) => {
       break;
     }
     case 'pogled': {
-      const nov: Pogled = el.dataset.vrednost === 'kviz' ? 'kviz' : 'seznam';
+      const v = el.dataset.vrednost;
+      const nov: Pogled = v === 'kviz' || v === 'sestavljanke' ? v : 'seznam';
       if (nov === pogled) break;
-      if (nov === 'kviz') zacniKviz();
-      else pospraviKviz();
+      if (pogled !== 'seznam') pospraviKviz(); // zapuščamo enega od kvizov
       pogled = nov;
+      if (nov === 'kviz') zacniKviz();
+      else if (nov === 'sestavljanke') zacniKvizSestavljanke();
       izrisiPogled();
       fokusNaVsebino();
       break;
@@ -1020,7 +1077,8 @@ app.addEventListener('click', (e) => {
       break;
     case 'kviz-nov':
       pospraviKviz();
-      zacniKviz();
+      if (pogled === 'sestavljanke') zacniKvizSestavljanke();
+      else zacniKviz();
       izrisiPogled();
       fokusNaVsebino();
       break;
