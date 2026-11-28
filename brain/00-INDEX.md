@@ -11,11 +11,11 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 Objavljeno (Faza 3 zaključena: vseh 112 nalog jezikovno pregledanih, vključno s petimi iz commita `045f848`; Faza 4: UI besedila in vsebinski popravki objavljeni 25. 11. 2026; 27. 11. 2026 objavljenih 117 nalog + dostopnostni popravek; **27. 11. 2026 zvečer objavljen paket s 142 nalogami / 30 sestavljank** — `origin/main` = `3a320a0`, v živo preverjeno: `naloge.json` 142 nalog, 30 sestavljank, 0 podvojenih ID-jev, min 20/kategorijo, paket `index-C-COV7AK.js`)
-* **Obseg nalog:** 142 nalog pripravljenih: 118 B2 in 24 C1; vseh 7 kategorij ima najmanj **20** nalog; vse B2 razlage so poenostavljene in vsebujejo praktični zgled; vseh 142 nalog je vsebinsko pregledanih.
+* **Status:** 🟢 Objavljeno (Faza 3 zaključena: vseh 112 nalog jezikovno pregledanih, vključno s petimi iz commita `045f848`; Faza 4: UI besedila in vsebinski popravki objavljeni 25. 11. 2026; 27. 11. 2026 objavljenih 117 nalog + dostopnostni popravek; **28. 11. 2026 objavljen paket s 150 nalogami / 38 sestavljank** — `origin/main` = `f972a7f`, v živo preverjeno: `naloge.json` 150 nalog, 38 sestavljank, 0 podvojenih ID-jev, min 21/kategorijo; TTS `sl-SI` + prikaz končnega ločila)
+* **Obseg nalog:** 150 nalog pripravljenih: 126 B2 in 24 C1; vseh 7 kategorij ima najmanj **21** nalog; vse B2 razlage so poenostavljene in vsebujejo praktični zgled; vseh 150 nalog je vsebinsko pregledanih.
 * **Tematski moduli:** MOD-01 do MOD-07 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **20** nalog (MOD-01 in MOD-02 po 21, MOD-03 dosegel cilj 20).
-* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. Podpora v vmesniku (`063a834`), **30 nalog v bazi**: prvih 5 (`b5f2087`: `C1-SKL-016`, `C1-DVO-016`, `C1-VID-016`, `C1-FRA-016`, `C1-SLO-016`) + 25 novih (`9c4f23c`); dostopnost urejena z enim živim območjem (`p.sr-only`, `19d5e4c`).
-* **Spletni vmesnik (Claude Code):** Izbirnik ravni »Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«, ločena gumba za ponastavitev posamezne naloge (pogojna vidnost) in trenutnega izbora »↻ Ponastavi rezultate (N)« (tudi v kvizu) z novimi opisi in `aria-label`; tip `stavcni_puzzle` s sestavinami kot gumbi (dotik doda/odstrani), brez povleci-in-spusti.
+* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. Podpora v vmesniku (`063a834`), **38 nalog v bazi**: prvih 5 (`b5f2087`) + 25 novih (`9c4f23c`) + 8 z mešanimi vrstami povedi (`f972a7f`); dostopnost z enim živim območjem (`19d5e4c`); prikaz končnega ločila + TTS (`0a264ac`).
+* **Spletni vmesnik (Claude Code):** Izbirnik ravni »Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«, ločena gumba za ponastavitev posamezne naloge (pogojna vidnost) in trenutnega izbora »↻ Ponastavi rezultate (N)« (tudi v kvizu) z novimi opisi in `aria-label`; tip `stavcni_puzzle` s sestavinami kot gumbi (dotik doda/odstrani), brez povleci-in-spusti; prikaz končnega ločila v »Vaša poved« in gumb »🔊 Izgovori« (TTS `sl-SI`).
 * **Lock datoteke:** Ni aktivnih lock datotek.
 
 ---
@@ -25,8 +25,12 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 * **Stanje ob začetku:** delovno drevo čisto, ni lock datotek, `origin/main` = `361986a`, `HEAD` = `efa9b55` (1 dokumentacijski commit pred objavo). Baza 142 nalog (30 sestavljank), objavljeno.
 * **Predano v delo (vzporedno, ločeni datoteki):** Claude Code (`.ai-tasks/1-claude.md`) — prikaz končnega ločila pri »Sestavi poved« + gumb TTS (`speechSynthesis`, `sl-SI`); Codex (`.ai-tasks/2-codex.md`) — 8 novih sestavljank `stavcni_puzzle` (B2) z mešanimi vrstami povedi (vprašanja z `Ali`, vprašalnice, velelniki, želelni) → baza 150 nalog / 38 sestavljank.
 * **Razporeditev novih sestavljank:** VEZ-022, ROD-022, FRA-021, VID-021, DVO-021, SKL-021, SLO-021, SLO-022 (kategorije po vnosu 21–22).
-* **Naslednji korak:** sanity check po obeh predajah (git status/diff, shema, lock, build) + integracijski preizkus (novi `?` sestavljanki se prikažeta s končnim ločilom); objava šele po izrecni potrditvi uporabnika.
+* **Izid:** obe predaji opravljeni in objavljeni (vnos spodaj).
 
+### [28. 11. 2026] — DeepSeek (Sanity check + objava 150 nalog)
+* **Claude (`0a264ac`) preverjen:** spremenjena samo `src/main.ts` + `src/style.css`; končno ločilo iz `pravilni_odgovor` (`.` `?` `!`) + gumb »🔊 Izgovori« (TTS `sl-SI`, brez API-ja se ne izriše); `npm run build` zelen; TTS gumb izrisan 150× (glava Chrome). `naloge.json` nedotaknjen.
+* **Codex (`f972a7f`) preverjen:** spremenjen samo `naloge.json` (+233 vrstic); 150 nalog / 0 podvojenih / 0 manjkajočih / min 21; `tmp/preveri-puzzle.cjs` → **38/38 OK**. Brez lock datotek, delovno drevo čisto.
+* **Objava:** po izrecni potrditvi uporabnika `git push origin main` (`361986a..f972a7f`, 4 commiti). **Živo preverjeno:** `naloge.json` = **150 nalog / 38 sestavljank / 0 podvojenih / min 21** (VEZ 22, ROD 22, FRA 21, VID 21, DVO 21, SKL 21, SLO 22).
 
 ### [27. 11. 2026, večer] — DeepSeek (Objava 142 nalog + načrt za naslednjo sejo)
 * **Objava:** po izrecni potrditvi uporabnika `git push origin main` → `4fc049c..3a320a0` (4 commiti: `0cf886d`, `cd4d494`, `9c4f23c`, `3a320a0`). GitHub Actions objavil posodobljeni `naloge.json`.
@@ -169,7 +173,7 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 
 ## 📋 Za naslednjo sejo (28. 11. 2026) — vse odprte točke
 
-**Stanje ob zaključku 27. 11. 2026:** baza **142 nalog** (118 B2 / 24 C1, od tega 30 sestavljank), **objavljeno** na GitHub Pages (`origin/main` = `3a320a0`), delovno drevo čisto, ni aktivnih lock datotek, `npm run build` uspešen.
+**Stanje ob zaključku 28. 11. 2026:** baza **150 nalog** (126 B2 / 24 C1, od tega 38 sestavljank), **objavljeno** na GitHub Pages (`origin/main` = `f972a7f`), delovno drevo čisto, ni aktivnih lock datotek, `npm run build` uspešen. Točke 3–5 spodaj (končno ločilo, paket 8 sestavljank, TTS) so **opravljene**.
 
 ### Vrstni red (priporočeno)
 
