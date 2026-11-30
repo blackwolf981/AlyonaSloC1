@@ -292,7 +292,36 @@ const besediloZaBranje = (n: Naloga): string => {
   const vstavki = vstavkiZaVrzeli(n, n.pravilni_odgovor);
   return n.kontekst.split(VRZEL).map((d, i) => d + (i < vstavki.length ? vstavki[i] : '')).join('');
 };
+let trenutniZvok: HTMLAudioElement | null = null;
+let stevecBranja = 0; // prepreči, da bi zapoznel padec nazaj prekril novejši klik
+
+function ustaviBranje() {
+  if (trenutniZvok) {
+    trenutniZvok.pause();
+    trenutniZvok = null;
+  }
+  if (ttsNaVoljo) window.speechSynthesis.cancel();
+}
+
+/** Najprej predposneti `public/audio/<id>.mp3`; če ga ni, tiho pade nazaj na speechSynthesis. */
 function izgovori(n: Naloga) {
+  ustaviBranje();
+  const moj = ++stevecBranja;
+  const zvok = new Audio(`${import.meta.env.BASE_URL}audio/${encodeURIComponent(n.id)}.mp3`);
+  trenutniZvok = zvok;
+  let padel = false;
+  const padecNazaj = () => {
+    if (padel || moj !== stevecBranja) return;
+    padel = true;
+    zvok.pause();
+    if (trenutniZvok === zvok) trenutniZvok = null;
+    izgovoriSinteza(n);
+  };
+  zvok.addEventListener('error', padecNazaj, { once: true });
+  zvok.play().catch(padecNazaj);
+}
+
+function izgovoriSinteza(n: Naloga) {
   if (!ttsNaVoljo) return;
   const s = window.speechSynthesis;
   s.cancel();
@@ -490,6 +519,8 @@ function kartica(n: Naloga): string {
       : '<span class="znacka znacka-napaka"><span aria-hidden="true">!</span> Napačno</span>'
     : '';
   const razlagaOdprta = odprteRazlage.has(n.id);
+  // pri »Sestavi poved« bi branje izdalo rešitev, zato gumb šele po pravilnem odgovoru
+  const prikaziIzgovori = ttsNaVoljo && (n.tip_naloge !== 'stavcni_puzzle' || !!rez?.pravilno);
 
   const zadnjaVKvizu = vKvizu() && kviz!.indeks === kviz!.ids.length - 1;
   const gumbi = rez && vKvizu()
@@ -519,7 +550,7 @@ function kartica(n: Naloga): string {
       ${odzivHtml(n, rez)}
       <div class="mt-4 flex flex-wrap gap-2">
         ${gumbi}
-        ${ttsNaVoljo ? `<button type="button" class="gumb gumb-tih gumb-mali" data-akcija="izgovori" aria-label="Izgovori poved"><span aria-hidden="true">🔊</span> Izgovori</button>` : ''}
+        ${prikaziIzgovori ? `<button type="button" class="gumb gumb-tih gumb-mali" data-akcija="izgovori" aria-label="Izgovori poved"><span aria-hidden="true">🔊</span> Izgovori</button>` : ''}
         <button type="button" class="gumb gumb-tih" data-akcija="razlaga" aria-expanded="${razlagaOdprta}">
           <span aria-hidden="true">💡</span> ${razlagaOdprta ? 'Skrij razlago' : 'Prikaži razlago'}
         </button>
