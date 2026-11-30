@@ -7,6 +7,15 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ## 📋 Kazalo vsebine
 * [[01-ARHITEKTURA]] — Tehnični sklad, struktura projekta in ločevanje kode od vsebine.
 * [[02-SLOVENSCINA]] — Jezikovna pravila, norme in smernice za Codex (slovnica, slog, oblike nalog).
+* [[03-STRANSKI-PROJEKT]] — naš stranski projekt (Multi-Agent Development Playbook).
+
+---
+
+## 🔗 Naš stranski projekt
+* **Ime:** Multi-Agent Development Playbook (»the playbook«)
+* **Mapa:** `c:\AIProgs\multiagent-handoff`
+* **Namen:** prenosljiv sistem za vodenje razvoja s **4 AI sodelavci** (Cline = orkestrator, Claude Code = graditelj, Codex = specialist, Google Antigravity = verifikator) + Obsidian `brain` — za zagon v kateremkoli novem projektu.
+* **Podrobnosti:** [[03-STRANSKI-PROJEKT]] · preprosta navodila za človeka: `ZACNI-TUKAJ.md` v isti mapi.
 
 ---
 
@@ -21,6 +30,10 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📝 Dnevnik dela (Work Log)
+### [29. 11. 2026] — DeepSeek (Zabeležen stranski projekt)
+* **Narejeno:** V `brain/` zapisan naš stranski projekt — **Multi-Agent Development Playbook** (mapa `c:\AIProgs\multiagent-handoff`) — nova nota `brain/03-STRANSKI-PROJEKT.md` + povezava in sekcija v `brain/00-INDEX.md`. Gre za prenosljiv sistem za vodenje razvoja s 4 AI sodelavci (Cline/orkestrator, Claude Code, Codex, Google Antigravity) + Obsidian brain. Za človeka (uporabnika) so pripravljena preprosta navodila `ZACNI-TUKAJ.md` v isti mapi.
+* **Spremenjene datoteke:** `brain/03-STRANSKI-PROJEKT.md` (novo), `brain/00-INDEX.md`; zunaj tega repa `c:\AIProgs\multiagent-handoff\ZACNI-TUKAJ.md` (novo). `src/` in `naloge.json` nedotaknjena.
+
 ### [28. 11. 2026] — DeepSeek (Predaja: končno ločilo + TTS → Claude Code; 8 sestavljank → Codex)
 * **Stanje ob začetku:** delovno drevo čisto, ni lock datotek, `origin/main` = `361986a`, `HEAD` = `efa9b55` (1 dokumentacijski commit pred objavo). Baza 142 nalog (30 sestavljank), objavljeno.
 * **Predano v delo (vzporedno, ločeni datoteki):** Claude Code (`.ai-tasks/1-claude.md`) — prikaz končnega ločila pri »Sestavi poved« + gumb TTS (`speechSynthesis`, `sl-SI`); Codex (`.ai-tasks/2-codex.md`) — 8 novih sestavljank `stavcni_puzzle` (B2) z mešanimi vrstami povedi (vprašanja z `Ali`, vprašalnice, velelniki, želelni) → baza 150 nalog / 38 sestavljank.
