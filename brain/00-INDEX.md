@@ -20,16 +20,24 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 Objavljeno (Faza 3 zaključena: vseh 112 nalog jezikovno pregledanih, vključno s petimi iz commita `045f848`; Faza 4: UI besedila in vsebinski popravki objavljeni 25. 11. 2026; 27. 11. 2026 objavljenih 117 nalog + dostopnostni popravek; **28. 11. 2026 objavljen paket s 450 nalogami / 338 sestavljank + kviz »Sestavi poved«** — v živo preverjeno: `naloge.json` 450 nalog, 338 sestavljank, 0 podvojenih ID-jev, min 64/kategorijo; TTS `sl-SI` + končno ločilo + kviz)
+* **Status:** 🟢 Objavljeno (30. 11. 2026: **vseh 450 nalog ima slovenski AI glas** `sl-SI-PetraNeural` (`-10 %`) v `public/audio/`; gumb `🔊 Izgovori` se prikaže šele po pravilni rešitvi; izbirnik ravni je na začetku glave z napisom »Izberi raven nalog«; v stranski plošči sta gumba »Splošni kviz« in »Sestavi poved (N)«)
 * **Obseg nalog:** 450 nalog pripravljenih: 426 B2 in 24 C1; vseh 7 kategorij ima najmanj **64** nalog; vse B2 razlage so poenostavljene in vsebujejo praktični zgled; vseh 450 nalog je vsebinsko pregledanih.
 * **Tematski moduli:** MOD-01 do MOD-07 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **20** nalog (MOD-01 in MOD-02 po 21, MOD-03 dosegel cilj 20).
-* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. Podpora v vmesniku (`063a834`), **338 nalog v bazi**: prvih 5 (`b5f2087`) + 25 (`9c4f23c`) + 8 (`f972a7f`) + 300 (`a1d0c95`); dostopnost z enim živim območjem (`19d5e4c`); končno ločilo + TTS (`0a264ac`); kviz »Sestavi poved« (`54b1796`).
-* **Spletni vmesnik (Claude Code):** Izbirnik ravni »Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«, ločena gumba za ponastavitev posamezne naloge (pogojna vidnost) in trenutnega izbora »↻ Ponastavi rezultate (N)« (tudi v kvizu) z novimi opisi in `aria-label`; tip `stavcni_puzzle` s sestavinami kot gumbi (dotik doda/odstrani), brez povleci-in-spusti; prikaz končnega ločila v »Vaša poved«, gumb »🔊 Izgovori« (TTS `sl-SI`) in kviz »🧩 Sestavi poved« (samo nerešene).
+* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **338 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 450 nalog), kviz »Sestavi poved« (samo nerešene).
+* **Spletni vmesnik (Claude Code):** Izbirnik »Izberi raven nalog« (»Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«) na vrhu glave; v stranski plošči razdelki Napredek / Kviz (»Splošni kviz« in »Sestavi poved (N)«) / Filtri seznama; v kvizu gumb »← Nazaj na vse naloge«; gumb »🔊 Izgovori« šele po pravilni rešitvi (predvaja `audio/<id>.mp3`, sicer `speechSynthesis`).
 * **Lock datoteke:** Ni aktivnih lock datotek.
 
 ---
 
 ## 📝 Dnevnik dela (Work Log)
+### [30. 11. 2026] — Gemini (TTS za vseh 450 nalog + preureditev UI s Claude Code)
+* **Narejeno:**
+  - Preverjen setup z enakopravnim orkestratorjem DeepSeek, posodobljena opomba `stavcni_puzzle` v `NAVODILA.md` (`f94e3b4`), izbrisani `.gitignore.bak` in `AGENTS.md.bak`.
+  - **Claude Code (`c41e8c4`, `e389cc2`, `998b4e1`, `acf7d2d`):** gumb `🔊 Izgovori` pri vseh 5 tipih šele po pravilni rešitvi (pri `popravek_napake` in `parafraza` bere `pravilni_odgovor`), podpora za `public/audio/<id>.mp3` s padcem nazaj na `speechSynthesis`, izbirnik »Izberi raven nalog« na začetku glave, dva gumba za kviz v stranski plošči in gumb »← Nazaj na vse naloge« v kvizu. Vsi sanity checki uspešni.
+  - **TTS (`8b8a2e2`, `2fe79a9`, `3e4dbf2`, `f6bec55`, `fe6ac51`):** po testu Gemini TTS (`Aoede`) zgeneriranih vseh **450** `.mp3` posnetkov v `public/audio/` s pristnim slovenskim nevronskim glasom `sl-SI-PetraNeural` (`-10 %`, `edge-tts`, 0 €).
+  - **Codex:** pojasnil izvor nalog (brez sprememb datotek); opomba glede dokumentiranja normativnih virov.
+* **Objava:** vse spremembe zgrajene (`npm run build`) in objavljene na GitHub Pages (`origin/main`).
+* **Odprto za naslednjič:** po želji skrajšati napis »Vse ravni (B2 in C1)« na ozkih zaslonih (320–375 px) in »Splošni kviz (10 nalog)« v ozki stranski plošči ter prilagoditi besedilo »v pogledu ›Vse naloge‹« ob praznem kvizu.
 ### [29. 11. 2026] — DeepSeek (Zabeležen stranski projekt)
 * **Narejeno:** V `brain/` zapisan naš stranski projekt — **Multi-Agent Development Playbook** (mapa `c:\AIProgs\multiagent-handoff`) — nova nota `brain/03-STRANSKI-PROJEKT.md` + povezava in sekcija v `brain/00-INDEX.md`. Gre za prenosljiv sistem za vodenje razvoja s 4 AI sodelavci (Cline/orkestrator, Claude Code, Codex, Google Antigravity) + Obsidian brain. Za človeka (uporabnika) so pripravljena preprosta navodila `ZACNI-TUKAJ.md` v isti mapi.
 * **Spremenjene datoteke:** `brain/03-STRANSKI-PROJEKT.md` (novo), `brain/00-INDEX.md`; zunaj tega repa `c:\AIProgs\multiagent-handoff\ZACNI-TUKAJ.md` (novo). `src/` in `naloge.json` nedotaknjena.
