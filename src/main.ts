@@ -222,6 +222,7 @@ function plosca(): string {
 
 
   return `
+    <h2 class="plosca-naslov">Napredek</h2>
     <div class="statistika">
       <p class="stat-besedilo" aria-live="polite">
         <strong>Rešeno:</strong> ${resene.length} / ${naloge.length}
@@ -237,12 +238,14 @@ function plosca(): string {
       </div>
       ${gumbPonastaviIzbor()}
     </div>
+    ${kvizGumbi()}
     <button type="button" class="filtri-preklop" data-akcija="filtri" aria-expanded="${filtriOdprti}" aria-controls="filtri">
-      <span class="font-semibold">Filtri</span>
+      <span class="font-semibold">Filtri seznama</span>
       <span class="filtri-povzetek">${esc(opisIzbora())} (${izbraneNaloge().length})</span>
       <span aria-hidden="true">${filtriOdprti ? '▴' : '▾'}</span>
     </button>
     <div id="filtri" class="filtri" data-odprto="${filtriOdprti}">
+        <h2 class="plosca-naslov plosca-naslov-filtri">Filtri seznama</h2>
         <nav class="vrsta-filtrov" aria-label="Filter po kategoriji">
           <span class="vrsta-oznaka">Kategorija</span>
           <div class="vrsta-cipi">
@@ -730,7 +733,16 @@ function povzetekHtml(k: Kviz): string {
 
 function kvizHtml(): string {
   if (!kviz) return '';
-  const k = kviz;
+  return `
+    <div class="kviz-vrh">
+      <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="kviz-izhod">
+        <span aria-hidden="true">←</span> Nazaj na vse naloge
+      </button>
+    </div>
+    ${kvizVsebina(kviz)}`;
+}
+
+function kvizVsebina(k: Kviz): string {
   if (!k.ids.length && pogled === 'sestavljanke') {
     return `
       ${konecSestavljankHtml()}
@@ -763,20 +775,23 @@ function kvizOrodja(): string {
     </button>`;
 }
 
-function preklopnik(): string {
-  const gumb = (v: Pogled, ikona: string, oznaka: string) => `
-    <button type="button" class="preklop-gumb" data-akcija="pogled" data-vrednost="${v}" aria-pressed="${pogled === v}">
-      <span aria-hidden="true">${ikona}</span> ${oznaka}
-    </button>`;
+/** Razdelek »Kviz« v stranski plošči: zagon splošnega kviza (po filtrih) ali kviza nerešenih sestavljank. */
+function kvizGumbi(): string {
   const st = nereseneSestavljanke().length;
   return `
-    <div id="preklopnik" class="preklopnik preklopnik-3" role="group" aria-label="Način vadbe">
-      ${gumb('seznam', '📋', 'Vse naloge')}${gumb('kviz', '🎯', `Kviz (${VELIKOST_KVIZA} nalog)`)}${gumb(
-        'sestavljanke',
-        '🧩',
-        `<span>Sestavi poved (<span data-st-sestavljank>${st}</span>)</span>`, // en flex-otrok: gap ne vrine presledkov okoli števca
-      )}
-    </div>`;
+    <section class="plosca-kviz" aria-labelledby="plosca-kviz-naslov">
+      <h2 id="plosca-kviz-naslov" class="plosca-naslov">Kviz (ena naloga naenkrat)</h2>
+      <div class="plosca-kviz-gumbi">
+        <button type="button" class="gumb gumb-tih plosca-kviz-gumb" data-akcija="pogled" data-vrednost="kviz"
+                title="Do ${VELIKOST_KVIZA} naključnih nalog iz trenutnega izbora filtrov">
+          <span aria-hidden="true">🎯</span> Splošni kviz (${VELIKOST_KVIZA} nalog)
+        </button>
+        <button type="button" class="gumb gumb-tih plosca-kviz-gumb" data-akcija="pogled" data-vrednost="sestavljanke"
+                title="Kviz iz sestavljank, ki še niso rešene pravilno">
+          <span aria-hidden="true">🧩</span> <span>Sestavi poved (<span data-st-sestavljank>${st}</span>)</span>
+        </button>
+      </div>
+    </section>`;
 }
 
 /** Po vsakem rezultatu posodobi števce nerešenih sestavljank (samo besedilo, fokus ostane). */
@@ -814,8 +829,6 @@ function ravenIzbira(): string {
 function izrisiPogled() {
   const el = document.getElementById('vsebina');
   if (!el) return;
-  const pp = document.getElementById('preklopnik');
-  if (pp) pp.outerHTML = preklopnik();
   const rp = document.getElementById('raven-preklop');
   if (rp) rp.outerHTML = ravenPreklop();
   const nn = document.getElementById('nadnaslov');
@@ -1122,12 +1135,17 @@ app.addEventListener('click', (e) => {
       izrisiPogled();
       fokusNaVsebino();
       break;
-    case 'kviz-izhod':
+    case 'kviz-izhod': {
+      const prej = pogled;
       pospraviKviz();
       pogled = 'seznam';
       izrisiPogled();
-      document.querySelector<HTMLElement>('[data-akcija="pogled"][data-vrednost="seznam"]')?.focus();
+      // fokus nazaj na gumb, s katerim je bil kviz zagnan (v stranski plošči)
+      const gumb = document.querySelector<HTMLElement>(`[data-akcija="pogled"][data-vrednost="${prej}"]`);
+      gumb?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
       break;
+    }
     case 'filtri':
       filtriOdprti = !filtriOdprti;
       osveziPlosco();
@@ -1183,7 +1201,7 @@ function lupina(vsebina: string): string {
         <p class="mt-1 text-[var(--muted)]">Vezljivost, frazeologija, glagolski vid, dvojina in slog za napredne.</p>
       </div>
       <div class="glava-tema">${gumbTema()}</div>
-      <div class="glava-preklop">${naloge.length ? ravenIzbira() : ''}${preklopnik()}</div>
+      ${naloge.length ? `<div class="glava-preklop">${ravenIzbira()}</div>` : ''}
     </header>
     ${vsebina}`;
 }

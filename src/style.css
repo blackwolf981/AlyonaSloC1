@@ -283,6 +283,44 @@ body {
     .statistika .gumb-mali { align-self: flex-start; }
   }
 
+  /* --- podnaslovi razdelkov v plošči (Napredek / Kviz / Filtri seznama) --- */
+  .plosca-naslov {
+    margin-bottom: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  /* na telefonu nosi naziv filtrov že gumb »Filtri seznama« */
+  .plosca-naslov-filtri { display: none; }
+  @media (min-width: 1024px) {
+    .plosca-naslov-filtri { display: block; margin-bottom: 0; }
+  }
+
+  /* --- razdelek »Kviz« v plošči --- */
+  .plosca-kviz { margin-top: 0.75rem; padding-top: 0.625rem; border-top: 1px solid var(--border); }
+  .plosca-kviz-gumbi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .plosca-kviz-gumb {
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    text-align: center;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .plosca-kviz-gumb:hover { border-color: var(--ok); }
+  @media (min-width: 1024px) {
+    .plosca-kviz { margin-top: 1.25rem; padding-top: 1rem; }
+    .plosca-kviz-gumbi { grid-template-columns: minmax(0, 1fr); }
+    .plosca-kviz-gumb { justify-content: flex-start; min-height: 2.5rem; padding-inline: 0.75rem; text-align: left; }
+  }
+
+  /* gumb »← Nazaj na vse naloge« na vrhu kviza */
+  .kviz-vrh { display: flex; }
+
   /* --- zloženi filtri (< 1024 px) --- */
   .filtri-preklop {
     display: flex;
