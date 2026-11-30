@@ -104,7 +104,18 @@ body {
   /* pod naslovom: način vadbe + raven; na telefonu drug pod drugim, širše drug ob drugem */
   .glava-preklop { grid-column: 1 / -1; display: grid; gap: 0.5rem; }
   @media (min-width: 640px) {
-    .glava-preklop { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    /* poravnava po spodnjem robu: gumbi obeh izbirnikov v isti višini, naziv ravni nad svojimi gumbi */
+    .glava-preklop { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; }
+  }
+  /* izbirnik ravni: viden naziv nad gumbi */
+  .raven-izbira { display: grid; gap: 0.25rem; min-width: 0; }
+  .raven-oznaka {
+    padding-left: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
 
   /* --- preklopnik pogledov (segmentni gumb) --- */

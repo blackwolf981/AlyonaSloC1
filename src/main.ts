@@ -64,7 +64,7 @@ const naRavni = () => naloge.filter(vRavni);
 
 /* UI besedila za izbiro ravni: nadomestna, za jezikovni pregled (Codex). */
 const BESEDILA_RAVEN = {
-  skupina: 'Raven nalog',
+  skupina: 'Izberi raven nalog',
   b2: 'Samo B2',
   c1: 'Samo C1',
   vse: 'Vse ravni (B2 in C1)',
@@ -795,8 +795,17 @@ function ravenPreklop(): string {
       ${ravenFilter === v ? '<span aria-hidden="true">✓</span>' : ''}${esc(oznaka)} <span class="cip-st">${st}</span>
     </button>`;
   return `
-    <div id="raven-preklop" class="preklopnik preklopnik-3" role="group" aria-label="${esc(BESEDILA_RAVEN.skupina)}">
+    <div id="raven-preklop" class="preklopnik preklopnik-3" role="group" aria-labelledby="raven-oznaka">
       ${gumb('B2', BESEDILA_RAVEN.b2, st('B2'))}${gumb('C1', BESEDILA_RAVEN.c1, st('C1'))}${gumb('vse', BESEDILA_RAVEN.vse, naloge.length)}
+    </div>`;
+}
+
+/** Viden naziv + izbirnik ravni. Naziv je zunaj #raven-preklop, ker izrisiPogled() zamenja samo izbirnik. */
+function ravenIzbira(): string {
+  return `
+    <div class="raven-izbira">
+      <span id="raven-oznaka" class="raven-oznaka">${esc(BESEDILA_RAVEN.skupina)}</span>
+      ${ravenPreklop()}
     </div>`;
 }
 
@@ -1174,7 +1183,7 @@ function lupina(vsebina: string): string {
         <p class="mt-1 text-[var(--muted)]">Vezljivost, frazeologija, glagolski vid, dvojina in slog za napredne.</p>
       </div>
       <div class="glava-tema">${gumbTema()}</div>
-      <div class="glava-preklop">${preklopnik()}${naloge.length ? ravenPreklop() : ''}</div>
+      <div class="glava-preklop">${naloge.length ? ravenIzbira() : ''}${preklopnik()}</div>
     </header>
     ${vsebina}`;
 }
