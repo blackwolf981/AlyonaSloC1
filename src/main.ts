@@ -288,7 +288,7 @@ const ttsNaVoljo = typeof window !== 'undefined' && 'speechSynthesis' in window;
 const besediloZaBranje = (n: Naloga): string => {
   if (n.tip_naloge === 'stavcni_puzzle') return n.pravilni_odgovor;
   const stVrzeli = steviloVrzeli(n);
-  if (!stVrzeli) return n.kontekst; // parafraza / popravek napake: beri izhodiščno poved
+  if (!stVrzeli) return n.pravilni_odgovor; // parafraza / popravek napake: beri pravilno poved (gumb je viden šele po pravilni rešitvi)
   const vstavki = vstavkiZaVrzeli(n, n.pravilni_odgovor);
   return n.kontekst.split(VRZEL).map((d, i) => d + (i < vstavki.length ? vstavki[i] : '')).join('');
 };
@@ -519,8 +519,8 @@ function kartica(n: Naloga): string {
       : '<span class="znacka znacka-napaka"><span aria-hidden="true">!</span> Napačno</span>'
     : '';
   const razlagaOdprta = odprteRazlage.has(n.id);
-  // pri »Sestavi poved« bi branje izdalo rešitev, zato gumb šele po pravilnem odgovoru
-  const prikaziIzgovori = ttsNaVoljo && (n.tip_naloge !== 'stavcni_puzzle' || !!rez?.pravilno);
+  // branje bi izdalo rešitev, zato je gumb pri vseh tipih viden šele po pravilnem odgovoru
+  const prikaziIzgovori = ttsNaVoljo && !!rez?.pravilno;
 
   const zadnjaVKvizu = vKvizu() && kviz!.indeks === kviz!.ids.length - 1;
   const gumbi = rez && vKvizu()
