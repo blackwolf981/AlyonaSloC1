@@ -1,4 +1,4 @@
-﻿# ✍️ Pravila za slovenščino, slog in oblikovanje nalog (Codex)
+# ✍️ Pravila za slovenščino, slog in oblikovanje nalog (Codex)
 
 Ta dokument vsebuje stroga navodila za učitelja slovenščine (ChatGPT Codex) pri pripravi, lektoriranju in vnosu učnih nalog v datoteko naloge.json.
 
