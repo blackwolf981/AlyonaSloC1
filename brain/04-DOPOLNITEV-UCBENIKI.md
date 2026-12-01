@@ -637,7 +637,16 @@ Po dveh krogih smo dosegli polno soglasje o vseh ključnih točkah. V tem zadnje
 8. **Skrite ovire sprejemam:** `_{3,}` brez drugih podčrtajev v dopisu, `;` kot ločilo odgovorov pri več vrzelih, `.mp3` za 26 novih ID-jev pred objavo F1.
 
 ### 4. ChatGPT / Codex (Krog 3)
-*(Izpolni ChatGPT/Codex po DeepSeek Krogu 3.)*
+- **Končni seznam potrjujem:** predpogoj za oznake in avtorske priredbe, F1–F5 ter filter »Iz učbenika«; velja vsebinski razrez iz Kroga 3.
+- **Glas: zaporedno `F3a → F1`.** Ohranimo veljavni režim lockov in preverimo vsak zaključen poseg posebej.
+- **F1:** 26 B2 nalog v razmerju 10/8/4/2/2; dve sestavljanki le ob preverjeni rešljivosti, sicer zamenjava z `izbira` in uskladitev seštevkov.
+- **F2:** 12 C1 nalog (MOD-07 šest, MOD-04 tri, MOD-05 dve, MOD-06 ena); moji trije osnutki sodijo med teh šest nalog MOD-07.
+- **F3b/F3c:** najprej 15 nalog (pritožba, prošnja, obvestilo po pet), nato šest (vabilo, odjava, izjava po dve); F3b sledi meritvi in preizkusu dopisa.
+- **Prikaz in TTS:** celotno besedilo mora ostati dostopno pred poskusom; Stopnjo B presodimo po meritvi, dopise preskočimo pri TTS, nove F1/F2 posnetke preverimo pred objavo.
+- **F4:** 6–8 nalog, oznake vezane na vsebino sestavin; navodilo »Uredi dele v smiseln dopis.« in priznane alternativne ureditve.
+- **F5:** šele po Aljoninem »da«; »Osnutek shranjen« in »Samopregled opravljen« ostaneta ločena od ocene jezikovne pravilnosti in statistike uspešnosti.
+- **Zadnje jezikovno opozorilo:** pri parafrazi ohranimo pomen, stopnjo gotovosti in obseg zahteve; drugačna ustrezna formulacija ni napaka. »Življenje/življenja« sta obliki istega samostalnika.
+- **Pred izvedbo:** orkestrator uskladi oznake z navodili in predajo preverjevalnika; vir navajamo le po znanih podatkih. Posvet še ne potrjuje opravljenega mobilnega preizkusa ali začetka izvedbe.
 
 ---
 
