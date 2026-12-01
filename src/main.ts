@@ -19,6 +19,7 @@ const KATEGORIJE: Record<string, string> = {
   dvojina: 'Dvojina',
   skladnja_in_slog: 'Skladnja',
   slog_in_sopomenke: 'Slog',
+  prakticna_besedila: 'Praktična besedila',
 };
 const oznakaKategorije = (k: string) =>
   KATEGORIJE[k] ?? (k.charAt(0).toUpperCase() + k.slice(1)).replaceAll('_', ' ');
@@ -336,8 +337,32 @@ function izgovoriSinteza(n: Naloga) {
   s.speak(u);
 }
 
+/* ---------- praktična besedila (dopisi) ---------- */
+const KAT_DOPIS = 'prakticna_besedila';
+/** Dopis: kategorija praktičnih besedil ali večvrstični kontekst (prelomi se ohranijo). */
+const jeDopis = (n: Naloga) => n.kategorija === KAT_DOPIS || n.kontekst.includes('\n');
+/** Vrstica »Zadeva: …« iz dopisa (brez oznake), če obstaja. */
+const zadevaDopisa = (n: Naloga): string | undefined =>
+  n.kontekst.match(/^[ \t]*zadeva:[ \t]*(.+)$/im)?.[1]?.trim() || undefined;
+
+/** Dopis z ohranjenimi prelomi; vrzeli ostanejo na svojem mestu, vrstica »Zadeva:« je poudarjena.
+    Oznak delov (glava, naslovnik …) namenoma ne izrisujemo (Stopnja A). */
+function dopisHtml(n: Naloga, odgovor: string, napacno: boolean): string {
+  const deli = n.kontekst.replace(/\r\n?/g, '\n').trim().split(VRZEL);
+  const vstavki = deli.length > 1 ? vstavkiZaVrzeli(n, odgovor) : [];
+  const telo = deli
+    .map((del, i) => esc(del) + (i < deli.length - 1 ? vrzel(i, vstavki[i] ?? '', napacno) : ''))
+    .join('')
+    .replace(/(^|\n)([ \t]*zadeva:[^\n]*)/gi, '$1<strong class="dopis-zadeva">$2</strong>');
+  const oznaka =
+    deli.length === 1 && n.tip_naloge === 'popravek_napake' ? '<span class="kontekst-oznaka">Besedilo z napako</span>' : '';
+  // brez presledkov ali prelomov okrog telesa, ker white-space: pre-line ohrani vsak prelom
+  return `<div class="kontekst kontekst-dopis">${oznaka}<div class="dopis-telo">${telo}</div></div>`;
+}
+
 function kontekstHtml(n: Naloga, odgovor: string, napacno = false): string {
   if (n.tip_naloge === 'stavcni_puzzle') return ''; // kontekst je prazen; sestavine so v odgovorHtml
+  if (jeDopis(n)) return dopisHtml(n, odgovor, napacno);
   const deli = n.kontekst.split(VRZEL);
   if (deli.length === 1) {
     const oznaka = n.tip_naloge === 'popravek_napake' ? 'Poved z napako' : 'Izhodiščna poved';
@@ -523,7 +548,8 @@ function kartica(n: Naloga): string {
     : '';
   const razlagaOdprta = odprteRazlage.has(n.id);
   // branje bi izdalo rešitev, zato je gumb pri vseh tipih viden šele po pravilnem odgovoru
-  const prikaziIzgovori = ttsNaVoljo && !!rez?.pravilno;
+  // pri dopisih bi bral celoten dopis (naslove, datume, IBAN), zato tam gumba ni
+  const prikaziIzgovori = ttsNaVoljo && !!rez?.pravilno && n.kategorija !== KAT_DOPIS;
 
   const zadnjaVKvizu = vKvizu() && kviz!.indeks === kviz!.ids.length - 1;
   const gumbi = rez && vKvizu()
@@ -667,7 +693,10 @@ function sporociloZaUspeh(odstotek: number): string {
 
 function vrsticaPovzetka(n: Naloga, r: Rezultat | undefined, i: number): string {
   const ok = !!r?.pravilno;
-  const izhodisce = n.kontekst || n.pravilni_odgovor;
+  // pri dopisu bi prvih 160 znakov bila le glava pošiljatelja, zato povzamemo zadevo ali navodilo
+  const izhodisce = jeDopis(n)
+    ? (zadevaDopisa(n) ? `Zadeva: ${zadevaDopisa(n)}` : n.navodilo)
+    : n.kontekst || n.pravilni_odgovor;
   const kratko = izhodisce.length > 160 ? `${izhodisce.slice(0, 160).trimEnd()} …` : izhodisce;
   return `
     <li class="povzetek-vrstica ${ok ? 'povzetek-ok' : 'povzetek-napaka'}">

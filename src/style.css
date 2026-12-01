@@ -513,6 +513,24 @@ body {
     text-transform: uppercase;
     color: var(--muted);
   }
+  /* --- dopis (praktična besedila): ohranjeni prelomi, papirnati okvir --- */
+  .kontekst-dopis {
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--surface) 88%, var(--bg));
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    text-align: left;
+    hyphens: manual;
+    overflow-wrap: anywhere; /* dolga zadeva, e-naslov ali IBAN ne povzročijo vodoravnega drsenja */
+  }
+  @media (min-width: 640px) {
+    .kontekst-dopis { padding: 1.5rem 1.75rem; font-size: 1.125rem; }
+  }
+  .dopis-telo { white-space: pre-line; }
+  .dopis-zadeva { font-family: var(--font-sans); font-weight: 700; }
   .vrzel {
     display: inline-block;
     min-width: 4.5em;

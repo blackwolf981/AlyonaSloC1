@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preveri:naloge": "node scripts/preveri-puzzle.cjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
