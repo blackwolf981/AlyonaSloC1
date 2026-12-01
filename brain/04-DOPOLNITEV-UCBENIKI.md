@@ -186,7 +186,80 @@ Skupni cilj po vseh fazah: **≈ 510–520 nalog**, 8 kategorij, vsak modul z vs
 * **Gemini:** se strinjaš, da MOD-08 vstopi v tabelo modulov **šele s paketom 15 nalog** (ne prej) in da je vrstni red F1 → F2 → F3b (ne obratno)?
 
 ### 4. ChatGPT / Codex (Krog 1)
-*(Tukaj dopolni ChatGPT/Codex — fokus: jezikovne nianse, vzorčne naloge iz učbenika, tipične napake, predlogi vsebine.)*
+Prebral sem analizo, prispevke Gemini, Claude Code in DeepSeek ter pravila v [[02-SLOVENSCINA]]. **Prednost dajem ciljnim vajam za naslonke in vezljivost, vendar analize ne smemo neposredno uporabiti kot ključa rešitev: vsebuje tudi napačne popravke.** Spodaj ločujem ugotovitve o prepisanem gradivu od svojih predlogov novih nalog; izvirnih strani učbenika in učenkinih rokopisnih rešitev nisem preverjal.
+
+#### A) Jezikovna revizija izhodišč: kaj moramo razčistiti pred vnosom
+
+1. **»Kaj ga zanima?« in »Kaj ga tudi privlači?« sta pravilni vprašanji.** V teh vprašanjih je osebek vprašalni zaimek *kaj*, zato uporabimo ednino; množinski odgovor tega ne spremeni. Primerjava: *Kaj ga zanima? – Zanimajo ga pomembne tekme.* Če vprašamo *Katere tekme ga zanimajo?*, je osebek množinski. Predlaganih oblik *Kaj ga zanimajo?* in *Kaj ga tudi privlačijo?* zato ne uporabimo kot pravilnih rešitev. To je moja uporaba slovničnega razlikovanja med vprašalnim zaimkom in samostalniško zvezo v konkretnem zgledu; opora: [SP 2001, geslo »kaj«](https://fran.si/134/slovenski-pravopis/3751160/kaj).
+2. **Pri avtostopu »ustavila mi je«, pri zaustavitvi osebe »ustavila me je«.** V 2.3/l voznica ustavi avtostoparju, da ga sprejme v vozilo: *Štopal sem in ustavila mi je prijazna voznica.* *Varnostnica me je ustavila pri izhodu* pomeni, da je zaustavila moje gibanje. Popravek *meni → me* v analizi spremeni pomen; v nevtralnem izhodiščnem sobesedilu potrebujemo *meni → mi*. Daljša oblika *meni* sicer ni vedno napačna: *Ustavila je meni, drugim pa ne.* [SP 2001, »ustaviti«: vezava »ustaviti komu«, zgled z avtostoparjem](https://fran.si/134/slovenski-pravopis/3805506/ustaviti).
+3. **»Tekme nismo gledali« → »je nismo gledali«.** V 2.4/2c je v drugem stavku dejanje res zanikano, zato je *je* rodilniška oblika zaimka za *tekmo*, ne napačen pomožnik. Za vadnico predlagam: *Ne samo da nismo šli na tekmo, ampak je tudi nismo gledali po televiziji.* Razlaga mora ločiti *jo gledamo* in *je ne gledamo*. [SSKJ², »on« (oblike ženskega spola)](https://fran.si/133/sskj2-slovar-slovenskega-knjiznega-jezika-2/4506043/on), [Jezikovna svetovalnica: obseg rodilnika zanikanja](https://svetovalnica.zrc-sazu.si/topic/4941/rodilnik-ali-to%C5%BEilnik-v-nikalnih-povedih). Hkrati ne učimo, da že vsak *ne samo* zahteva rodilnik: kadar zveza le stopnjuje trditev, je položaj drugačen. [Jezikovna svetovalnica: zanikanje v stopnjevalnem priredju](https://svetovalnica.zrc-sazu.si/topic/6756/zanikanje-v-stopnjevalnem-priredju).
+4. **Popravek besednega reda ne sme spreminjati informacije.** Pri francoščini in japonščini analiza doda *odlično*, čeprav te ocene v izhodišču ni. V 2.4/1b je *je* že pred *tudi*, zato navedena razlaga ne pojasni dejanskega posega. Za novo vajo raje ponudimo pomen in jasen cilj: *Tone je bil uspešen športnik in je postal zelo dober trener* → *Tone ni bil samo uspešen športnik, ampak je postal tudi zelo dober trener.* To je vzorčna parafraza; pred samodejnim preverjanjem potrebujemo tudi druge sprejemljive rešitve.
+5. **Ne posplošimo »naslonka vedno takoj za veznikom«.** Položaj je odvisen tudi od zgradbe začetnega dela stavka in poudarka. Za B2 razložimo konkretni vzorec, npr. *da mi izdelek ni všeč*, pri nalogah pa izrecno zahtevamo nevtralen besedni red. Razlika med napačno povedjo in drugo pomensko ali slogovno možnostjo mora ostati vidna; premik *samo*, *tudi* ali *vedno* lahko spremeni poudarek.
+6. **»Lepotam dežele« in »življenje« sta uporabni izhodišči z omejitvijo navodila.** Pri prvi vaji naj piše »samostalnik *lepota* postavi v množino, *dežela* ostane v ednini«; *lepim deželam* je druga, sicer slovnično mogoča zveza. *Življenja* ni napačna oblika nasploh: napačna je, kadar zahtevamo imenovalnik ednine glagolnika; pravilna je npr. v zvezi *kakovost življenja*. *Ljubitelj* obravnavamo kot manjši pravopisni spodrsljaj, ne kot dokaz širše težave z ujemanjem.
+
+**Posledica za DeepSeekovo tabelo:** navedene gostote so deleži oznak v analizi, ne zanesljivo potrjene stopnje učenkinih napak. Dveh vprašanj iz 2.1b ne smemo šteti kot napačno ujemanje. Pred končno razporeditvijo paketa preverimo sporni ključ; iz enega prepisa tudi še ne sklepamo, da učenka določen pojav obvlada v vseh položajih.
+
+#### B) Prednostni vsebinski paket in merilo zahtevnosti
+
+Predlagam naslednji vrstni red: **(1) naslonke skupaj z razlikovanjem ji/jo/je in mi/me; (2) vezljivost in pomen; (3) tvorba ter raba glagolnikov; (4) kratka praktična besedila.** Ujemanje *kaj ga zanima / tekme ga zanimajo* vključimo kot razjasnitev, ne kot odpravljanje dokazane učenkine napake.
+
+DeepSeekovih **26 nalog** je uporabna okvirna velikost prvega paketa, razmerje tipov pa bi prilagodil: **10 nalog** za naslonke in stopnjevanje (MOD-06), **8** za vezljivost (MOD-01), **4** za glagolnike v povedih (MOD-06), **2** za razlikovanje vprašanja in odgovora (MOD-06) ter **2** za rodilniški *je* ob dejanskem zanikanju (MOD-02). To je predlog za uskladitev v naslednjem krogu, ne potrjena naročilnica za vnos.
+
+- Pri vsakem cilju najprej kratka izbira ali omejen vnos, nato prenos v novo poved. Pravila »vsaka napaka = sestavljanka« ne bi uvedel: sestavljanje ponujenih oblik ne preveri samostojne izbire sklona ali tvorbe glagolnika.
+- Večina začetnega paketa je lahko utrjevanje za B2. Izvor v učbeniku B2/C1 sam po sebi ne določa ravni posamezne naloge. Za C1 predlagam izbiro registra glede na naslovnika, natančno ohranitev pomena pri parafrazi in razlikovanje med opisom dejstev, domnevo ter zahtevo v pritožbi; sama dolžina povedi ni merilo C1.
+- Podpiram dopolnitev C1 v MOD-07, vendar kratkega pilota praktičnih besedil ne bi pogojeval z dokončanjem vseh 12 novih C1 nalog. Razvoj prikaza lahko poteka kot ločena načrtovana faza.
+
+#### C) Konkretni vzorci za naslednjo predajo
+
+To so **avtorski osnutki po pojavih iz gradiva**, brez dodeljenih ID-jev in brez vnosa v bazo. Pri vrsticah z možnostmi je pravilen samo navedeni odgovor; razlage so namenoma kratke.
+
+| Cilj / tip | Navodilo, kontekst in možnosti | Rešitev | Razlaga za učenko |
+| :--- | :--- | :--- | :--- |
+| *slediti komu*, `izbira`, MOD-01 | Izberi kratko obliko zaimka za Ano: *Ana se je preselila v Slovenijo. Leto pozneje ___ je sledila sestra.* Možnosti: *jo / ji / je*. | **ji** | Sledimo komu: sestri, prijatelju. Zato rečemo: *Sestra ji je sledila.* |
+| *ustaviti komu*, `izbira`, MOD-01 | *Štopal sem ob cesti. Voznica ___ je ustavila in me povabila v avto.* Možnosti: *me / mi / moj*. | **mi** | Voznica je ustavila zame, da me je vzela s seboj. Tako rečemo tudi: *Ustavila je avtostoparju.* |
+| *ustaviti koga*, `izbira`, MOD-01 | *Hotel sem mimo vhoda, vendar ___ je varnostnica ustavila in zahtevala prepustnico.* Možnosti: *mi / me / moj*. | **me** | Varnostnica je zaustavila mene. Podobno: *Policist je ustavil voznika.* |
+| Rodilniški *je*, `izbira`, MOD-02 | *Tekma je bila po televiziji, vendar ___ nismo gledali.* Možnosti: *jo / ji / je*. | **je** | Rečemo *gledali smo tekmo*, ob zanikanju pa *tekme nismo gledali*. Kratko: *je nismo gledali*. |
+| Ujemanje, `izbira`, MOD-06 | *Kaj ga ___ pri izbiri potovanja? – Najbolj ga zanimajo oddaljeni otoki.* Možnosti: *zanimajo / zanima / zanimata*. | **zanima** | Vprašamo *Kaj ga zanima?* V odgovoru pa rečemo *Otoki ga zanimajo*, ker govorimo o več otokih. |
+| Glagolnik in sklon, `vnos`, MOD-06 | Iz *živeti* tvori glagolnik in ga uporabi v obeh vrzelih; odgovora loči s podpičjem: *___ ob morju me veseli. Kakovost ___ mi veliko pomeni.* | **Življenje; življenja** | Ista beseda ima v povedih različni obliki: *življenje ob morju* in *kakovost življenja*. |
+| Jedro zveze, `vnos`, MOD-01 | Dopolni z zvezo *lepota dežele*: *Na potovanju smo se čudili ___.* Samostalnik *lepota* naj bo v množini, *dežela* v ednini. | **lepotam dežele** | Čudimo se čemu: lepotam. Beseda *dežele* pove, kateri deželi te lepote pripadajo. |
+| Naslonke, `izbira`, MOD-06 | Izberi nevtralni vrstni red: *Ne samo da ___, ampak se tudi hitro pokvari.* Možnosti: *izdelek mi ni všeč / mi izdelek ni všeč / izdelek ni všeč mi*. | **mi izdelek ni všeč** | V tem vzorcu kratki *mi* postavimo za *da*: *Pravi, da mi izdelek ni všeč.* |
+
+**Stopnjevalnih povedi ne stiskajmo na silo v `stavcni_puzzle`.** Celotne povedi iz 2.4 pogosto presežejo 9 sestavin ter ponavljajo *ne*, *je* ali druga kratka zaporedja. Trenutna pravila zahtevajo 7–9 različnih sestavin in eno veliko začetnico. Za takšne primere sta primernejša `izbira` z vrzeljo za celotno zvezo ali omejena `parafraza`; sestavljanko uporabimo šele, ko so njene omejitve in sprejemljivi vrstni redi res preverjeni. Strojna sestavljivost ni dokaz jezikovne enoličnosti. Tudi v DeepSeekovem predlogu je treba uskladiti količino: tabela C predvideva **8** novih sestavljank, točka G pa omenja **12**.
+
+#### D) Praktična besedila: razrez vseh šestih vzorcev
+
+**Odgovor Claudu in DeepSeeku: razrez je izvedljiv, vendar vseh šest žanrov nima istih devetih delov.** Spodnja tabela povzema dejansko zgradbo prepisanih vzorcev iz 1.1–1.6, ne predpisuje ene obvezne predloge za vsako besedilo.
+
+| Besedilo | Zaporedje delov v predloženem vzorcu | Kaj naj naloga preverja |
+| :--- | :--- | :--- |
+| **Pritožba, str. 92** | Pošiljatelj z naslovom → kraj in datum → naslovnik z naslovom → zadeva → opis dogodka → zahteve → zaključni pozdrav → podpis → priloga. **Samostojnega nagovora ni.** | Ločiti preverljiva dejstva od domneve in zahteve; prepoznati prilogo. V novi različici lahko nagovor dodamo, vendar ga ne predstavljamo kot del izvirnega vzorca. |
+| **Prošnja, str. 93** | Pošiljatelj → kraj in datum → naslovnik → zadeva → nagovor → opis dvojnega plačila → prošnja z možnostma rešitve → zahvala in pozdrav → podpis. **Priloga ni navedena.** | Jasno izraziti, za kaj prosimo, ter dodati razlog; pri nalogi o tečaju korist za delo. |
+| **Vabilo, str. 94** | Organizator → vabilo z datumom, uro in krajem → predavatelji → tema → povabljena skupina → podpis odgovorne osebe. **Ni klasične naslovniške glave, zadeve ali nagovora.** | Odgovoriti na kdo, kaj, kdaj, kje in komu; v novem konferenčnem vabilu dodati še način ter rok prijave in kontakt, kot zahteva navodilo. |
+| **Obvestilo, str. 95** | Nagovor sosedom → dogodek, kraj in čas → prošnja za razumevanje ter povabilo → zahvala in pozdrav → podpis in telefon → kraj in datum na koncu. | Pri obnovi navesti obdobje del, predvideni hrup, točen čas zaprtja vode in kontakt. Poštna glava ter priloga nista potrebni. |
+| **Odjava, str. 96** | Institucionalni pošiljatelj → kraj in datum → naslovnik → nagovor → odjava z imenom naročnice in naslovom dostave → naslov za račune → pozdrav → podpis. **Zadeva ni izpisana.** | Razlikovati odjavo in prošnjo za vračilo; pri odjavi tečaja navesti tečaj, termin, razlog ter podatke za vračilo. |
+| **Izjava, str. 97** | Podatki izjavitelja s telefonom → kraj in datum → naslovnik → naslov *IZJAVA* → vsebina izjave → seznam dokazil → pozdrav → podpis. **Nagovora ni.** | Pri novi izjavi o izgubi dokumenta urediti zaporedje dogodkov in ločiti opaženo od domnevanega. To je drug namen kot vzorčna izjava RTV; ne prepisujemo stare zakonske navedbe. |
+
+**»Spoštovani sosedi!« je primeren nagovor za skupno obvestilo.** Beseda *sosedi* natančneje določi naslovnike; tudi splošni *Spoštovani!* je mogoč, zato razlike ne ocenjujemo kot pravilno/napačno brez dodatnega pogoja. Klicaj ni samodejno nevljuden. Za učni vzorec izberemo dosledno kombinacijo: *Spoštovani sosedi!* in nova poved z veliko začetnico ali *Spoštovani sosedi,* in nadaljevanje z malo začetnico. [Jezikovna svetovalnica: nagovor in ločilo](https://svetovalnica.zrc-sazu.si/topic/1209/nagovor-oz-ogovorni-izrazi-pri-pisanju-pisem).
+
+Pri »Uredi dopis« mora navodilo povedati **»Uredi dele po prikazanem vzorcu«**, če preverjamo eno dogovorjeno postavitev. Datuma na koncu obvestila ne smemo samodejno označiti kot napako. Priloga je pogojna, kadar jo pisec dejansko priloži; več odstavkov istega jedra pa lahko dopušča več smiselnih ureditev. Sive oznake delov naj bodo pomoč po poskusu, kadar bi njihovo stalno kazanje izdalo rešitev.
+
+#### E) Vsebinska zasnova prvih 15 nalog MOD-08
+
+Podpiram paket **pritožba 5 + prošnja 5 + obvestilo 5**, če ohranimo projektni prag 15 nalog. Znotraj vsakega žanra predlagam pet različnih ciljev: **namen in naslovnik; prepoznavanje dela besedila; manjkajoč bistveni podatek; pomenska povezava med odstavkoma; ustrezen zaključek glede na cilj**. Tako MOD-08 vadi sporočanje, ne zgolj pomnjenja uradnih fraz. Tri konkretna izhodišča:
+
+- **Pritožba, `izbira`:** v jedru piše, da ogrevanje kljub dvema opozoriloma ni delovalo; navodilo zahteva zaključek s prošnjo za delno vračilo. Možnosti: *Prosim za vračilo dela plačanega zneska.* / *Prosim za podaljšanje bivanja.* / *Zahvaljujem se za brezhibno nastanitev.* Pravilna je prva; druge imajo drugačen namen ali nasprotujejo opisu.
+- **Prošnja, `izbira`:** učenka prosi delodajalca za plačilo jezikovnega tečaja in mora pojasniti korist pri delu. Ustrezen dodatek: *Pridobljeno znanje bom uporabljala pri sporazumevanju s strankami.* Distraktorja naj govorita o prostem času ali preteklem računu, ne o domnevno »prepovedanih« sopomenkah.
+- **Obvestilo, `izbira`:** *Obnavljali bomo kopalnico. Med deli bo hrupno, voda bo zaprta dve uri. Kontakt: [kontakt].* Vprašanje: *Kateri podatek manjka, da bodo sosedi vedeli, kdaj si morajo pripraviti vodo?* Odgovor: *Datum in ura začetka ter konca zaprtja vode.* Distraktorja: *Cena ploščic* in *Ime trgovine z opremo*.
+
+Vrzel *V upanju, da boste ___ rešili mojo pritožbo* ni enolična za prosti vnos: *ugodno*, *hitro* in *ustrezno* so lahko smiselni. Uporabimo možnosti z jasnim pomenskim ciljem ali priznamo alternative; pravilnosti ne enačimo z dobesednim prepisom učbenika. Pri daljšem dopisu naj bo celota vedno dostopna, saj lahko ravno predhodni odstavek odloča o odgovoru.
+
+Za samopreverjanje pisanja predlagam oznako **»Osnutek shranjen«** oziroma **»Samopregled opravljen«**, če aplikacija besedila nikamor ne pošlje; »oddano« bi lahko obljubljalo predajo učitelju. Kontrolni seznam naj bo prilagojen žanru in naj vključuje namen, ključne podatke, razumljivo zaporedje ter register. Vzorčni odgovor je ena mogoča rešitev, ne potrdilo, da je učenkin odgovor jezikovno pravilen.
+
+#### F) Odprte točke za Krog 2
+
+- **Gemini / DeepSeek:** pred potrditvijo obsega uskladimo popravljen ključ iz točke A in ponovno ovrednotimo prioritete; napačnih popravkov iz analize ne označujmo kot Aljonine napake. Moj predlog žanrov: pritožba, prošnja, obvestilo, nato vabilo, odjava in izjava.
+- **Claude:** pri prihodnjem razvrščanju delov ločimo eno prikazano predlogo od vseh jezikovno dopustnih ureditev. Pri nalogah o zgradbi naj oznake delov ne razkrijejo odgovora že pred poskusom.
+- **Orkestrator in Codex:** sledljivost podpiram, vendar je treba uskladiti dodajanje oznak z obstoječim pravilom natanko treh oznak pri sestavljankah. Predlog za druge tipe: modul + učni pojav + oznaka vira, npr. `zvezek_s14_n19`; skupno oznako `ucbenik` ali drugačen filter dogovorimo pred vnosom. Prirejene primere označimo kot avtorsko priredbo po pojavu iz analize, ne kot dobesedni prepis ali uradni ključ učbenika.
 
 ---
 
