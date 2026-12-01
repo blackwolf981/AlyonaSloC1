@@ -13164,6 +13164,144 @@
         "obvestilo",
         "ucbenik_s95"
       ]
+    },
+    {
+      "id": "C1-PRA-016",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "vabilo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Komu je vabilo predvsem namenjeno in kaj bodo udeleženci na dogodku počeli?",
+      "kontekst": "VABILO NA STROKOVNO DELAVNICO\n\nIzobraževalni center Razvoj vabi zaposlene, ki pri delu komunicirajo s strankami, na delavnico Jasni in vljudni odgovori. Srečali se bomo 16. decembra 2026 ob 17. uri v dvorani centra na Šolski ulici 8 v Kranju.\n\nMentorica Irena Sever bo predstavila primere odgovorov na zahtevna vprašanja. Nato bomo v manjših skupinah oblikovali kratka elektronska sporočila in primerjali različne načine izražanja iste prošnje. Delavnica bo trajala dve uri, predznanje pa ni potrebno.\n\nUdeležba je brezplačna. Prijavite se do 12. decembra na delavnica.razvoj@example.com ter navedite ime in področje dela. Na istem naslovu dobite dodatne informacije. Število mest je omejeno na dvajset.\n\nVeselimo se srečanja!\nEkipa centra Razvoj",
+      "moznosti": [
+        "Zaposlenim pri delu s strankami; vadili bodo oblikovanje jasnih in vljudnih sporočil.",
+        "Učiteljem tujih jezikov; ocenjevali bodo pisne izpite udeležencev.",
+        "Obiskovalcem knjižnice; izbirali bodo knjige za novo bralno skupino."
+      ],
+      "pravilni_odgovor": "Zaposlenim pri delu s strankami; vadili bodo oblikovanje jasnih in vljudnih sporočil.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Vabilo pove, koga organizator vabi in kakšna dejavnost bo potekala. Primer: »Zaposlene vabimo na delavnico pisanja dopisov.«",
+      "tipicna_napaka": "Ne sklepajte le po besedi »izobraževalni«; preberite, komu sta namenjena tema in program.",
+      "oznake": [
+        "MOD-08",
+        "vabilo",
+        "ucbenik_s94"
+      ]
+    },
+    {
+      "id": "C1-PRA-017",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "vabilo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kaj mora zainteresirana oseba storiti, da se prijavi na dogodek?",
+      "kontekst": "PRIDRUŽITE SE POGOVORU O SOSESKI\n\nDruštvo Odprta soseska vas vabi na javni pogovor o skupnem vrtu, ki bo 18. decembra 2026 ob 18. uri v veliki sobi skupnostnega doma na Parkovni poti 4 v Celju. Vabljeni ste tako izkušeni vrtičkarji kot stanovalci, ki bi se vrtnarjenja šele radi naučili.\n\nNajprej bomo predstavili predlog razporeditve gred, nato pa zbirali zamisli o skupni uporabi orodja. Srečanje bo trajalo približno uro in pol. S seboj lahko prinesete skico ali fotografijo svoje zamisli.\n\nZaradi priprave prostora nam do 15. decembra pošljite ime in število prijavljenih oseb na vrt.soseska@example.com. Za vprašanja uporabite isti naslov. Prispevka za udeležbo ni.\n\nLepo vabljeni!\nOrganizacijska skupina društva",
+      "moznosti": [
+        "Do 18. decembra mora plačati prispevek in poslati fotografijo vrta.",
+        "Do 15. decembra mora po elektronski pošti sporočiti ime in število prijavljenih oseb.",
+        "Ob prihodu mora predložiti dokazilo o izkušnjah z vrtnarjenjem."
+      ],
+      "pravilni_odgovor": "Do 15. decembra mora po elektronski pošti sporočiti ime in število prijavljenih oseb.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Navodilo za prijavo določa rok, način in zahtevane podatke. Primer: »Do petka pošljite ime in število udeležencev.«",
+      "tipicna_napaka": "Fotografija je neobvezna, datum dogodka pa ni enak roku za prijavo.",
+      "oznake": [
+        "MOD-08",
+        "vabilo",
+        "ucbenik_s94"
+      ]
+    },
+    {
+      "id": "C1-PRA-018",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "odjava",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Zakaj pošiljateljica odjavlja tečaj in kaj poleg odjave še želi?",
+      "kontekst": "Sara Zore\nLipov drevored 6\n1000 Ljubljana\n\nLjubljana, 4. decembra 2026\n\nUčni center Horizont\nReferat za tečajnike\nMestna ulica 12\n1000 Ljubljana\n\nZadeva: Odjava večernega tečaja fotografije\n\nSpoštovani!\n\nOdjavljam se z večernega tečaja fotografije, ki se začne 14. decembra. Prijavljena sem pod številko H-208, celotno kotizacijo v višini 120 evrov pa sem poravnala 25. novembra. Potrdilo o plačilu prilagam temu dopisu.\n\nDelodajalec mi je naknadno spremenil urnik, zato bom v času vseh srečanj delala. Preverila sem možnost zamenjave izmene, vendar dogovor ni bil mogoč. Zaradi tega se tečaja ne bom mogla udeležiti.\n\nProsim za potrditev odjave in vračilo kotizacije v skladu s pogoji prijave na račun, s katerega sem plačala. Odgovor pričakujem na sara.zore@example.com.\n\nLep pozdrav.\nSara Zore",
+      "moznosti": [
+        "Ker ni dobila potrdila o plačilu, želi ponovno prijavo na isti tečaj.",
+        "Ker ji vsebina ni všeč, zahteva spremembo programa vseh srečanj.",
+        "Ker se srečanja prekrivajo z delom, želi potrditev odjave in vračilo kotizacije po pogojih prijave."
+      ],
+      "pravilni_odgovor": "Ker se srečanja prekrivajo z delom, želi potrditev odjave in vračilo kotizacije po pogojih prijave.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Odjava jasno pove, da se udeleženec umika, in navede želeni nadaljnji postopek. Primer: »Zaradi službenih obveznosti se odjavljam in prosim za potrditev.«",
+      "tipicna_napaka": "Ne dodajajte nezadovoljstva z vsebino: naveden razlog je spremenjeni delovni urnik.",
+      "oznake": [
+        "MOD-08",
+        "odjava",
+        "ucbenik_s96"
+      ]
+    },
+    {
+      "id": "C1-PRA-019",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "odjava",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zaključni odstavek za vrzel, ki ustreza odjavi naročnine in uredi še zadnji obračun.",
+      "kontekst": "Miha Zalar\nVrtna pot 9\n2000 Maribor\n\nMaribor, 5. decembra 2026\n\nRevija Domači vrt\nOddelek za naročnine\nCvetlična ulica 18\n2000 Maribor\n\nZadeva: Odjava naročnine ob koncu leta\n\nSpoštovani!\n\nOdjavljam naročnino na tiskano revijo Domači vrt s koncem decembra 2026. Moja naročniška številka je DV-731. Prosim, da mi po tem datumu ne pošiljate novih številk in naročnine ne podaljšate samodejno.\n\nZaradi selitve bom imel manj prostora za shranjevanje revij, zato tiskane izdaje ne želim več prejemati. Zadnjo decembrsko številko mi še pošljite na sedanji naslov. Doslej prejete račune sem poravnal, vendar želim preveriti, ali ob zaključku ostaja še kakšna obveznost.\n\n___\n\nHvala za dosedanje sodelovanje in lep pozdrav.\nMiha Zalar\nmiha.zalar@example.com",
+      "moznosti": [
+        "Prosim za pisno potrditev datuma prenehanja naročnine in pregled morebitnih še neporavnanih obveznosti.",
+        "Prosim, da naročnino samodejno podaljšate in mi še naprej pošiljate tiskano revijo.",
+        "Prosim, da mi namesto revije pošljete ponudbo za najem večjega stanovanja."
+      ],
+      "pravilni_odgovor": "Prosim za pisno potrditev datuma prenehanja naročnine in pregled morebitnih še neporavnanih obveznosti.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Zaključek odjave lahko zahteva potrditev prenehanja in pojasnilo zadnjega obračuna. Primer: »Potrdite odjavo in sporočite, ali moram še kaj poravnati.«",
+      "tipicna_napaka": "Podaljšanje naročnine bi nasprotovalo odjavi, iskanje stanovanja pa ni naloga naslovnika.",
+      "oznake": [
+        "MOD-08",
+        "odjava",
+        "ucbenik_s96"
+      ]
+    },
+    {
+      "id": "C1-PRA-020",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "izjava",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Katero zaporedje dogodkov ustreza izjavi?",
+      "kontekst": "Lina Perko\nBrezova ulica 14\n4000 Kranj\n\nKranj, 7. decembra 2026\n\nJezikovni center Korak\nReferat za udeležence\nUčna pot 5\n4000 Kranj\n\nIZJAVA\n\nSpoštovani!\n\nSpodaj podpisana Lina Perko izjavljam, da sem 6. decembra izgubila izkaznico za vstop v vaš center. Ob prihodu na delavnico ob 9. uri sem jo še uporabila pri vhodu. Po koncu srečanja sem odšla v bližnjo kavarno.\n\nKo sem se ob 12. uri vrnila po pozabljeni zvezek, izkaznice nisem več našla v torbi. Preverila sem učilnico in poklicala kavarno, vendar je niso našli. Ne vem, na katerem mestu sem jo izgubila.\n\nIzjavo posredujem za ureditev nadomestne izkaznice. Dosegljiva sem na lina.perko@example.com.\n\nPriloga:\n– kopija potrdila o vpisu v tečaj\n\nLep pozdrav.\nLina Perko",
+      "moznosti": [
+        "Najprej je opazila izgubo, nato je z izkaznico odprla vhod in odšla na delavnico.",
+        "Najprej je uporabila izkaznico pri vhodu, po delavnici odšla v kavarno in ob vrnitvi opazila izgubo.",
+        "Najprej so izkaznico našli v kavarni, nato jo je ponovno izgubila v učilnici."
+      ],
+      "pravilni_odgovor": "Najprej je uporabila izkaznico pri vhodu, po delavnici odšla v kavarno in ob vrnitvi opazila izgubo.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Časovni podatki in zvezi »po koncu« ter »ko sem se vrnila« določajo zaporedje. Primer: »Najprej sem vstopila, izgubo pa opazila pozneje.«",
+      "tipicna_napaka": "Kraj izgube ni znan; obiska kavarne ne enačite z dokazom, da je izkaznica ostala tam.",
+      "oznake": [
+        "MOD-08",
+        "izjava",
+        "ucbenik_s97"
+      ]
+    },
+    {
+      "id": "C1-PRA-021",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "izjava",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kaj priloženo potrdilo podpira in česa iz njega ne moremo sklepati?",
+      "kontekst": "Urban Jereb\nSončna ulica 3\n8000 Novo mesto\n\nNovo mesto, 9. decembra 2026\n\nIzobraževalni zavod Smer\nOrganizacija usposabljanj\nŠolski trg 10\n8000 Novo mesto\n\nIZJAVA\n\nSpoštovani!\n\nSpodaj podpisani Urban Jereb izjavljam, da se 8. decembra nisem mogel udeležiti popoldanskega usposabljanja. Na poti iz službe se je avtobus zaradi okvare ustavil. Voznik nam je ob 15. uri sporočil, da čakamo na nadomestni prevoz.\n\nOrganizatorki sem takoj poslal elektronsko sporočilo. Nadomestni avtobus je prispel šele ob 17. uri, ko je bilo usposabljanje že končano. Prilagam potrdilo prevoznika, v katerem sta navedena okvara in čas prihoda nadomestnega vozila.\n\nIzjavo pošiljam kot pojasnilo odsotnosti. O možnosti nadomestne udeležbe se želim dogovoriti naknadno.\n\nPrilogi:\n– potrdilo prevoznika\n– kopija sporočila organizatorki\n\nLep pozdrav.\nUrban Jereb",
+      "moznosti": [
+        "Dokazuje, da je bilo usposabljanje odpovedano za vse udeležence.",
+        "Potrjuje, da je zavod že odobril brezplačno nadomestno udeležbo.",
+        "Podpira navedbe o okvari in zamudi prevoza, ne potrjuje pa dogovora o nadomestni udeležbi."
+      ],
+      "pravilni_odgovor": "Podpira navedbe o okvari in zamudi prevoza, ne potrjuje pa dogovora o nadomestni udeležbi.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Dokazilo podpira le dejstva, ki jih navaja, ne tudi še nedogovorjenih rešitev. Primer: »Potrdilo pojasni zamudo, nov termin pa moramo še uskladiti.«",
+      "tipicna_napaka": "Pojasnilo odsotnosti ni isto kot že odobrena nadomestna udeležba.",
+      "oznake": [
+        "MOD-08",
+        "izjava",
+        "ucbenik_s97"
+      ]
     }
   ]
 }
