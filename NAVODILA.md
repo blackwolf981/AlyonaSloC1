@@ -91,6 +91,7 @@ Vse naloge morajo dosledno slediti naslednji JSON strukturi:
 3. `popravek_napake` (Poišči in popravi slogovno/slovnično napako v stavku)
 4. `parafraza` (Preoblikuj stavek z uporabo zahtevanega frazema ali veznika)
 5. `stavcni_puzzle` (Sestavi poved — iz premešanih besed in ločil sestavi pravilno poved; **aktivno** v vmesniku za raven B2)
+6. `razvrsti_dele` (Uredi dopis — iz premešanih delov dopisa v `moznosti` zapisa `Oznaka::besedilo` sestavi smiseln dopis; `kontekst` je `""`, `pravilni_odgovor` in `alternativni_odgovori` pa so besedila delov brez `Oznaka::`, ločena z `\n\n`; **aktivno** za raven B2)
 
 ### ⚠️ Pomembna pravila formatiranja za Codex:
 * **Oblikovanje vrzeli:** Vsaka vrzel v polju `kontekst` mora biti označena s tremi ali več podčrtaji (`___`). Med tipkanjem se vrzel v živo polni z vnosom učenca. Pri daljših besedilih (dopisih) v `kontekst` **ne** uporabljaj drugih podčrtajev (npr. črt za podpis ali okrasnih `___`), da ne nastane lažna vrzel.
