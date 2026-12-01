@@ -13302,6 +13302,197 @@
         "izjava",
         "ucbenik_s97"
       ]
+    },
+    {
+      "id": "C1-PRA-022",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "pritozba",
+      "raven": "B2",
+      "tip_naloge": "razvrsti_dele",
+      "navodilo": "Uredi dele v smiseln dopis.",
+      "kontekst": "",
+      "moznosti": [
+        "Predlog rešitve::Zaradi te razlike vas prosim za zamenjavo izdelka in navodila za vračilo. Prilagam fotografijo prejete svetilke. Sporočite mi, kdaj lahko pričakujem pravilni izdelek.",
+        "Naslovnik::Trgovina Svetilka\nSlužba za kupce\nObrtna ulica 9, 4000 Kranj",
+        "Podpis in kontakt::Tina Ferlan\ntina.ferlan@example.com",
+        "Nagovor in opis težave::Spoštovani!\nV naročilu S-614 sem izbrala belo namizno svetilko, včeraj pa sem prejela črno. Oznaka na računu potrjuje, da sem naročila belo različico. Embalažo in račun sem shranila.",
+        "Pošiljatelj, kraj in datum::Tina Ferlan\nLipova pot 4, 4000 Kranj\nKranj, 8. decembra 2026",
+        "Pozdrav::Hvala za pomoč in lep pozdrav.",
+        "Zadeva::Zadeva: Napačno dobavljena namizna svetilka"
+      ],
+      "pravilni_odgovor": "Tina Ferlan\nLipova pot 4, 4000 Kranj\nKranj, 8. decembra 2026\n\nTrgovina Svetilka\nSlužba za kupce\nObrtna ulica 9, 4000 Kranj\n\nZadeva: Napačno dobavljena namizna svetilka\n\nSpoštovani!\nV naročilu S-614 sem izbrala belo namizno svetilko, včeraj pa sem prejela črno. Oznaka na računu potrjuje, da sem naročila belo različico. Embalažo in račun sem shranila.\n\nZaradi te razlike vas prosim za zamenjavo izdelka in navodila za vračilo. Prilagam fotografijo prejete svetilke. Sporočite mi, kdaj lahko pričakujem pravilni izdelek.\n\nHvala za pomoč in lep pozdrav.\n\nTina Ferlan\ntina.ferlan@example.com",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Najprej opišemo težavo, nato predlagamo rešitev; »zaradi te razlike« se nanaša na napačno barvo. Primer: »Prejela sem drug izdelek, zato prosim za zamenjavo.«",
+      "tipicna_napaka": "Predloga rešitve ne postavite pred opis razlike med naročenim in prejetim izdelkom.",
+      "oznake": [
+        "MOD-08",
+        "pritozba",
+        "ucbenik_s92"
+      ]
+    },
+    {
+      "id": "C1-PRA-023",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "pritozba",
+      "raven": "B2",
+      "tip_naloge": "razvrsti_dele",
+      "navodilo": "Uredi dele v smiseln dopis.",
+      "kontekst": "",
+      "moznosti": [
+        "Zadeva::Zadeva: Pritožba zaradi neodpravljene napake",
+        "Pozdrav::Lepo vas pozdravljam.",
+        "Nagovor in opis storitve::Spoštovani!\nPrejšnji teden sem vam oddal kolo, ker zadnja luč ni delovala. Ob prevzemu ste mi povedali, da je napaka odpravljena, in mi zaračunali popravilo.",
+        "Podpis in kontakt::Jan Vovk\njan.vovk@example.com",
+        "Naslovnik::Servis Kolo\nVodstvo servisa\nTrška cesta 11, 3000 Celje",
+        "Nadaljevanje in zahteva::Vendar luč že med prvo vožnjo po prevzemu spet ni svetila. Zato vas prosim za ponovni pregled in pojasnilo, zakaj popravilo ni uspelo. Prilagam račun in prosim, da pred morebitnimi dodatnimi deli uskladimo stroške.",
+        "Pošiljatelj, kraj in datum::Jan Vovk\nRožna ulica 7, 3000 Celje\nCelje, 9. decembra 2026"
+      ],
+      "pravilni_odgovor": "Jan Vovk\nRožna ulica 7, 3000 Celje\nCelje, 9. decembra 2026\n\nServis Kolo\nVodstvo servisa\nTrška cesta 11, 3000 Celje\n\nZadeva: Pritožba zaradi neodpravljene napake\n\nSpoštovani!\nPrejšnji teden sem vam oddal kolo, ker zadnja luč ni delovala. Ob prevzemu ste mi povedali, da je napaka odpravljena, in mi zaračunali popravilo.\n\nVendar luč že med prvo vožnjo po prevzemu spet ni svetila. Zato vas prosim za ponovni pregled in pojasnilo, zakaj popravilo ni uspelo. Prilagam račun in prosim, da pred morebitnimi dodatnimi deli uskladimo stroške.\n\nLepo vas pozdravljam.\n\nJan Vovk\njan.vovk@example.com",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Beseda »vendar« uvede težavo, ki nasprotuje prejšnjemu zagotovilu servisa. Primer: »Napaka naj bi bila odpravljena, vendar luč ne deluje.«",
+      "tipicna_napaka": "Odstavek z »vendar« sledi opisu popravila, podpis pa zaključuje dopis.",
+      "oznake": [
+        "MOD-08",
+        "pritozba",
+        "ucbenik_s92"
+      ]
+    },
+    {
+      "id": "C1-PRA-024",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "prosnja",
+      "raven": "B2",
+      "tip_naloge": "razvrsti_dele",
+      "navodilo": "Uredi dele v smiseln dopis.",
+      "kontekst": "",
+      "moznosti": [
+        "Pozdrav::Hvala za vaš odgovor in lep pozdrav.",
+        "Prošnja in dogovor o vračilu::Zato vas prosim za izposojo projektorja za ta večer. Prevzela bi ga ob 15. uri in vrnila naslednje jutro. Če je na voljo, mi sporočite pogoje izposoje in kraj prevzema.",
+        "Pošiljatelj, kraj in datum::Nika Tratnik\nVrtna ulica 13, 8000 Novo mesto\nNovo mesto, 10. decembra 2026",
+        "Zadeva::Zadeva: Prošnja za izposojo projektorja",
+        "Podpis in kontakt::Nika Tratnik\nnika.tratnik@example.com",
+        "Naslovnik::Društvo Mladi ustvarjalci\nUpravni odbor\nKulturna pot 2, 8000 Novo mesto",
+        "Nagovor in predstavitev dogodka::Spoštovani!\nZa prostovoljce pripravljamo srečanje o fotografiranju dogodkov, ki bo 18. decembra v naši učilnici. Udeležencem bi rada pokazala primere fotografij, vendar v prostoru nimamo projektorja."
+      ],
+      "pravilni_odgovor": "Nika Tratnik\nVrtna ulica 13, 8000 Novo mesto\nNovo mesto, 10. decembra 2026\n\nDruštvo Mladi ustvarjalci\nUpravni odbor\nKulturna pot 2, 8000 Novo mesto\n\nZadeva: Prošnja za izposojo projektorja\n\nSpoštovani!\nZa prostovoljce pripravljamo srečanje o fotografiranju dogodkov, ki bo 18. decembra v naši učilnici. Udeležencem bi rada pokazala primere fotografij, vendar v prostoru nimamo projektorja.\n\nZato vas prosim za izposojo projektorja za ta večer. Prevzela bi ga ob 15. uri in vrnila naslednje jutro. Če je na voljo, mi sporočite pogoje izposoje in kraj prevzema.\n\nHvala za vaš odgovor in lep pozdrav.\n\nNika Tratnik\nnika.tratnik@example.com",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Najprej pojasnimo potrebo, nato z »zato« uvedemo prošnjo. Primer: »Nimamo projektorja, zato prosimo za izposojo.«",
+      "tipicna_napaka": "Podatkov o prevzemu ne postavite pred pojasnilo, kaj potrebujete in zakaj.",
+      "oznake": [
+        "MOD-08",
+        "prosnja",
+        "ucbenik_s93"
+      ]
+    },
+    {
+      "id": "C1-PRA-025",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "prosnja",
+      "raven": "B2",
+      "tip_naloge": "razvrsti_dele",
+      "navodilo": "Uredi dele v smiseln dopis.",
+      "kontekst": "",
+      "moznosti": [
+        "Podpis in kontakt::Amir Novak\namir.novak@example.com",
+        "Zadeva::Zadeva: Prošnja za prestop v popoldansko skupino",
+        "Prošnja za prilagoditev::Zaradi te spremembe vas prosim za prestop v skupino, ki se sestaja po 17. uri. Tečaj želim nadaljevati na isti ravni. Sporočite mi, ali imate prosto mesto in kdaj bi lahko začel obiskovati novo skupino.",
+        "Naslovnik::Jezikovna šola Pogovor\nReferat\nŠolski trg 6, 6000 Koper",
+        "Pozdrav::Hvala za razumevanje in lep pozdrav.",
+        "Pošiljatelj, kraj in datum::Amir Novak\nSončna pot 5, 6000 Koper\nKoper, 11. decembra 2026",
+        "Nagovor in razlog::Spoštovani!\nObiskujem dopoldanski tečaj slovenščine pri vas. Od prihodnjega tedna bom zaradi nove službe delal vsako dopoldne, zato se dosedanjih srečanj ne bom mogel več udeleževati."
+      ],
+      "pravilni_odgovor": "Amir Novak\nSončna pot 5, 6000 Koper\nKoper, 11. decembra 2026\n\nJezikovna šola Pogovor\nReferat\nŠolski trg 6, 6000 Koper\n\nZadeva: Prošnja za prestop v popoldansko skupino\n\nSpoštovani!\nObiskujem dopoldanski tečaj slovenščine pri vas. Od prihodnjega tedna bom zaradi nove službe delal vsako dopoldne, zato se dosedanjih srečanj ne bom mogel več udeleževati.\n\nZaradi te spremembe vas prosim za prestop v skupino, ki se sestaja po 17. uri. Tečaj želim nadaljevati na isti ravni. Sporočite mi, ali imate prosto mesto in kdaj bi lahko začel obiskovati novo skupino.\n\nHvala za razumevanje in lep pozdrav.\n\nAmir Novak\namir.novak@example.com",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Zaradi te spremembe« se navezuje na novi delovni urnik, zato razlog stoji pred prošnjo. Primer: »Dopoldne delam, zato prosim za popoldanski termin.«",
+      "tipicna_napaka": "Prošnja za drugo skupino ni odjava tečaja; ohranite pojasnilo, da želi udeleženec nadaljevati.",
+      "oznake": [
+        "MOD-08",
+        "prosnja",
+        "ucbenik_s93"
+      ]
+    },
+    {
+      "id": "C1-PRA-026",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "obvestilo",
+      "raven": "B2",
+      "tip_naloge": "razvrsti_dele",
+      "navodilo": "Uredi dele v smiseln dopis.",
+      "kontekst": "",
+      "moznosti": [
+        "Navodilo stanovalcem::Zaradi teh del vas prosimo, da s stopnišča že prejšnji večer odstranite lončnice in druge predmete. Med hojo se ne dotikajte sveže prebarvanih sten. Če potrebujete pomoč pri umiku predmetov, nam pišite.",
+        "Podpis in kontakt::Predstavnica stanovalcev Manca Lesar\nmanca.lesar@example.com",
+        "Nagovor::Spoštovani stanovalci!",
+        "Kraj in datum::Ljubljana, 12. decembra 2026",
+        "Napoved del::V našem bloku bodo 15. decembra 2026 med 8. in 12. uro barvali stene glavnega stopnišča. Izvajalci bodo tla zaščitili, stopnice pa bodo med delom ostale prehodne.",
+        "Pozdrav::Hvala za sodelovanje in lep pozdrav."
+      ],
+      "pravilni_odgovor": "Spoštovani stanovalci!\n\nV našem bloku bodo 15. decembra 2026 med 8. in 12. uro barvali stene glavnega stopnišča. Izvajalci bodo tla zaščitili, stopnice pa bodo med delom ostale prehodne.\n\nZaradi teh del vas prosimo, da s stopnišča že prejšnji večer odstranite lončnice in druge predmete. Med hojo se ne dotikajte sveže prebarvanih sten. Če potrebujete pomoč pri umiku predmetov, nam pišite.\n\nHvala za sodelovanje in lep pozdrav.\n\nPredstavnica stanovalcev Manca Lesar\nmanca.lesar@example.com\n\nLjubljana, 12. decembra 2026",
+      "alternativni_odgovori": [
+        "Ljubljana, 12. decembra 2026\n\nSpoštovani stanovalci!\n\nV našem bloku bodo 15. decembra 2026 med 8. in 12. uro barvali stene glavnega stopnišča. Izvajalci bodo tla zaščitili, stopnice pa bodo med delom ostale prehodne.\n\nZaradi teh del vas prosimo, da s stopnišča že prejšnji večer odstranite lončnice in druge predmete. Med hojo se ne dotikajte sveže prebarvanih sten. Če potrebujete pomoč pri umiku predmetov, nam pišite.\n\nHvala za sodelovanje in lep pozdrav.\n\nPredstavnica stanovalcev Manca Lesar\nmanca.lesar@example.com",
+        "Spoštovani stanovalci!\n\nV našem bloku bodo 15. decembra 2026 med 8. in 12. uro barvali stene glavnega stopnišča. Izvajalci bodo tla zaščitili, stopnice pa bodo med delom ostale prehodne.\n\nZaradi teh del vas prosimo, da s stopnišča že prejšnji večer odstranite lončnice in druge predmete. Med hojo se ne dotikajte sveže prebarvanih sten. Če potrebujete pomoč pri umiku predmetov, nam pišite.\n\nLjubljana, 12. decembra 2026\n\nHvala za sodelovanje in lep pozdrav.\n\nPredstavnica stanovalcev Manca Lesar\nmanca.lesar@example.com"
+      ],
+      "slovnicna_razlaga": "Napoved del postavimo pred navodilo; datum je lahko na začetku ali ob zaključku. Primer: »Zaradi barvanja odstranite predmete s stopnišča.«",
+      "tipicna_napaka": "»Zaradi teh del« mora slediti pojasnilu del; datum je dopusten pred nagovorom, pred pozdravom ali za podpisom.",
+      "oznake": [
+        "MOD-08",
+        "obvestilo",
+        "ucbenik_s95"
+      ]
+    },
+    {
+      "id": "C1-PRA-027",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "vabilo",
+      "raven": "B2",
+      "tip_naloge": "razvrsti_dele",
+      "navodilo": "Uredi dele v smiseln dopis.",
+      "kontekst": "",
+      "moznosti": [
+        "Prijava::Udeležba je brezplačna. Do 16. decembra sporočite svoje ime in število udeležencev na igre.povezani@example.com. Na istem naslovu dobite dodatne informacije.",
+        "Naslov::VABILO NA VEČER DRUŽABNIH IGER",
+        "Zaključek in podpis::Veselimo se skupnega večera!\nOrganizacijska skupina društva Povezani",
+        "Program::Najprej bomo predstavili pravila dveh kratkih iger, nato se bomo razdelili v manjše skupine. Dogodek bo trajal približno dve uri. Igre bo priskrbelo društvo, svojo priljubljeno igro pa lahko prinesete tudi vi.",
+        "Organizator in dogodek::Društvo Povezani vas vabi na večer družabnih iger 19. decembra 2026 ob 18. uri v skupnostnem domu na Lipovi ulici 3 v Mariboru. Vabljeni ste tudi začetniki."
+      ],
+      "pravilni_odgovor": "VABILO NA VEČER DRUŽABNIH IGER\n\nDruštvo Povezani vas vabi na večer družabnih iger 19. decembra 2026 ob 18. uri v skupnostnem domu na Lipovi ulici 3 v Mariboru. Vabljeni ste tudi začetniki.\n\nNajprej bomo predstavili pravila dveh kratkih iger, nato se bomo razdelili v manjše skupine. Dogodek bo trajal približno dve uri. Igre bo priskrbelo društvo, svojo priljubljeno igro pa lahko prinesete tudi vi.\n\nUdeležba je brezplačna. Do 16. decembra sporočite svoje ime in število udeležencev na igre.povezani@example.com. Na istem naslovu dobite dodatne informacije.\n\nVeselimo se skupnega večera!\nOrganizacijska skupina društva Povezani",
+      "alternativni_odgovori": [
+        "VABILO NA VEČER DRUŽABNIH IGER\n\nDruštvo Povezani vas vabi na večer družabnih iger 19. decembra 2026 ob 18. uri v skupnostnem domu na Lipovi ulici 3 v Mariboru. Vabljeni ste tudi začetniki.\n\nUdeležba je brezplačna. Do 16. decembra sporočite svoje ime in število udeležencev na igre.povezani@example.com. Na istem naslovu dobite dodatne informacije.\n\nNajprej bomo predstavili pravila dveh kratkih iger, nato se bomo razdelili v manjše skupine. Dogodek bo trajal približno dve uri. Igre bo priskrbelo društvo, svojo priljubljeno igro pa lahko prinesete tudi vi.\n\nVeselimo se skupnega večera!\nOrganizacijska skupina društva Povezani"
+      ],
+      "slovnicna_razlaga": "Za predstavitvijo dogodka lahko najprej navedemo program ali prijavne podatke. Primer: »Prijavite se do srede; igre bomo priskrbeli mi.«",
+      "tipicna_napaka": "Naslov in predstavitev dogodka sodita pred podrobnosti; program in prijava pa se lahko zamenjata.",
+      "oznake": [
+        "MOD-08",
+        "vabilo",
+        "ucbenik_s94"
+      ]
+    },
+    {
+      "id": "C1-PRA-028",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "odjava",
+      "raven": "B2",
+      "tip_naloge": "razvrsti_dele",
+      "navodilo": "Uredi dele v smiseln dopis.",
+      "kontekst": "",
+      "moznosti": [
+        "Naslovnik::Studio Gib\nSlužba za člane\nParkovna ulica 4, 5000 Nova Gorica",
+        "Prošnja za potrditev::Ob tej odjavi vas prosim za potrditev datuma prenehanja paketa in pregled zadnjega obračuna. Decembrsko vadnino sem že poravnal. Če moram vrniti člansko kartico, mi sporočite način vračila.",
+        "Podpis in kontakt::Luka Ravnik\nluka.ravnik@example.com",
+        "Pošiljatelj, kraj in datum::Luka Ravnik\nBrezova pot 10, 5000 Nova Gorica\nNova Gorica, 12. decembra 2026",
+        "Nagovor in odjava::Spoštovani!\nOdjavljam mesečni paket jutranje vadbe s koncem decembra 2026. Moja članska številka je G-529. Zaradi selitve v drug kraj vaših prostorov ne bom mogel več obiskovati.",
+        "Zadeva::Zadeva: Odjava mesečnega paketa vadbe",
+        "Pozdrav::Hvala za dosedanje sodelovanje in lep pozdrav."
+      ],
+      "pravilni_odgovor": "Luka Ravnik\nBrezova pot 10, 5000 Nova Gorica\nNova Gorica, 12. decembra 2026\n\nStudio Gib\nSlužba za člane\nParkovna ulica 4, 5000 Nova Gorica\n\nZadeva: Odjava mesečnega paketa vadbe\n\nSpoštovani!\nOdjavljam mesečni paket jutranje vadbe s koncem decembra 2026. Moja članska številka je G-529. Zaradi selitve v drug kraj vaših prostorov ne bom mogel več obiskovati.\n\nOb tej odjavi vas prosim za potrditev datuma prenehanja paketa in pregled zadnjega obračuna. Decembrsko vadnino sem že poravnal. Če moram vrniti člansko kartico, mi sporočite način vračila.\n\nHvala za dosedanje sodelovanje in lep pozdrav.\n\nLuka Ravnik\nluka.ravnik@example.com",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Najprej jasno navedemo odjavo in datum, nato uredimo potrditev ter obračun. Primer: »Odjavljam paket s koncem meseca; prosim za potrditev.«",
+      "tipicna_napaka": "Odstavek »Ob tej odjavi« se navezuje na že izraženo odjavo in ne sodi prednjo.",
+      "oznake": [
+        "MOD-08",
+        "odjava",
+        "ucbenik_s96"
+      ]
     }
   ]
 }
