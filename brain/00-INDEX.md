@@ -21,8 +21,8 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 Objavljeno (1. 12. 2026: **476 nalog** — 452 B2 / 24 C1, vseh 476 ima slovenski AI glas `sl-SI-PetraNeural`; **F0, F3a in F1 zaključeni**; **⚠️ pravilo uporabnika: do opravljenega izpita B2 delamo izključno B2**, F2/C1 zamrznjena)
-* **Obseg nalog:** 450 nalog pripravljenih: 426 B2 in 24 C1; vseh 7 kategorij ima najmanj **64** nalog; vse B2 razlage so poenostavljene in vsebujejo praktični zgled; vseh 450 nalog je vsebinsko pregledanih.
+* **Status:** 🟢 Objavljeno (1. 12. 2026: **504 naloge** — 480 B2 / 24 C1, **8 kategorij**, min 28/kategorijo; **F0, F3a, F1, F3a-B, F3b, F3c, F4a in F4b zaključeni**; 476 nalog s predposnetim TTS `sl-SI-PetraNeural`, 28 praktičnih besedil MOD-08 z novim tipom `razvrsti_dele` »Uredi dopis«; **⚠️ pravilo uporabnika: do opravljenega izpita B2 delamo izključno B2**, F2/C1 zamrznjena)
+* **Obseg nalog:** 504 naloge pripravljenih: 480 B2 in 24 C1; vseh 8 kategorij ima najmanj **28** nalog (`prakticna_besedila`: 28, ostalih 7 kategorij: 64–80); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
 * **Tematski moduli:** MOD-01 do MOD-07 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **20** nalog (MOD-01 in MOD-02 po 21, MOD-03 dosegel cilj 20).
 * **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **338 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 450 nalog), kviz »Sestavi poved« (samo nerešene).
 * **Spletni vmesnik (Claude Code):** Izbirnik »Izberi raven nalog« (»Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«) na vrhu glave; v stranski plošči razdelki Napredek / Kviz (»Splošni kviz« in »Sestavi poved (N)«) / Filtri seznama; v kvizu gumb »← Nazaj na vse naloge«; gumb »🔊 Izgovori« šele po pravilni rešitvi (predvaja `audio/<id>.mp3`, sicer `speechSynthesis`).
@@ -31,6 +31,17 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📝 Dnevnik dela (Work Log)
+### [1. 12. 2026] — Gemini (3-krožni posvet vseh 4 AI + popolna B2 izvedba F0 → F4b: 450 → 504 nalog)
+* **3-krožni posvet (Gemini, Claude Code, DeepSeek, ChatGPT/Codex):** v `brain/04-DOPOLNITEV-UCBENIKI.md` (`ca4cf65`) usklajen celoten načrt po `ucbeniki/analiza_u_nega_gradiva_sloven_ina_c1.md` (Codex ujel napačne popravke v prvotni analizi; soglasno zaporedno izvajanje `F3a → F1`).
+* **Odločitev uporabnika:** do opravljenega izpita B2 delamo izključno **B2** (F2/C1 zamrznjena; filter čip »Iz učbenika« opuščen za čist enoten vmesnik).
+* **Izvedeno in objavljeno na GitHub Pages:**
+  - **F0 (`1c019aa`):** `scripts/preveri-puzzle.cjs` + pravila oznak in dopisov v `NAVODILA.md` / `brain/02-SLOVENSCINA.md` + preskok dopisov v TTS skripti.
+  - **F3a + F3a-B (`abd5d86`, `0d43d3c`, Claude Code):** `.kontekst-dopis` (zložljiva glava pred *Zadevo* na telefonu, povzetek iz *Zadeve*, izključitev gumba Izgovori pri dopisih, `KATEGORIJE['prakticna_besedila']`, `npm run preveri:naloge`).
+  - **F1 (`76cdb97` Codex + `00b689b` Gemini TTS):** +26 B2 nalog po delovnem zvezku (`450 → 476`) + 26 novih `.mp3` posnetkov (`sl-SI-PetraNeural`, `-10 %`, 0 €).
+  - **F3b + F3c (`35ae0d0`, `08e8b67`, Codex):** nova 8. kategorija `prakticna_besedila` (MOD-08) z 21 B2 nalogami (`pritozba` 5, `prosnja` 5, `obvestilo` 5, `vabilo` 2, `odjava` 2, `izjava` 2; `476 → 497`).
+  - **F4a + F4b (`7811a75` Claude Code + `f406efa` NAVODILA + `11ef0f5` Codex):** nov interaktivni tip `razvrsti_dele` (»Uredi dopis« z `Oznaka::besedilo`, navpične kartice, oznake + ✓/! šele po preverjanju) + 7 B2 nalog (`C1-PRA-022..028`; `497 → 504`).
+* **Odprto:** F5 (samopregled prostega pisanja B2) šele po Aljoninem preizkusu in »da«; F2 (C1) šele po opravljenem izpitu B2.
+
 ### [30. 11. 2026] — Gemini (TTS za vseh 450 nalog + preureditev UI s Claude Code)
 * **Narejeno:**
   - Preverjen setup z enakopravnim orkestratorjem DeepSeek, posodobljena opomba `stavcni_puzzle` v `NAVODILA.md` (`f94e3b4`), izbrisani `.gitignore.bak` in `AGENTS.md.bak`.
