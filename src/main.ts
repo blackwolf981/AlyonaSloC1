@@ -1,7 +1,7 @@
 import './style.css';
 import { naloziNaloge } from './data';
 import type { Naloga, Raven, TipNaloge } from './types';
-import { jePravilno, sprejemljiviOdgovori } from './preverjanje';
+import { jePravilno, normaliziraj, sprejemljiviOdgovori } from './preverjanje';
 import { preberiNapredek, shraniNapredek, pobrisiNapredek, type Napredek, type Rezultat } from './napredek';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
@@ -30,6 +30,7 @@ const TIPI: Record<TipNaloge, string> = {
   popravek_napake: 'Popravek napake',
   parafraza: 'Parafraza',
   stavcni_puzzle: 'Sestavi poved',
+  razvrsti_dele: 'Uredi dopis',
 };
 
 const VRZEL = /_{3,}/;
@@ -102,8 +103,41 @@ const vTipu = (n: Naloga) => tipFilter === 'vse' || n.tip_naloge === tipFilter;
 
 /* ---------- sestavljanje povedi (stavcni_puzzle) ---------- */
 
-/** Vrednost osnutka: sestavine, ločene s presledki (normalizacija v preverjanje.ts poenoti presledke pred ločili). */
-const zdruziSestavine = (n: Naloga, izbor: number[]) => izbor.map((i) => n.moznosti[i]).join(' ');
+/* razvrsti_dele (»Uredi dopis«): vsaka sestavina je »Oznaka::besedilo« (delitev pri PRVEM »::«).
+   Oznaka je vezana na vsebino sestavine in se pokaže šele po preverjanju; v odgovor gre samo besedilo. */
+const jeRazvrsti = (n: Naloga) => n.tip_naloge === 'razvrsti_dele';
+const LOCILO_DELOV = '\n\n';
+function razcleniDel(m: string): { oznaka: string; besedilo: string } {
+  const i = m.indexOf('::');
+  return i < 0 ? { oznaka: '', besedilo: m } : { oznaka: m.slice(0, i).trim(), besedilo: m.slice(i + 2) };
+}
+const besediloDela = (n: Naloga, i: number) => razcleniDel(n.moznosti[i] ?? '').besedilo.trim();
+
+/** Rekonstrukcija zaporedja delov iz zapisanega odgovora (zaporedje besedil, ločenih s prazno vrstico).
+    Najdaljše ujemanje najprej, ker je lahko besedilo enega dela začetek drugega. */
+function deliIzOdgovora(n: Naloga, odgovor: string): number[] {
+  const izbor: number[] = [];
+  let ostanek = odgovor.replace(/\r\n?/g, '\n').trim();
+  while (ostanek) {
+    let najboljsi = -1;
+    n.moznosti.forEach((_, j) => {
+      const b = besediloDela(n, j);
+      if (b && !izbor.includes(j) && ostanek.startsWith(b) && (najboljsi < 0 || b.length > besediloDela(n, najboljsi).length))
+        najboljsi = j;
+    });
+    if (najboljsi < 0) break; // neujemajoči ostanek tiho izpustimo
+    izbor.push(najboljsi);
+    ostanek = ostanek.slice(besediloDela(n, najboljsi).length).trimStart();
+  }
+  return izbor;
+}
+
+/** Vrednost osnutka: sestavine, ločene s presledki (normalizacija v preverjanje.ts poenoti presledke pred ločili).
+    Pri »Uredi dopis« besedila delov, ločena s prazno vrstico (normalizacija jo spremeni v presledek). */
+const zdruziSestavine = (n: Naloga, izbor: number[]) =>
+  jeRazvrsti(n)
+    ? izbor.map((i) => besediloDela(n, i)).join(LOCILO_DELOV)
+    : izbor.map((i) => n.moznosti[i]).join(' ');
 /** Za prikaz: brez presledka pred vejico in dvopičjem. */
 const brezPresledkaPredLocilom = (s: string) => s.replace(/\s+([,:])/g, '$1');
 const koncnoLocilo = (n: Naloga) => n.pravilni_odgovor.match(/[.!?…]+$/)?.[0] ?? '';
@@ -117,6 +151,11 @@ const prikazOdgovora = (n: Naloga, odgovor: string) =>
 function sestava(n: Naloga, odgovor: string): number[] {
   const obstojeci = sestavljanja.get(n.id);
   if (obstojeci) return obstojeci;
+  if (jeRazvrsti(n)) {
+    const deli = deliIzOdgovora(n, odgovor);
+    sestavljanja.set(n.id, deli);
+    return deli;
+  }
   const izbor: number[] = [];
   for (const del of odgovor.split(/\s+/)) {
     if (!del) continue;
@@ -382,7 +421,8 @@ function dopisHtml(n: Naloga, odgovor: string, napacno: boolean): string {
 }
 
 function kontekstHtml(n: Naloga, odgovor: string, napacno = false): string {
-  if (n.tip_naloge === 'stavcni_puzzle') return ''; // kontekst je prazen; sestavine so v odgovorHtml
+  // kontekst je prazen; sestavine so v odgovorHtml
+  if (n.tip_naloge === 'stavcni_puzzle' || jeRazvrsti(n)) return '';
   if (jeDopis(n)) return dopisHtml(n, odgovor, napacno);
   const deli = n.kontekst.split(VRZEL);
   if (deli.length === 1) {
@@ -398,8 +438,108 @@ function kontekstHtml(n: Naloga, odgovor: string, napacno = false): string {
     .join('')}</p>`;
 }
 
+/* ---------- »Uredi dopis« (razvrsti_dele) ---------- */
+
+/** Pričakovana ureditev (indeksi v n.moznosti) iz pravilni_odgovor; prazno, če se ne da rekonstruirati v celoti. */
+function pricakovaniDeli(n: Naloga): number[] {
+  const deli = deliIzOdgovora(n, n.pravilni_odgovor);
+  const sestavljeno = deli.map((i) => besediloDela(n, i)).join(LOCILO_DELOV);
+  return normaliziraj(sestavljeno) === normaliziraj(n.pravilni_odgovor) ? deli : [];
+}
+
+function oznakaDelaHtml(n: Naloga, i: number): string {
+  const { oznaka } = razcleniDel(n.moznosti[i] ?? '');
+  return oznaka ? `<span class="del-oznaka">${esc(oznaka)}</span>` : '';
+}
+
+function urediDopisHtml(n: Naloga, odgovor: string, rez: Rezultat | undefined): string {
+  if (!Array.isArray(n.moznosti) || !n.moznosti.length) {
+    return '<p class="text-[var(--muted)]">Ta naloga nima delov dopisa.</p>';
+  }
+  const zaklenjeno = !!rez;
+  const izbor = sestava(n, odgovor);
+  // po preverjanju: ✓ / ! po položaju glede na pričakovano ureditev (pri pravilnem odgovoru — tudi
+  // alternativnem — so vsi deli ✓); oznaka je vezana na vsebino sestavine, ne na položaj
+  const pricakovano = zaklenjeno && !rez!.pravilno ? pricakovaniDeli(n) : [];
+  const sestavljeno = izbor.length
+    ? `<ol class="dopis-sestava">${izbor
+        .map((idx, poz) => {
+          const b = esc(besediloDela(n, idx));
+          if (!zaklenjeno) {
+            return `<li><button type="button" class="del-dopisa" data-akcija="sestavina-odstrani" data-pozicija="${poz}"
+                       aria-label="Odstrani ${poz + 1}. del iz dopisa"><span class="del-besedilo">${b}</span></button></li>`;
+          }
+          const ok = rez!.pravilno || (pricakovano.length > 0 && besediloDela(n, pricakovano[poz] ?? -1) === besediloDela(n, idx));
+          return `<li class="del-dopisa del-zaklenjen ${ok ? 'del-ok' : 'del-napaka'}">
+                    <span class="del-glava"><span class="del-znak" aria-hidden="true">${ok ? '✓' : '!'}</span>${oznakaDelaHtml(n, idx)}<span class="sr-only">${ok ? ' (na pravem mestu)' : ' (ni na pravem mestu)'}</span></span>
+                    <span class="del-besedilo">${b}</span>
+                  </li>`;
+        })
+        .join('')}</ol>`
+    : '<p class="sestavljeno-prazno">Dotaknite se delov spodaj v vrstnem redu, v katerem si sledijo v dopisu …</p>';
+  // ponujeni deli: enaka oblika za vse, brez oznak; po preverjanju jih ne prikazujemo več
+  const ponujene = zaklenjeno
+    ? ''
+    : `<p class="sestavljanje-oznaka mt-4">Deli dopisa</p>
+       <div class="dopis-deli" role="group" aria-label="Deli dopisa">${n.moznosti
+         .map((_, idx) => {
+           const off = izbor.includes(idx);
+           return `<button type="button" class="del-dopisa" data-akcija="sestavina" data-vrednost="${idx}"
+                           aria-label="Dodaj del v dopis${off ? ' (že dodan)' : ''}" ${off ? 'disabled' : ''}><span class="del-besedilo">${esc(besediloDela(n, idx))}</span></button>`;
+         })
+         .join('')}</div>`;
+  return `
+    <div class="sestavljanje">
+      <p class="sestavljanje-oznaka">Vaš dopis (${izbor.length}/${n.moznosti.length})</p>
+      ${sestavljeno}
+      <p class="sr-only" role="status" aria-live="polite">Dodanih delov: ${izbor.length} od ${n.moznosti.length}.</p>
+      ${ponujene}
+      ${
+        zaklenjeno
+          ? ''
+          : `<div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+               <p class="namig !mt-0">Dotaknite se dela, da ga dodate v dopis; dotaknite se dela v dopisu, da ga vrnete.</p>
+               ${
+                 izbor.length
+                   ? `<button type="button" class="gumb gumb-tih gumb-mali" data-akcija="pocisti-sestavo">
+                        <span aria-hidden="true">✕</span> Počisti
+                      </button>`
+                   : ''
+               }
+             </div>`
+      }
+    </div>`;
+}
+
+/** Odziv ob napačni ureditvi: namesto dolgega niza zložljiv »Pokaži primer ureditve« po delih z oznakami. */
+function odzivUrediDopis(n: Naloga): string {
+  const deli = pricakovaniDeli(n);
+  const primer = deli.length
+    ? `<ol class="dopis-sestava">${deli
+        .map(
+          (i) => `<li class="del-dopisa del-zaklenjen"><span class="del-glava">${oznakaDelaHtml(n, i)}</span><span class="del-besedilo">${esc(besediloDela(n, i))}</span></li>`,
+        )
+        .join('')}</ol>`
+    : `<p class="resitev del-besedilo">${esc(n.pravilni_odgovor)}</p>`;
+  const drugih = (n.alternativni_odgovori ?? []).length;
+  return `
+    <div class="odziv odziv-napaka" role="status">
+      <span class="odziv-znak" aria-hidden="true">!</span>
+      <div class="min-w-0 flex-1 space-y-2">
+        <p><strong>Ni povsem pravilno.</strong> Deli z znakom ! niso na pričakovanem mestu.</p>
+        <details class="primer-ureditve">
+          <summary><span aria-hidden="true">📄</span> Pokaži primer ureditve</summary>
+          ${primer}
+          ${drugih ? `<p class="text-sm text-[var(--muted)]">Sprejemljivih je še ${drugih} drugih ureditev.</p>` : ''}
+        </details>
+      </div>
+    </div>`;
+}
+
 function odgovorHtml(n: Naloga, odgovor: string, rez: Rezultat | undefined): string {
   const zaklenjeno = !!rez;
+
+  if (jeRazvrsti(n)) return urediDopisHtml(n, odgovor, rez);
 
   if (n.tip_naloge === 'stavcni_puzzle') {
     if (!Array.isArray(n.moznosti) || !n.moznosti.length) {
@@ -517,6 +657,7 @@ function odzivHtml(n: Naloga, rez: Rezultat | undefined): string {
         <div><strong>Pravilno! 🎉</strong></div>
       </div>`;
   }
+  if (jeRazvrsti(n)) return odzivUrediDopis(n);
   const [glavni, ...drugi] = sprejemljiviOdgovori(n);
   return `
     <div class="odziv odziv-napaka" role="status">
@@ -570,7 +711,7 @@ function kartica(n: Naloga): string {
   const razlagaOdprta = odprteRazlage.has(n.id);
   // branje bi izdalo rešitev, zato je gumb pri vseh tipih viden šele po pravilnem odgovoru
   // pri dopisih bi bral celoten dopis (naslove, datume, IBAN), zato tam gumba ni
-  const prikaziIzgovori = ttsNaVoljo && !!rez?.pravilno && n.kategorija !== KAT_DOPIS;
+  const prikaziIzgovori = ttsNaVoljo && !!rez?.pravilno && n.kategorija !== KAT_DOPIS && !jeRazvrsti(n);
 
   const zadnjaVKvizu = vKvizu() && kviz!.indeks === kviz!.ids.length - 1;
   const gumbi = rez && vKvizu()

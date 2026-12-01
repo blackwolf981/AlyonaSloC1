@@ -639,6 +639,33 @@ body {
   /* .sestavljeno .sestavina-zaklenjena: mora premagati .sestavljeno .sestavina (preverjena poved) */
   .sestavljeno .sestavina-zaklenjena { display: inline-flex; align-items: center; opacity: 1; border-color: var(--border); background: var(--surface); cursor: default; }
 
+  /* --- »Uredi dopis« (razvrsti_dele): navpične kartice delov --- */
+  .dopis-sestava { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 0.5rem; list-style: none; border: 2px dashed var(--border); border-radius: 0.75rem; background: var(--bg); }
+  .dopis-deli { display: flex; flex-direction: column; gap: 0.5rem; }
+  /* enaka širina, pisava in poravnava za vse dele — oblika ne sme izdati položaja v dopisu */
+  .del-dopisa {
+    display: flex; flex-direction: column; gap: 0.25rem; width: 100%; min-height: 2.75rem;
+    padding: 0.625rem 0.875rem; border: 2px solid var(--border); border-radius: 0.625rem;
+    background: var(--surface); color: var(--text); font-family: var(--font-serif); font-size: 1rem; line-height: 1.5;
+    text-align: left; overflow-wrap: anywhere; cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
+  }
+  .del-besedilo { white-space: pre-line; }
+  button.del-dopisa:hover:not(:disabled) { border-color: var(--ok); }
+  button.del-dopisa:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+  .dopis-deli .del-dopisa:disabled { display: none; } /* dodani del je že v dopisu zgoraj */
+  .dopis-sestava button.del-dopisa { border-color: var(--ok); background: var(--ok-tint); }
+  .del-zaklenjen { cursor: default; }
+  .del-glava { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-sans); }
+  .del-glava:empty { display: none; }
+  .del-oznaka { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+  .del-znak { display: inline-grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+  .del-ok { border-color: var(--ok); }
+  .del-ok .del-znak { background: var(--ok); color: var(--on-ok); }
+  .del-napaka { border-color: var(--napaka); border-style: dashed; background: var(--napaka-tint); } /* črtkano: ne le barva */
+  .del-napaka .del-znak { background: var(--napaka); color: var(--on-napaka); }
+  .primer-ureditve > summary { padding-block: 0.625rem; font-weight: 600; cursor: pointer; min-height: 2.75rem; }
+  .primer-ureditve .dopis-sestava { margin-top: 0.5rem; }
+
   /* --- vnosna polja --- */
   .vnos {
     width: 100%;
