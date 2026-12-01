@@ -651,4 +651,78 @@ Po dveh krogih smo dosegli polno soglasje o vseh ključnih točkah. V tem zadnje
 ---
 
 ## 🏁 KONČNI DOKUMENT S PREDLOGI ZA DOPOLNILO
-*(Po zaključku 3. kroga tukaj pripravimo končni, enotni načrt za izvedbo.)*
+
+**Datum zaključka posveta:** 1. 12. 2026  
+**Sodelujoči:** Gemini (orkestrator), Claude Code (graditelj), DeepSeek (arhitekt/didaktik), ChatGPT / Codex (učitelj slovenščine)  
+**Status:** ✅ **Enotno soglasje vseh 4 AI sodelavcev po 3 krogih** (pripravljeno za potrditev uporabnika pred začetkom izvedbe)
+
+---
+
+### 1. Strateški cilj
+Dopolniti Aljonino spletno vadnico slovenščine s **450 → ~517 nalog** (iz 7 na **8 kategorij**, z dvigom deleža C1 z 24 na **38 nalog**), tako da:
+1. ciljno utrdi dejanske slovnične težave iz delovnega zvezka (brez napak iz prvotne analize),
+2. zapolni sistemsko praznino na ravni C1 (zlasti **MOD-07 `slog_in_sopomenke`**, kjer je trenutno 0 C1 nalog),
+3. odpre novo, praktično uporabno področje **uradnih in praktičnih besedil (MOD-08 `prakticna_besedila`)**.
+
+---
+
+### 2. Predpogoji pred začetkom izvedbe (**F0 — Orkestrator**)
+Preden steče prva izvedbena faza, orkestrator uredi štiri drobne priprave:
+1. **Pravila v `NAVODILA.md` in `brain/02-SLOVENSCINA.md`:**
+   - **Oznake (`oznake`):** vir se zapisuje kot predpona v obstoječem polju (npr. `zvezek_s14_n19` ali `ucbenik_s92`), le kadar sta stran in številka znani (ne ugibamo). Pri novih sestavljankah vir na 3. mestu nadomesti redundantno oznako `stavcni_puzzle` (obstoječih 338 sestavljank ne prepisujemo).
+   - **Avtorske priredbe:** vse nove naloge in dopisi so sodobne avtorske priredbe pojavov/žanrov (brez dobesednega prepisa učbenika, starih letnic 2008/2010 in zastarelih zakonskih členov).
+   - **Varnostni pravili za dopise:** v dopisih ne sme biti okrasnih podčrtajev `___` (da `_{3,}` ne ustvari lažne vrzeli); pri več vrzelih v `vnos` pričakovani odgovor ne sme vsebovati `;`.
+2. **Verzionirana preverba nalog:** premik `tmp/preveri-puzzle.cjs` → `scripts/preveri-puzzle.cjs` + skripta `npm run preveri:naloge` (enotna preverba v Gitu za F1–F4).
+3. **TTS skripta:** v `tmp/generiraj-vse-tts.py` dodan preskok za `kategorija === 'prakticna_besedila'` in `tip_naloge === 'razvrsti_dele'`.
+4. **Režim lockov ostane nespremenjen:** soglasno izbrano **zaporedno izvajanje `F3a → F1`** (en commit naenkrat, brez spreminjanja pravil zaklepanja v `AGENTS.md`).
+
+---
+
+### 3. Končni fazni načrt izvedbe
+
+Vsaka faza je **samostojno objavljiva** in se pred objavo preveri s sanity checkom:
+
+| Faza | Vsebina | Obseg | Lastnik | TTS (`.mp3`) | Pogoj / Odvisnost |
+| :--- | :--- | ---: | :--- | :--- | :--- |
+| **F0** | Pravila (`NAVODILA.md`, `02-SLOVENSCINA.md`), `scripts/preveri-puzzle.cjs`, preskok v TTS skripti | 0 | Orkestrator | — | Potrditev uporabnika |
+| **F3a** | UI za dopise: `.kontekst-dopis` (`white-space: pre-line`), povzetek iz *Zadeve*, izključitev gumba »Izgovori« za `prakticna_besedila`/`razvrsti_dele`, `KATEGORIJE['prakticna_besedila'] = 'Praktična besedila'`; meritev Codexovega 345-besednega vzorca (320/375/1024 px) | 0 | **Claude Code** | — | Po F0 (≈ 1 ura) |
+| **F1** | **Paket A (B2, delovni zvezek):** 10 naslonk + 8 vezljivosti + 4 glagolniki + 2 vprašanje–odgovor + 2 rodilniški *je* (MOD-06: 16, MOD-01: 8, MOD-02: 2; od tega največ 2 sestavljanki) | **+26** → 476 | **Codex** | **DA** (+26 `.mp3` **pred objavo**) | Po F3a |
+| **F1-UI** | Filter čip **»Iz učbenika«** (`o === 'ucbenik' \|\| /^(zvezek\|ucbenik)_/.test(o)`) | 0 | **Claude Code** | — | Po F1 |
+| **F2** | **Zapolnitev C1 po modulih:** MOD-07 (0 → 6), MOD-04 (+3), MOD-05 (+2), MOD-06 (+1) | **+12** → 488 | **Codex** | **DA** (+12 `.mp3` **pred objavo**) | Po F1 |
+| **F3b** | **MOD-08 `prakticna_besedila` (atomarni vnos ≥15):** pritožba 5 + prošnja 5 + obvestilo 5 (5 ciljev na žanr; privzeto `izbira`, pri `vnos` obvezne alternative) | **+15** → 503 | **Codex** | **NE** (preskok) | Po F3a meritvi + Aljoninem preizkusu 1 dopisa + F2 |
+| **F3c** | Razširitev MOD-08: vabilo 2 + odjava 2 + izjava 2 (od tega 2 C1) | **+6** → 509 | **Codex** | **NE** (preskok) | Po F3b |
+| **F4** | Nov tip **`razvrsti_dele`** (»Uredi dopis«): `Oznaka::besedilo` (oznaka vezana na vsebino sestavine, prikazana šele po preverjanju z ✓/!), navodilo *»Uredi dele v smiseln dopis.«*, brez spremembe `preverjanje.ts` + 6–8 nalog | **+6–8** → ~517 | **Claude Code** → **Codex** | **NE** (preskok) | Po F3b |
+| **F5** | Samopregled prostega pisanja (`✎ Osnutek shranjen` / `☑ Samopregled opravljen`, ločena shramba `aljona-c1:pisanje:v1`, izven statistike napredka) | 0 | **Claude Code** | — | **Šele po Aljoninem »da«** |
+
+---
+
+### 4. Podrobni razrez ključnih vsebinskih paketov
+
+#### Paket F1 (+26 nalog B2)
+* **B1 — Naslonke in stopnjevalno priredje (10, MOD-06):** `izbira` 4, `popravek_napake` 3, `parafraza` 1, `stavcni_puzzle` 2 *(če katera sestavljanka pade preverbo enoličnosti, se zamenja z `izbira`)*.
+* **B2 — Vezljivost in pomen (8, MOD-01):** `izbira` 5 (*slediti + 3.*, *ustaviti komu* vs. *ustaviti koga*, povratni glagoli + 2./3. sklon), `vnos` 1 (*čuditi se lepotam dežele* z izrecnim navodilom za število), `popravek_napake` 2.
+* **B3 — Glagolnik v različnih sklonih (4, MOD-06):** `vnos` 3 (*risanje*, *ribarjenje*, *modelarjenje*), `izbira` 1 (*življenje* / *življenja* kot obliki istega samostalnika).
+* **B4 — Vprašanje in odgovor (2, MOD-06):** `izbira` 2 (*Kaj ga zanima? – Otoki ga zanimajo.* — podano kot **razjasnitev**, brez oznake »prej si se zmotila«).
+* **B5 — Rodilniški *je* ob zanikanju (2, MOD-02):** `izbira` 1, `popravek_napake` 1 (*… ampak **je** tudi nismo gledali.*; ločeno od vprašanja besednega reda).
+
+#### Paket F2 (+12 nalog C1)
+* **MOD-07 `slog_in_sopomenke` (6 nalog, trenutno 0 C1):** vključuje tri pripravljene Codexove osnutke (`stopnja_gotovosti`, `vljudnost_in_pomenska_natancnost`, `pomenski_odtenki_stalisca`) + 3 dodatne naloge po enakih C1 merilih.
+* **MOD-04 `glagolski_vid` (+3)**, **MOD-05 `dvojina` (+2)**, **MOD-06 `skladnja_in_slog` (+1)**.
+
+#### Paket F3b/F3c (MOD-08 `prakticna_besedila`, 15 + 6 nalog)
+* **5 ciljev znotraj vsakega žanra:** (1) namen in naslovnik, (2) prepoznavanje dela besedila, (3) manjkajoč bistveni podatek, (4) pomenska povezava med odstavkoma, (5) ustrezen zaključek glede na cilj.
+* **Žanrska zvestoba:** ne vsiljujemo ene deveterodelne predloge vsem žanrom (pritožba v vzorcu nima nagovora, prošnja nima priloge, vabilo nima poštne glave/zadeve, obvestilo ima datum na koncu).
+
+---
+
+### 5. Potrjene varovalke in tveganja (iz vseh 3 krogov)
+1. **Jezikovna natančnost pred slepim sledenjem analizi:** v bazo **ne** gredo napačni popravki iz prvotne analize (*Kaj ga zanimajo?*, *ustavila me je* pri avtostopu, *jo nismo gledali* pri nikalnici, dodajanje *odlično* pri parafrazi).
+2. **Mobilna berljivost dopisov:** F3a najprej izmeri Codexov 345-besedni vzorec pri 320 / 375 / 1024 px. Če preseže 1,5× dejanske višine vidnega zaslona, uvedemo **blago Stopnjo B** (`<details>` samo za pošiljatelja in naslovnika; zadeva, jedro in priloge ostanejo vedno vidni, brez notranjega drsnega okvirja). F3b se začne šele po meritvi in preizkusu 1 dopisa.
+3. **TTS doslednost:** za vseh 26 nalog F1 in 12 nalog F2 se pred objavo zgenerirajo `.mp3` posnetki (`sl-SI-PetraNeural`, `-10 %`, 0 €). Pri `prakticna_besedila` in `razvrsti_dele` je gumb »Izgovori« skrit (celotno besedilo pa ostane polno dostopno za bralnike zaslona).
+4. **Dostopnost in poštenost v F4/F5:** oznake delov dopisa v F4 se pokažejo šele po preverjanju (vezane na vsebino sestavine, z znakom ✓/! in besedilom, ne le z barvo); v F5 je jasno navedeno *»Shranjeno samo v tem brskalniku«* in *»Vzorec je ena mogoča rešitev«*.
+
+---
+
+### 6. Pripravljeno za zagon
+Ko uporabnik potrdi ta načrt, začnemo s **F0 (orkestrator)** in takoj zatem predajo **F3a (Claude Code)** ter **F1 (Codex)**.
+
