@@ -12819,6 +12819,351 @@
         "zaimek_ob_zanikanju",
         "zvezek_s14_n19"
       ]
+    },
+    {
+      "id": "C1-PRA-001",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "pritozba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Komu je dopis namenjen in kaj želi pošiljateljica doseči?",
+      "kontekst": "Lara Vidmar\nLipova ulica 8\n4000 Kranj\n\nKranj, 2. decembra 2026\n\nHotel Zeleni vrh\nVodstvo hotela\nGorska cesta 21\n4280 Kranjska Gora\n\nZadeva: Pritožba zaradi neustrezne sobe\n\nSpoštovani!\n\nOd 27. do 29. novembra sem bivala v vašem hotelu. Rezervirala sem mirno sobo z delujočim ogrevanjem, vendar je bila soba hladna, pod oknom pa so potekala glasna dela. Zaradi hrupa sem se težko spočila.\n\nNa recepciji sem težavi prijavila ob prihodu in naslednje jutro. Obljubili so mi drugo sobo, vendar je nisem dobila. Prilagam potrdilo o rezervaciji in fotografijo sobnega termometra.\n\nProsim, da pritožbo obravnavate in mi predlagate delno vračilo plačila za bivanje. Odgovor pričakujem na naslov lara.vidmar@example.com.\n\nLepo vas pozdravljam.\nLara Vidmar",
+      "moznosti": [
+        "Vodstvu hotela želi opisati težave in doseči delno vračilo plačila.",
+        "Turističnemu društvu želi predlagati nov izlet po okolici.",
+        "Recepciji želi odpovedati prihodnjo rezervacijo sobe."
+      ],
+      "pravilni_odgovor": "Vodstvu hotela želi opisati težave in doseči delno vračilo plačila.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pritožba opiše neustrezno storitev in pove, kakšno rešitev pričakujemo. Primer: »Prosim za delno vračilo plačila zaradi hladne sobe.«",
+      "tipicna_napaka": "Preverite naslovnika in končno zahtevo; omemba rezervacije še ne pomeni odpovedi.",
+      "oznake": [
+        "MOD-08",
+        "pritozba",
+        "ucbenik_s92"
+      ]
+    },
+    {
+      "id": "C1-PRA-002",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "pritozba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kakšno vlogo ima poved »Prilagam fotografiji poškodovane police in embalaže.«?",
+      "kontekst": "Tilen Zupan\nBrezova pot 12\n1000 Ljubljana\n\nLjubljana, 3. decembra 2026\n\nPohištvo Lipa\nOddelek za pomoč kupcem\nObrtna ulica 6\n1230 Domžale\n\nZadeva: Poškodovana polica ob dostavi\n\nSpoštovani!\n\nVčeraj sem prejel knjižno omaro iz naročila L-482. Pri odpiranju paketa sem opazil, da je srednja polica počena po vsej širini. Zunanja embalaža je bila na istem mestu močno udrta. Drugih delov zato še nisem sestavil.\n\nPrilagam fotografiji poškodovane police in embalaže. Na posnetkih sta vidni tudi oznaka izdelka in številka paketa, zato lahko preverite, kateri nadomestni del potrebujem.\n\nProsim za zamenjavo poškodovane police in navodila za njeno vrnitev. O datumu dostave me obvestite po elektronski pošti na tilen.zupan@example.com.\n\nLep pozdrav.\nTilen Zupan",
+      "moznosti": [
+        "Določa rok, do katerega mora prodajalec dostaviti omaro.",
+        "Napoveduje dokazili, ki podpirata opis poškodbe.",
+        "Pojasnjuje, zakaj pošiljatelj omare ne potrebuje več."
+      ],
+      "pravilni_odgovor": "Napoveduje dokazili, ki podpirata opis poškodbe.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Priloge pomagajo naslovniku preveriti navedbe v pritožbi. Primer: »Prilagam fotografijo razpoke.«",
+      "tipicna_napaka": "Fotografiji dokazujeta poškodbo; ne pomenita odpovedi nakupa ali določitve roka.",
+      "oznake": [
+        "MOD-08",
+        "pritozba",
+        "ucbenik_s92"
+      ]
+    },
+    {
+      "id": "C1-PRA-003",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "pritozba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kateri podatek mora pošiljateljica dodati, da bo naslovnik vedel, koliko ji je bilo preveč zaračunano?",
+      "kontekst": "Maja Sever\nRožna ulica 4\n3000 Celje\n\nCelje, 4. decembra 2026\n\nGibanje, športni center\nSlužba za uporabnike\nParkovna cesta 19\n3000 Celje\n\nZadeva: Napačno obračunana vadnina\n\nSpoštovani!\n\nZa november ste mi z računa odtegnili višjo vadnino od dogovorjene. Ob vpisu v skupino za začetnike smo se dogovorili za mesečno ceno 35 evrov. Dodatnih vadb ali individualnega svetovanja v tem obdobju nisem naročila.\n\nPreverila sem svoj urnik obiskov in ugotovila, da sem obiskovala le dogovorjeno skupino. Ker se obračun ne ujema z dogovorom, vas prosim za pregled in vračilo preveč plačanega zneska. Dokazilo o odtegljaju vam lahko pošljem naknadno.\n\nOdgovor mi pošljite na maja.sever@example.com. Če potrebujete dodatno pojasnilo o mojih obiskih, sem vam na voljo.\n\nLep pozdrav.\nMaja Sever",
+      "moznosti": [
+        "Ime vaditeljice, ki je vodila skupino za začetnike.",
+        "Naslov telovadnice, v kateri je potekala vadba.",
+        "Dejanski znesek, ki je bil odtegnjen za november."
+      ],
+      "pravilni_odgovor": "Dejanski znesek, ki je bil odtegnjen za november.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za izračun razlike potrebujemo dogovorjeno in dejansko plačano ceno. Primer: »Dogovorjenih je bilo 35 evrov, odtegnjenih pa 50.«",
+      "tipicna_napaka": "Ne izbirajte podatka o vadbi, če vprašanje zadeva višino preplačila.",
+      "oznake": [
+        "MOD-08",
+        "pritozba",
+        "ucbenik_s92"
+      ]
+    },
+    {
+      "id": "C1-PRA-004",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "pritozba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kako sta pomensko povezana prvi in drugi odstavek jedra, ki se začneta z »V ponedeljek« in »Zaradi te zamude«?",
+      "kontekst": "Rok Kovač\nSončna pot 5\n6000 Koper\n\nKoper, 5. decembra 2026\n\nHitra pošiljka\nSlužba za reklamacije\nSkladiščna cesta 3\n6000 Koper\n\nZadeva: Zamuda pri dostavi gradiva\n\nSpoštovani!\n\nV ponedeljek sem pri vas naročil dostavo učnega gradiva za sredino delavnico. Ob naročilu HP-316 ste potrdili prihod paketa do torka zvečer. Paket je prispel šele v četrtek, čeprav je bil naslov pravilen in sem bil ves čas dosegljiv.\n\nZaradi te zamude sem moral gradivo za udeležence natisniti v lokalni kopirnici. Delavnico smo sicer izvedli, vendar so nastali dodatni stroški, ki jih ob pravočasni dostavi ne bi imel.\n\nProsim za pojasnilo zamude in predlog povračila stroškov dostave. Prilagam potrdilo naročila in račun kopirnice. Odgovor pričakujem na rok.kovac@example.com.\n\nLep pozdrav.\nRok Kovač",
+      "moznosti": [
+        "Drugi odstavek opiše posledice zamude, predstavljene v prvem.",
+        "Drugi odstavek zanika, da je paket prispel prepozno.",
+        "Drugi odstavek opisuje novo naročilo za prihodnjo delavnico."
+      ],
+      "pravilni_odgovor": "Drugi odstavek opiše posledice zamude, predstavljene v prvem.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Zveza »zaradi te zamude« poveže dogodek z njegovo posledico. Primer: »Paket je zamujal, zato smo gradivo natisnili sami.«",
+      "tipicna_napaka": "Dodatno tiskanje je posledica iste zamude, ne opis novega naročila.",
+      "oznake": [
+        "MOD-08",
+        "pritozba",
+        "ucbenik_s92"
+      ]
+    },
+    {
+      "id": "C1-PRA-005",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "pritozba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zaključni odstavek za vrzel, ki ustreza cilju pritožbe in ostane vljuden.",
+      "kontekst": "Nina Mlakar\nTrška ulica 7\n2000 Maribor\n\nMaribor, 6. decembra 2026\n\nJezikovni studio Most\nVodstvo tečajev\nUlica lip 10\n2000 Maribor\n\nZadeva: Neizvedene ure spletnega tečaja\n\nSpoštovani!\n\nV novembru sem obiskovala vaš spletni tečaj poslovne slovenščine. Program je obsegal osem srečanj, vendar sta zadnji dve odpadli zaradi odsotnosti predavateljice. Za celoten program sem plačala ob prijavi in pri vseh izvedenih srečanjih sodelovala.\n\nOb odpovedi ste napovedali nadomestna termina. Do danes obvestila o njiju še nisem prejela, zato ne vem, kdaj bom lahko zaključila tečaj. Ker pridobljeno znanje potrebujem pri delu, želim manjkajoči uri opraviti čim prej. Prilagam potrdilo o vpisu.\n\n___\n\nLepo vas pozdravljam.\nNina Mlakar",
+      "moznosti": [
+        "Sporočam vam, da odpovedujem vse prihodnje tečaje in ne želim odgovora.",
+        "Prosim, da mi do 11. decembra sporočite nadomestna termina ali predlagate vračilo plačila za neizvedeni uri.",
+        "Zanima me, katere izlete za udeležence pripravljate prihodnje poletje."
+      ],
+      "pravilni_odgovor": "Prosim, da mi do 11. decembra sporočite nadomestna termina ali predlagate vračilo plačila za neizvedeni uri.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Zaključek naj zahteva rešitev opisane težave in omogoči odgovor. Primer: »Prosim, sporočite mi nadomestni termin.«",
+      "tipicna_napaka": "Zaključek naj ostane pri manjkajočih urah, ne pri nepovezanih dogodkih.",
+      "oznake": [
+        "MOD-08",
+        "pritozba",
+        "ucbenik_s92"
+      ]
+    },
+    {
+      "id": "C1-PRA-006",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "prosnja",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Komu piše pošiljateljica in za kaj prosi?",
+      "kontekst": "Eva Dolenc\nOddelek za prodajo\nPodjetje Severna pot\nTrgovska ulica 14\n4000 Kranj\n\nKranj, 2. decembra 2026\n\nPodjetje Severna pot\nKadrovska služba\nTrgovska ulica 14\n4000 Kranj\n\nZadeva: Prošnja za sofinanciranje jezikovnega tečaja\n\nSpoštovani!\n\nPri delu vsak dan odgovarjam na vprašanja strank in pripravljam ponudbe v slovenščini. Osnovno sporazumevanje mi ne povzroča težav, pri zahtevnejših dopisih pa želim postati samostojnejša in natančnejša.\n\nJezikovni center ponuja večerni tečaj poslovnega sporazumevanja, ki se začne 14. decembra. Srečanja potekajo po mojem delovnem času, zato bi lahko redne naloge opravljala nemoteno. Tečaj stane 180 evrov.\n\nProsim za kritje polovice stroškov. Preostanek bi plačala sama, po zaključku pa bi sodelavcem predstavila uporabne vzorce dopisov. Prilagam program tečaja.\n\nLep pozdrav.\nEva Dolenc",
+      "moznosti": [
+        "Jezikovni center prosi za spremembo vsebine tečaja.",
+        "Stranke prosi, naj ji pomagajo pri pisanju ponudb.",
+        "Kadrovsko službo prosi za plačilo polovice stroškov tečaja."
+      ],
+      "pravilni_odgovor": "Kadrovsko službo prosi za plačilo polovice stroškov tečaja.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Prošnja jasno navede pomoč, ki jo pričakuje od naslovnika. Primer: »Prosim za kritje polovice stroškov izobraževanja.«",
+      "tipicna_napaka": "Program tečaja je priloga; naslovnik prošnje je kadrovska služba, ne izvajalec tečaja.",
+      "oznake": [
+        "MOD-08",
+        "prosnja",
+        "ucbenik_s93"
+      ]
+    },
+    {
+      "id": "C1-PRA-007",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "prosnja",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kateri del dopisa predstavlja poved »Prosim, da mi izdate potrdilo o opravljenem usposabljanju z navedbo števila ur.«?",
+      "kontekst": "Nejc Rozman\nCvetlična ulica 9\n8000 Novo mesto\n\nNovo mesto, 3. decembra 2026\n\nIzobraževalni center Korak\nReferat za udeležence\nŠolska pot 6\n8000 Novo mesto\n\nZadeva: Prošnja za izdajo potrdila\n\nSpoštovani!\n\nNovembra sem pri vas zaključil usposabljanje za uporabo preglednic. Obiskoval sem popoldansko skupino pod vodstvom mentorice Sare Kralj in oddal vse zahtevane naloge. Ob zaključku sem prejel elektronsko obvestilo o uspešno opravljenem preverjanju.\n\nDelodajalec potrebuje dokazilo, iz katerega bosta razvidna vsebina in obseg izobraževanja. Prosim, da mi izdate potrdilo o opravljenem usposabljanju z navedbo števila ur. Dokument bi rad priložil poročilu o strokovnem razvoju.\n\nPotrdilo mi lahko pošljete na nejc.rozman@example.com. Če ga moram prevzeti osebno, mi sporočite, kdaj je referat odprt.\n\nHvala za pomoč in lep pozdrav.\nNejc Rozman",
+      "moznosti": [
+        "Osrednjo prošnjo, ki pove, kateri dokument želi pošiljatelj prejeti.",
+        "Uvodni podatek o tem, kdaj se je pošiljatelj udeležil usposabljanja.",
+        "Pozdrav, s katerim pošiljatelj vljudno konča dopis."
+      ],
+      "pravilni_odgovor": "Osrednjo prošnjo, ki pove, kateri dokument želi pošiljatelj prejeti.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Osrednja prošnja pove, kaj naj naslovnik naredi. Primer: »Prosim, izdajte mi potrdilo o udeležbi.«",
+      "tipicna_napaka": "Razlog za izdajo potrdila in sama zahteva za izdajo sta različna dela dopisa.",
+      "oznake": [
+        "MOD-08",
+        "prosnja",
+        "ucbenik_s93"
+      ]
+    },
+    {
+      "id": "C1-PRA-008",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "prosnja",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kateri bistveni podatek manjka za nakazilo, ki ga želi pošiljateljica?",
+      "kontekst": "Petra Kos\nJavorjeva ulica 11\n1000 Ljubljana\n\nLjubljana, 4. decembra 2026\n\nKulturni center Val\nRačunovodstvo\nMestni trg 5\n1000 Ljubljana\n\nZadeva: Prošnja za vračilo dvojnega plačila\n\nSpoštovani!\n\nKotizacijo za fotografsko delavnico v višini 45 evrov sem pomotoma plačala dvakrat. Prvo nakazilo sem opravila 1. decembra, drugo pa naslednji dan, ker sem mislila, da prvo ni bilo uspešno. Pri obeh sem navedla sklic 2026-418.\n\nPrilagam bančni potrdili, na katerih sta vidna zneska in datuma plačil. Prosim, da preplačilo vrnete na moj novi bančni račun. Računa, s katerega sta bili izvedeni plačili, ne uporabljam več, zato vračila nanj ne želim.\n\nČe potrebujete dodatno pojasnilo, mi pišite na petra.kos@example.com. Za udeležbo na delavnici ostajam prijavljena.\n\nLep pozdrav.\nPetra Kos",
+      "moznosti": [
+        "Datum drugega nakazila kotizacije.",
+        "Številka novega bančnega računa za vračilo.",
+        "Višina kotizacije za fotografsko delavnico."
+      ],
+      "pravilni_odgovor": "Številka novega bančnega računa za vračilo.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Če želimo vračilo na drug račun, moramo navesti njegove podatke. Primer: »Preplačilo nakažite na račun, naveden v prilogi.«",
+      "tipicna_napaka": "Znesek in datuma sta že navedena, podatkov o novem računu pa ni.",
+      "oznake": [
+        "MOD-08",
+        "prosnja",
+        "ucbenik_s93"
+      ]
+    },
+    {
+      "id": "C1-PRA-009",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "prosnja",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kako drugi odstavek jedra, ki se začne z »Zato«, nadaljuje prvega?",
+      "kontekst": "Žan Marin\nPoljska pot 3\n5000 Nova Gorica\n\nNova Gorica, 5. decembra 2026\n\nIzobraževalni center Svetilnik\nOrganizacija tečajev\nUlica vrb 16\n5000 Nova Gorica\n\nZadeva: Prošnja za spremembo termina razgovora\n\nSpoštovani!\n\nNa uvodni razgovor za tečaj ste me povabili 10. decembra ob 14. uri. Istega dne moram zaradi službene obveznosti ostati na terenu do 16. ure. Obveznosti ne morem prestaviti, saj nadomeščam odsotnega sodelavca.\n\nZato vas prosim, da mi ponudite poznejši termin istega dne ali termin naslednje dopoldne. V obeh primerih bi se razgovora lahko udeležil osebno. Če to ni mogoče, sem pripravljen sodelovati tudi prek videoklica.\n\nTečaja se še vedno želim udeležiti in imam pripravljena vsa zahtevana dokazila. Odgovor mi pošljite na zan.marin@example.com.\n\nHvala za razumevanje.\nŽan Marin",
+      "moznosti": [
+        "Pojasni, zakaj pošiljatelj dokončno odpoveduje udeležbo na tečaju.",
+        "Ponovi prvotni termin in potrdi prihod ob dogovorjeni uri.",
+        "Na podlagi opisane ovire predlaga izvedljive nadomestne termine."
+      ],
+      "pravilni_odgovor": "Na podlagi opisane ovire predlaga izvedljive nadomestne termine.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Zato« poveže razlog za odsotnost s predlogom rešitve. Primer: »Takrat delam, zato prosim za poznejši termin.«",
+      "tipicna_napaka": "Prošnja za drug termin ne pomeni, da se pošiljatelj tečaja ne želi udeležiti.",
+      "oznake": [
+        "MOD-08",
+        "prosnja",
+        "ucbenik_s93"
+      ]
+    },
+    {
+      "id": "C1-PRA-010",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "prosnja",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zaključek za vrzel, ki podpira prošnjo za izposojo prostora.",
+      "kontekst": "Društvo Ustvarjalni krog\nKontaktna oseba: Alina Potočnik\nVrtna ulica 15\n3000 Celje\n\nCelje, 6. decembra 2026\n\nKnjižnica Zeleni list\nVodstvo knjižnice\nKulturni trg 2\n3000 Celje\n\nZadeva: Prošnja za uporabo prostora\n\nSpoštovani!\n\nV našem društvu pripravljamo brezplačno delavnico pisanja življenjepisa za iskalce prve zaposlitve. Prosimo za uporabo vaše manjše dvorane 17. decembra med 17. in 19. uro. Pričakujemo največ dvajset udeležencev, delavnico pa bosta vodili dve prostovoljki.\n\nPotrebovali bi stole, mize in možnost priklopa računalnika. Gradivo bomo prinesli sami, po dogodku pa bomo prostor pospravili. Če je predlagani termin zaseden, se lahko dogovorimo za drug večerni termin v istem tednu.\n\n___\n\nHvala za vaš čas in lep pozdrav.\nAlina Potočnik\nalina.potocnik@example.com",
+      "moznosti": [
+        "Prosim, sporočite nam, ali je prostor na voljo in pod kakšnimi pogoji ga lahko uporabimo.",
+        "Potrjujemo prejem vašega računa za že izvedeno delavnico.",
+        "Zahtevamo, da odpoveste vse druge dogodke in dvorano rezervirate samo za nas."
+      ],
+      "pravilni_odgovor": "Prosim, sporočite nam, ali je prostor na voljo in pod kakšnimi pogoji ga lahko uporabimo.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Zaključek prošnje naj naslovnika povabi k jasnemu odgovoru. Primer: »Sporočite nam, ali predlagani termin ustreza.«",
+      "tipicna_napaka": "Prošnja še ni potrjena rezervacija, zato ne zahtevamo odpovedi drugih dogodkov.",
+      "oznake": [
+        "MOD-08",
+        "prosnja",
+        "ucbenik_s93"
+      ]
+    },
+    {
+      "id": "C1-PRA-011",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "obvestilo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Komu je obvestilo namenjeno in kaj je njegov glavni namen?",
+      "kontekst": "Spoštovani sosedi!\n\nV stanovanju 12 bomo od 8. do 10. decembra 2026 obnavljali kopalnico. Dela bodo potekala med 8. in 16. uro, največ hrupa pa pričakujemo prvi dan pri odstranjevanju starih ploščic. Izvajalec bo material odvažal sproti, da bo hodnik ostal prehoden.\n\nZaradi menjave cevi bo 9. decembra med 9. in 11. uro zaprta voda v celotnem vhodu. Prosimo, da si za ta čas pripravite potrebno zalogo vode. Če se bo čas zaprtja spremenil, bomo novo obvestilo pravočasno objavili pri vhodnih vratih.\n\nHvala za razumevanje in potrpežljivost. Morebitna vprašanja mi lahko pošljete po elektronski pošti.\n\nLep pozdrav.\nVesna Kralj, stanovanje 12\nvesna.kralj@example.com\nLjubljana, 6. decembra 2026",
+      "moznosti": [
+        "Izvajalcu naroča nakup novih ploščic in kopalniške opreme.",
+        "Stanovalce obvešča o obnovi, hrupu in začasnem zaprtju vode.",
+        "Upravnika prosi, naj povrne stroške prenove kopalnice."
+      ],
+      "pravilni_odgovor": "Stanovalce obvešča o obnovi, hrupu in začasnem zaprtju vode.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Obvestilo naslovnikom omogoči, da se pripravijo na napovedano spremembo. Primer: »Voda bo zaprta med 9. in 11. uro.«",
+      "tipicna_napaka": "Ne zamenjajte obveščanja sosedov z naročilom izvajalcu ali prošnjo za denar.",
+      "oznake": [
+        "MOD-08",
+        "obvestilo",
+        "ucbenik_s95"
+      ]
+    },
+    {
+      "id": "C1-PRA-012",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "obvestilo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kateri del obvestila daje obiskovalcem navodilo za čas, ko je izposojevališče zaprto?",
+      "kontekst": "Spoštovani obiskovalci!\n\nNaše izposojevališče športne opreme bo 12. decembra 2026 zaradi popisa zaloge odprto le med 8. in 11. uro. Popoldanska izposoja ta dan ne bo mogoča. Naslednji dan bomo spet poslovali po običajnem urniku, od 8. do 18. ure.\n\nOpremo, ki bi jo morali vrniti po 11. uri, prinesite naslednji dan do 10. ure. Zaradi te spremembe vam ne bomo zaračunali dodatnega dneva izposoje. Že potrjene dopoldanske rezervacije ostajajo veljavne in jih ni treba ponovno potrjevati.\n\nProsimo, da prihod načrtujete glede na prilagojeni urnik. Za vprašanja o posamezni rezervaciji nam pišite na spodnji naslov.\n\nHvala za razumevanje in lep pozdrav.\nEkipa izposojevališča Korak\nizposoja.korak@example.com\nKranj, 7. decembra 2026",
+      "moznosti": [
+        "»Naslednji dan bomo spet poslovali po običajnem urniku, od 8. do 18. ure.«",
+        "»Hvala za razumevanje in lep pozdrav.«",
+        "»Opremo, ki bi jo morali vrniti po 11. uri, prinesite naslednji dan do 10. ure.«"
+      ],
+      "pravilni_odgovor": "»Opremo, ki bi jo morali vrniti po 11. uri, prinesite naslednji dan do 10. ure.«",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Navodilo pove, kako naj obiskovalec ravna ob spremembi urnika. Primer: »Opremo vrnite naslednje jutro.«",
+      "tipicna_napaka": "Podatek o rednem urniku ne določa novega roka za vračilo opreme.",
+      "oznake": [
+        "MOD-08",
+        "obvestilo",
+        "ucbenik_s95"
+      ]
+    },
+    {
+      "id": "C1-PRA-013",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "obvestilo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kateri podatek manjka, da bodo stanovalci vedeli, kdaj priti na sestanek?",
+      "kontekst": "Spoštovani stanovalci!\n\nVabimo vas na sestanek o ureditvi prostora za kolesa, ki bo v skupni sobi v pritličju našega bloka. Pogovorili se bomo o številu stojal, varnem dostopu in možnosti zaklepanja prostora. Na voljo bosta dva predloga razporeditve, ki si ju boste lahko ogledali na oglasni deski.\n\nSvoje pripombe pripravite vnaprej, da bomo na sestanku lažje primerjali potrebe vseh uporabnikov. Če se srečanja ne morete udeležiti, mi predloge pošljite po elektronski pošti. Zbrano gradivo bomo nato posredovali upravniku, ki bo pripravil okvirni izračun stroškov.\n\nVeseli bomo vašega sodelovanja, tudi če kolesarnice trenutno ne uporabljate.\n\nLep pozdrav.\nBor Pirc, predstavnik stanovalcev\nbor.pirc@example.com\nMaribor, 8. decembra 2026",
+      "moznosti": [
+        "Datum in ura sestanka stanovalcev.",
+        "Kraj sestanka znotraj bloka.",
+        "Tema pogovora in namen zbiranja predlogov."
+      ],
+      "pravilni_odgovor": "Datum in ura sestanka stanovalcev.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za prihod na srečanje potrebujemo datum, uro in kraj. Primer: »Dobimo se 15. decembra ob 18. uri v skupni sobi.«",
+      "tipicna_napaka": "Datum na koncu je datum objave obvestila, ne nujno datum sestanka.",
+      "oznake": [
+        "MOD-08",
+        "obvestilo",
+        "ucbenik_s95"
+      ]
+    },
+    {
+      "id": "C1-PRA-014",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "obvestilo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kako sta povezana odstavka, ki se začneta z »V soboto« in »Ker bo prehod«?",
+      "kontekst": "Spoštovani sosedi!\n\nV soboto, 12. decembra 2026, bomo med 9. in 12. uro selili pohištvo iz stanovanja 7. Selitvena ekipa bo večje kose odnašala po stopnicah, kombi pa bo stal na označenem prostoru ob vhodu. Pri delu bo lahko občasno nekoliko glasneje kot običajno.\n\nKer bo prehod ob glavnem vhodu med prenašanjem ožji, vas prosimo, da v tem času uporabljate tudi stranski vhod z dvorišča. Ta bo odklenjen in jasno označen. Dostop za nujne primere bo ves čas prost, po selitvi pa bomo stopnišče očistili.\n\nČe potrebujete pomoč pri prehodu, me prej obvestite po elektronski pošti, da se lahko dogovorimo.\n\nHvala za potrpežljivost.\nDavid Erjavec, stanovanje 7\ndavid.erjavec@example.com\nCelje, 9. decembra 2026",
+      "moznosti": [
+        "Drugi odstavek napoveduje, da je bila selitev preklicana.",
+        "Drugi odstavek zaradi opisane selitve predlaga drug dostop v stavbo.",
+        "Drugi odstavek zahteva, naj se vsi stanovalci preselijo iz bloka."
+      ],
+      "pravilni_odgovor": "Drugi odstavek zaradi opisane selitve predlaga drug dostop v stavbo.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Drugi odstavek pojasni ukrep, ki bo olajšal prehod med selitvijo. Primer: »Zaradi dostave uporabite stranski vhod.«",
+      "tipicna_napaka": "Začasna sprememba dostopa ne pomeni zaprtja stavbe ali odpovedi selitve.",
+      "oznake": [
+        "MOD-08",
+        "obvestilo",
+        "ucbenik_s95"
+      ]
+    },
+    {
+      "id": "C1-PRA-015",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "obvestilo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zaključni odstavek za vrzel, ki pomaga vrniti najdeni predmet pravemu lastniku.",
+      "kontekst": "Spoštovani obiskovalci skupnostnega centra!\n\nPo ustvarjalni delavnici 9. decembra 2026 je v mali dvorani ostal moder nahrbtnik. Našli smo ga pod stolom ob oknu, ko smo pospravljali prostor. Varno je shranjen v pisarni centra, zato ga lahko lastnik prevzame med uradnimi urami.\n\nPisarna je ob delavnikih odprta od 9. do 15. ure. Če vam ta čas ne ustreza, se lahko po elektronski pošti dogovorimo za drug termin prevzema. Prosimo, da obvestilo posredujete tudi drugim udeležencem delavnice, ki morda ne spremljajo naše oglasne deske.\n\n___\n\nHvala za pomoč in lep pozdrav.\nLea Medved, skupnostni center Sosed\nlea.medved@example.com\nNovo mesto, 10. decembra 2026",
+      "moznosti": [
+        "Vse obiskovalce prosimo, naj nam pošljejo fotografijo svojega osebnega dokumenta.",
+        "Nahrbtnik lahko brez preverjanja odnese prvi obiskovalec, ki pride v pisarno.",
+        "Lastnika prosimo, naj se oglasi pri nas in opiše vsebino nahrbtnika, da bomo lahko preverili, ali je njegov."
+      ],
+      "pravilni_odgovor": "Lastnika prosimo, naj se oglasi pri nas in opiše vsebino nahrbtnika, da bomo lahko preverili, ali je njegov.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Zaključek pove, kako lahko lastnik varno prevzame predmet. Primer: »Ob prevzemu opišite vsebino torbe.«",
+      "tipicna_napaka": "Predmeta ne izročimo komurkoli, za preverjanje pa ne potrebujemo dokumentov vseh obiskovalcev.",
+      "oznake": [
+        "MOD-08",
+        "obvestilo",
+        "ucbenik_s95"
+      ]
     }
   ]
 }
