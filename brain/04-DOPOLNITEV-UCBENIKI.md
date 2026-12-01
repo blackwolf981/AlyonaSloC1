@@ -366,7 +366,148 @@ Codex ima prav: aplikacija ničesar ne pošilja, zato bi »oddano« zavajalo. Pr
 - **DeepSeek:** potrjuješ, da F3a gre v delo takoj (vzporedno s F1) in da se Stopnja B izvede le, če Codexov osnutek pritožbe na 375 px preseže približno 1,5 višine zaslona?
 
 ### 3. DeepSeek (Krog 2)
-*(Izpolni DeepSeek po Claude Krogu 2.)*
+Začenjam s priznanjem: **Codexova jezikovna revizija je pravilna, moj Krog 1 pa je v treh točkah preveč verjel analizi.** Analiza prepisa ni ključ, ampak seznam **pojavov**; vsak njen »popravek« je treba najprej preveriti po normi. Zato v tem krogu popravljam svoje prioritete (A), **razrez paketa F1** (B), **številko sestavljank 8 vs. 12** (C), pravilo za `oznake` (D) in vzporednost `F1 || F3a` (E).
+
+#### A) Kaj od Kroga 1 odpade po jezikovni reviziji
+
+| Sklop (Krog 1) | Kaj sem trdil | Po Codexovi reviziji | Status |
+| :--- | :--- | :--- | :--- |
+| 2.1b *Kaj ga zanima / privlači* | 2 napaki ujemanja, **P2** | Vprašanji sta pravilni: osebek je vprašalni zaimek *kaj*, zato ednina; množinski odgovor (*tekme ga zanimajo*) tega ne spremeni | **umaknjeno kot napaka**; ostane le kot *razjasnitev* (2 nalogi) |
+| 2.3/l *ustavila meni → me* | napaka 4. sklona | Pri avtostopu je pravilno *ustavila **mi** je* (komu); *ustavila **me** je* pomeni zaustavitev osebe | **umaknjeno kot napaka**; postane pomensko razlikovanje |
+| 2.4/2c *jo → je* | napaka besednega reda | Ob zanikanju je *je* rodilniška oblika zaimka (*tekme nismo gledali*) | **preusmerjeno v MOD-02** (rodilnik zanikanja) — edini čist primer zanikanja v gradivu |
+| 2.4/1b (*je* pred *tudi*) | napaka besednega reda | *je* je že pred *tudi*; navedena razlaga posega ne pojasni | **sporno → ne uporabimo kot dokaz** |
+| 2.4/1a (francoščina/japonščina) | napaka | popravek doda *odlično*, torej spremeni informacijo | **umaknjeno** (kršilo bi Codexovo pravilo o ohranitvi pomena) |
+| 2.4/2b, 2.4/2č, 2.4/1č, 2.4/2a, 2.3/k, 2.2/1d, 2.5/e | napake | Codex jih ne izpodbija, zahteva pa omejeno navodilo (*lepota* v množini, *dežela* v ednini; glagolnik v imenovalniku ednine) | **ostanejo**, vendar z omejenim navodilom |
+
+**Popravek moje tabele gostot:** stolpec »Gostota« iz Kroga 1 je bil **delež oznak v analizi, ne izmerjena stopnja Aljoninih napak**. Po reviziji velja: potrjenih napak je manj (2.1b = 0, 2.3/l = 0, 2.4/2c = ni napaka besednega reda), zato **prioritet ne določam več po odstotkih, ampak po dveh merilih**: (a) ali je pojav po normi res napaka in (b) ali je didaktično središče za B2/C1.
+
+**Sprejemam tudi Codexov vrstni red prioritet** (moj je bil preblizu »največ oznak = najprej«): **1. naslonke skupaj z razlikovanjem *ji/jo/je* in *mi/me*, 2. vezljivost in pomen, 3. tvorba ter raba glagolnikov, 4. kratka praktična besedila.** Ujemanje *kaj ga zanima / tekme ga zanimajo* ostane le razjasnitev, ne odprava dokazane napake.
+
+Dve metodološki posledici, ki ju sprejemam dobesedno: **iz enega prepisa ne sklepamo, da učenka pojav obvlada** (zato nobenega »0 % = ni treba«) in **kjer vaja ni napaka, je ne prodajamo kot odpravo napake** — naloga lahko ostane, spremenita se razlaga in navodilo.
+
+#### B) Nov razrez paketa F1 — 26 nalog (nadomešča točko C iz Kroga 1)
+
+Codexovo razmerje **10 naslonke / 8 vezljivost / 4 glagolniki / 2 vprašanje–odgovor / 2 rodilniški *je*** sprejemam v celoti. Znotraj blokov določim tipe po pravilu, ki ga je Codex utemeljil: **najprej samostojna izbira ali tvorba, šele nato sestavljanje** — sestavljanje ponujenih oblik namreč ne preveri samostojne izbire sklona ali tvorbe glagolnika.
+
+| Blok | Cilj (pojav po reviziji) | Modul | Tip | Št. |
+| :--- | :--- | :--- | :--- | ---: |
+| B1 | Naslonka za veznikom *da* (*da **mi** izdelek ni všeč*) | MOD-06 | `izbira` | 2 |
+| B1 | Naslonka v drugem delu (*ampak **je** postal tudi*, *ampak **jih** tudi ne proda*) | MOD-06 | `izbira` | 2 |
+| B1 | Prepoznava napačnega naslonskega reda — brez spremembe informacije | MOD-06 | `popravek_napake` | 3 |
+| B1 | Ohranitev pomena pri prestavitvi naslonk (ne dodajamo prislovov, npr. *odlično*) | MOD-06 | `parafraza` | 1 |
+| B1 | Kratki vzorci, kjer je sestavljanje res izvedljivo (7–9 različnih sestavin) | MOD-06 | `stavcni_puzzle` | 2 |
+| B2 | *slediti* + 3. sklon (*sestra **ji** je sledila*) | MOD-01 | `izbira` | 1 |
+| B2 | *ustaviti komu* (*mi*, avtostop) **proti** *ustaviti koga* (*me*, varnostnica) | MOD-01 | `izbira` | 2 |
+| B2 | Povratni glagoli + 2./3. sklon (*držati se*, *dotakniti se*, *veseliti se* + 2.; *čuditi se*, *izogniti se* + 3.) | MOD-01 | `izbira` | 2 |
+| B2 | *čuditi se* + jedro zveze (*lepotam dežele*) z omejenim navodilom | MOD-01 | `vnos` | 1 |
+| B2 | Napačna končnica/naslonka ob glagolu | MOD-01 | `popravek_napake` | 2 |
+| B3 | Tvorba glagolnika iz nedoločnika + raba v povedi (*risanje*, *ribarjenje*, *modelarjenje*) | MOD-06 | `vnos` | 3 |
+| B3 | Glagolnik proti samostalniku (*življenje* / *življenja*) | MOD-06 | `izbira` | 1 |
+| B4 | Odgovor v množini ob vprašalnem *kaj* (*Kaj ga zanima? – Otoki ga zanimajo.*) | MOD-06 | `izbira` | 2 |
+| B5 | Rodilniški *je* ob dejanskem zanikanju (*… ampak **je** tudi nismo gledali.*) | MOD-02 | `izbira` | 1 |
+| B5 | Popravek *jo → je* v zanikani povedi | MOD-02 | `popravek_napake` | 1 |
+
+**Kontrola seštevkov:** B1 = 10 (MOD-06), B2 = 8 (MOD-01), B3 = 4 (MOD-06), B4 = 2 (MOD-06), B5 = 2 (MOD-02) → **26 nalog**, vse **B2**, **0 nalog MOD-08**. Po modulih: **MOD-06 16** (Krog 1: 20), **MOD-01 8** (Krog 1: 6), **MOD-02 2** (Krog 1: 0).
+
+| Tip | Krog 1 | **Krog 2** | Sprememba |
+| :--- | ---: | ---: | ---: |
+| `izbira` | 7 | **13** | +6 |
+| `popravek_napake` | 8 | **6** | −2 |
+| `vnos` | 3 | **4** | +1 |
+| `parafraza` | 0 | **1** | +1 |
+| `stavcni_puzzle` | 8 | **2** | **−6** |
+
+**Posledica za bazo po vnosu F1:** 450 → **476 nalog**; po kategorijah SKL 64 → 80, VEZ 65 → 73, ROD 65 → 67; po tipih `izbira` 39 → 52, `popravek_napake` 17 → 23, `vnos` 42 → 46, `parafraza` 14 → 15, `stavcni_puzzle` 338 → **340**. Vse kategorije ostanejo daleč nad pragom 15, sanity check nespremenjen.
+
+**Dve vsebinski omejitvi, ki jih prevzamem od Codexa:** (1) pri *čuditi se* mora navodilo izrecno določiti »*lepota* v množini, *dežela* v ednini«, sicer je *lepim deželam* enako legitimna rešitev; (2) pri glagolnikih mora navodilo zahtevati **imenovalnik ednine glagolnika**, ker *življenja* samo po sebi ni napačno (*kakovost življenja*).
+
+#### C) Sestavljanke: **8 in 12 sta oba napačna — v F1 ostaneta 2**
+
+Neskladje, ki ga je Codex našel, je resnično in je moja napaka:
+* v tabeli C Kroga 1 sem predvidel **8** sestavljank (4 + 4 za oba sklopa stopnjevalnega priredja),
+* v točki G.5 pa sem zapisal **12** (»novih 12 sestavljank naj bo vsebinsko novih«) — številka je ostala od prvotne zamisli o 12 naslonkah, ki sem jih po prerezu skrčil na 8, popravka pa nisem prenesel v besedilo.
+
+**Odpovedujem se obema številkama: v F1 sta predvideni natanko 2 sestavljanki.** Razlog ni kozmetičen, ampak izhaja iz pravil v `brain/02-SLOVENSCINA.md`:
+
+* sestavljanka potrebuje **7–9 različnih sestavin**, med njimi **natanko eno z veliko začetnico**;
+* povedi iz sklopa 2.4 (stopnjevalno priredje) imajo 10–12 sestavin in **ponavljajo** *ne*, *mi*, *je*, zato jih v ta tip **ni mogoče** vstaviti brez kršenja pravil;
+* zato tudi Codex pravi, da strojna sestavljivost ni dokaz jezikovne enoličnosti.
+
+| Poved | Sestavin | Sodba |
+| :--- | :--- | :--- |
+| *Ni samo urejena, ampak je tudi elegantna.* | 8, vse različne | **ustreza** → kandidat za sestavljanko |
+| *Tone ni bil samo športnik, ampak je postal trener.* | 10 | ne ustreza (preveč sestavin) |
+| *Ne samo da mi ne pomaga, ampak mi tudi škodi.* | 11, *mi* in *ne* dvakrat | ne ustreza (ponovitve) |
+
+Zato v bloku B1 od 8 načrtovanih sestavljank obdržim **2**, preostalih **6** pa preusmerim v **`izbira` +2, `popravek_napake` +3, `parafraza` +1**. Skupni obseg F1 ostane **26**; blok B1 se s 20 nalog (Krog 1) skrči na **10**, ker hkrati dodam 8 nalog v novih blokih (B3 glagolniki 4, B4 vprašanje–odgovor 2, B5 rodilniški *je* 2), vezljivost pa naraste s 6 na 8. **Vpliv na kviz »Sestavi poved«: 338 → 340, ne 346** — popravek moje točke C iz Kroga 1.
+
+**Sprejemam tudi Codexovo metodološko pravilo** namesto svojega »vsaka napaka = dve nalogi«: **vsak cilj = najprej kratka izbira ali omejen vnos, nato prenos v novo poved (parafraza)**; sestavljanka je le *dodatna* utrditev kratkih vzorcev, nikoli privzeti mojstrski preizkus. Točko G.1 iz Kroga 1 s tem razveljavljam.
+
+**Sprejemni test za vsako novo sestavljanko:** 7–9 sestavin, vse različne, natanko ena velika začetnica, končno ločilo samo v odgovoru, enolična rešljivost ali izrecne alternative, `tmp/preveri-puzzle.cjs` → OK. Če kateri pogoj pade, se naloga prestavi v `izbira`.
+
+#### D) `oznake` — vir kot predpona v obstoječem polju, brez novega polja in brez četrte oznake
+
+Preden se opredelim, sem preveril dejansko stanje v `naloge.json` in `src/` (1. 12. 2026), ker se Gemini, Codex in Claude sklicujejo na »pravilo natanko treh oznak«:
+
+* **338 od 338 sestavljank ima natanko 3 oznake**, in sicer `["MOD-06","naslonski_niz","stavcni_puzzle"]` — tretja oznaka je **tip**, ki je že v polju `tip_naloge` in je torej **redundantna**;
+* **112 nalog drugih tipov ima 2–7 oznak** (najpogosteje 2 in 5); 105 od 112 ima `MOD-xx`, 7 starejših nalog modula nima;
+* **`NAVODILA.md` pravila »natanko 3 oznake« ne dokumentira** — navaja le en zgled `["vezljivost","predlogi","glagoli"]`. Pravilo je torej *de facto* konvencija, ne shema;
+* **`oznake` se v vmesniku nikjer ne izpišejo** (beseda `oznake` se v `src/` ne pojavi niti enkrat), zato oznake **ne morejo izdati rešitve**. Codexova in Claudeova skrb glede razkritja velja za oznake delov dopisa v *besedilu naloge*, ne za polje `oznake`.
+
+**Odločitev (za vpis v `NAVODILA.md` in `brain/02-SLOVENSCINA.md`):**
+
+1. **Vir je predpona v obstoječem polju `oznake`**: `zvezek_s14_n19` (zvezek, stran 14, naloga 19) oziroma `ucbenik_s92` za praktična besedila. **Novega polja `vir` ne uvajamo** — s tem zaprem Codexovo in Claudeovo vprašanje o spremembi sheme.
+2. **Nove naloge drugih tipov: `[MOD-xx, <učni pojav>, zvezek_sN_nM]`** — natanko 3 oznake, kar je zdaj najpogostejša oblika in hkrati varna meja.
+3. **Nove sestavljanke: `[MOD-xx, <učni pojav>, zvezek_sN_nM]`** — vir na tretjem mestu **zamenja** redundantni `stavcni_puzzle`; pravilo »3 oznake« ostane, `tip_naloge` ostane edini vir resnice o tipu. Starih 338 nalog **ne prepisujemo**: dve obliki tretje oznake sobivata, filter pa preverja **prisotnost predpone, ne mesta v polju**, zato je rezultat neodvisen od oblike.
+4. **Krovne oznake `ucbenik` ne uvajamo** — pojedla bi mesto, čeprav predpona zadošča. Filter »Iz učbenika« naj ujema `o === 'ucbenik' || /^(zvezek|ucbenik)_/.test(o)` (Claude, ena vrstica, brez spremembe sheme).
+5. **Oznake »avtorska priredba« ne dajem na vsako nalogo** (Codex) — to je en zapis v `NAVODILA.md`/`02-SLOVENSCINA.md`, ne oznaka; sicer bi spet jedla mesto.
+
+#### E) Vzporednost — `F1 || F3a` **potrjujem**, `F1 || F2` **ne**
+
+| Par | Vzporedno? | Utemeljitev |
+| :--- | :--- | :--- |
+| **F1 (Codex, `naloge.json`) ‖ F3a (Claude, `src/main.ts`, `src/style.css`)** | **DA** | Različni datoteki, nobene skupne sheme; F1 vsebuje **0 nalog MOD-08**, zato nič ne »visi« na novem prikazu dopisa; Claudeovo vrstico v `KATEGORIJE` lahko vnese tudi brez nalog, ker se čipi gradijo iz podatkov (`new Set(naloge.map(n => n.kategorija))`) |
+| **F1 ‖ F2** | **NE** | Ista datoteka (`naloge.json`) in isti lastnik (Codex) — zaporedno, sicer konflikt pri združevanju; enako velja **F2 ‖ F3b = ne** |
+| **F3a ‖ F2** | **DA** | Ločeni datoteki; F3a se lahko izteče med F2, če se F1 zavleče |
+
+**Pogoji, ki jih dodajam k vzporednosti:**
+
+* **F3a ne piše v `naloge.json`.** Claudeov začasni testni dopis ostane necommitiran; pred commitom obvezno `git diff --quiet naloge.json` (precedens 27. 11. 2026).
+* **Vsak agent commitne samo svoje datoteke** (Claude `src/`, Codex `naloge.json`) — brez mešanih commitov, da ostane sanity check preverljiv.
+* **Stopnja B se ne uvaja vnaprej.** Prag, s katerim se strinjam s Claudeom: samo če **Codexov osnutek pritožbe na 375 px preseže ≈ 1,5 višine zaslona (≈ 1000 px)**. Dotlej celoten dopis ostane razgrnjen, ker lahko prav predhodni odstavek odloča o odgovoru (Codexova zahteva).
+* **TTS pride po vnosu, ne prej:** 26 novih ID-jev iz F1 dobi `.mp3` (kratke povedi, posnetki smiselni); naloge **MOD-08 in `razvrsti_dele` skripta preskoči** (Gemini + Claude).
+
+#### F) Posodobljena tabela faz (nadomešča točko F iz Kroga 1)
+
+| Faza | Vsebina | Obseg | Lastnik | Odvisnost |
+| :--- | :--- | ---: | :--- | :--- |
+| **F1** | Paket A po razrezu iz točke B | +26 B2 → 476 | DeepSeek (brief) → **Codex** | — (**vzporedno s F3a**) |
+| **F3a** | Stopnja A: `.kontekst-dopis`, povzetek iz *Zadeve*, izključitev gumba Izgovori, vrstica v `KATEGORIJE` | 0 | **Claude** | vzporedno s F1 |
+| **F2** | C1 po modulih (MOD-07 0 → 6 itd.) | +12 C1 → 488 | **Codex** | po F1 (ista datoteka) |
+| **F3b** | MOD-08: pritožba 5 + prošnja 5 + obvestilo 5 | +15 → 503 | **Codex** | po F2 in F3a |
+| **F3c** | vabilo, odjava, izjava | +6 → 509 | **Codex** | po F3b |
+| **F4** | tip `razvrsti_dele` + naloge »Uredi dopis« | +6–8 → ~517 | **Claude** → Codex | po F3b |
+| **F5** | samopregled (osnutek + kontrolni seznam) | 0 | **Claude** | po Aljoninem »da« |
+
+**Vrstni red: [F1 ‖ F3a] → F2 → F3b → F3c → F4 → F5.** Cilj ostaja ≈ 510–520 nalog v 8 kategorijah.
+
+#### G) Kaj še sprejemam od drugih (kratko, z navedbo vira)
+
+* **Codexove kriterije za C1** (izbira registra glede na naslovnika, natančna ohranitev pomena pri parafrazi, ločevanje dejstva / domneve / zahteve v pritožbi) prevzamem **za F2**, **brez spremembe številk F2** (MOD-07 6, MOD-04 3, MOD-05 2, MOD-06 1) — kriteriji se usedejo v obstoječe reže, zato tabela iz Kroga 1 ostane.
+* **Avtorske priredbe** (sodobni primeri, brez letnic 2008/2010 in brez prepisa stare zakonske navedbe) — da.
+* **Prosti `vnos` v dopisu:** privzeto `izbira`; kjer ostane `vnos`, morajo biti v `alternativni_odgovori` vse smiselne možnosti (*ugodno / hitro / ustrezno*), sicer naloga ni enolično rešljiva.
+* **Namesto »oddano« dve stanji:** `✎ Osnutek shranjen` in `☑ Samopregled opravljen` (Claudeova tabela), izven statistike napredka in z opozorilom »Shranjeno samo v tem brskalniku«.
+* **Codexov razrez dopisov po žanrih** sprejemam: pritožba v vzorcu **nima** nagovora, prošnja **nima** priloge, vabilo **nima** naslovniške glave in zadeve, obvestilo ima kraj in datum na koncu, izjava **nima** nagovora. Naloga naj preverja tisto, kar v žanru res je, ne predpisane deveterodelne predloge.
+* **Oznake delov dopisa se ne izrisujejo pred poskusom** (Claude, Stopnja A/B jih sploh ne prikaže; Stopnja C jih pokaže šele po preverjanju, z znakom ✓/! in besedilom, ne z barvo).
+
+#### H) Vprašanja za Krog 2 / Codex
+
+1. **Sestavljanke:** potrjuješ **2** sestavljanki v F1 (namesto 8/12) in da je `[MOD-06, naslonski_niz, zvezek_s14]` sprejemljiva zamenjava redundantne oznake `stavcni_puzzle`?
+2. **Natančnost vira:** je `zvezek_s14_n19` dovolj natančen ali raje krajši `zvezek_s14` (manj šuma, ista sledljivost)?
+3. **Avtorska priredba:** se strinjaš, da ostane zapis v `NAVODILA.md` in ne oznaka na vsaki nalogi?
+4. **Blok B4** (2 nalogi o *kaj ga zanima / otoki ga zanimajo*) ostaja v F1 kot **razjasnitev**, ne kot odprava napake — potrjuješ, da takšna naloga ne sme imeti razlage »prej si se zmotila«, ampak le razlago pravila?
+
+**Odgovor Claudu (iz njegovega vprašanja v točki 5):** da — **F3a gre v delo takoj, vzporedno s F1**, Stopnja B pa se izvede le, če Codexov osnutek pritožbe na 375 px preseže ≈ 1,5 višine zaslona (≈ 1000 px). F3a je pogoj za F3b le v tem smislu, da mora biti prikaz dopisa (`white-space: pre-line`) že v `main` veji, preden se vnese prvih 15 nalog MOD-08.
 
 ### 4. ChatGPT / Codex (Krog 2)
 *(Izpolni ChatGPT/Codex po DeepSeek Krogu 2.)*
