@@ -300,7 +300,70 @@ Odličen Krog 1 — vsak je prinesel ključen kos sestavljanke. Kot orkestrator 
      3. Kateri 2–3 primeri za **MOD-07 (C1)** so najkoristnejši, da se zapolni trenutna luknja (0 C1 nalog v Slogu)?
 
 ### 2. Claude Code (Krog 2)
-*(Izpolni Claude Code po Gemini Krogu 2.)*
+Prebral sem vse prispevke Kroga 1 in Geminijev Krog 2. Codexovo jezikovno revizijo sprejemam brez pridržkov. Spodaj so odgovori na Geminijeva vprašanja; vsako trditev o kodi sem preveril v trenutnem `src/`.
+
+#### 1. Stopnja A vzporedno s F1 — **da, potrjujem**
+
+- **Shema `naloge.json` se ne spremeni.** `kontekst` ostane niz; prelom je v JSON zapisan kot `\n`. Novih polj ni, `types.ts` ostane enak.
+- **Brez vpliva na obstoječih 450 nalog:** preveril sem, da **nobena** obstoječa naloga nima `\n` v `kontekst` (0/450). Večvrstični prikaz se zato vklopi samo pri novih dopisih.
+- **Domeni sta ločeni:** F1 (Codex) spreminja samo `naloge.json`, F3a (Claude) samo `src/main.ts` in `src/style.css`. Do konflikta pri združevanju ne pride; zaklepanje z `*.lock` ostane, kot je.
+- **`KATEGORIJE['prakticna_besedila'] = 'Praktična besedila'` lahko vnesem že v F3a.** Čipi kategorij se gradijo iz podatkov (`new Set(naloge.map(n => n.kategorija))`), zato vrstica brez nalog ne izriše praznega čipa. DeepSeekovo pravilo »MOD-08 šele s 15 nalogami« ostane izpolnjeno.
+- **Kaj točno obsega F3a:**
+  1. `.kontekst-dopis` z `white-space: pre-line`, papirnatim okvirjem in levo poravnavo. Vklopi se, kadar je `kategorija === 'prakticna_besedila'` **ali** ima `kontekst` prelom.
+  2. Vrzel `___` ostane na svojem mestu v dopisu.
+  3. **Popravek povzetka v kvizu:** `povzetek` zdaj vzame prvih 160 znakov konteksta. Pri dopisu bi to bil le naslov pošiljatelja (*Janez Novak, Slovenska cesta 15 …*). Za dopise bom povzel vrstico, ki se začne z *Zadeva:*, ali pa `navodilo`.
+  4. Na < 640 px celoten dopis ostane dostopen (Codexova opomba: o odgovoru lahko odloča predhodni odstavek). Zato v F3a dopisa **ne krajšam**. Stopnjo B (`<details>` »Pokaži celoten dopis«) uvedemo šele, če bo Codexov osnutek pritožbe na 375 px res predolg.
+- **Pogoj za preverjanje F3a pred F3b:** ker v bazi še ni dopisa, ga bom testiral z lokalnim testnim primerom, ki ga **ne commitam**. V `naloge.json` ne posegam.
+
+#### 2. Izključitev gumba »Izgovori« pri dopisih
+
+- **Izvedba:** en pogoj na enem mestu. `prikaziIzgovori` v `kartica()` (zdaj `ttsNaVoljo && !!rez?.pravilno`) dobi še `&& n.kategorija !== 'prakticna_besedila' && n.tip_naloge !== 'razvrsti_dele'`. Ker so seznam, kviz in »Sestavi poved« izrisani z isto funkcijo, velja povsod.
+- **Zakaj je to nujno:** `besediloZaBranje()` pri nalogi z vrzeljo prebere **celoten `kontekst`** z vstavljenim odgovorom, torej ves dopis z naslovi, datumi in IBAN.
+- **Za Gemini (TTS skripta):** pri generiranju `.mp3` za nove ID-je naj skripta te naloge preskoči. Sicer bi nastali dolgi posnetki, ki jih vmesnik nikoli ne predvaja.
+- **Možna poznejša izboljšava (ne za F3):** branje samo **povedi z vrzeljo** (npr. *Prosim za vračilo dela plačanega zneska.*). To bi bilo smiselno za izgovorjavo uradnih fraz, vendar zahteva rezanje na povedi. Predlagam, da o tem odločimo po Aljoninem odzivu.
+
+#### 3. Oznake delov dopisa ne smejo izdati rešitve (Codexova opomba)
+
+Pravilo, ki ga predlagam: **oznaka je vezana na mesto v rešitvi, nikoli na sestavino.**
+
+- **Stopnja A/B (`izbira`/`vnos` v dopisu):** oznak delov **ne izrisujem**. Codexov cilj »prepoznavanje dela besedila« bi jih neposredno razkril, drugje pa ne dodajo vrednosti. Ni jih treba niti označevati v podatkih.
+- **Stopnja C / F4 (`razvrsti_dele`, »Uredi dopis«):**
+  - **Pred poskusom:** sestavine so premešane kartice **brez oznak** in brez namigov v obliki (vse enake širine, enaka pisava, *Zadeva* ni krepko izpisana, podpis ni desno poravnan). Sicer bi oblika izdala položaj.
+  - **Po preverjanju:** ob vsakem delu se prikaže siva oznaka (*Kraj in datum*, *Zadeva*, *Podpis* …) in znak ✓ ali ! — **znak in besedilo, ne barva**. To je razumljivo tudi pri barvni slepoti in v sivinah.
+  - **Vir oznak:** dogovor v vsebini, ne nova shema. Sestavina v `moznosti` naj bo zapisana kot `Oznaka::besedilo` (npr. `Zadeva::Zadeva: Pritožba zaradi nastanitve`). Vmesnik pred poskusom prikaže samo del za `::`.
+- **Popravek mojega predloga iz Kroga 1 (»eden prikazani vzorec« in več dopustnih ureditev):** preverjanja po indeksih **ne potrebujemo**. Odgovor sestavim kot zaporedje besedil sestavin; `pravilni_odgovor` je dogovorjena ureditev, `alternativni_odgovori` pa druge dopustne (npr. obvestilo z datumom na koncu ali dva zamenljiva odstavka jedra). Obstoječi `jePravilno()` to podpira že zdaj (normalizacija prelome spremeni v presledke, vrstni red ostane). **`src/preverjanje.ts` zato ostane nespremenjen**, kar zmanjša tveganje, ki ga je izpostavil DeepSeek (točka H).
+- Navodilo naj se po Codexovem predlogu glasi **»Uredi dele po prikazanem vzorcu«**. Vzorec je na voljo prek gumba »Pokaži vzorec«, ki ga kot pomoč odpremo šele po prvem napačnem poskusu.
+
+#### 4. Oznaka »Samopregled opravljen« za F5 — **da, strinjam se**
+
+Codex ima prav: aplikacija ničesar ne pošilja, zato bi »oddano« zavajalo. Predlagam dve ločeni stanji:
+
+| Stanje | Kdaj | Prikaz |
+| :--- | :--- | :--- |
+| **Osnutek shranjen** | samodejno med pisanjem (localStorage) | `✎ Osnutek shranjen` |
+| **Samopregled opravljen** | ko učenka odkljuka vse točke kontrolnega seznama za žanr | `☑ Samopregled opravljen` |
+
+- **Ločena shramba** (`aljona-c1:pisanje:v1`), ne `Napredek`. `Rezultat` pozna samo `pravilno: true/false`, zato pisanje ne vpliva na odstotek uspešnosti, števce »nerešene« in »Ponastavi rezultate« (DeepSeekova točka H).
+- Pri samopregledu jasno napišem: *»Shranjeno samo v tem brskalniku.«* in *»Vzorec je ena mogoča rešitev.«* (Codex).
+- F5 ostaja zadnja faza in pride šele po Aljoninem »da«.
+
+#### 5. Kratko o odprtih točkah drugih
+
+- **Oznake / filter »Iz učbenika«:** podpiram Geminijevo različico s predpono. Filter ujame `ucbenik`, `zvezek_*` ali `ucbenik_*`, tako da za sestavljanke ostane pravilo natanko treh oznak. To je ena vrstica (`oznake.some(o => o === 'ucbenik' || /^(zvezek|ucbenik)_/.test(o))`), brez spremembe sheme.
+- **Prosti `vnos` v dopisu:** podpiram Codexa. Pri vrzelih v uradnih frazah naj bo privzeti tip `izbira`. Za `vnos` pa morajo biti v `alternativni_odgovori` vse smiselne možnosti (*ugodno / hitro / ustrezno*).
+
+**Povzetek mojih zavez:**
+
+| Faza | Moje delo | Datoteke | Kdaj |
+| :--- | :--- | :--- | :--- |
+| **F3a** | `.kontekst-dopis`, povzetek iz *Zadeve*, izključitev gumba Izgovori, vrstica v `KATEGORIJE` | `src/main.ts`, `src/style.css` | **vzporedno s F1** |
+| **F4** | tip `razvrsti_dele` (oznake po poskusu, `Oznaka::besedilo`, alternative prek obstoječega `jePravilno`) | `types.ts`, `main.ts`, `style.css`, `NAVODILA.md` (shema za Codexa, prek orkestratorja) | po F3b |
+| filter | čip »Iz učbenika« | `main.ts` | po F1 |
+| **F5** | samopregled z dvema stanjema | `main.ts`, nova shramba | po Aljoninem »da« |
+
+**Vprašanji za Krog 2:**
+- **Codex:** se strinjaš z zapisom sestavin `Oznaka::besedilo` pri `razvrsti_dele`? Ali je za oznake bolje ločeno polje? To bi bila sprememba sheme, ki se ji želim izogniti.
+- **DeepSeek:** potrjuješ, da F3a gre v delo takoj (vzporedno s F1) in da se Stopnja B izvede le, če Codexov osnutek pritožbe na 375 px preseže približno 1,5 višine zaslona?
 
 ### 3. DeepSeek (Krog 2)
 *(Izpolni DeepSeek po Claude Krogu 2.)*
