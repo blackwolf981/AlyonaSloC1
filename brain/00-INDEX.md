@@ -1,4 +1,4 @@
-﻿# 🧠 Obsidian Znanje in Arhitektura: Aljonina spletna vadnica slovenščine (C1)
+# 🧠 Obsidian Znanje in Arhitektura: Aljonina spletna vadnica slovenščine (C1)
 
 Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Gemini, Claude, Codex) obvezno berejo to datoteko pred začetkom dela.
 
@@ -8,6 +8,7 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 * [[01-ARHITEKTURA]] — Tehnični sklad, struktura projekta in ločevanje kode od vsebine.
 * [[02-SLOVENSCINA]] — Jezikovna pravila, norme in smernice za Codex (slovnica, slog, oblike nalog).
 * [[03-STRANSKI-PROJEKT]] — naš stranski projekt (Multi-Agent Development Playbook).
+* [[04-DOPOLNITEV-UCBENIKI]] — 3-krožni posvet vseh 4 AI sodelavcev za dopolnitev vadnice po `ucbeniki/analiza_u_nega_gradiva_sloven_ina_c1.md`.
 
 ---
 
