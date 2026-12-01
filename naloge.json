@@ -12265,6 +12265,560 @@
         "vljudni_opomin",
         "stavcni_puzzle"
       ]
+    },
+    {
+      "id": "C1-SKL-065",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naslonski_niz",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev z nevtralnim besednim redom.",
+      "kontekst": "Prodajalki sem pojasnila, ___ in da ga želim vrniti.",
+      "moznosti": [
+        "da izdelek mi ni všeč",
+        "da mi izdelek ni všeč",
+        "da izdelek ni mi všeč"
+      ],
+      "pravilni_odgovor": "da mi izdelek ni všeč",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V nevtralnem odvisniku kratki »mi« stoji za »da«. Primer: »Povedala sem, da mi barva ni všeč.«",
+      "tipicna_napaka": "Zvezo »da izdelek mi« zamenjajte z »da mi izdelek«.",
+      "oznake": [
+        "MOD-06",
+        "naslonski_niz",
+        "zvezek_s14_n19"
+      ]
+    },
+    {
+      "id": "C1-SKL-066",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "stopnjevalno_priredje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki pravilno nadaljuje stopnjevanje.",
+      "kontekst": "Naš mentor ni bil samo uspešen raziskovalec, ___ vodja laboratorija.",
+      "moznosti": [
+        "ampak postal je tudi",
+        "ampak je postal tudi",
+        "ampak postal tudi je"
+      ],
+      "pravilni_odgovor": "ampak je postal tudi",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V tem nadaljevanju stoji »je« takoj za »ampak«. Primer: »Ni bil samo tekmovalec, ampak je postal tudi trener.«",
+      "tipicna_napaka": "Pomožnika »je« ne prestavljajte za »postal«.",
+      "oznake": [
+        "MOD-06",
+        "stopnjevalno_priredje",
+        "zvezek_s14_n19"
+      ]
+    },
+    {
+      "id": "C1-SKL-067",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naslonski_niz",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite nadaljevanje z nevtralnim položajem zaimka »jih«.",
+      "kontekst": "Ne samo da zbiratelj starih razglednic ne razstavi, ___ obiskovalcem.",
+      "moznosti": [
+        "ampak tudi ne pokaže jih",
+        "ampak jih tudi ne pokaže",
+        "ampak tudi jih ne pokaže"
+      ],
+      "pravilni_odgovor": "ampak jih tudi ne pokaže",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Kratki zaimek v tem nadaljevanju postavimo za »ampak«. Primer: »Znamk ne razstavi, ampak jih tudi ne proda.«",
+      "tipicna_napaka": "V nevtralnem zaporedju ne pustite »jih« na koncu za glagolom.",
+      "oznake": [
+        "MOD-06",
+        "naslonski_niz",
+        "zvezek_s14_n19"
+      ]
+    },
+    {
+      "id": "C1-SKL-068",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "doseg_besede_samo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite poved, ki pove, da je sodelavka vedno pripravljena, poleg tega pa tudi potrpežljiva.",
+      "kontekst": "Vodja pohvali dve sodelavkini lastnosti: ___",
+      "moznosti": [
+        "Sodelavka ni vedno pripravljena, ampak je tudi potrpežljiva.",
+        "Sodelavka ni samo vedno pripravljena, ampak je tudi potrpežljiva.",
+        "Sodelavka ni pripravljena, ampak je samo vedno potrpežljiva."
+      ],
+      "pravilni_odgovor": "Sodelavka ni samo vedno pripravljena, ampak je tudi potrpežljiva.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Ni samo« tu dodaja drugo pohvalo in ne zanika prve. Primer: »Ni samo natančna, ampak je tudi hitra.«",
+      "tipicna_napaka": "»Ni vedno pripravljena« pomeni, da včasih ni pripravljena, kar spremeni pomen.",
+      "oznake": [
+        "MOD-06",
+        "doseg_besede_samo",
+        "zvezek_s14_n19"
+      ]
+    },
+    {
+      "id": "C1-SKL-069",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naslonski_niz",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite samo položaj »mi« v prvem delu; postavite ga takoj za »da«. Prepišite celo poved.",
+      "kontekst": "Ne samo da predlog mi ni všeč, ampak se mi zdi tudi neizvedljiv.",
+      "moznosti": [],
+      "pravilni_odgovor": "Ne samo da mi predlog ni všeč, ampak se mi zdi tudi neizvedljiv.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za »da« postavimo kratki »mi«, nato sledi predmet ocene. Primer: »Pojasnila sem, da mi načrt ni všeč.«",
+      "tipicna_napaka": "Ne ohranite zaporedja »da predlog mi«.",
+      "oznake": [
+        "MOD-06",
+        "naslonski_niz",
+        "zvezek_s14_n19"
+      ]
+    },
+    {
+      "id": "C1-SKL-070",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naslonski_niz",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "V drugem delu premaknite samo »je« takoj za »ampak«. Prepišite celo poved.",
+      "kontekst": "Brat ni bil samo prostovoljec, ampak postal je tudi koordinator ekipe.",
+      "moznosti": [],
+      "pravilni_odgovor": "Brat ni bil samo prostovoljec, ampak je postal tudi koordinator ekipe.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pomožnik »je« stoji za veznikom »ampak«. Primer: »Pomagal je pri projektu, ampak je postal tudi njegov vodja.«",
+      "tipicna_napaka": "V tem nadaljevanju ne pišemo »ampak postal je«.",
+      "oznake": [
+        "MOD-06",
+        "naslonski_niz",
+        "zvezek_s14_n19"
+      ]
+    },
+    {
+      "id": "C1-SKL-071",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naslonski_niz",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Premaknite samo »jih« takoj za »ampak« in prepišite celo poved.",
+      "kontekst": "Ne samo da izdelovalec lesenih igrač ne podari, ampak tudi ne proda jih.",
+      "moznosti": [],
+      "pravilni_odgovor": "Ne samo da izdelovalec lesenih igrač ne podari, ampak jih tudi ne proda.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V nevtralnem nadaljevanju je kratki »jih« pred »tudi ne proda«. Primer: »Izdelkov ne razstavi, ampak jih tudi ne proda.«",
+      "tipicna_napaka": "Zaimka »jih« ne puščajte za »proda«.",
+      "oznake": [
+        "MOD-06",
+        "naslonski_niz",
+        "zvezek_s14_n19"
+      ]
+    },
+    {
+      "id": "C1-SKL-072",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "stopnjevalno_priredje",
+      "raven": "B2",
+      "tip_naloge": "parafraza",
+      "navodilo": "Združite povedi z »ne samo ..., ampak tudi ...«. Začnite z »Prevajalka ne govori samo«; v drugem delu uporabite »ampak zna tudi«. Ohranite pomen in ne dodajajte ocen znanja.",
+      "kontekst": "Prevajalka govori dobro italijansko. Zna tudi švedsko.",
+      "moznosti": [],
+      "pravilni_odgovor": "Prevajalka ne govori samo dobro italijansko, ampak zna tudi švedsko.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Stopnjevanje doda drugo znanje brez nove ocene njegove kakovosti. Primer: »Ne zna samo nemško, ampak zna tudi dansko.«",
+      "tipicna_napaka": "Ne dodajajte »odlično«: izhodišče ne pove, kako dobro zna švedsko.",
+      "oznake": [
+        "MOD-06",
+        "stopnjevalno_priredje",
+        "zvezek_s14_n19"
+      ]
+    },
+    {
+      "id": "C1-SKL-073",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naslonski_niz",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite poved z nevtralnim zaporedjem kratkih besed »se mi je«.",
+      "kontekst": "Sogovornica pojasni svoje prvo mnenje: ___",
+      "moznosti": [
+        "Sprva se predlog mi je zdel povsem izvedljiv.",
+        "Sprva se mi je predlog zdel povsem izvedljiv.",
+        "Sprva mi je se predlog zdel povsem izvedljiv."
+      ],
+      "pravilni_odgovor": "Sprva se mi je predlog zdel povsem izvedljiv.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Kratke besede tu sledijo zaporedju »se mi je«. Primer: »Načrt se mi je zdel uporaben.«",
+      "tipicna_napaka": "Ne ločujte »se mi je« z besedo »predlog« in ne pišite »mi je se«.",
+      "oznake": [
+        "MOD-06",
+        "naslonski_niz",
+        "zvezek_s14_n19"
+      ]
+    },
+    {
+      "id": "C1-SKL-074",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naslonski_niz",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite poved z nevtralnim zaporedjem kratkih besed »bi mi ga«.",
+      "kontekst": "Sodelavca prosim za osnutek sporočila: ___",
+      "moznosti": [
+        "Ali mi bi ga lahko poslal v pregled?",
+        "Ali bi ga mi lahko poslal v pregled?",
+        "Ali bi mi ga lahko poslal v pregled?"
+      ],
+      "pravilni_odgovor": "Ali bi mi ga lahko poslal v pregled?",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V tej prošnji stoji »bi« pred »mi«, za njim pa »ga«. Primer: »Ali bi mi ga pokazal?«",
+      "tipicna_napaka": "Ne zamenjajte vrstnega reda v zvezi »bi mi ga«.",
+      "oznake": [
+        "MOD-06",
+        "naslonski_niz",
+        "zvezek_s14_n19"
+      ]
+    },
+    {
+      "id": "C1-VEZ-066",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "vezljivost_glagolov",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite kratko obliko zaimka, ki se nanaša na vodnico.",
+      "kontekst": "Vodnica je zavila proti razgledni točki, skupina pa ___ je sledila po ozki poti.",
+      "moznosti": [
+        "jo",
+        "je",
+        "ji"
+      ],
+      "pravilni_odgovor": "ji",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Sledimo komu, zato uporabimo dajalnik »ji«. Primer: »Vodnica je odšla naprej in mi smo ji sledili.«",
+      "tipicna_napaka": "»Jo« odgovarja na »koga«, glagol »slediti« pa zahteva »komu«.",
+      "oznake": [
+        "MOD-01",
+        "vezljivost_glagolov",
+        "zvezek_razdelek_2_3"
+      ]
+    },
+    {
+      "id": "C1-VEZ-067",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "ustaviti_komu",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite kratki zaimek za govorca: voznik ustavi zanj, da ga vzame s seboj.",
+      "kontekst": "Štopal sem ob izvozu. Voznik ___ je ustavil in me povabil v kombi.",
+      "moznosti": [
+        "me",
+        "mi",
+        "moj"
+      ],
+      "pravilni_odgovor": "mi",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pri avtostopu voznik ustavi komu, da ga lahko pelje. Primer: »Ustavil mi je prijazen sosed.«",
+      "tipicna_napaka": "»Ustavil me je« pomeni, da je zaustavil moje gibanje; tu je ustavil zame.",
+      "oznake": [
+        "MOD-01",
+        "ustaviti_komu",
+        "zvezek_razdelek_2_3"
+      ]
+    },
+    {
+      "id": "C1-VEZ-068",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "ustaviti_koga",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite kratki zaimek za govorca: varnostnica mu prepreči nadaljnjo hojo.",
+      "kontekst": "Hotel sem vstopiti brez priponke, a ___ je varnostnica ustavila pri vratih.",
+      "moznosti": [
+        "mi",
+        "moj",
+        "me"
+      ],
+      "pravilni_odgovor": "me",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Varnostnica ustavi koga, zato potrebujemo tožilnik »me«. Primer: »Varnostnik me je ustavil pred vhodom.«",
+      "tipicna_napaka": "»Mi je ustavila« ne pove, da je zaustavila mene.",
+      "oznake": [
+        "MOD-01",
+        "ustaviti_koga",
+        "zvezek_razdelek_2_3"
+      ]
+    },
+    {
+      "id": "C1-VEZ-069",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "povratni_glagoli_rodilnik",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko zveze »dogovorjeni postopek«.",
+      "kontekst": "Pri obdelavi naročil se moramo držati ___, tudi kadar se nam mudi.",
+      "moznosti": [
+        "dogovorjenemu postopku",
+        "dogovorjeni postopek",
+        "dogovorjenega postopka"
+      ],
+      "pravilni_odgovor": "dogovorjenega postopka",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Držimo se česa, zato uporabimo rodilnik. Primer: »Držimo se dogovora.«",
+      "tipicna_napaka": "Ne zamenjajte rodilnika »postopka« z dajalnikom »postopku«.",
+      "oznake": [
+        "MOD-01",
+        "povratni_glagoli_rodilnik",
+        "zvezek_s12_n17"
+      ]
+    },
+    {
+      "id": "C1-VEZ-070",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "povratni_glagoli_rodilnik",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko zveze »zaščitno steklo«.",
+      "kontekst": "Ob ogledu naprave se obiskovalec lahko dotakne ___, ne pa gibljivih delov.",
+      "moznosti": [
+        "zaščitnemu steklu",
+        "zaščitnega stekla",
+        "zaščitno steklo"
+      ],
+      "pravilni_odgovor": "zaščitnega stekla",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Dotaknemo se česa, zato je pravilno »stekla«. Primer: »Previdno se je dotaknila zaslona.«",
+      "tipicna_napaka": "Ob »dotakniti se« ne uporabite tožilnika »zaščitno steklo«.",
+      "oznake": [
+        "MOD-01",
+        "povratni_glagoli_rodilnik",
+        "zvezek_s12_n17"
+      ]
+    },
+    {
+      "id": "C1-VEZ-071",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "povratni_glagoli_dajalnik",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite zvezo »lepota dežele« v ustrezni obliki: samostalnik »lepota« naj bo v množini, »dežela« pa ostane v ednini.",
+      "kontekst": "Med kolesarskim potovanjem smo se čudili ___, ki jih prej nismo poznali.",
+      "moznosti": [],
+      "pravilni_odgovor": "lepotam dežele",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Čudimo se čemu: »lepotam« je dajalnik množine, »dežele« pa pove, katere lepote občudujemo. Primer: »Čudili smo se lepotam pokrajine.«",
+      "tipicna_napaka": "Ne pišite »lepim deželam«, saj morate ohraniti samostalnik »lepota« in ednino »dežela«.",
+      "oznake": [
+        "MOD-01",
+        "povratni_glagoli_dajalnik",
+        "zvezek_s12_n17"
+      ]
+    },
+    {
+      "id": "C1-VEZ-072",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "povratni_glagoli_rodilnik",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite samo sklon zveze »prihodnji obisk« in prepišite celo poved.",
+      "kontekst": "Naša gostiteljica se že veseli prihodnjemu obisku prijateljev.",
+      "moznosti": [],
+      "pravilni_odgovor": "Naša gostiteljica se že veseli prihodnjega obiska prijateljev.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Veselimo se česa, zato uporabimo rodilnik. Primer: »Veselim se naslednjega srečanja.«",
+      "tipicna_napaka": "Ob »veseliti se« ni prav »prihodnjemu obisku«, ampak »prihodnjega obiska«.",
+      "oznake": [
+        "MOD-01",
+        "povratni_glagoli_rodilnik",
+        "zvezek_s12_n17"
+      ]
+    },
+    {
+      "id": "C1-VEZ-073",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "povratni_glagoli_dajalnik",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite samo sklon zveze »nepotrebni zapleti« in prepišite celo poved.",
+      "kontekst": "Z jasnimi navodili se lahko izognemo nepotrebnih zapletov.",
+      "moznosti": [],
+      "pravilni_odgovor": "Z jasnimi navodili se lahko izognemo nepotrebnim zapletom.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Izognemo se čemu, zato uporabimo dajalnik. Primer: »Z zgodnjo prijavo se izognemo gneči.«",
+      "tipicna_napaka": "Povratni glagoli nimajo vsi iste vezave: »izogniti se« ne zahteva rodilnika.",
+      "oznake": [
+        "MOD-01",
+        "povratni_glagoli_dajalnik",
+        "zvezek_razdelek_2_3"
+      ]
+    },
+    {
+      "id": "C1-SKL-075",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "glagolnik_v_razlicnih_sklonih",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Iz »risati« tvorite glagolnik v imenovalniku ednine za prvo vrzel; isti glagolnik nato sklanjajte za drugo vrzel. Odgovora ločite s podpičjem.",
+      "kontekst": "___ mi pomaga pri načrtovanju izdelkov. Na tečaju ___ spoznavam nove tehnike.",
+      "moznosti": [],
+      "pravilni_odgovor": "Risanje; risanja",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Glagolnik v povedi spreminja obliko: »risanje« je osnovna oblika, »risanja« pa rodilnik. Primer: »Risanje me veseli; učim se risanja.«",
+      "tipicna_napaka": "Za drugo vrzel potrebujete »risanja«, čeprav je osnovna oblika »risanje«.",
+      "oznake": [
+        "MOD-06",
+        "glagolnik_v_razlicnih_sklonih",
+        "zvezek_n20"
+      ]
+    },
+    {
+      "id": "C1-SKL-076",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "glagolnik_v_razlicnih_sklonih",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Iz »ribariti« tvorite glagolnik v imenovalniku ednine za prvo vrzel; v drugi ga uporabite v ustreznem sklonu. Odgovora ločite s podpičjem.",
+      "kontekst": "___ zahteva potrpežljivost. O ___ pogosto pripoveduje naš sosed.",
+      "moznosti": [],
+      "pravilni_odgovor": "Ribarjenje; ribarjenju",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Osnovna oblika je »ribarjenje«, za »o« pa tu potrebujemo »ribarjenju«. Primer: »Pogovarjava se o ribarjenju.«",
+      "tipicna_napaka": "Iz »ribariti« tvorimo »ribarjenje«, ne »ribarjanje«.",
+      "oznake": [
+        "MOD-06",
+        "glagolnik_v_razlicnih_sklonih",
+        "zvezek_n20"
+      ]
+    },
+    {
+      "id": "C1-SKL-077",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "glagolnik_v_razlicnih_sklonih",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Iz »modelariti« tvorite glagolnik v imenovalniku ednine za prvo vrzel; v drugi ga uporabite v ustreznem sklonu. Odgovora ločite s podpičjem.",
+      "kontekst": "___ razvija natančnost. Del prostega časa posvečam ___.",
+      "moznosti": [],
+      "pravilni_odgovor": "Modelarjenje; modelarjenju",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Glagolnik je »modelarjenje«, čas pa posvečamo čemu: »modelarjenju«. Primer: »Ob sobotah se posvečam modelarjenju.«",
+      "tipicna_napaka": "V drugi vrzeli ne ohranite imenovalnika »modelarjenje«.",
+      "oznake": [
+        "MOD-06",
+        "glagolnik_v_razlicnih_sklonih",
+        "zvezek_n20"
+      ]
+    },
+    {
+      "id": "C1-SKL-078",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "glagolnik_v_razlicnih_sklonih",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite par oblik za vrzeli v navedenem vrstnem redu; prva je imenovalnik ednine samostalnika, tvorjenega iz »živeti«.",
+      "kontekst": "___ v mirni soseski mi ustreza. Kakovost ___ je zame pomembnejša od velikosti stanovanja.",
+      "moznosti": [
+        "Življenja; življenje",
+        "Življenje; življenja",
+        "Življenje; življenju"
+      ],
+      "pravilni_odgovor": "Življenje; življenja",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Življenje« in »življenja« sta obliki istega samostalnika. Primer: »Življenje je dragoceno; kakovost življenja nam veliko pomeni.«",
+      "tipicna_napaka": "Oblika »življenja« ni napačna sama po sebi, vendar ne ustreza prvi vrzeli.",
+      "oznake": [
+        "MOD-06",
+        "glagolnik_v_razlicnih_sklonih",
+        "zvezek_n20"
+      ]
+    },
+    {
+      "id": "C1-SKL-079",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "ujemanje_vprasanja_in_odgovora",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite slovnično pravilen par vprašanja in odgovora.",
+      "kontekst": "Pogovarjamo se o bratovih potovalnih zanimanjih: ___",
+      "moznosti": [
+        "Kaj ga zanimajo? – Oddaljeni otoki ga zanimajo.",
+        "Kaj ga zanima? – Oddaljeni otoki ga zanima.",
+        "Kaj ga zanima? – Oddaljeni otoki ga zanimajo."
+      ],
+      "pravilni_odgovor": "Kaj ga zanima? – Oddaljeni otoki ga zanimajo.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob vprašalnem »kaj« je glagol v ednini, ob »otokih« v odgovoru pa v množini. Primer: »Kaj te veseli? – Izleti me veselijo.«",
+      "tipicna_napaka": "Množinski odgovor ne zahteva množine tudi v vprašanju s »kaj«.",
+      "oznake": [
+        "MOD-06",
+        "ujemanje_vprasanja_in_odgovora",
+        "zvezek_s08"
+      ]
+    },
+    {
+      "id": "C1-SKL-080",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "ujemanje_vprasanja_in_odgovora",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite par, v katerem se glagol pravilno ujema tako v vprašanju kot v odgovoru.",
+      "kontekst": "Kolegica izbira dejavnosti za prosti čas: ___",
+      "moznosti": [
+        "Kaj jo privlači? – Ustvarjalne delavnice jo privlačijo.",
+        "Kaj jo privlačijo? – Ustvarjalne delavnice jo privlačijo.",
+        "Kaj jo privlači? – Ustvarjalne delavnice jo privlači."
+      ],
+      "pravilni_odgovor": "Kaj jo privlači? – Ustvarjalne delavnice jo privlačijo.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Vprašamo »kaj jo privlači«, odgovor pa se ravna po množinski besedi »delavnice«. Primer: »Kaj te sprošča? – Sprehodi me sproščajo.«",
+      "tipicna_napaka": "Ne prenesite množinske oblike »privlačijo« iz odgovora v vprašanje s »kaj«.",
+      "oznake": [
+        "MOD-06",
+        "ujemanje_vprasanja_in_odgovora",
+        "zvezek_s08"
+      ]
+    },
+    {
+      "id": "C1-ROD-066",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "zaimek_ob_zanikanju",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite kratko obliko zaimka za oddajo ob zanikanem »nismo gledali«; besedni red je že določen.",
+      "kontekst": "Ne samo da smo zamudili oddajo, ampak ___ tudi nismo gledali pozneje na spletu.",
+      "moznosti": [
+        "jo",
+        "ji",
+        "je"
+      ],
+      "pravilni_odgovor": "je",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob dejanskem zanikanju »nismo gledali« uporabimo rodilniški »je«. Primer: »Oddajo smo posneli, vendar je nismo gledali.«",
+      "tipicna_napaka": "»Jo« uporabimo ob trditvi »smo jo gledali«, ob zanikanju pa »je«.",
+      "oznake": [
+        "MOD-02",
+        "zaimek_ob_zanikanju",
+        "zvezek_s14_n19"
+      ]
+    },
+    {
+      "id": "C1-ROD-067",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "zaimek_ob_zanikanju",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Zamenjajte samo »jo« z ustreznim kratkim zaimkom za predstavo in prepišite celo poved. Besednega reda ne spreminjajte.",
+      "kontekst": "Ne samo da predstave nismo priporočili, ampak jo tudi nismo gledali do konca.",
+      "moznosti": [],
+      "pravilni_odgovor": "Ne samo da predstave nismo priporočili, ampak je tudi nismo gledali do konca.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Nismo gledali« je zanikano, zato za predstavo uporabimo rodilniški »je«. Primer: »Predstava je bila dolga in je nisem gledala do konca.«",
+      "tipicna_napaka": "V tej nalogi popravljamo sklon »jo → je«, ne položaja zaimka.",
+      "oznake": [
+        "MOD-02",
+        "zaimek_ob_zanikanju",
+        "zvezek_s14_n19"
+      ]
     }
   ]
 }
