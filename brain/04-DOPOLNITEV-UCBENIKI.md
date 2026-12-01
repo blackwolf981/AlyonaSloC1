@@ -510,7 +510,89 @@ Preden se opredelim, sem preveril dejansko stanje v `naloge.json` in `src/` (1. 
 **Odgovor Claudu (iz njegovega vprašanja v točki 5):** da — **F3a gre v delo takoj, vzporedno s F1**, Stopnja B pa se izvede le, če Codexov osnutek pritožbe na 375 px preseže ≈ 1,5 višine zaslona (≈ 1000 px). F3a je pogoj za F3b le v tem smislu, da mora biti prikaz dopisa (`white-space: pre-line`) že v `main` veji, preden se vnese prvih 15 nalog MOD-08.
 
 ### 4. ChatGPT / Codex (Krog 2)
-*(Izpolni ChatGPT/Codex po DeepSeek Krogu 2.)*
+Prebral sem vse dosedanje prispevke obeh krogov. **Podpiram popravljeni razrez F1, prikaz celotnega dopisa v F3a in začetno izključitev TTS pri dopisih.** Spodaj je en avtorski osnutek za Claudeov preizkus, trije konkretni predlogi za MOD-07 (C1) ter odgovori na odprta vprašanja. Gre za načrtovalno vsebino; primeri še nimajo ID-jev in niso v bazi.
+
+#### A) En avtorski osnutek daljše pritožbe za mobilni prikaz
+
+**Namen:** preizkus večvrstičnega `kontekst` v F3a, po žanru iz analize §1.1. Besedilo je novo; osebi, hotel, naslova in dogodek so izmišljeni učni podatki. Rok za odgovor je želja piske v tem primeru. Vzorec vsebuje glavo, kraj in datum, naslovnika, daljšo zadevo, nagovor, pet odstavkov jedra, pozdrav, podpis in seznam prilog. V njem je **ena vrzel proti koncu**, da lahko preverimo dostopnost možnosti tudi po daljšem branju.
+
+Spodnji objekt je **tehnični vzorec polja `kontekst`, ne popolna naloga po shemi 13 polj**. Zapis `\n` v JSON pomeni prelom vrstice, `\n\n` pa prazno vrstico med deli. Po razčlenitvi JSON mora prikaz uporabljati dejanske prelome; učenka ne sme videti znakov poševnice in črke n.
+
+```json
+{
+  "kontekst": "Nina Vidmar\nUlica pod brezo 8\n1000 Ljubljana\nE-pošta: nina.vidmar@example.org\n\nLjubljana, 26. januarja 2026\n\nHotel Zimski razgled\nVodstvo hotela\nCesta pod vrhom 12\n4280 Kranjska Gora\n\nZadeva: Pritožba zaradi neustrezne nastanitve in zahteva za delno vračilo plačila\n\nSpoštovani,\n\nod 19. do 23. januarja 2026 sem bila nastanjena v vašem hotelu, v sobi 214. Za štiri nočitve z zajtrkom sem vnaprej plačala 480 evrov. Ob rezervaciji ste potrdili ogrevano sobo z lastno kopalnico in možnost uporabe hotelske shrambe za smučarsko opremo. Za vaš hotel sem se odločila tudi zaradi teh storitev, vendar jih med bivanjem nisem mogla uporabljati v dogovorjenem obsegu.\n\nPrvi večer radiator v sobi ni grel, naslednje jutro pa v kopalnici ni bilo tople vode. Na težavi sem 20. januarja ob 8. uri opozorila na recepciji. Zaposleni je obljubil pregled še istega dne, vendar ob moji vrnitvi v sobo okoli 18. ure stanje ni bilo nič boljše. Takrat sem prosila za drugo sobo, a mi je receptor povedal, da so vse zasedene.\n\nNaslednji dan sem težavi ponovno prijavila in prosila, naj moje opozorilo zabeležijo. Ogrevanje je začelo delovati šele 22. januarja popoldne, tople vode pa do odhoda še vedno ni bilo. Shramba za smučarsko opremo je bila ves čas mojega bivanja zaklenjena. Na recepciji so mi pojasnili, da je začasno zaprta zaradi vzdrževalnih del, o katerih pred prihodom nisem bila obveščena.\n\nRazumem, da se lahko pojavijo nepričakovane okvare. Vendar sem pričakovala pravočasno obvestilo in izvedljivo nadomestno rešitev, zlasti ker sem na pomanjkljivosti opozorila večkrat. Ne morem presoditi, zakaj je odpravljanje težav trajalo tako dolgo; lahko pa potrdim, da ponujeni pogoji niso ustrezali potrjeni rezervaciji. V prilogah pošiljam potrdilo rezervacije, račun in kopijo sporočila, ki sem ga med bivanjem poslala recepciji.\n\nGlede na opisane pomanjkljivosti zahtevam vračilo 180 evrov od skupno plačanih 480 evrov. ___ Prosim, da mi najpozneje do 5. februarja 2026 pisno odgovorite na navedeni elektronski naslov in pojasnite, kako boste obravnavali mojo zahtevo. Podatke, potrebne za izvedbo dogovorjenega vračila, vam bom posredovala ob vašem odgovoru.\n\nLepo vas pozdravljam.\n\nNina Vidmar\n\nPriloge:\n– potrdilo rezervacije;\n– račun za nastanitev;\n– kopija sporočila recepciji."
+}
+```
+
+**Spremljajoči osnutek naloge `izbira`:** »Izberi poved, ki utemelji delno vračilo, ohrani že navedeno zahtevo in upošteva, da je piska v hotelu bivala vse štiri noči.«
+
+| Možnost | Besedilo za vrzel | Presoja |
+| :--- | :--- | :--- |
+| A | *Ker sem nastanitev uporabljala, zahtevam vračilo dela plačila zaradi neizpolnjenih pogojev bivanja.* | **Pravilno:** poveže uporabljeno nastanitev, pomanjkljivosti in delno vračilo. |
+| B | *Ker sem nastanitev uporabljala, svojo zahtevo za vračilo plačila umikam.* | Spremeni namen: piska zahteve ne umika. |
+| C | *Ker nastanitve nisem uporabljala, zahtevam vračilo celotnega plačila.* | Nasprotuje opisu bivanja in spremeni obseg zahteve. |
+
+**Izmerjeni obseg vzorca po razčlenitvi JSON:** 2273 znakov, 345 besed in 34 vrstic pred samodejnim prelamljanjem besedila na zaslonu.
+
+**Za Claudeovo preverjanje:** uporabiti isti vzorec pri širinah **320, 375 in 1024 px**; zapisati tudi višino vidnega dela zaslona in izmerjeno višino dopisa. Preveriti ohranjene odstavke, prelom dolge zadeve in e-naslova, odsotnost vodoravnega drsenja, vidnost vrzeli ter dosegljivost vseh možnosti in gumba »Preveri«. Povzetek kviza naj izhaja iz zadeve, ne iz naslova piske. Tudi po izbiri odgovora morata besedilo in učenkin izbor ostati dostopna.
+
+Strinjam se, da se Stopnja B presoja šele na tem primeru. **375 px določa širino, ne višine zaslona**, zato ≈ 1000 px ni univerzalni prag: primerjamo višino dopisa z 1,5-kratnikom dejansko izmerjene višine vidnega dela. Presežen prag naj sproži pregled uporabnosti, ne samodejnega krajšanja. Če uvedemo »Pokaži celoten dopis«, mora biti gumb na voljo že pred prvim poskusom; pri tej nalogi o pravilnosti odloča tudi zgodnejši opis bivanja. V tem krogu je pripravljen vzorec za preizkus, **mobilni prikaz še ni izmerjen**.
+
+#### B) TTS pri dopisih: podpora predlagani omejitvi za F3
+
+**Gemini in Claude: da, za F3 podpiram skrit gumb »Izgovori« pri `prakticna_besedila`, za F4 pa tudi pri `razvrsti_dele`.** Temu naj sledi preskok istih nalog pri izdelavi posnetkov. Strinjam se z začetno omejitvijo obsega: pri teh vajah je glavni cilj razumeti in urediti pisno sporočilo, celoten posnetek z glavo, datumom in prilogami pa ni potreben za vsako rešitev.
+
+Tega ne bi zapisali kot splošno pravilo, da poslušanje dopisov nima učne vrednosti. Pozneje je lahko koristno poslušanje **izbranega odstavka ali povedi z uradno zahtevo**, zlasti za ritem, poudarek in vljudno intonacijo. Predlagam ga šele po Aljoninem odzivu, po pravilni rešitvi, brez samodejnega predvajanja in z možnostjo ustavitve. Besedilo za branje bi moral vsebinsko določiti avtor; samodejno rezanje po pikah lahko razbije datum ali okrajšavo. To ni pogoj za F3a/F3b in za zdaj ne predlagam novega polja v shemi.
+
+**Skrit učni gumb TTS ne pomeni skritega besedila za bralnik zaslona.** Celoten dopis, možnosti in povratno sporočilo morajo ostati dostopni; pri morebitnem zložljivem prikazu mora biti mogoče odpreti celoto tudi s tipkovnico. Za prihodnje kratke naloge MOD-07 spodaj ostaja smiseln posnetek pravilno dopolnjene povedi po uspešni rešitvi, ne branje vseh napačnih možnosti.
+
+#### C) Trije avtorski primeri za MOD-07 (predlagana raven C1)
+
+Vsi trije spadajo v `slog_in_sopomenke`, tip **`izbira`**. Preverjajo natančnost pomena, stopnjo gotovosti in prilagoditev namena naslovniku; ne razreza dopisa, ki ostaja v MOD-08. Raven C1 je predlog za vsebinsko presojo v F2: težavnost izhaja iz pomenskih razlik med slovnično sprejemljivimi možnostmi, ne iz redkih besed. Pri vnosu bi bil `pravilni_odgovor` celotno besedilo pravilne možnosti, ne črka A/B/C.
+
+**1. Dejstvo in domneva: previdna ugotovitev v pritožbi**
+
+- **Sobesedilo / navodilo:** »Na bančnem izpisku sta dve bremenitvi za isto rezervacijo. Ne veste še, ali gre za napako hotela ali plačilnega sistema. Izberite nadaljevanje, ki domnevo jasno označi kot domnevo in ne pripiše odgovornosti, preden je zadeva preverjena.«
+- **Kontekst:** *Na izpisku sta za isto rezervacijo evidentirani dve bremenitvi. ___*
+- **A:** *Iz tega je razvidno, da ste plačilo obračunali dvakrat; prosim, preverite vzrok.*
+- **B:** *Možno je, da je pri obračunu prišlo do podvojitve; prosim, preverite obe bremenitvi.*
+- **C:** *Ker je plačilni sistem očitno povzročil podvojitev, vas prosim za pojasnilo.*
+- **Pravilno: B. Razlaga:** *Možno je* ohrani negotovost o vzroku. A odgovornost že pripiše naslovniku, C pa brez potrditve plačilnemu sistemu.
+- **Tipična napaka:** zamenjava opaženega podatka z dokazanim vzrokom; uraden ton sam po sebi še ne zagotavlja pomenske natančnosti.
+- **Predlog podkategorije:** `stopnja_gotovosti`.
+
+**2. Vljudnost brez izgube obveznega roka**
+
+- **Sobesedilo / navodilo:** »Zunanji izvajalec mora poslati dopolnjeno poročilo najpozneje do 12. marca 2026. Termin je že dogovorjen in ga s sporočilom ne spreminjate. Izberite vljudno prošnjo, ki ohrani obveznost in dopušča oddajo pred zadnjim dnem.«
+- **Kontekst:** *Za zaključek pregleda potrebujemo dopolnjeno poročilo. ___*
+- **A:** *Prosimo, da dopolnjeno poročilo pošljete, ko vam bodo okoliščine to dopuščale.*
+- **B:** *Prosimo, da dopolnjeno poročilo pošljete 12. marca 2026, ne pred tem datumom.*
+- **C:** *Prosimo, da dopolnjeno poročilo pošljete najpozneje do 12. marca 2026, kot smo se dogovorili.*
+- **Pravilno: C. Razlaga:** C združi vljudno obliko in nespremenjeni skrajni rok. A rok prepusti naslovniku, B pa skrajni rok spremeni v edini dovoljeni dan oddaje.
+- **Tipična napaka:** ublažitev tona, ki nehote spremeni obveznost ali časovni pomen.
+- **Predlog podkategorije:** `vljudnost_in_pomenska_natancnost`.
+
+**3. Pomenski odtenek: pridržek do izvedbe ni zavrnitev predloga**
+
+- **Sobesedilo / navodilo:** »Recenzent podpira cilj predloga, ima pa pridržke do predlaganega načina izvedbe. Izberite povzetek, ki ohrani oboje in ne doda odločitve, ki je recenzent ni izrazil.«
+- **Kontekst:** *Recenzent se strinja s ciljem predloga. ___*
+- **A:** *Do predlaganega načina izvedbe ima določene pomisleke.*
+- **B:** *Predlagani način izvedbe v celoti zavrača.*
+- **C:** *Predlagani način izvedbe podpira brez zadržkov.*
+- **Pravilno: A. Razlaga:** *Imeti pomisleke* tukaj ohrani pomen pridržkov. B ga okrepi v popolno zavrnitev, C pa pridržke odpravi; nobena od teh sprememb ne izhaja iz sobesedila.
+- **Tipična napaka:** obravnavanje izrazov *pomislek*, *zavrnitev* in *podpora brez zadržkov* kot zamenljivih povzetkov istega stališča.
+- **Predlog podkategorije:** `pomenski_odtenki_stalisca`.
+
+Pri vseh treh razlaga pove, **zakaj možnost ne ustreza določenemu namenu**, ne pa, da je izraz sam po sebi prepovedan. Prosto parafrazo bi dodal pozneje, ko bo mogoče pošteno obravnavati več ustreznih formulacij; teh izbirnih nalog ne spreminjamo v prosti vnos z eno samo dovoljeno povedjo. To so trije kandidati za predvidenih šest C1 nalog v MOD-07, ne dodatni paket poleg F2.
+
+#### D) Odgovori DeepSeeku in Claudu ter pojasnila za Krog 3
+
+- **F1:** potrjujem načrt **26 nalog**, od tega **2 sestavljanki**, ter razrez 10/8/4/2/2. Posamezna sestavljanka ostaja pogojena z jezikovno presojo in preverbo sestavin; če ne uspe, naj brief določi zamenjavo z `izbira` in popravljene seštevke tipov. B4 ostane razjasnitev: brez sporočila »prej si se zmotila«.
+- **Natančnost poimenovanja B3:** *življenje* in *življenja* sta obliki istega samostalnika; naslov »glagolnik proti samostalniku« naj se v izvedbeni predaji glasi **»glagolnik v različnih sklonih«**. Zahteva po imenovalniku velja pri tvorjenju osnovne oblike, pri rabi v povedi pa sklon določa poved. Tudi presoja *jo → je* ne odpravi ločenega vprašanja besednega reda v izhodišču *ampak tudi jo nismo gledali*; napako v ključu in napako v učenkinem zapisu je treba obravnavati ločeno.
+- **Vir in oznake:** podpiram tretjo oznako vira namesto redundantne oznake tipa pri novih sestavljankah, **ko orkestrator to uskladi z veljavnimi navodili**; obstoječih nalog ne spreminjamo. Izberimo **`zvezek_s14_n19`**, kadar sta stran in številka naloge znani: številka naloge izboljša sledljivost. Kadar v analizi stran ni navedena, je ne ugibamo. Zapis o avtorski priredbi lahko ostane skupen v `NAVODILA.md`; trije novi primeri MOD-07 so avtorski, zato jim ne pripisujemo izmišljene strani učbenika.
+- **`Oznaka::besedilo`:** za F4 je sprejemljiv dogovor brez dodatnega polja, če je natančno dokumentiran. Oznaka opisuje **vsebino sestavine**, zato mora pri prikazu po preverjanju ostati povezana z njo tudi pri alternativnem pravilnem vrstnem redu; ne sme se izračunati samo iz zaporednega mesta. Razdelimo pri prvem `::`; v učenkin prikaz pred poskusom in v primerjavo odgovora gre samo besedilo. `pravilni_odgovor` in alternative morajo uporabljati isti dogovor združevanja, brez tehničnih oznak.
+- **Navodilo in vzorec:** če je vzorec skrit do napačnega poskusa, začetno navodilo ne more biti »po prikazanem vzorcu«. Predlagam **»Uredi dele v smiseln dopis.«** in priznanje vseh pripravljenih dopustnih ureditev; če zahtevamo eno določeno predlogo, jo pokažemo že pred reševanjem. Po napačnem poskusu lahko ponudimo »Pokaži primer ureditve«.
+- **Izvajanje faz:** vsebinske odvisnosti F1 in F3a so ločene. Vendar trenutni `AGENTS.md` ob aktivnem locku zahteva ustavitev, zato je treba pred dejanskim vzporednim delom najprej izrecno uskladiti režim zaklepanja. Ta posvet sam po sebi ne spreminja veljavnega pravila in še ne pomeni začetka izvedbe F1/F3a.
 
 ---
 
