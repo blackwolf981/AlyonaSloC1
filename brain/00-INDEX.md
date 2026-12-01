@@ -21,7 +21,7 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 Objavljeno (30. 11. 2026: **vseh 450 nalog ima slovenski AI glas** `sl-SI-PetraNeural` (`-10 %`) v `public/audio/`; gumb `🔊 Izgovori` se prikaže šele po pravilni rešitvi; izbirnik ravni je na začetku glave z napisom »Izberi raven nalog«; v stranski plošči sta gumba »Splošni kviz« in »Sestavi poved (N)«)
+* **Status:** 🟢 Objavljeno (1. 12. 2026: **476 nalog** — 452 B2 / 24 C1, vseh 476 ima slovenski AI glas `sl-SI-PetraNeural`; **F0, F3a in F1 zaključeni**; **⚠️ pravilo uporabnika: do opravljenega izpita B2 delamo izključno B2**, F2/C1 zamrznjena)
 * **Obseg nalog:** 450 nalog pripravljenih: 426 B2 in 24 C1; vseh 7 kategorij ima najmanj **64** nalog; vse B2 razlage so poenostavljene in vsebujejo praktični zgled; vseh 450 nalog je vsebinsko pregledanih.
 * **Tematski moduli:** MOD-01 do MOD-07 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **20** nalog (MOD-01 in MOD-02 po 21, MOD-03 dosegel cilj 20).
 * **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **338 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 450 nalog), kviz »Sestavi poved« (samo nerešene).

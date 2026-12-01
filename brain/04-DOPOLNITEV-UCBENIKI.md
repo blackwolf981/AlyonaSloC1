@@ -654,7 +654,8 @@ Po dveh krogih smo dosegli polno soglasje o vseh ključnih točkah. V tem zadnje
 
 **Datum zaključka posveta:** 1. 12. 2026  
 **Sodelujoči:** Gemini (orkestrator), Claude Code (graditelj), DeepSeek (arhitekt/didaktik), ChatGPT / Codex (učitelj slovenščine)  
-**Status:** ✅ **Enotno soglasje vseh 4 AI sodelavcev po 3 krogih** (pripravljeno za potrditev uporabnika pred začetkom izvedbe)
+**Status:** ✅ **Enotno soglasje vseh 4 AI sodelavcev po 3 krogih**  
+**⚠️ Odločitev uporabnika (1. 12. 2026):** **Do opravljenega izpita B2 delamo izključno naloge ravni `B2`!** Faza **F2 (+12 nalog C1)** je **zamrznjena** do nadaljnjega; tudi F3b/F3c/F4/F5 so 100 % **B2**.
 
 ---
 
