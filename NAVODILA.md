@@ -93,8 +93,10 @@ Vse naloge morajo dosledno slediti naslednji JSON strukturi:
 5. `stavcni_puzzle` (Sestavi poved — iz premešanih besed in ločil sestavi pravilno poved; **aktivno** v vmesniku za raven B2)
 
 ### ⚠️ Pomembna pravila formatiranja za Codex:
-* **Oblikovanje vrzeli:** Vsaka vrzel v polju `kontekst` mora biti označena s tremi ali več podčrtaji (`___`). Med tipkanjem se vrzel v živo polni z vnosom učenca.
-* **Več vrzeli v eni nalogi:** Če ima naloga tipa `vnos` več vrzeli (npr. sedanjik, deležnik, pomožnik), mora biti `pravilni_odgovor` zapisan ločeno s podpičjem in presledkom po vzorcu: `prva; druga; tretja` (zgled: `sta; pripravljena; prevzela`).
+* **Oblikovanje vrzeli:** Vsaka vrzel v polju `kontekst` mora biti označena s tremi ali več podčrtaji (`___`). Med tipkanjem se vrzel v živo polni z vnosom učenca. Pri daljših besedilih (dopisih) v `kontekst` **ne** uporabljaj drugih podčrtajev (npr. črt za podpis ali okrasnih `___`), da ne nastane lažna vrzel.
+* **Več vrzeli v eni nalogi:** Če ima naloga tipa `vnos` več vrzeli (npr. sedanjik, deležnik, pomožnik), mora biti `pravilni_odgovor` zapisan ločeno s podpičjem in presledkom po vzorcu: `prva; druga; tretja` (zgled: `sta; pripravljena; prevzela`). Pričakovani posamezni odgovori zato ne smejo vsebovati `;`.
+* **Oznake (`oznake`) in vir:** Pri nalogah po učnem gradivu se vir zapiše kot predpona v obstoječem polju `oznake` (`zvezek_s14_n19`, `ucbenik_s92`), le kadar sta stran in številka znani (ne ugibamo). Pri novih sestavljankah `stavcni_puzzle` vir na 3. mestu nadomesti redundantno oznako `stavcni_puzzle`.
+* **Avtorske priredbe:** Nove naloge in dopisi so sodobne avtorske priredbe pojavov/žanrov iz gradiva (brez dobesednega prepisovanja učbenika, starih letnic 2008/2010 in zastarelih zakonskih členov).
 * **Naloge brez vrzeli:** Tipi `parafraza` in `popravek_napake` nimajo vrzeli v `kontekst`, saj se celotno besedilo v vmesniku prikaže kot »Izhodiščna poved« ali »Poved z napako«.
 * **Veljavnost JSON:** Ob vsakem buildu spletne strani se izvede stroga validacija sintakse JSON. Če pride do sintaktične napake, se stran ne bo zgradila ali objavila.
 

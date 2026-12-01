@@ -23,8 +23,9 @@ Ta dokument vsebuje stroga navodila za učitelja slovenščine (ChatGPT Codex) p
 ## 2. Formatiranje in shema nalog (naloge.json)
 1. **Enolični ID:** Vsaka naloga mora imeti enoličen ID v obliki C1-[KROG]-[T] (npr. C1-VEZ-001, C1-ROD-007).
 2. **Oblikovanje vrzeli (___):**
-   * V polju kontekst mora biti vrzel označena z vsaj tremi podčrtaji (___).
-   * Pri nalogah tipa vnos z več vrzeli mora biti pravilni_odgovor ločen s podpičjem in presledkom (prva; druga).
+   * V polju kontekst mora biti vrzel označena z vsaj tremi podčrtaji (___). V dopisih ne uporabljaj drugih okrasnih podčrtajev (`___`), da ne nastane lažna vrzel.
+   * Pri nalogah tipa vnos z več vrzeli mora biti pravilni_odgovor ločen s podpičjem in presledkom (prva; druga); posamezni odgovori ne smejo vsebovati `;`.
+   * **Oznake (`oznake`) in avtorske priredbe:** vir zapiši s predpono `zvezek_s14_n19` ali `ucbenik_s92` samo, kadar sta stran in številka znani (pri novih sestavljankah nadomesti redundantno oznako `stavcni_puzzle`). Nove naloge in dopisi so sodobne avtorske priredbe pojavov/žanrov (brez dobesednega prepisa učbenika in starih letnic).
 3. **Razlage in tipične napake:**
    * Polje slovnicna_razlaga mora jasno pojasniti zakaj je odgovor pravilen.
    * Polje tipicna_napaka mora opozoriti na specifično napako.
