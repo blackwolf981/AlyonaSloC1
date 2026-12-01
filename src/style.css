@@ -531,6 +531,28 @@ body {
   }
   .dopis-telo { white-space: pre-line; }
   .dopis-zadeva { font-family: var(--font-sans); font-weight: 700; }
+  /* blaga Stopnja B: zložljiva glava pošiljatelja in naslovnika */
+  .dopis-glava-detajl { margin-bottom: 1rem; }
+  .dopis-glava-detajl > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem; /* ≥ 44 px za prst */
+    padding: 0.25rem 0.75rem;
+    border: 1px dashed var(--border);
+    border-radius: 0.375rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    list-style: none;
+  }
+  .dopis-glava-detajl > summary::-webkit-details-marker { display: none; }
+  .dopis-glava-detajl > summary::before { content: '▸'; } /* znak, ne le barva, pove stanje */
+  .dopis-glava-detajl[open] > summary::before { content: '▾'; }
+  .dopis-glava-detajl > summary:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+  .dopis-glava { margin-top: 0.75rem; }
   .vrzel {
     display: inline-block;
     min-width: 4.5em;

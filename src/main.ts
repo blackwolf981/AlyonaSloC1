@@ -347,8 +347,25 @@ const zadevaDopisa = (n: Naloga): string | undefined =>
 
 /** Dopis z ohranjenimi prelomi; vrzeli ostanejo na svojem mestu, vrstica »Zadeva:« je poudarjena.
     Oznak delov (glava, naslovnik …) namenoma ne izrisujemo (Stopnja A). */
+/* Blaga Stopnja B: glava pošiljatelja in naslovnika (vse pred vrstico »Zadeva:«) je na telefonu
+   zložena v <details>, na namizju odprta. Stanje odprtosti se zapomni po nalogi, ker se kartica ob
+   vsaki izbiri ali preverjanju izriše na novo. */
+const odprteGlave = new Map<string, boolean>();
+const sirokZaslon = () => matchMedia('(min-width: 640px)').matches;
+
+/** Razdeli dopis na glavo (pred »Zadeva:«) in preostanek. Glave ne zložimo, če je ni, če vsebuje
+    vrzel ali če gre za popravek napake (napaka je lahko tudi v glavi). */
+function razdeliDopis(n: Naloga, besedilo: string): { glava: string; ostalo: string } {
+  const m = /^[ \t]*zadeva:/im.exec(besedilo);
+  const glava = m ? besedilo.slice(0, m.index).trim() : '';
+  if (!glava || VRZEL.test(glava) || n.tip_naloge === 'popravek_napake') return { glava: '', ostalo: besedilo };
+  return { glava, ostalo: besedilo.slice(m!.index) };
+}
+
 function dopisHtml(n: Naloga, odgovor: string, napacno: boolean): string {
-  const deli = n.kontekst.replace(/\r\n?/g, '\n').trim().split(VRZEL);
+  const { glava, ostalo } = razdeliDopis(n, n.kontekst.replace(/\r\n?/g, '\n').trim());
+  // glava nima vrzeli, zato se indeksi vrzeli v preostanku ujemajo z indeksi celotnega konteksta
+  const deli = ostalo.split(VRZEL);
   const vstavki = deli.length > 1 ? vstavkiZaVrzeli(n, odgovor) : [];
   const telo = deli
     .map((del, i) => esc(del) + (i < deli.length - 1 ? vrzel(i, vstavki[i] ?? '', napacno) : ''))
@@ -356,8 +373,12 @@ function dopisHtml(n: Naloga, odgovor: string, napacno: boolean): string {
     .replace(/(^|\n)([ \t]*zadeva:[^\n]*)/gi, '$1<strong class="dopis-zadeva">$2</strong>');
   const oznaka =
     deli.length === 1 && n.tip_naloge === 'popravek_napake' ? '<span class="kontekst-oznaka">Besedilo z napako</span>' : '';
+  const odprto = odprteGlave.get(n.id) ?? sirokZaslon();
+  const glavaHtml = glava
+    ? `<details class="dopis-glava-detajl" data-glava="${esc(n.id)}"${odprto ? ' open' : ''}><summary>Podatki pošiljatelja in naslovnika</summary><div class="dopis-telo dopis-glava">${esc(glava)}</div></details>`
+    : '';
   // brez presledkov ali prelomov okrog telesa, ker white-space: pre-line ohrani vsak prelom
-  return `<div class="kontekst kontekst-dopis">${oznaka}<div class="dopis-telo">${telo}</div></div>`;
+  return `<div class="kontekst kontekst-dopis">${oznaka}${glavaHtml}<div class="dopis-telo">${telo}</div></div>`;
 }
 
 function kontekstHtml(n: Naloga, odgovor: string, napacno = false): string {
@@ -1191,6 +1212,16 @@ app.addEventListener('click', (e) => {
       break;
   }
 });
+
+// zapomni si, ali je učenka glavo dopisa odprla/zaprla (dogodek toggle ne mehurči, zato capture)
+app.addEventListener(
+  'toggle',
+  (e) => {
+    const t = e.target;
+    if (t instanceof HTMLDetailsElement && t.dataset.glava) odprteGlave.set(t.dataset.glava, t.open);
+  },
+  true,
+);
 
 app.addEventListener('input', (e) => {
   const t = e.target;
