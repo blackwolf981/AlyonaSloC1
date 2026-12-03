@@ -22,8 +22,8 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 Pripravljeno za objavo (3. 12. 2026: **574 nalog** — 550 B2 / 24 C1, **8 kategorij**, min 28/kategorijo; **546** `.mp3` posnetkov `sl-SI-PetraNeural`; **»🎧 Narek«** + **H1 +22** + **H2 +28** + **H3 +20 B2**; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
-* **Obseg nalog:** 574 nalog pripravljenih: 550 B2 in 24 C1; vseh 8 kategorij ima najmanj **28** nalog (`prakticna_besedila`: 28, ostalih 7 kategorij: 64–115); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
+* **Status:** 🟢 Pripravljeno za objavo (3. 12. 2026: **589 nalog** — 565 B2 / 24 C1, **9 kategorij**, min 15/kategorijo; **561** `.mp3` posnetkov `sl-SI-PetraNeural`; **»🎧 Narek«** + **H1 +22** + **H2 +28** + **H3 +20** + **H4 Pravopis MOD-09 +15 B2**; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
+* **Obseg nalog:** 589 nalog pripravljenih: 565 B2 in 24 C1; vseh 9 kategorij ima najmanj **15** nalog (`pravopis`: 15, `prakticna_besedila`: 28, ostalih 7 kategorij: 64–115); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
 * **Tematski moduli:** MOD-01 do MOD-07 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **20** nalog (MOD-01 in MOD-02 po 21, MOD-03 dosegel cilj 20).
 * **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **338 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 450 nalog), kviz »Sestavi poved« (samo nerešene).
 * **Spletni vmesnik (Claude Code):** Izbirnik »Izberi raven nalog« (»Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«) na vrhu glave; v stranski plošči razdelki Napredek / Kviz (»Splošni kviz« in »Sestavi poved (N)«) / Filtri seznama; v kvizu gumb »← Nazaj na vse naloge«; gumb »🔊 Izgovori« šele po pravilni rešitvi (predvaja `audio/<id>.mp3`, sicer `speechSynthesis`).
