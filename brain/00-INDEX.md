@@ -22,8 +22,8 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 Objavljeno (1. 12. 2026: **504 naloge** — 480 B2 / 24 C1, **8 kategorij**, min 28/kategorijo; **F0, F3a, F1, F3a-B, F3b, F3c, F4a in F4b zaključeni**; 476 nalog s predposnetim TTS `sl-SI-PetraNeural`, 28 praktičnih besedil MOD-08 z novim tipom `razvrsti_dele` »Uredi dopis«; **⚠️ pravilo uporabnika: do opravljenega izpita B2 delamo izključno B2**, F2/C1 zamrznjena)
-* **Obseg nalog:** 504 naloge pripravljenih: 480 B2 in 24 C1; vseh 8 kategorij ima najmanj **28** nalog (`prakticna_besedila`: 28, ostalih 7 kategorij: 64–80); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
+* **Status:** 🟢 Objavljeno (3. 12. 2026: **526 nalog** — 502 B2 / 24 C1, **8 kategorij**, min 28/kategorijo; **498** `.mp3` posnetkov `sl-SI-PetraNeural`; **nova funkcija »🎧 Narek«** (`e3bf13c`) + **H1 kontrolni paket +22 B2** (`bc65e43`); **⚠️ pravilo uporabnika: do opravljenega izpita B2 delamo izključno B2**, F2/C1 zamrznjena)
+* **Obseg nalog:** 526 nalog pripravljenih: 502 B2 in 24 C1; vseh 8 kategorij ima najmanj **28** nalog (`prakticna_besedila`: 28, ostalih 7 kategorij: 64–88); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
 * **Tematski moduli:** MOD-01 do MOD-07 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **20** nalog (MOD-01 in MOD-02 po 21, MOD-03 dosegel cilj 20).
 * **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **338 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 450 nalog), kviz »Sestavi poved« (samo nerešene).
 * **Spletni vmesnik (Claude Code):** Izbirnik »Izberi raven nalog« (»Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«) na vrhu glave; v stranski plošči razdelki Napredek / Kviz (»Splošni kviz« in »Sestavi poved (N)«) / Filtri seznama; v kvizu gumb »← Nazaj na vse naloge«; gumb »🔊 Izgovori« šele po pravilni rešitvi (predvaja `audio/<id>.mp3`, sicer `speechSynthesis`).
