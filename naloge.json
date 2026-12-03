@@ -13493,6 +13493,514 @@
         "odjava",
         "ucbenik_s96"
       ]
+    },
+    {
+      "id": "C1-VEZ-074",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "nosilec_stanja",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite obliko besedne zveze, ki pravilno dopolni poved.",
+      "kontekst": "Zaradi zamude pri prenovi ___ skrbi, ali bo knjižnica odprta pred začetkom šolskega leta.",
+      "moznosti": [
+        "novi vodji",
+        "novo vodjo",
+        "nova vodja",
+        "nove vodje"
+      ],
+      "pravilni_odgovor": "novo vodjo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob skrbi vprašamo koga, zato uporabimo 4. sklon: »Vodjo skrbi zamuda.«",
+      "tipicna_napaka": "Ne uporabite 3. sklona »novi vodji skrbi«; pravilno je »novo vodjo skrbi«.",
+      "oznake": [
+        "MOD-01",
+        "nosilec_stanja",
+        "ucbenik_sbz3a_s20"
+      ]
+    },
+    {
+      "id": "C1-VEZ-075",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "nosilec_stanja",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite obliko besedne zveze, ki pravilno dopolni poved.",
+      "kontekst": "___ zanima, ali bo lahko na izmenjavi opravljala tudi praktično usposabljanje.",
+      "moznosti": [
+        "Tuja študentka",
+        "Tuji študentki",
+        "Tuje študentke",
+        "Tujo študentko"
+      ],
+      "pravilni_odgovor": "Tujo študentko",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob zanima vprašamo koga in uporabimo 4. sklon: »Študentko zanima razpis.«",
+      "tipicna_napaka": "Ne zamenjajte »študentko zanima« z napačnim »študentki zanima«.",
+      "oznake": [
+        "MOD-01",
+        "nosilec_stanja",
+        "ucbenik_sbz3a_s20"
+      ]
+    },
+    {
+      "id": "C1-VEZ-076",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "nosilec_stanja",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite obliko besedne zveze, ki pravilno dopolni poved.",
+      "kontekst": "___ je sram, ker je med spletnim sestankom po pomoti delil zasebno sporočilo.",
+      "moznosti": [
+        "Novega sodelavca",
+        "Novi sodelavec",
+        "Novemu sodelavcu",
+        "Novim sodelavcem"
+      ],
+      "pravilni_odgovor": "Novega sodelavca",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob sram je uporabimo 4. sklon, ki je pri tem samostalniku enak 2. sklonu: »Sodelavca je sram.«",
+      "tipicna_napaka": "Ne rečemo »sodelavec je sram« ali »jaz sem sram«, ampak »sodelavca je sram« oziroma »sram me je«.",
+      "oznake": [
+        "MOD-01",
+        "nosilec_stanja",
+        "ucbenik_sbz3a_s20"
+      ]
+    },
+    {
+      "id": "C1-VEZ-077",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "nosilec_stanja",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite obliko besedne zveze, ki pravilno dopolni poved.",
+      "kontekst": "___ se mudi na zadnji avtobus, zato prosi za hitro izdajo potrdila.",
+      "moznosti": [
+        "Mlado raziskovalko",
+        "Mlade raziskovalke",
+        "Mladi raziskovalki",
+        "Mlada raziskovalka"
+      ],
+      "pravilni_odgovor": "Mladi raziskovalki",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob mudi se vprašamo komu in uporabimo 3. sklon: »Raziskovalki se mudi.«",
+      "tipicna_napaka": "Ob »mudi se« ne uporabite 4. sklona »mlado raziskovalko«.",
+      "oznake": [
+        "MOD-01",
+        "nosilec_stanja",
+        "ucbenik_sbz3a_s20"
+      ]
+    },
+    {
+      "id": "C1-VEZ-078",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "nosilec_stanja",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite obliko besedne zveze, ki pravilno dopolni poved.",
+      "kontekst": "___ se zdi predlagani urnik neizvedljiv, saj se dve obvezni predavanji prekrivata.",
+      "moznosti": [
+        "Predstavniki študentov",
+        "Predstavnikom študentov",
+        "Predstavnike študentov",
+        "Predstavnikov študentov"
+      ],
+      "pravilni_odgovor": "Predstavnikom študentov",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob zdi se uporabimo 3. sklon: »Predstavnikom se zdi urnik primeren.«",
+      "tipicna_napaka": "Ne uporabite oblike »predstavnike«, saj vprašamo »komu se zdi«.",
+      "oznake": [
+        "MOD-01",
+        "nosilec_stanja",
+        "ucbenik_sbz3a_s20"
+      ]
+    },
+    {
+      "id": "C1-VEZ-079",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "nosilec_stanja",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite obliko besedne zveze, ki pravilno dopolni poved.",
+      "kontekst": "___ je med čakanjem na povezovalni let dolgčas, zato si izposodijo družabno igro.",
+      "moznosti": [
+        "Mladi potniki",
+        "Mlade potnike",
+        "Mladih potnikov",
+        "Mladim potnikom"
+      ],
+      "pravilni_odgovor": "Mladim potnikom",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob dolgčas je vprašamo komu in uporabimo 3. sklon: »Potnikom je dolgčas.«",
+      "tipicna_napaka": "Ne rečemo »potniki so dolgčas«; pravilno je »potnikom je dolgčas«.",
+      "oznake": [
+        "MOD-01",
+        "nosilec_stanja",
+        "ucbenik_sbz3a_s20"
+      ]
+    },
+    {
+      "id": "C1-VEZ-080",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "nosilec_stanja",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite zvezo »nova sodelavka« v ustreznem sklonu. Ohranite obe besedi in njun vrstni red.",
+      "kontekst": "___ je všeč, da lahko del tedna dela od doma.",
+      "moznosti": [],
+      "pravilni_odgovor": "novi sodelavki",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob všeč je uporabimo 3. sklon: »Sodelavki je všeč prilagodljiv urnik.«",
+      "tipicna_napaka": "Ne uporabite 4. sklona »novo sodelavko«, saj vprašamo »komu je všeč«.",
+      "oznake": [
+        "MOD-01",
+        "nosilec_stanja",
+        "ucbenik_sbz3a_s20"
+      ]
+    },
+    {
+      "id": "C1-VEZ-081",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "nosilec_stanja",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite zvezo »starejši sosed« v ustreznem sklonu. Ohranite obe besedi in njun vrstni red.",
+      "kontekst": "___ je žal, da je zamudil rok za prijavo na računalniški tečaj.",
+      "moznosti": [],
+      "pravilni_odgovor": "starejšemu sosedu",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob žal je vprašamo komu in uporabimo 3. sklon: »Sosedu je žal zamujene priložnosti.«",
+      "tipicna_napaka": "Ne rečemo »sosed je žal«, ampak »sosedu je žal«.",
+      "oznake": [
+        "MOD-01",
+        "nosilec_stanja",
+        "ucbenik_sbz3a_s20"
+      ]
+    },
+    {
+      "id": "C1-VEZ-082",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "nosilec_stanja",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite zvezo »mlada prostovoljka« v ustreznem sklonu. Ohranite obe besedi in njun vrstni red.",
+      "kontekst": "___ je strah, da pred veliko skupino ne bo znala pojasniti pravil igre.",
+      "moznosti": [],
+      "pravilni_odgovor": "mlado prostovoljko",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob strah je uporabimo 4. sklon: »Prostovoljko je strah nastopa.«",
+      "tipicna_napaka": "Ne uporabite 3. sklona »mladi prostovoljki«; pravilno je »mlado prostovoljko je strah«.",
+      "oznake": [
+        "MOD-01",
+        "nosilec_stanja",
+        "ucbenik_sbz3a_s20"
+      ]
+    },
+    {
+      "id": "C1-VEZ-083",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "nosilec_stanja",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite zvezo »utrujeni pohodnik« v ustreznem sklonu. Ohranite obe besedi in njun vrstni red.",
+      "kontekst": "___ po dolgem spustu boli koleno, zato se skupina ustavi pri koči.",
+      "moznosti": [],
+      "pravilni_odgovor": "utrujenega pohodnika",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob boli vprašamo koga in uporabimo 4. sklon: »Pohodnika boli koleno.«",
+      "tipicna_napaka": "Ne uporabite 3. sklona »utrujenemu pohodniku«, saj tu vprašamo »koga boli«.",
+      "oznake": [
+        "MOD-01",
+        "nosilec_stanja",
+        "ucbenik_sbz3a_s20"
+      ]
+    },
+    {
+      "id": "C1-ROD-068",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "biti_v_zanikanju",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite obliko besedne zveze, ki pravilno dopolni poved.",
+      "kontekst": "Eva v gledališču skrbi za razsvetljavo. Po poklicu ni ___, čeprav jo obiskovalci pogosto vidijo ob odru.",
+      "moznosti": [
+        "igralke",
+        "igralki",
+        "igralka",
+        "igralko"
+      ],
+      "pravilni_odgovor": "igralka",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ko zanikamo poklic, ostane imenovalnik: »Eva ni igralka.« Rodilnik uporabimo za odsotnost: »V dvorani ni igralke.«",
+      "tipicna_napaka": "Zanikanje poklica ne zahteva rodilnika »igralke«.",
+      "oznake": [
+        "MOD-02",
+        "biti_v_zanikanju",
+        "ucbenik_sbz3a_s22"
+      ]
+    },
+    {
+      "id": "C1-ROD-069",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "biti_v_zanikanju",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite obliko besedne zveze, ki pravilno dopolni poved.",
+      "kontekst": "Luka v muzeju popravlja računalnike. Po poklicu ni ___, zato strokovne oglede vodi njegova sodelavka.",
+      "moznosti": [
+        "umetnostnega zgodovinarja",
+        "umetnostni zgodovinar",
+        "umetnostnemu zgodovinarju",
+        "umetnostnim zgodovinarjem"
+      ],
+      "pravilni_odgovor": "umetnostni zgodovinar",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Poklic tudi ob ni ostane v imenovalniku: »Luka ni zgodovinar.« Z rodilnikom povemo, da koga ni: »Danes ni zgodovinarja.«",
+      "tipicna_napaka": "Ob »po poklicu ni« ne uporabite rodilnika »umetnostnega zgodovinarja«.",
+      "oznake": [
+        "MOD-02",
+        "biti_v_zanikanju",
+        "ucbenik_sbz3a_s22"
+      ]
+    },
+    {
+      "id": "C1-ROD-070",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "biti_v_zanikanju",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite obliko besedne zveze, ki pravilno dopolni poved.",
+      "kontekst": "Vsi zaposleni so že odšli domov. V servisni delavnici trenutno ni ___, ki bi lahko prevzel pokvarjeni tiskalnik.",
+      "moznosti": [
+        "dežurni serviser",
+        "dežurnemu serviserju",
+        "dežurnim serviserjem",
+        "dežurnega serviserja"
+      ],
+      "pravilni_odgovor": "dežurnega serviserja",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ko povemo, da koga ni na nekem mestu, uporabimo rodilnik: »V delavnici ni serviserja.« Poklic pa zanikamo drugače: »Luka ni serviser.«",
+      "tipicna_napaka": "Imenovalnik »dežurni serviser« tu ni ustrezen, saj govorimo o odsotnosti.",
+      "oznake": [
+        "MOD-02",
+        "biti_v_zanikanju",
+        "ucbenik_sbz3a_s22"
+      ]
+    },
+    {
+      "id": "C1-ROD-071",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "biti_v_zanikanju",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite obliko besedne zveze, ki pravilno dopolni poved.",
+      "kontekst": "Kadrovska služba je danes zaprta, ker so vse zaposlene na usposabljanju. V pisarni ni ___, ki bi lahko podpisala potrdilo.",
+      "moznosti": [
+        "kadrovske svetovalke",
+        "kadrovska svetovalka",
+        "kadrovski svetovalki",
+        "kadrovsko svetovalko"
+      ],
+      "pravilni_odgovor": "kadrovske svetovalke",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Odsotnost izrazimo z rodilnikom: »V pisarni ni svetovalke.« Pri zanikanju poklica ostane imenovalnik: »Eva ni svetovalka.«",
+      "tipicna_napaka": "Tu ne zanikamo poklica, zato oblika »kadrovska svetovalka« ni ustrezna.",
+      "oznake": [
+        "MOD-02",
+        "biti_v_zanikanju",
+        "ucbenik_sbz3a_s22"
+      ]
+    },
+    {
+      "id": "C1-SKL-081",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naklonski_zanikanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki ustreza opisani situaciji.",
+      "kontekst": "Plačilo je že samodejno potrjeno. Tina lahko shrani kopijo zase, vendar ji ___ na blagajno.",
+      "moznosti": [
+        "ne sme prinesti potrdila",
+        "ni treba prinesti potrdila",
+        "ne more prinesti potrdila",
+        "noče prinesti potrdila"
+      ],
+      "pravilni_odgovor": "ni treba prinesti potrdila",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ni treba pomeni, da nekaj ni obvezno, lahko pa to storimo: »Potrdila mi ni treba prinesti.«",
+      "tipicna_napaka": "Ne sme izraža prepoved, tukaj pa potrdilo samo ni potrebno.",
+      "oznake": [
+        "MOD-06",
+        "naklonski_zanikanje",
+        "zvezek_sbz3a_s06"
+      ]
+    },
+    {
+      "id": "C1-SKL-082",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naklonski_zanikanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki ustreza opisani situaciji.",
+      "kontekst": "Prijava je bila včeraj že urejena po telefonu. Maji je bil osebni obisk še vedno dovoljen in mogoč, vendar ji ___ v poslovalnico.",
+      "moznosti": [
+        "ni smela priti osebno",
+        "ni mogla priti osebno",
+        "ni bilo treba priti osebno",
+        "ni hotela priti osebno"
+      ],
+      "pravilni_odgovor": "ni bilo treba priti osebno",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ni bilo treba pomeni, da dejanje v preteklosti ni bilo obvezno: »Včeraj mi ni bilo treba priti.«",
+      "tipicna_napaka": "Ni bilo treba ne pove, ali je Maja res prišla; pove le, da obisk ni bil obvezen.",
+      "oznake": [
+        "MOD-06",
+        "naklonski_zanikanje",
+        "zvezek_sbz3a_s06"
+      ]
+    },
+    {
+      "id": "C1-SKL-083",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naklonski_zanikanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki ustreza opisani situaciji.",
+      "kontekst": "Pravilnik arhiva izrecno prepoveduje odnašanje izvirnikov. Obiskovalec dokument fizično lahko odnese, vendar ga ___ iz čitalnice.",
+      "moznosti": [
+        "ne more odnesti",
+        "noče odnesti",
+        "ne mora odnesti",
+        "ne sme odnesti"
+      ],
+      "pravilni_odgovor": "ne sme odnesti",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ne sme izraža prepoved: »Izvirnika ne sme odnesti.« Ne more bi pomenilo, da tega ne zmore ali nima možnosti.",
+      "tipicna_napaka": "Ne mora ni pravilna oblika za prepoved; uporabimo ne sme.",
+      "oznake": [
+        "MOD-06",
+        "naklonski_zanikanje",
+        "zvezek_sbz3a_s06"
+      ]
+    },
+    {
+      "id": "C1-SKL-084",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naklonski_zanikanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki ustreza opisani situaciji.",
+      "kontekst": "Računalnik deluje, vendar pravila podjetja izrecno prepovedujejo deljenje gesel. Sodelavka gesla ___ zunanjemu izvajalcu.",
+      "moznosti": [
+        "ne sme poslati",
+        "ne more poslati",
+        "noče poslati",
+        "ne mora poslati"
+      ],
+      "pravilni_odgovor": "ne sme poslati",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ne sme pove, da pravila nekaj prepovedujejo: »Gesla ne sme poslati.« Noče bi pomenilo, da tega ne želi.",
+      "tipicna_napaka": "Prepovedi ne zamenjajte z osebno odločitvijo, izraženo z noče.",
+      "oznake": [
+        "MOD-06",
+        "naklonski_zanikanje",
+        "zvezek_sbz3a_s06"
+      ]
+    },
+    {
+      "id": "C1-SKL-085",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naklonski_zanikanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki ustreza opisani situaciji.",
+      "kontekst": "Uporabnik želi odpreti elektronski račun in ima dovoljenje za dostop, vendar je strežnik nedosegljiv. Zato računa trenutno ___.",
+      "moznosti": [
+        "noče odpreti",
+        "ne mora odpreti",
+        "ne more odpreti",
+        "ne sme odpreti"
+      ],
+      "pravilni_odgovor": "ne more odpreti",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ne more izraža nezmožnost ali oviro: »Zaradi okvare ne more odpreti računa.«",
+      "tipicna_napaka": "Pravilno je ne more, ne »ne mora«; noče pa pomeni, da tega ne želi.",
+      "oznake": [
+        "MOD-06",
+        "naklonski_zanikanje",
+        "zvezek_sbz3a_s06"
+      ]
+    },
+    {
+      "id": "C1-SKL-086",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naklonski_zanikanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki ustreza opisani situaciji.",
+      "kontekst": "Tehnik se želi udeležiti spletnega sestanka in ima dovoljenje, vendar sta mu odpovedala mikrofon in telefon. Zato na sestanku ___.",
+      "moznosti": [
+        "ne sme govoriti",
+        "ne more govoriti",
+        "noče govoriti",
+        "ne mora govoriti"
+      ],
+      "pravilni_odgovor": "ne more govoriti",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ne more uporabimo, ko nekaj ni mogoče: »Brez mikrofona ne more govoriti.« Noče bi pomenilo, da ne želi govoriti.",
+      "tipicna_napaka": "Okvara opreme ni prepoved, zato ne sme ne ustreza situaciji.",
+      "oznake": [
+        "MOD-06",
+        "naklonski_zanikanje",
+        "zvezek_sbz3a_s06"
+      ]
+    },
+    {
+      "id": "C1-SKL-087",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naklonski_zanikanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki ustreza opisani situaciji.",
+      "kontekst": "Muzej ob nedeljah omogoča brezplačen vstop. Obiskovalci lahko prispevajo prostovoljni znesek, vendar jim ___ za ogled stalne zbirke.",
+      "moznosti": [
+        "ne sme plačati vstopnine",
+        "ne more plačati vstopnine",
+        "noče plačati vstopnine",
+        "ni treba plačati vstopnine"
+      ],
+      "pravilni_odgovor": "ni treba plačati vstopnine",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ni treba pomeni odsotnost obveznosti: »Za brezplačni ogled mi ni treba plačati vstopnine.«",
+      "tipicna_napaka": "Brezplačen vstop ne pomeni prepovedi plačila, ampak to, da plačilo ni obvezno.",
+      "oznake": [
+        "MOD-06",
+        "naklonski_zanikanje",
+        "zvezek_sbz3a_s06"
+      ]
+    },
+    {
+      "id": "C1-SKL-088",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "naklonski_zanikanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki ustreza opisani situaciji.",
+      "kontekst": "Včeraj je dostavna služba sama prevzela paket. Pošiljatelju je bil osebni obisk pošte dovoljen in izvedljiv, vendar mu ___ na pošto.",
+      "moznosti": [
+        "ni bilo treba odnesti paketa",
+        "ni smel odnesti paketa",
+        "ni mogel odnesti paketa",
+        "ni hotel odnesti paketa"
+      ],
+      "pravilni_odgovor": "ni bilo treba odnesti paketa",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ni bilo treba pove, da nekaj v preteklosti ni bilo potrebno: »Paketa mi ni bilo treba odnesti na pošto.«",
+      "tipicna_napaka": "Ni mogel bi pomenilo oviro, ni hotel pa nepripravljenost; tukaj obisk samo ni bil potreben.",
+      "oznake": [
+        "MOD-06",
+        "naklonski_zanikanje",
+        "zvezek_sbz3a_s06"
+      ]
     }
   ]
 }
