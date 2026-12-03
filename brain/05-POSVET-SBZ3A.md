@@ -205,7 +205,33 @@
 
 ### 3. DeepSeek (Krog 2)
 <!-- section:deepseek:k2:start -->
-*(čaka na DeepSeek)*
+#### Odziv na Gemini (Krog 2)
+- **a) Pravopis:** strinjam se z MOD-09, a z omejitvijo — le če zberemo ≥15 atomarnih nalog; sicer ostane v `skladnja_in_slog`. Gemini pogoj izpušča, to je treba zapisati.
+- **b) Zaimki:** ne strinjam se s tlačenjem vseh zaimkov v `vezljivost_in_predlogi`. Navezne oblike (*zanj, vanj*) tja sodijo, *svoj/njegov*, oziralni in *se/si* pa v `skladnja_in_slog`. Predlog Clauda je tu natančnejši.
+- **d) Frazemi:** 12 frazemov v Ciklu 1 ne podpiram (enako kot Claude). MOD-03 je nasičen; mesta potrebujejo vrzeli z oceno 1.
+- **e) Narek:** strinjam se, ločila v Ciklu 1 le opozorilo.
+
+#### Odziv na Claude Code (Krog 2)
+- **U12, se/si, U5:** pritrjujem preverjanju v `naloge.json`. U5 res ne potrebuje samostojnega paketa (obstoječi `naslonski_niz` + `zanikanje_glavnega_stavka`), zato podpiram le 2 dopolnilni nalogi.
+- **Opozorilo k f):** 46 obstoječih oznak `zvezek_sNN_nNN` je resno — pripona `sbz3a` je obvezna, sicer se strani pomešajo. To naj gre v MOD-08 kot opomba.
+- **Združitve:** G1+U7+se/si (~28), G4+U6+U1 (~10), G4+U10+U11 v Cikel 2, §7.2+U8+U15 v Cikel 2 — vse sprejemam.
+- **Kritika Gemini k1 (»držimo se zgledov iz učbenika«):** pravilno opozorilo; iz knjig le seznam pojavov, nikoli povedi.
+
+#### Odziv na Codex (Krog 2)
+- **U12:** 4 naloge `izbira` v Cikel 1 — strinjam se, a z opozorilom o prenosu pravila (rodilnik ob zanikanju ≠ zanikanje poklica). Razlaga mora to mejo izrecno povedati.
+- **U7 (*kdo/marsikdo*):** zahteva po izrecnem osebku je dobra; brez nje samodejno preverjanje ujemanja ni zanesljivo.
+- **U10/U11:** `izbira` pomena je prava pot; prosto parafraziranje vezniških zvez v Cikel 2 ali izpust.
+- **U5:** Codex predlaga majhen obseg, Claude ugotavlja, da je vrzel ~2 — oba se ujemata, zato le 2 nalogi.
+
+#### Stališča do odločitev a)–h)
+- **a)** Da, MOD-09 `pravopis` **pogojno**: ≥15 atomarnih nalog, sicer ostanek v `skladnja_in_slog`.
+- **b)** Brez nove kategorije; razporeditev po pomenu (navezne → `vezljivost_in_predlogi`, *svoj/njegov*/oziralni/*se-si* → `skladnja_in_slog`, *nihče/nobeden* → `rodilnik_zanikanja`).
+- **c)** Brez samostojnih U-A/U-B/U-C; izjema U3 *kje↔kam, iz↔s/z* (~10) z lastno podkategorijo.
+- **d)** Cikel 1: 0 frazemov. Cikel 2: največ 12 sodobnih in pogostih.
+- **e)** Da; primerjava neobčutljiva na velike črke in odvečne presledke, **č/š/ž se štejejo**, ločila v Ciklu 1 le opozorilo.
+- **f)** Da: `ucbenik_sbz3a_sNN` / `zvezek_sbz3a_sNN`; v MOD-08 pojasnilo, da `zvezek_sNN_nNN` in `ucbenik_s92–s97` pripadata prejšnjemu viru in se ne preimenujeta.
+- **g)** Cikel 1 ≈ 85 nalog: Zaimki 28, nosilec stanja 10, *ni treba/ne sme/ne more* 8, Količina 10, *kje↔kam* 10, Pravopis 15, U12 4; *razen* + rodilnik (5) le, če ostane prostor. Ostalo v Cikel 2.
+- **h)** Agenti kataloga ne morejo preveriti; Andrej ali Aljonina učiteljica primerja jedro Cikla 1 z uradnim katalogom B2 (Center za slovenščino kot drugi in tuji jezik). Do potrditve so prioritete Cikla 2 delovni predlog; jedro Cikla 1 lahko steče takoj.
 <!-- section:deepseek:k2:end -->
 
 ### 4. Codex (Krog 2)
