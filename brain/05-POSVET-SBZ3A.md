@@ -287,7 +287,43 @@
 
 ### 2. Claude Code (Krog 3)
 <!-- section:claude:k3:start -->
-*(čaka na Claude)*
+#### Cikel 1: končni seznam (90 nalog, zgornja meja 92)
+Vrstni red je določen po tveganju norme: najprej enoznačni paketi, nato tisti, ki zahtevajo več presoje.
+
+| # | Paket | Obseg | Tip nalog | Kategorija / podkategorija |
+|---|-------|-------|-----------|----------------------------|
+| 1 | Nosilec stanja (*skrbi me, sram ga je, mudi se mi*) | 10 | `izbira`, `vnos` | `vezljivost_in_predlogi` |
+| 2 | U12 *ni zdravnica ↔ ni zdravnice* | 4 | `izbira` | `rodilnik_zanikanja` |
+| 3 | *ni treba ↔ ne sme ↔ ne more* | 8 | `izbira` | `skladnja_in_slog` |
+| 4 | Zaimki (*svoj/njegov*, navezne, oziralni, *nihče/nobeden*, *kdo/marsikdo*, *se/si*) | 28 | `izbira`, `vnos`, `popravek_napake` | razporeditev po b) |
+| 5 | Količina in ujemanje (*pet prijav je prispelo*) | 10 | `izbira` | `skladnja_in_slog` |
+| 6 | *kje↔kam, iz↔s/z* | 10 | `izbira`, `vnos` | nova podkat. v `vezljivost_in_predlogi` |
+| 7 | Pravopis (vejica pred *da/ki/ko/če/ali*, začetnica) | 15 | `popravek_napake`, `izbira` | MOD-09 ali `skladnja_in_slog` (po a) |
+| 8 | *razen* + rodilnik | 5 | `izbira` | `vezljivost_in_predlogi` |
+| (9) | U5 *Ni ga videl* | 0–2 | `stavcni_puzzle` | samo, če Codex potrdi vrzel |
+
+- **Merilo sprejema za vsako nalogo:** preverja eno odločitev o obliki. `stavcni_puzzle` je dovoljen le pri U5, ker tam preverjamo besedni red. Pri `vnos` so navedene vse sprejemljive variante. Razlaga ima 1–2 stavka z zgledom. Vir je označen kot `ucbenik_sbz3a_sNN` / `zvezek_sbz3a_sNN`. Povedi so avtorske.
+- **Nosilci:** osnutke nalog pišeta orkestratorja (Gemini/DeepSeek), jezikovni pregled mejnih primerov opravi Codex (U12, *se/si*, *kdo*, vejica). Jaz vzporedno naredim »🎧 Narek« v `src/` (0 novih nalog). Za ~90 novih nalog je treba ustvariti še `.mp3` (`sl-SI-PetraNeural`), sicer novih nalog v nareku ne bo.
+- **Kontrolna točka po paketih 1–3 (22 nalog):** Andrej pregleda razlage, šele nato se nadaljuje s paketi 4–8.
+
+#### Cikel 2 (~60–70 nalog, vrstni red po h)
+1. Vezniki (*kajti/saj/namreč*, *in sicer / to se pravi*, *niti … niti*), samo `izbira` pomena, ~15.
+2. Besedišče in kolokacije (§7.2 + U8 + U15, po sporazumevalnem opravilu), ~20. Odvisni govor ~6 kot ločen cilj.
+3. Sklanjanje števnikov od 5 dalje + lastna imena in priimki (*Maje Potrč ↔ Marka Potrča*), ~12.
+4. Trpnik: samo prepoznava in pretvorba, ≤6 (**ne** celotna preglednica).
+5. Frazemi: največ 12 sodobnih, po preverjanju, da jih še ne vadimo ciljno.
+- **Izven obeh ciklov:** §7.3 bralno razumevanje. Zahteva nov tip naloge in UI, zato je potrebna ločena odločitev. Izpusti tudi deležnik na *-č*, *zamejec/zdomec* in žensko sklanjatev na soglasnik.
+
+#### Strinjam se / Ločeno mnenje
+- **a) Strinjam se:** MOD-09 `pravopis` šele pri ≥15 atomarnih nalogah. Odločimo po zaključenem paketu 7, ne vnaprej.
+- **b) Strinjam se:** brez nove kategorije, razporeditev po pomenu.
+- **c) Strinjam se:** U-A/U-B/U-C služijo kot kontrolni seznam (Codex), U3 ima lastno podkategorijo.
+- **d) Strinjam se:** Cikel 1 brez frazemov, Cikel 2 največ 12.
+- **e) Strinjam se:** prevzamem jaz. Pri ločilih se prikaže samo opozorilo, č/š/ž se štejejo, napaka je označena z znakom in ne le z barvo.
+- **f) Strinjam se:** dodamo Codexovo pravilo, da se pojav, ki ga obravnavata oba vira, šteje enkrat.
+- **g) Strinjam se:** 90 nalog, zgornja meja 92.
+- **h) Strinjam se, z eno pripombo h Geminiju:** potrditev kataloga **ne** blokira Cikla 1 (malo tvegano jedro), zamrzne pa vrstni red Cikla 2.
+- **Ločeno mnenje (manjše, h Geminijevemu Ciklu 2):** §7.3 ne sodi v Cikel 2, trpnik pa ne v obliki celotne preglednice (glej zgoraj).
 <!-- section:claude:k3:end -->
 
 ### 3. DeepSeek (Krog 3)
