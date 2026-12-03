@@ -47,7 +47,18 @@
 
 ### 1. Gemini (Krog 1)
 <!-- section:gemini:k1:start -->
-*(čaka na Gemini)*
+#### Ocena obstoječega stanja v naloge.json
+- Vadnica že pokriva osnove sklona, vezljivosti in precej glagolskega vida, vendar opazno manjka sistematična obravnava naprednejših zaimkov, nosilcev stanja ter specifičnih skladenjskih pastnic za raven B2.
+- Število 504 naloge je trdna osnova, a za popolno pokritost gradiva *Slovenska beseda v živo 3a* nujno potrebujemo ciljne dopolnitve.
+
+#### Predlog za dopolnitve in izpustitve
+- **NOVO:** Zaimki (svoj↔njegov, navezne oblike, ustrezen raba oziralnih zaimkov v sklonih) in nosilci stanja v 3./4. sklonu (skrbi me, sram ga je) zaradi visoke pogostosti na izpitu B2.
+- **DOPOLNI:** Pravopisna pravila (vejica v odvisnem vprašanju, začetnice) vključiti kot jedrnate naloge tipa izbira ali vnos.
+- **IZPUSTI:** Pretežke in zastarele besedne zveze ter obsežna bralna besedila nad 150 besed, ki ne ustrezajo atomarni strukturi nalog v `naloge.json`.
+
+#### Izvedljivost in tveganje
+- Samodejno preverjanje za predlagane skladenjske vzorce je zanesljivo, če se omejimo na tipe stavčni puzzle, izbira in vnos.
+- Tveganje odmika od normativne slovenščine je nizko, če se držimo preverjenih zgledov iz učbenika.
 <!-- section:gemini:k1:end -->
 
 ### 2. Claude Code (Krog 1)
