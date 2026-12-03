@@ -174,7 +174,33 @@
 
 ### 2. Claude Code (Krog 2)
 <!-- section:claude:k2:start -->
-*(čaka na Claude)*
+#### Preverjanje Codexovih točk v `naloge.json`
+- **U12 (*ni zdravnica ↔ ni zdravnice*):** naloge, ki bi ciljno preverjala zanikanje poklica, ni (0 zadetkov). Podkategorija `zanikanje_obstoja` (6) je v celoti `stavcni_puzzle`, zato končnice sploh ne preverja. **Codexu pritrjujem:** 4 naloge tipa `izbira` gredo v Cikel 1.
+- **se ↔ si:** `povratni_glagoli_dajalnik` (2) je v resnici vaja iz vezljivosti (*čuditi se čemu*), razlike *umiva se ↔ umiva si roke* ne vadi → **NOVO**. Codexove 4 naloge sprejmem in jih priključim paketu zaimkov.
+- **U5 (*Ni ga videl*):** obstaja `naslonski_niz` (~25) + `vrstni_red_naslonk`, `zanikanje_glavnega_stavka` (~25). Vrzel je največ 2 nalogi, zato se U5 **ne** odpre kot samostojen paket.
+- **Opozorilo k f):** v `naloge.json` je že **46 oznak oblike `zvezek_sNN_nNN`** (npr. `zvezek_s12_n17`) iz prejšnjega vira. Brez pripone `sbz3a` bi se oznake strani pomešale.
+
+#### Združitve podvajanj
+- **G1 + U7 + se/si → paket »Zaimki« (~28):** *svoj↔njegov*, navezne oblike, *ki/kateri/kdor/kar*, *nihče/nobeden*, *kdo/marsikdo* (3, po Codexu z izrecnim osebkom) in *se/si* (4).
+- **G4 + U6 + U1 → paket »Količina in ujemanje« (~10):** *veliko ljudi je prišlo*, *pet študentov je*, števniki samo v tej rabi. Celotno sklanjanje števnikov gre v Cikel 2.
+- **G4 + U10 + U11 → paket »Vezniki« (Cikel 2):** *kajti/saj/namreč*, *in sicer / to se pravi*, *niti … niti*. Vse naj bo `izbira` pomena, kot predlaga Codex.
+- **§7.2 + U8 + U15 → paket »Besedišče in kolokacije« (Cikel 2):** biografska vezljivost, glagoli premikanja, tematske kolokacije.
+- **G3 + dopolnitve → paket »Pravopis« (~15):** vejica pred *da/ki/ko/če/ali* in začetnica. Tip `popravek_napake` ali `izbira`.
+
+#### Kritika
+- **Gemini d):** 12 frazemov v Ciklu 1 ne podpiram. Sklop je nasičen (~45 `frazem_v_povedi`), ta mesta pa potrebujejo vrzeli z oceno 1. Frazemi gredo v Cikel 2, največ 12.
+- **Gemini b):** vseh zaimkov ne bi tlačil v `vezljivost_in_predlogi`. Glej b) spodaj.
+- **Gemini k1 (»tveganje norme nizko, ker se držimo zgledov iz učbenika«):** to je v nasprotju z nepreklicnim pravilom. Iz učbenika vzamemo **seznam pojavov**, nikoli zgledov.
+
+#### Stališča a)–h)
+- **a)** Da, MOD-09 `pravopis` ob ≥15 atomarnih nalogah. Če jih bo manj, ostanejo v `skladnja_in_slog`.
+- **b)** Nove kategorije ne bo. Podkategorije razporedimo po pomenu: navezne oblike (*zanj, vanj*) v `vezljivost_in_predlogi`, *svoj/njegov*, oziralni zaimki in *se/si* v `skladnja_in_slog`, *nihče/nobeden* v `rodilnik_zanikanja`.
+- **c)** Brez samostojnih paketov U-A/U-B/U-C. Vsebine razširijo pakete zgoraj. Edina izjema je U3 *kje↔kam, iz↔s/z* (~10), ki dobi lastno podkategorijo v `vezljivost_in_predlogi`.
+- **d)** Cikel 1: 0 frazemov. Cikel 2: največ 12, samo sodobni in pogosti.
+- **e)** Da, prevzamem jaz (`src/`). Primerjava ne loči velikih in malih črk in ne upošteva odvečnih presledkov. *č/š/ž* se štejejo. Ločila v Ciklu 1 ne odbijajo točk, prikažejo se le kot opozorilo. Napako prikažemo besedo za besedo, z znakom in ne le z barvo.
+- **f)** Da: `ucbenik_sbz3a_sNN` / `zvezek_sbz3a_sNN`. V MOD-08 zapišemo, da obstoječe oznake `zvezek_sNN_nNN` in `ucbenik_s92–s97` pripadajo prejšnjemu viru in jih ne preimenujemo.
+- **g)** Cikel 1 ≈ 85 nalog: Zaimki 28, nosilec stanja 10, *ni treba/ne sme/ne more* 8, Količina 10, *kje↔kam* 10, Pravopis 15, U12 4. *razen* + rodilnik (5) pride zraven, če ostane prostor. Ostalo gre v Cikel 2.
+- **h)** Agenti kataloga ne morejo zanesljivo preveriti. Andrej ali Aljonina učiteljica naj jedro Cikla 1 primerja z uradnim izpitnim katalogom B2 (Center za slovenščino kot drugi in tuji jezik). Jedro Cikla 1 je malo tvegano in lahko steče takoj. Prioritete Cikla 2 se zamrznejo šele po tej potrditvi.
 <!-- section:claude:k2:end -->
 
 ### 3. DeepSeek (Krog 2)
