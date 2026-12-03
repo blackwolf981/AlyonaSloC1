@@ -1,3 +1,93 @@
+# [OPRAVLJENO] 3. 12. 2026 — Faza H3: Količina in ujemanje (10) + Predlogi kraja in smeri U3 (10) (+20 nalog B2; 554 → 574) (sanity check Gemini OK)
+
+Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`). Pred delom preveri lock (`*.lock`), ustvari `codexprevajam.lock`, po koncu poženi `npm run preveri:naloge` in `npm run build`, izbriši `codexprevajam.lock` (lokalni `git commit` naredi orkestrator — ne izvajaj `git commit`/`git push`).
+
+## Cilj (samo B2! Po Akcijskem načrtu SBŽ 3a v `brain/04-DOPOLNITEV-UCBENIKI.md`)
+Dodaj natanko **20 novih avtorskih nalog ravni `B2`** na konec `naloge.json` (554 → **574 nalog**). Obstoječih 554 nalog **ne spreminjaj**.
+
+## Natančna razporeditev ID-jev in podsklopov (20 nalog B2)
+
+| Podsklop | Kategorija (Modul) | Podkategorija | ID-ji (od–do) | Tipi in število | Vsebinski fokus |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Količina in ujemanje (U1/U6)** | `skladnja_in_slog` (MOD-06) | `kolicina_in_ujemanje` | `C1-SKL-106` … `C1-SKL-115` (10) | `izbira` 10 | Ujemanje deležnika na *-l* brez osebka v imenovalniku (*veliko ljudi **je prišlo***, *pet prijav **je prispelo***, *malo časa **je ostalo***, *ni bilo pouka*) in oblika samostalnika ob *veliko / malo / precej* in števnikih **od 5 dalje** (5 nalog za ujemanje glagola, 5 nalog za obliko samostalnika). **1 odločitev na nalogo!** Brez *2–4* in brez *večina*; izogibaj se spornemu *pred nekaj dnevi/dni* kot distraktorju. |
+| **2. Predlogi kraja in smeri (U3)** | `vezljivost_in_predlogi` (MOD-01) | `predlogi_kraja_in_smeri` *(nova podkat.)* | `C1-VEZ-090` … `C1-VEZ-099` (10) | `izbira` 6, `vnos` 4 | *kje ↔ kam* (*v pisarni / v pisarno*, *na obali / na obalo*, *pri zdravniku / k zdravniku*), *iz ↔ s/z* (*iz Italije, iz Maribora* vs. *s Krasa, z morja, s Pohorja, z Gorenjskega*) ter časovni predlogi (*čez, sredi, okoli, ob, pred*). |
+
+## Obvezna pravila (enako kot H1/H2)
+1. **Avtorske priredbe:** 100 % nove, sodobne povedi — **nič kopiranja** iz SBŽ 3a.
+2. **Ena naloga = ena odločitev o obliki.** Pri `vnos` navedi vse sprejemljive alternative v `alternativni_odgovori` (brez `;` v odgovoru).
+3. **Razlage B2:** 1–2 kratka stavka + praktični zgled; **prepovedani termini:** *prilastek, namenilnik, glagolnik, tvornik, naklon*.
+4. **Oznake (`oznake`):** 3 oznake z virom s tiskano stranjo: `["MOD-06", "kolicina_in_ujemanje", "ucbenik_sbz3a_s22"]` (ali `s103`) in `["MOD-01", "predlogi_kraja_in_smeri", "ucbenik_sbz3a_s43"]` (ali `s44`/`s45`).
+5. **Shema:** natanko 13 polj, UTF-8 brez BOM, brez podvojenih ID-jev ali podvojenih `pravilni_odgovor`.
+6. **Validacija:** po vnosu obvezno poženi `npm run preveri:naloge` in `npm run build`.
+
+## Zaključek
+- Izbriši `codexprevajam.lock` (brez `git commit` in brez `git push`).
+- Vrni obvezni `[Feedback za Cline]` (3–4 vrstice).
+
+---
+
+# [OPRAVLJENO] 3. 12. 2026 — Faza H2: Zaimki (+28 nalog B2; 526 → 554) (sanity check Gemini OK)
+
+Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`). Pred delom preveri lock (`*.lock`), ustvari `codexprevajam.lock`, po koncu poženi `npm run preveri:naloge` in `npm run build`, izbriši `codexprevajam.lock` (lokalni `git commit` naredi orkestrator po tvojem poročilu — ne izvajaj `git commit`/`git push`).
+
+## Cilj (samo B2! Po Akcijskem načrtu SBŽ 3a v `brain/04-DOPOLNITEV-UCBENIKI.md`)
+Dodaj natanko **28 novih avtorskih nalog ravni `B2`** na konec `naloge.json` (526 → **554 nalog**). Obstoječih 526 nalog **ne spreminjaj**.
+
+## Natančna razporeditev ID-jev in podsklopov (28 nalog B2)
+
+| Podsklop | Kategorija (Modul) | ID-ji (od–do) | Tipi in število | Vsebinski fokus |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Navezne oblike** | `vezljivost_in_predlogi` (MOD-01) | `C1-VEZ-084` … `C1-VEZ-089` (6) | `vnos` 3, `popravek_napake` 3 | *zanj, vanj, nanj, zame, zanjo, zanje* (samo v tožilniku; pri `vnos` dodaj ustrezne alternative, če so sprejemljive). |
+| **2. Nikalni / nedoločni zaimki** | `rodilnik_zanikanja` (MOD-02) | `C1-ROD-072` … `C1-ROD-076` (5) | `izbira` 4, `vnos` 1 | *nihče ↔ nobeden* (izbira iz skupine, spol, stvari), *z nikomer*, *nikomur*, *nečesa*. **Prepovedano:** para *ničesar/nič* in zamenljivi *nihče/nobeden* NISTA distraktorja! |
+| **3. *svoj ↔ njegov/njen*** | `skladnja_in_slog` (MOD-06) | `C1-SKL-089` … `C1-SKL-094` (6) | `izbira` 4, `popravek_napake` 2 | Razlika med *svoj* (osebek = lastnik) in *njegov/njen* (druga oseba); jasen kontekst brez dvoumnosti. |
+| **4. Oziralni zaimki v sklonih** | `skladnja_in_slog` (MOD-06) | `C1-SKL-095` … `C1-SKL-098` (4) | `izbira` 2, `vnos` 2 | *ki ga/mu*, *kateri* s predlogom (*brez katere, v katerem*), *kdor/kar* (*komur, s čimer*, *vse, kar*). |
+| **5. *kdo / marsikdo / marsikaj*** | `skladnja_in_slog` (MOD-06) | `C1-SKL-099` … `C1-SKL-101` (3) | `izbira` 3 | Ujemanje glagola z *kdo / marsikdo / marsikaj* (kadar je *kdo* predmet, naj bo osebek izrecno naveden!). |
+| **6. *se ↔ si*** | `skladnja_in_slog` (MOD-06) | `C1-SKL-102` … `C1-SKL-105` (4) | `izbira` 4 | Kontrast *se ↔ si* z istim glagolom (*umiva se / umiva si roke*, *kupuje si*, *ogleda si* vs. *oblači se*). |
+
+## Obvezna pravila (enako kot H1)
+1. **Avtorske priredbe:** 100 % nove, sodobne povedi — **nič kopiranja** iz SBŽ 3a.
+2. **Ena naloga = ena odločitev o obliki.** Pri `vnos` navedi vse sprejemljive alternative v `alternativni_odgovori` (brez `;` v odgovoru).
+3. **Razlage B2:** 1–2 kratka stavka + praktični zgled; **prepovedani termini:** *prilastek, namenilnik, glagolnik, tvornik, naklon*.
+4. **Oznake (`oznake`):** 3 oznake z virom s tiskano stranjo: npr. `["MOD-01", "navezne_oblike", "ucbenik_sbz3a_s46"]`, `["MOD-02", "nikalni_zaimki", "ucbenik_sbz3a_s100"]`, `["MOD-06", "svoj_njegov", "zvezek_sbz3a_s114"]`, `["MOD-06", "oziralni_zaimki", "ucbenik_sbz3a_s99"]`, `["MOD-06", "kdo_marsikdo", "ucbenik_sbz3a_s70"]`, `["MOD-06", "se_si", "zvezek_sbz3a_s116"]`.
+5. **Shema:** natanko 13 polj, UTF-8 brez BOM, brez podvojenih ID-jev ali podvojenih `pravilni_odgovor`.
+6. **Validacija:** po vnosu obvezno poženi `npm run preveri:naloge` in `npm run build`.
+
+## Zaključek
+- Izbriši `codexprevajam.lock` (brez `git commit` in brez `git push`).
+- Vrni obvezni `[Feedback za Cline]` (3–4 vrstice).
+
+---
+
+# [OPRAVLJENO] 3. 12. 2026 — Faza H1 (kontrolni paket): +22 nalog B2 (Nosilec stanja 10 + U12 4 + Modalni 8; 504 → 526) (sanity check Gemini OK, čaka na kontrolno točko)
+
+Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`). Pred delom preveri lock (`*.lock`), ustvari `codexprevajam.lock`, po koncu poženi `npm run preveri:naloge` in `npm run build`, izbriši lock in naredi lokalni commit (brez `git push`).
+
+## Cilj (samo B2! Kontrolna točka Cikla 1 po `brain/04-DOPOLNITEV-UCBENIKI.md`)
+Dodaj natanko **22 novih avtorskih nalog ravni `B2`** na konec `naloge.json` (504 → **526 nalog**). Obstoječih 504 nalog **ne spreminjaj**. Po tem paketu bo Andrej pregledal razlage, preden nadaljujemo s H2–H5.
+
+## Natančna razporeditev ID-jev in sklopov (22 nalog B2)
+
+| Sklop | Kategorija (Modul) | ID-ji (od–do) | Tipi in število | Vsebinski fokus |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Nosilec stanja (U2)** | `vezljivost_in_predlogi` (MOD-01) | `C1-VEZ-074` … `C1-VEZ-083` (10) | `izbira` 6, `vnos` 4 | 3./4. sklon nosilca stanja (*skrbi me, zanima ga, sram ga je, mudi se mi, zdi se nam, dolgčas mu je, všeč ji je, žal mi je, strah jo je, boli me*). Jasno ločiti 3. vs. 4. sklon; preprečiti prenos *jaz sem sram*. |
+| **2. Zanikanje poklica vs. obstoja (U12)** | `rodilnik_zanikanja` (MOD-02) | `C1-ROD-068` … `C1-ROD-071` (4) | `izbira` 4 | **Po 2 nalogi v vsako smer:** zanikanje poklica/lastnosti ostane v imenovalniku (*Nina ni zdravnica*), zanikanje prisotnosti/obstoja pa zahteva rodilnik (*Danes v ambulanti ni zdravnice*). Kontekst mora nedvoumno določati pomen. |
+| **3. Naklonski izrazi v zanikanju (G2)** | `skladnja_in_slog` (MOD-06) | `C1-SKL-081` … `C1-SKL-088` (8) | `izbira` 8 | Jasno razlikovanje: **odsotnost obveznosti** (*ni treba / ni bilo treba*) ↔ **prepoved** (*ne sme*) ↔ **nezmožnost** (*ne more*), vključno z distraktorji *ne mora* (napaka!) in *noče*. |
+
+## Obvezna pravila (po Akcijskem načrtu SBŽ 3a)
+1. **Avtorske priredbe:** 100 % nove, sodobne povedi — **nič kopiranja** iz učbenika ali delovnega zvezka SBŽ 3a.
+2. **Ena naloga = ena odločitev o obliki.** Pri `vnos` navedi vse sprejemljive alternative v `alternativni_odgovori` (brez `;` v odgovoru).
+3. **Razlage B2 (`brain/02-SLOVENSCINA.md` §3):** 1–2 kratka stavka v vsakdanji slovenščini + praktični zgled; **prepovedani termini:** *prilastek, namenilnik, glagolnik, tvornik, naklon*.
+4. **Oznake (`oznake`):** 3 oznake z novim formatom vira s **tiskano stranjo**: npr. `["MOD-01", "nosilec_stanja", "ucbenik_sbz3a_s20"]`, `["MOD-02", "biti_v_zanikanju", "ucbenik_sbz3a_s22"]`, `["MOD-06", "naklonski_zanikanje", "zvezek_sbz3a_s06"]`.
+5. **Shema:** natanko 13 polj, UTF-8 brez BOM, brez podvojenih ID-jev ali podvojenih `pravilni_odgovor`.
+6. **Validacija:** po vnosu obvezno poženi `npm run preveri:naloge` in `npm run build`.
+
+## Zaključek
+- Izbriši `codexprevajam.lock`.
+- `git add naloge.json` in `git commit -m "[Codex]: H1 kontrolni paket — 22 B2 nalog (nosilec stanja, U12, modalni; 504 -> 526)"` — brez `git push`.
+- Obvezni `[Feedback za Cline]` (3–4 vrstice).
+
+---
+
 # [OPRAVLJENO] 1. 12. 2026 — Faza F4b: +7 nalog B2 tipa `razvrsti_dele` (»Uredi dopis«, 497 → 504 nalog) (commit `11ef0f5`, sanity check Gemini OK)
 
 Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`). Pred delom preveri lock (`*.lock`), ustvari `codexprevajam.lock`, po koncu poženi `npm run preveri:naloge` in `npm run build`, izbriši lock in naredi lokalni commit (brez `git push`).
