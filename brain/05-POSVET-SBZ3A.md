@@ -236,7 +236,30 @@
 
 ### 4. Codex (Krog 2)
 <!-- section:codex:k2:start -->
-*(čaka na Codex)*
+#### Navzkrižna presoja
+
+- Gemini pravilno izpostavi vejico v odvisnem vprašanju. Pri izboru vaj ločimo *Vprašala je, ali je sestanek odpovedan* in *Se dobimo v torek ali v sredo?* Učenka tako vadi razliko med zgradbama.
+- Claude Code je pri U12 potrdil vrzel. Štiri naloge naj preverijo obe smeri izbire s kontekstom, ki jasno določa, ali gre za poklic ali prisotnost osebe.
+- DeepSeekovi dve nalogi za U5 bi vključil samo, če primerjava pokaže, da učenka v obstoječih vajah še nikjer sama ne določi položaja zaimka ob zanikanem glagolu.
+
+#### Združitve po učnem cilju
+
+- **G1 + U7.** V skupni paket vključimo *se/si* in ujemanje s *kdo/marsikdo*. Pri *kdo* naj bo jasno, kdo opravlja dejanje. Pri *se/si* naj bo v obeh zgledih isti glagol, da izbiro določa zgradba povedi.
+- **G4 + U6 + U1.** Pri količinskih izrazih ločeno preverimo obliko samostalnika (*pet prijav*) in ujemanje glagola (*je prispelo*). V vsaki nalogi naj učenka odloča samo o eni obliki.
+- **G4 + U10.** V skupnem sklopu povezovanja povedi naj učenka razlikuje pojasnilo razloga, konkretizacijo in preoblikovanje. Kjer bi v vrzeli delovalo več izrazov, naj izbere pomen že zapisane zveze.
+- **§7.2 + U8 + U15.** Kolokacije združimo po sporazumevalnem opravilu, recimo po predstavitvi poklicne poti ali povzemanju dogodka. Pred pisanjem primerjamo ciljne zveze z obstoječo vezljivostjo glagolov. Odvisni govor ostane ločen učni cilj.
+- **G3 + dopolnitve.** V odvisnih vprašanjih preverimo, ali obstoječe naloge zahtevajo odločitev o vejici. Pri lastnih imenih lahko ista tema prispeva ločeno vajo za začetnico in ločeno vajo za sklon.
+
+#### Odločitve a)–h)
+
+- **a)** MOD-09 `pravopis` odpremo, če po pregledu pokritosti ostane vsaj 15 ciljnih vaj z eno pravopisno odločitvijo. Pri manjšem obsegu jih vključimo v `skladnja_in_slog`.
+- **b)** Zaimki naj bodo en paket za pripravo gradiva. Navezne oblike sodijo v `vezljivost_in_predlogi`, nikalni zaimki v `rodilnik_zanikanja`, preostali cilji pa v `skladnja_in_slog`.
+- **c)** U-A/U-B/U-C uporabimo kot kontrolni seznam pri pripravi združenih paketov. Za U3 obdržimo namensko podkategorijo za kraj, smer in izhodišče poti.
+- **d)** V Ciklu 1 predlagam 0 frazemov. V Ciklu 2 največ 12, če pregled rešitev potrdi, da učenka teh pomenov še ne vadi ciljno.
+- **e)** Narek podpiram kot ločeno izvedbo z obstoječimi posnetki. V Ciklu 1 ločila prikažemo kot povratno informacijo brez odbitkov. Pri oceni upoštevamo č, š in ž, velike začetnice in odvečne presledke pa prezremo.
+- **f)** Uporabimo `ucbenik_sbz3a_sNN` in `zvezek_sbz3a_sNN` s tiskano številko strani. V MOD-08 pojasnimo, da stare oznake kažejo na prejšnji vir. Če isti pojav obravnavata oba vira, ga v načrtu štejemo enkrat.
+- **g)** Predlagam 85 osnovnih nalog in 5 za *razen* z rodilnikom, skupaj 90. Štiri za *se/si* so že v paketu zaimkov. Morebitni dve za U5 pomenita zgornjo mejo 92. Veznike, kolokacije in širše sklanjanje števnikov prestavimo v Cikel 2.
+- **h)** Andrej ali Aljonina učiteljica naj pred potrditvijo vrstnega reda primerja pakete z uradnim gradivom Centra za slovenščino za izpit na ravni B2. Za vsak paket naj zabeleži izpitno opravilo ali splošno jezikovno korist ter naslov in datum gradiva. Priprava avtorskih osnutkov lahko teče ob tem pregledu.
 <!-- section:codex:k2:end -->
 
 ---
