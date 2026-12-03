@@ -14001,6 +14001,608 @@
         "naklonski_zanikanje",
         "zvezek_sbz3a_s06"
       ]
+    },
+    {
+      "id": "C1-VEZ-084",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "navezne_oblike",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite zvezo predloga za in zaimka on; dovoljena je tudi daljša oblika.",
+      "kontekst": "Sodelavec bo spletno usposabljanje vodil prvič, zato sem ___ pripravila kratek seznam navodil.",
+      "moznosti": [],
+      "pravilni_odgovor": "zanj",
+      "alternativni_odgovori": [
+        "za njega"
+      ],
+      "slovnicna_razlaga": "Za moškega uporabimo zanj ali za njega: »To sporočilo je zanj.«",
+      "tipicna_napaka": "Ob predlogu za tukaj ne uporabimo oblike njemu.",
+      "oznake": [
+        "MOD-01",
+        "navezne_oblike",
+        "ucbenik_sbz3a_s46"
+      ]
+    },
+    {
+      "id": "C1-VEZ-085",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "navezne_oblike",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite zvezo predloga v in zaimka on; dovoljena je tudi daljša oblika.",
+      "kontekst": "Na portalu sem odprla nov obrazec in ___ vnesla podatke o porabi energije.",
+      "moznosti": [],
+      "pravilni_odgovor": "vanj",
+      "alternativni_odgovori": [
+        "v njega"
+      ],
+      "slovnicna_razlaga": "Pri vnosu v obrazec uporabimo vanj ali v njega: »Vanj vpiši naslov.«",
+      "tipicna_napaka": "V njem pove, kje je kaj, vanj pa, kam kaj vnesemo.",
+      "oznake": [
+        "MOD-01",
+        "navezne_oblike",
+        "ucbenik_sbz3a_s46"
+      ]
+    },
+    {
+      "id": "C1-VEZ-086",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "navezne_oblike",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite zvezo predloga na in zaimka on; dovoljena je tudi daljša oblika.",
+      "kontekst": "Tehnik je predlagal nov postopek preverjanja, vendar se ___ pri tako občutljivih podatkih še ne zanašamo.",
+      "moznosti": [],
+      "pravilni_odgovor": "nanj",
+      "alternativni_odgovori": [
+        "na njega"
+      ],
+      "slovnicna_razlaga": "Zanašamo se na koga ali na kaj: »Nanj se lahko zaneseš.« Daljša oblika je na njega.",
+      "tipicna_napaka": "Zanašati se nanj ne pomeni isto kot govoriti o njem.",
+      "oznake": [
+        "MOD-01",
+        "navezne_oblike",
+        "ucbenik_sbz3a_s46"
+      ]
+    },
+    {
+      "id": "C1-VEZ-087",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "navezne_oblike",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite samo zvezo »za jaz« v kratko obliko in prepišite celo poved.",
+      "kontekst": "Ko boste naročali kosilo za ekipo, prosim, izberite vegetarijanski obrok za jaz.",
+      "moznosti": [],
+      "pravilni_odgovor": "Ko boste naročali kosilo za ekipo, prosim, izberite vegetarijanski obrok zame.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Predlog za in zaimek jaz združimo v zame: »Pusti kos tudi zame.«",
+      "tipicna_napaka": "Za jaz ni pravilna zveza; kratka oblika je zame.",
+      "oznake": [
+        "MOD-01",
+        "navezne_oblike",
+        "ucbenik_sbz3a_s46"
+      ]
+    },
+    {
+      "id": "C1-VEZ-088",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "navezne_oblike",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite samo zvezo »za ona« v kratko obliko in prepišite celo poved.",
+      "kontekst": "Sodelavka se vrača s službene poti, zato smo za ona rezervirali sobo blizu postaje.",
+      "moznosti": [],
+      "pravilni_odgovor": "Sodelavka se vrača s službene poti, zato smo zanjo rezervirali sobo blizu postaje.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za žensko uporabimo zanjo: »Zanjo smo shranili vstopnico.«",
+      "tipicna_napaka": "Oblika zanj se nanaša na moškega, zanjo pa na žensko.",
+      "oznake": [
+        "MOD-01",
+        "navezne_oblike",
+        "ucbenik_sbz3a_s46"
+      ]
+    },
+    {
+      "id": "C1-VEZ-089",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "navezne_oblike",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite samo zvezo »za oni« v kratko obliko in prepišite celo poved.",
+      "kontekst": "Novi stanovalci še nimajo dostopa do aplikacije, zato smo za oni natisnili obvestila.",
+      "moznosti": [],
+      "pravilni_odgovor": "Novi stanovalci še nimajo dostopa do aplikacije, zato smo zanje natisnili obvestila.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za več oseb uporabimo zanje: »Zanje pripravljamo delavnico.«",
+      "tipicna_napaka": "Za oni ni pravilno; pri več stanovalcih uporabimo zanje.",
+      "oznake": [
+        "MOD-01",
+        "navezne_oblike",
+        "ucbenik_sbz3a_s46"
+      ]
+    },
+    {
+      "id": "C1-ROD-072",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "nikalni_in_nedolocni_zaimki",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki se ujema z besedo potrdilo.",
+      "kontekst": "Preverila sem tri elektronska potrdila, vendar ___ ni bilo veljavno.",
+      "moznosti": [
+        "nihče od njih",
+        "nobeno od njih",
+        "nobena od njih"
+      ],
+      "pravilni_odgovor": "nobeno od njih",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Potrdilo je srednjega spola, zato rečemo nobeno: »Nobeno potrdilo ni veljavno.« Nihče uporabljamo za ljudi.",
+      "tipicna_napaka": "Nihče ne more nadomestiti potrdila, ker potrdilo ni oseba.",
+      "oznake": [
+        "MOD-02",
+        "nikalni_in_nedolocni_zaimki",
+        "ucbenik_sbz3a_s100"
+      ]
+    },
+    {
+      "id": "C1-ROD-073",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "nikalni_in_nedolocni_zaimki",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno dopolnitev povedi.",
+      "kontekst": "Medtem ko smo čakali na povezavo, vodja ___ o spremembi urnika.",
+      "moznosti": [
+        "ni govorila z nikomur",
+        "ni govorila z nikogar",
+        "ni govorila z nikomer"
+      ],
+      "pravilni_odgovor": "ni govorila z nikomer",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za predlogom z uporabimo nikomer: »O tem ne govorim z nikomer.«",
+      "tipicna_napaka": "Z nikomur ni pravilno; oblika nikomur se uporablja brez tega predloga.",
+      "oznake": [
+        "MOD-02",
+        "nikalni_in_nedolocni_zaimki",
+        "ucbenik_sbz3a_s100"
+      ]
+    },
+    {
+      "id": "C1-ROD-074",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "nikalni_in_nedolocni_zaimki",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno dopolnitev povedi.",
+      "kontekst": "Geslo za skupni arhiv je zaupno, zato ga skrbnica ___.",
+      "moznosti": [
+        "nikogar ne posreduje",
+        "nikomur ne posreduje",
+        "nikomer ne posreduje"
+      ],
+      "pravilni_odgovor": "nikomur ne posreduje",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Vprašamo se, komu česa ne posreduje: »Kode nikomur ne posredujem.«",
+      "tipicna_napaka": "Nikogar odgovarja na drugo vprašanje; tukaj potrebujemo komu, torej nikomur.",
+      "oznake": [
+        "MOD-02",
+        "nikalni_in_nedolocni_zaimki",
+        "ucbenik_sbz3a_s100"
+      ]
+    },
+    {
+      "id": "C1-ROD-075",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "nikalni_in_nedolocni_zaimki",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno dopolnitev; govorimo o ljudeh v čakalnici.",
+      "kontekst": "Ob izpadu zaslona ___, katera številka je na vrsti.",
+      "moznosti": [
+        "nič ni vedelo",
+        "nihče ni vedeli",
+        "nihče ni vedel"
+      ],
+      "pravilni_odgovor": "nihče ni vedel",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob nihče je glagol v ednini: »Nihče ni vedel za spremembo.«",
+      "tipicna_napaka": "Tudi če je ljudi več, ob nihče ne uporabimo oblike vedeli.",
+      "oznake": [
+        "MOD-02",
+        "nikalni_in_nedolocni_zaimki",
+        "ucbenik_sbz3a_s100"
+      ]
+    },
+    {
+      "id": "C1-ROD-076",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "nikalni_in_nedolocni_zaimki",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite ustrezno obliko zaimka nekaj.",
+      "kontekst": "Pri pregledu arhiva sem se spomnila ___, kar bi nam lahko pomagalo pojasniti razliko v računih.",
+      "moznosti": [],
+      "pravilni_odgovor": "nečesa",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Spomnimo se koga ali česa: »Spomnila sem se nečesa pomembnega.«",
+      "tipicna_napaka": "Zaimek nekaj se za zvezo spomniti se spremeni v nečesa.",
+      "oznake": [
+        "MOD-02",
+        "nikalni_in_nedolocni_zaimki",
+        "ucbenik_sbz3a_s100"
+      ]
+    },
+    {
+      "id": "C1-SKL-089",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "svoj_njegov",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki ohrani opisano lastništvo.",
+      "kontekst": "Maja je sama napisala poročilo o porabi vode. Na sestanku je predstavila ___.",
+      "moznosti": [
+        "njegovo poročilo",
+        "svoje poročilo",
+        "njeno poročilo"
+      ],
+      "pravilni_odgovor": "svoje poročilo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Maja predstavlja besedilo, ki ga je sama napisala, zato uporabimo svoj: »Predstavila je svoje delo.«",
+      "tipicna_napaka": "Njeno bi tukaj kazalo na drugo žensko, ne na Majo.",
+      "oznake": [
+        "MOD-06",
+        "svoj_njegov",
+        "zvezek_sbz3a_s114"
+      ]
+    },
+    {
+      "id": "C1-SKL-090",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "svoj_njegov",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki ohrani opisano lastništvo.",
+      "kontekst": "Luka je posodil tablico Nini. Nina je na izobraževanje odnesla ___, svojo pa je pustila doma.",
+      "moznosti": [
+        "svojo tablico",
+        "njeno tablico",
+        "njegovo tablico"
+      ],
+      "pravilni_odgovor": "njegovo tablico",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Tablica je Lukova, Nina pa jo samo uporablja: »Nina uporablja njegovo tablico.«",
+      "tipicna_napaka": "Svojo bi pomenilo Ninino tablico, kar nasprotuje kontekstu.",
+      "oznake": [
+        "MOD-06",
+        "svoj_njegov",
+        "zvezek_sbz3a_s114"
+      ]
+    },
+    {
+      "id": "C1-SKL-091",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "svoj_njegov",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki ohrani opisano lastništvo.",
+      "kontekst": "Sara je napisala predlog urnika in ga poslala Marku. Marko je na sestanku zagovarjal ___.",
+      "moznosti": [
+        "njen predlog",
+        "svoj predlog",
+        "njegov predlog"
+      ],
+      "pravilni_odgovor": "njen predlog",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Marko zagovarja Sarin predlog, zato rečemo njen: »Marko podpira njen predlog.«",
+      "tipicna_napaka": "Svoj bi pomenilo, da je predlog Markov.",
+      "oznake": [
+        "MOD-06",
+        "svoj_njegov",
+        "zvezek_sbz3a_s114"
+      ]
+    },
+    {
+      "id": "C1-SKL-092",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "svoj_njegov",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki ohrani opisano lastništvo.",
+      "kontekst": "Tomaž in Peter imata vsak svoj uporabniški račun. Tomaž je pozabil geslo za ___, zato ne more odpreti svojih dokumentov.",
+      "moznosti": [
+        "njegov račun",
+        "njen račun",
+        "svoj račun"
+      ],
+      "pravilni_odgovor": "svoj račun",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Tomaž je pozabil geslo za račun, ki pripada njemu samemu: »Pozabil je svoje geslo.«",
+      "tipicna_napaka": "Njegov bi tukaj pomenilo račun drugega moškega.",
+      "oznake": [
+        "MOD-06",
+        "svoj_njegov",
+        "zvezek_sbz3a_s114"
+      ]
+    },
+    {
+      "id": "C1-SKL-093",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "svoj_njegov",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Poved govori o pogodbi, ki pripada Nini sami. Zamenjajte samo »njeno« in prepišite celo poved.",
+      "kontekst": "Nina je pred selitvijo pregledala njeno najemno pogodbo.",
+      "moznosti": [],
+      "pravilni_odgovor": "Nina je pred selitvijo pregledala svojo najemno pogodbo.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Nina pregleduje pogodbo, ki pripada njej sami: »Pregledala je svojo pogodbo.«",
+      "tipicna_napaka": "Njeno bi se nanašalo na drugo žensko.",
+      "oznake": [
+        "MOD-06",
+        "svoj_njegov",
+        "zvezek_sbz3a_s114"
+      ]
+    },
+    {
+      "id": "C1-SKL-094",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "svoj_njegov",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Kolo pripada Ani, ne Roku. Zamenjajte samo »svoje« in prepišite celo poved.",
+      "kontekst": "Rok je Ani po izletu vrnil svoje kolo.",
+      "moznosti": [],
+      "pravilni_odgovor": "Rok je Ani po izletu vrnil njeno kolo.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Kolo je Anino, Rok pa ga vrača: »Vrnil ji je njeno kolo.«",
+      "tipicna_napaka": "Svoje bi pomenilo, da Rok vrača kolo, ki pripada njemu.",
+      "oznake": [
+        "MOD-06",
+        "svoj_njegov",
+        "zvezek_sbz3a_s114"
+      ]
+    },
+    {
+      "id": "C1-SKL-095",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "oziralni_zaimki",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev, ki izraža prejemnika pojasnila.",
+      "kontekst": "To je naročnik, ___ pojasnila razliko med obema ponudbama.",
+      "moznosti": [
+        "ki ga je svetovalka",
+        "ki mu je svetovalka",
+        "ki jo je svetovalka"
+      ],
+      "pravilni_odgovor": "ki mu je svetovalka",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Svetovalka je pojasnila razliko naročniku, torej njemu: »To je sosed, ki mu pomagam.«",
+      "tipicna_napaka": "Ki ga bi bilo primerno ob drugem glagolu, na primer ki ga poznam.",
+      "oznake": [
+        "MOD-06",
+        "oziralni_zaimki",
+        "ucbenik_sbz3a_s99"
+      ]
+    },
+    {
+      "id": "C1-SKL-096",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "oziralni_zaimki",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno dopolnitev povedi.",
+      "kontekst": "Pri prijavi bomo pomagali vsakomur, ___ preveč zapleten.",
+      "moznosti": [
+        "kdor se zdi obrazec",
+        "kogar se zdi obrazec",
+        "komur se zdi obrazec"
+      ],
+      "pravilni_odgovor": "komur se zdi obrazec",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Vprašamo se, komu se obrazec zdi zapleten: »Pomagam vsakomur, komur lahko.«",
+      "tipicna_napaka": "Kdor uporabimo na primer v Kdor želi, lahko pride; tukaj potrebujemo komu.",
+      "oznake": [
+        "MOD-06",
+        "oziralni_zaimki",
+        "ucbenik_sbz3a_s99"
+      ]
+    },
+    {
+      "id": "C1-SKL-097",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "oziralni_zaimki",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite predlog brez in ustrezno obliko zaimka kateri.",
+      "kontekst": "To je dostopna kartica, ___ zaposleni ne morejo vstopiti v strežniško sobo.",
+      "moznosti": [],
+      "pravilni_odgovor": "brez katere",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Kartica je ženskega spola, za brez pa uporabimo katere: »To je koda, brez katere ne gre.«",
+      "tipicna_napaka": "Brez katero ni pravilno; predlog brez zahteva obliko katere.",
+      "oznake": [
+        "MOD-06",
+        "oziralni_zaimki",
+        "ucbenik_sbz3a_s99"
+      ]
+    },
+    {
+      "id": "C1-SKL-098",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "oziralni_zaimki",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite predlog v in ustrezno obliko zaimka kateri.",
+      "kontekst": "Ekipa je uredila skupni arhiv, ___ hrani vse, kar potrebuje za pripravo letnega poročila.",
+      "moznosti": [],
+      "pravilni_odgovor": "v katerem",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Arhiv pove, kje so dokumenti, zato uporabimo v katerem: »To je predal, v katerem hranim račune.«",
+      "tipicna_napaka": "V katerega bi izražalo smer, na primer arhiv, v katerega shranjujemo dokumente.",
+      "oznake": [
+        "MOD-06",
+        "oziralni_zaimki",
+        "ucbenik_sbz3a_s99"
+      ]
+    },
+    {
+      "id": "C1-SKL-099",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kdo_marsikdo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev s pravilno obliko glagola.",
+      "kontekst": "Vodja preverja, ___ novi predlog razporeda dežurstev.",
+      "moznosti": [
+        "kdo so že pregledali",
+        "kdo je že pregledala",
+        "kdo je že pregledal"
+      ],
+      "pravilni_odgovor": "kdo je že pregledal",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob kdo je glagol praviloma v ednini in moški obliki: »Kdo je oddal prijavo?«",
+      "tipicna_napaka": "Kdo tukaj označuje osebo, ki pregleduje, zato ne uporabimo množine.",
+      "oznake": [
+        "MOD-06",
+        "kdo_marsikdo",
+        "ucbenik_sbz3a_s70"
+      ]
+    },
+    {
+      "id": "C1-SKL-100",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kdo_marsikdo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev s pravilno obliko glagola.",
+      "kontekst": "Po uvedbi spletnega naročanja ___ čas, ki ga je prej porabil za čakanje.",
+      "moznosti": [
+        "marsikdo prihranijo",
+        "marsikdo prihrani",
+        "marsikdo prihranita"
+      ],
+      "pravilni_odgovor": "marsikdo prihrani",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Marsikdo zajema več posameznikov, glagol pa je v ednini: »Marsikdo dela od doma.«",
+      "tipicna_napaka": "Pomen več ljudi ne pomeni, da ob marsikdo uporabimo množino.",
+      "oznake": [
+        "MOD-06",
+        "kdo_marsikdo",
+        "ucbenik_sbz3a_s70"
+      ]
+    },
+    {
+      "id": "C1-SKL-101",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kdo_marsikdo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev s pravilno obliko glagola.",
+      "kontekst": "Med prenovo spletnega portala ___, čeprav je osnovna zasnova ostala enaka.",
+      "moznosti": [
+        "se je marsikaj spremenil",
+        "se je marsikaj spremenila",
+        "se je marsikaj spremenilo"
+      ],
+      "pravilni_odgovor": "se je marsikaj spremenilo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob marsikaj uporabimo ednino in srednjo obliko: »Marsikaj me je presenetilo.«",
+      "tipicna_napaka": "Marsikaj ni moškega spola, zato oblika spremenil ni ustrezna.",
+      "oznake": [
+        "MOD-06",
+        "kdo_marsikdo",
+        "ucbenik_sbz3a_s70"
+      ]
+    },
+    {
+      "id": "C1-SKL-102",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "se_si",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev z ustreznim zaimkom se ali si.",
+      "kontekst": "Po delu v skupnostnem vrtu ___, ker je ves prašen; šele nato se preobleče.",
+      "moznosti": [
+        "si prostovoljec umiva",
+        "se prostovoljec umiva"
+      ],
+      "pravilni_odgovor": "se prostovoljec umiva",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ko umiva svoje telo, rečemo umiva se: »Po teku se umivam.«",
+      "tipicna_napaka": "Umiva si potrebuje še podatek, kaj si umiva, na primer roke.",
+      "oznake": [
+        "MOD-06",
+        "se_si",
+        "zvezek_sbz3a_s116"
+      ]
+    },
+    {
+      "id": "C1-SKL-103",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "se_si",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev z ustreznim zaimkom se ali si.",
+      "kontekst": "Pred pripravo obrokov za udeležence delavnice ___ z milom in toplo vodo.",
+      "moznosti": [
+        "se prostovoljka umiva roke",
+        "si prostovoljka umiva roke"
+      ],
+      "pravilni_odgovor": "si prostovoljka umiva roke",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Roke so že navedene, si pa pove, čigave umiva: »Pred kosilom si umijem roke.«",
+      "tipicna_napaka": "Umiva se roke ni pravilno; rečemo umiva si roke ali umiva se.",
+      "oznake": [
+        "MOD-06",
+        "se_si",
+        "zvezek_sbz3a_s116"
+      ]
+    },
+    {
+      "id": "C1-SKL-104",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "se_si",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev z ustreznim zaimkom se ali si.",
+      "kontekst": "Pred vodenjem spletnega seminarja ___, da bo govorila razločneje.",
+      "moznosti": [
+        "si predavateljica kupuje nov mikrofon",
+        "se predavateljica kupuje nov mikrofon"
+      ],
+      "pravilni_odgovor": "si predavateljica kupuje nov mikrofon",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Si pove, da mikrofon kupuje zase: »Kupujem si novo tipkovnico.«",
+      "tipicna_napaka": "Kupuje se nov mikrofon ne izraža, da predavateljica mikrofon kupuje zase.",
+      "oznake": [
+        "MOD-06",
+        "se_si",
+        "zvezek_sbz3a_s116"
+      ]
+    },
+    {
+      "id": "C1-SKL-105",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "se_si",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite dopolnitev z ustreznim zaimkom se ali si.",
+      "kontekst": "Pred odhodom na razgovor ___ v poslovna oblačila.",
+      "moznosti": [
+        "si kandidat oblači",
+        "se kandidat oblači"
+      ],
+      "pravilni_odgovor": "se kandidat oblači",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ko govorimo o oblačenju sebe, uporabimo se: »Za sestanek se oblačim bolj formalno.«",
+      "tipicna_napaka": "Si bi potreboval drugačno zvezo, na primer oblači si srajco.",
+      "oznake": [
+        "MOD-06",
+        "se_si",
+        "zvezek_sbz3a_s116"
+      ]
     }
   ]
 }
