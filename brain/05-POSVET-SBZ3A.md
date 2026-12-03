@@ -95,7 +95,32 @@
 
 ### 3. DeepSeek (Krog 1)
 <!-- section:deepseek:k1:start -->
-*(čaka na DeepSeek)*
+#### Ocena glavnih pojavov (NOVO / DOPOLNI / ŽE POKRITO)
+- **NOVO (visok B2 pomen):** nosilec stanja v 3./4. sklonu (*skrbi me, sram ga je, mudi se mi*) — 0 ciljnih zadetkov, enoznačno preverljivo prek `izbira`/`vnos`; *svoj↔njegov* kot ciljna podkategorija (zdaj le mimogrede); ujemanje deležnika na *-l* s količino (*veliko ljudi je prišlo*); *razen* + rodilnik; začetnica na začetku povedi.
+- **DOPOLNI:** vejica (pred *da/ki/ko/če/ali*, v odvisnem vprašanju) — obstoječe podkategorije so razdrobljene; predlogi kraja/smeri *kje↔kam, iz↔s/z* (obstoječi `predlozno_dopolnilo` je vezljivostni, ne krajevni); *ni treba↔ne sme↔ne more*; nikalne oblike zaimkov (*nihče/nobeden, z nikomer*).
+- **ŽE POKRITO (ne dodajaj):** frazemi/pregovori, vljudna prošnja, slogovni register, naslonski niz, glagolski vid v kontekstu, vezljivost glagolov.
+- **Odloži v naslednji cikel:** trpnik s celotno preglednico, deležnik na *-č*, *kajti*, *zamejec/zdomec*, ženska sklanjatev na soglasnik, bralno razumevanje §7.3 (nov tip + UI).
+
+#### Izvedljivost samodejnega preverjanja in tveganje norme
+- `stavcni_puzzle` preverja besedni red, ne končnic — za sklone/zaimke/števnike uporabi `izbira`, `vnos`, `popravek_napake`.
+- Pri `vnos` obvezno seznam vseh sprejemljivih variant (npr. *nanj* / *na njega*); če je variant >2, raje `izbira`.
+- Vejica/začetnica: najzanesljiveje `popravek_napake` ali `izbira` med dvema zapisoma; `vnos` je krhak (presledki, narekovaji).
+- Narek: primerjava neobčutljiva na velike črke in odvečne presledke, **č/š/ž se štejejo**; ločila v Ciklu 1 izklopljena ali le opozorilo.
+- Norma: trpnik omeji na prepoznavo/pretvorbo (≤6), ne na polno preglednico; izogibaj se zastarelim frazemom.
+
+#### Predlog za Cikel 1 (prednostno, ~75–85 nalog)
+- Zaimki (*svoj↔njegov*, navezne oblike, oziralni v sklonih) ~24 · nosilec stanja ~10 · *ni treba/ne sme/ne more* ~8 · ujemanje s količino ~8 · *kje↔kam, iz↔s/z* ~10 · vejica + začetnica ~15 · *razen* ~5.
+- Izpusti: U13 frazemi (MOD-03 že 64), §7.3 bralno razumevanje, obsežna bralna besedila.
+
+#### Stališče do odločitev a)–h) (predhodno, za Krog 2)
+- **a)** Da, nova kategorija `pravopis` (≥15 atomarno), ker je pisni del B2 ločen od skladnje/sloga.
+- **b)** Zaimki: lastna podkategorija znotraj obstoječe kategorije (ne nova kategorija) — dovolj za ~24 nalog.
+- **c)** U-A/U-B/U-C kot samostojni paketi le, če presegajo ~15 nalog; sicer razširitev G1–G4.
+- **d)** Frazemi: le 12 najpogostejših v tem ciklu, ostalo naslednji cikel.
+- **e)** Narek: da; ločila v Ciklu 1 ne štejejo (le opozorilo).
+- **f)** Oznaka vira: da, `ucbenik_sbz3a_sNN` / `zvezek_sbz3a_sNN` + pojasnilo v MOD-08.
+- **g)** Največ ~80–100 nalog; ta cikel = jedro zgoraj, naslednji = trpnik, frazemi, sklanjanje imen, §7.3.
+- **h)** Izpitni katalog B2 mora preveriti človek (nosilec vsebin) pred zamrznitvijo prioritet; do takrat so prioritete predlog.
 <!-- section:deepseek:k1:end -->
 
 ### 4. Codex (Krog 1)
