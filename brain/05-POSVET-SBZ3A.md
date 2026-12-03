@@ -125,7 +125,30 @@
 
 ### 4. Codex (Krog 1)
 <!-- section:codex:k1:start -->
-*(čaka na Codex)*
+#### Jezikovni pregled mejnih primerov
+
+- Ocene so predhodne. B2 1 pomeni visoko prednost, 2 srednjo in 3 nizko. Izhajam iz posnetka dokumenta, zato je treba pokritost še potrditi z neposrednim pregledom `naloge.json`.
+- **DOPOLNI, U12, B2 1.** Z izbiro preveri razliko med *Nina ni zdravnica* in *Danes v ambulanti ni zdravnice*. Prva poved zanika poklic, druga prisotnost. Tveganje je srednje, ker lahko učenka pravilo o rodilniku ob zanikanju prenese na poved o poklicu.
+- **ŽE POKRITO, naslonski niz, B2 2.** Za U5 preveri, ali obstoječa vaja zahteva izbiro položaja zaimka ob zanikanem glagolu. Če tega cilja še ni, dodaj dva primera z nevtralnim besednim redom. Pri prostem preurejanju lahko poudarek upraviči več rešitev.
+- **DOPOLNI, U7, B2 2.** Pri *kdo/marsikdo* naj učenka izbere glagolsko obliko. Kadar je *kdo* v povedi predmet, naj bo osebek izrecno naveden. Tako lahko avtomatski preizkus preveri ujemanje brez ugibanja o zgradbi povedi.
+- **NOVO za potrditev, U10, B2 2.** Pri *in sicer* naj učenka prepozna konkretizacijo, pri *to se pravi* pa preoblikovanje ali sklep. Za samodejno preverjanje uporabi izbiro pomena. Pri vstavljanju veznika se lahko v istem kontekstu obnese več izrazov.
+- **NOVO za potrditev, U11, B2 2.** Pri *niti … niti* naj naloga preveri, kateri možnosti govorec izključuje. Za vajo o glagolskem zanikanju izberi polno poved, saj kratki odgovori dopuščajo izpuste.
+- **DOPOLNI, *se/si*, B2 1.** Z izbiro v paru *Umiva se* / *Umiva si roke* preveri natančno določeno razliko. Tveganje je srednje pri posploševanju na druge glagole, kjer je oblika del ustaljene zveze.
+- **NOVO za potrditev, *dokler ne*, B2 2.** Za začetek uporabi izbiro pomena. *Počakaj, dokler se vrata ne odprejo* določa konec čakanja. Tveganje je srednje, če bi iz tega zgleda izpeljali splošno pravilo za vsak *dokler*.
+
+#### Kako potrditi pokritost
+
+- Pojav štej kot ciljni, kadar mora učenka pri reševanju izbrati, tvoriti ali popraviti obravnavano obliko in razlaga pojasni prav to odločitev.
+- Pri U12 preglej navodilo in rešitev v kategoriji `rodilnik_zanikanja`. Zadetke za *ni* razvrsti glede na to, ali vaja preverja zanikanje poklica, odsotnost ali predmet ob zanikanem glagolu.
+- Pri U5 loči naloge, v katerih učenka določi položaj zaimka, od tistih, v katerih je zanikana zveza že ponujena kot en kos.
+- Pri U10 in U11 preveri tudi naloge brez istoimenske podkategorije. Zveza v izhodišču ali razlagi sama še ne potrjuje vadbe tega pojava.
+
+#### Izbor za prvi cikel
+
+- Po potrditvi vrzeli najprej dodaj štiri naloge za U12 in štiri za *se/si*. Pri vsakem paru uporabi različne vsakdanje okoliščine, da mora učenka pravilo uporabiti tudi v novem zgledu.
+- U7 in U5 dodaj v majhnem obsegu samo za potrjene manjkajoče cilje. Za U10 in U11 zadoščata po dve začetni nalogi z izbiro pomena.
+- Odloži prosto parafrazo vezniških zvez in naloge, pri katerih bi rezultat določala izbira med več sprejemljivimi besednimi redi. Za *dokler ne* v prvem ciklu zadošča preverjanje pomena.
+- Vsaka avtorska naloga naj preveri eno odločitev. Razlaga naj v enem ali dveh stavkih pojasni izbiro in doda kratek zgled.
 <!-- section:codex:k1:end -->
 
 ---
