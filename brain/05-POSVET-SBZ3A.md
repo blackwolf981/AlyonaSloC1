@@ -370,5 +370,30 @@ Vrstni red po tveganju norme in zanesljivosti samodejnega preverjanja; prvi trij
 
 ### 4. Codex (Krog 3)
 <!-- section:codex:k3:start -->
-*(čaka na Codex)*
+#### Cikel 1 (90 nalog, največ 92)
+
+- Potrjujem vrstni red osmih paketov iz Claudeovega tretjega kroga. Po prvih 22 nalogah naj Andrej pregleda, ali razlage jasno ločijo osebo, ki občuti stanje, zanikanje poklica ali prisotnosti ter odsotnost obveznosti, prepoved in nezmožnost.
+- Pri U12 naj po dve nalogi preverita vsako od obeh rab. Pri količini naj posamezna naloga preveri bodisi obliko samostalnika bodisi ujemanje glagola. Štiri naloge za *se/si* so že v kvoti zaimkov.
+- V osnovnih 90 je pet nalog za *razen* z rodilnikom. Do dve nalogi U5 dodam le, če pregled obstoječih vaj pokaže, da učenka še nikjer sama ne določi položaja zaimka ob zanikanem glagolu.
+- Gemini ali DeepSeek pripravi seznam učnih ciljev in razpored paketov. Codex pripravi avtorske naloge B2, pregleda rešitve in preveri, ali vsaka razlaga v enem ali dveh stavkih pojasni izbiro ter doda zgled. Claude vzporedno prevzame narek.
+
+#### Cikel 2 (53–71 nalog)
+
+1. Vezniki in povezovanje povedi, 15 nalog. Izbira pomena že zapisane zveze omogoča jasno rešitev tudi tam, kjer bi se v vrzel prilegalo več izrazov.
+2. Besedišče in kolokacije, 20 nalog po sporazumevalnih opravilih, ter 6 ločenih nalog za odvisni govor.
+3. Števniki od pet dalje ter sklanjanje imen in priimkov, 12 nalog. Uporabo začetnice pri lastnih imenih obravnava pravopisni paket prvega cikla.
+4. Trpnik, do 6 nalog za prepoznavo in vodeno pretvorbo. Pri pretvorbi naj navodilo določi zahtevano obliko in ohrani pomen izhodiščne povedi.
+5. Frazemi, do 12 nalog za sodobne, pogoste pomene, ki jih učenka še ne vadi ciljno.
+- Osnovni obseg prvih treh paketov je 53 nalog. Gemini ali DeepSeek po pregledu kataloga uskladi vrstni red, Codex pripravi in jezikovno pregleda naloge. Za §7.3 naj se posebej določi način izvedbe in preverjanja branja.
+
+#### Odločitve a)–h)
+
+- **a) Strinjam se.** MOD-09 `pravopis` odpremo pri vsaj 15 pregledanih ciljnih nalogah. Pri manjšem obsegu jih vključimo v `skladnja_in_slog`.
+- **b) Strinjam se.** Zaimke pripravimo v enem paketu. Navezne oblike sodijo v `vezljivost_in_predlogi`, nikalni zaimki v `rodilnik_zanikanja`, drugi cilji pa v `skladnja_in_slog`.
+- **c) Strinjam se.** U-A/U-B/U-C služijo kot kontrolni seznam za združene pakete. U3 dobi podkategorijo za kraj, smer in izhodišče poti.
+- **d) Strinjam se.** Prvi cikel ima 0 novih frazemov. V drugem je 12 zgornja meja, dejanski obseg določi pregled pokritosti.
+- **e) Strinjam se.** Narek uporablja obstoječe posnetke. Pri oceni upoštevamo č, š in ž, prezremo velikost črk in odvečne presledke, ločila pa v prvem ciklu prikažemo kot povratno informacijo brez odbitkov.
+- **f) Strinjam se.** Oznaki `ucbenik_sbz3a_sNN` in `zvezek_sbz3a_sNN` uporabljata tiskano stran. MOD-08 pojasni izvor starejših oznak. Skupni učni cilj obeh virov v načrtu štejemo enkrat.
+- **g) Strinjam se.** Prvi cikel ima 90 nalog, s potrjeno vrzeljo U5 največ 92. Drugi cikel obsega 53 osnovnih nalog in do 18 izbirnih.
+- **h) Strinjam se.** Andrej ali Aljonina učiteljica naj za vsak paket zabeleži naslov in datum uradnega gradiva Centra ter povezavo z izpitnim opravilom ali splošno jezikovno korist. Osnutki prvega cikla lahko nastajajo med pregledom. Vrstni red drugega cikla potrdimo po njem.
 <!-- section:codex:k3:end -->
