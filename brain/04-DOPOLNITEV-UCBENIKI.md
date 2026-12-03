@@ -727,3 +727,70 @@ Vsaka faza je **samostojno objavljiva** in se pred objavo preveri s sanity check
 ### 6. Pripravljeno za zagon
 Ko uporabnik potrdi ta načrt, začnemo s **F0 (orkestrator)** in takoj zatem predajo **F3a (Claude Code)** ter **F1 (Codex)**.
 
+---
+
+## 🚀 AKCIJSKI NAČRT — *Slovenska beseda v živo 3a* (Cikel 1 + Cikel 2)
+
+**Datum:** 3. 12. 2026  
+**Podlaga:** 3-krožni avtonomni posvet vseh 4 AI sodelavcev (Prometnik v2.0, 12 korakov, 293,6 s, `0,8447 USD`, 12 commitov) → celoten zapis v [[05-POSVET-SBZ3A]].  
+**Nepreklicno pravilo:** **Samo B2 do opravljenega izpita!** Vse naloge so **avtorske priredbe** (brez prepisovanja iz zvezka/učbenika); razlage B2: 1–2 stavka + praktični zgled, brez težkih terminov (*prilastek, namenilnik, glagolnik, tvornik*).
+
+---
+
+### 1. Sprejete odločitve `a)–h)` (4-stransko soglasje)
+
+| Točka | Sprejeta odločitev | Utemeljitev |
+| :---: | :--- | :--- |
+| **a)** | **MOD-09 `pravopis` — pogojno** (odpre se šele ob **≥15** pregledanih ciljnih nalogah; sicer gre v `skladnja_in_slog`) | Odločitev pade po zaključenem paketu H5, ne vnaprej; spoštuje prag ≥15/kategorijo. |
+| **b)** | **Zaimki: brez nove kategorije** — en vsebinski paket za pripravo, razporeditev po pomenu | Navezne oblike (`zanj, vanj`) → `vezljivost_in_predlogi`; *nihče/nobeden* → `rodilnik_zanikanja`; *svoj/njegov*, oziralni, *kdo/marsikdo*, *se/si* → `skladnja_in_slog`. |
+| **c)** | **U-A / U-B / U-C niso samostojni paketi** (služijo kot kontrolni seznam za združene pakete); **izjema U3** (*kje↔kam, iz↔s/z*) dobi svojo podkategorijo v `vezljivost_in_predlogi` | Prepreči podvajanje med zvezkom in učbenikom (`G1+U7`, `G4+U6+U1`, `G4+U10+U11`, `§7.2+U8+U15`). |
+| **d)** | **Frazemi (U-D): 0 v Ciklu 1**, največ **12** sodobnih v Ciklu 2 (po preverjanju pokritosti) | MOD-03 je že nasičen (64 nalog, ~45 `frazem_v_povedi`). |
+| **e)** | **Funkcija »🎧 Narek«: DA** (Claude Code, `src/`, 0 novih nalog) | Uporabi obstoječih 476 `.mp3` (brez `prakticna_besedila`/`razvrsti_dele`). Primerjava prezre velikost črk in odvečne presledke; **č, š, ž se štejejo**; ločila v Ciklu 1 le kot opozorilo brez odbitka točk; napake označene besedo za besedo z znakom (ne le z barvo). |
+| **f)** | **Oznake vira:** `ucbenik_sbz3a_sNN` / `zvezek_sbz3a_sNN` (tiskana stran) | V `naloge.json` je že 46 oznak `zvezek_sNN_nNN` in `ucbenik_s92–s97` iz prejšnjega vira (ostanejo nespremenjene; v MOD-08 dodamo pojasnilo). Isti pojav iz obeh virov se v načrtu šteje enkrat. |
+| **g)** | **Obseg Cikla 1: 90 nalog** (zgornja meja **92** z 0–2 nalogama U5); **Cikel 2: 53–71 nalog** | Obvladljiv obseg za kakovostni in normativni pregled; baza po Ciklu 1: `504 → 594` (max 596). |
+| **h)** | **Izpitni katalog B2:** Andrej ali Aljonina učiteljica primerja pakete z uradnim gradivom Centra za slovenščino (zapiše naslov/datum in povezavo z izpitnim opravilom) | **Ne blokira Cikla 1** (jedro je malo tvegano in steče takoj), **zamrzne pa vrstni red Cikla 2**. |
+
+---
+
+### 2. Tabela faz — Cikel 1 (**90 nalog B2** [max 92] + **🎧 Narek**)
+
+Vrstni red je določen po **najnižjem tveganju norme → višjemu**. Med fazami velja zaporedno zaklepanje po `AGENTS.md`.
+
+| Faza | Paket / Pojavi | Kategorija / Podkategorija | Tipi | Št. | Nosilec | Odvisnost | Kriterij »končano« |
+| :--- | :--- | :--- | :--- | ---: | :--- | :--- | :--- |
+| **H-UI** | Funkcija **»🎧 Narek«** (z obstoječimi 476 `.mp3`, č/š/ž se štejejo, ločila = opozorilo) | UI (`src/`) | nov način vadbe | 0 | **Claude Code** | — | `npm run build`, preizkus 375/1024 px, `naloge.json` nespremenjen |
+| **H1** *(kontrolna točka)* | **1.** Nosilec stanja (*skrbi me, sram ga je, mudi se mi* — 10)<br>**2.** U12 *ni zdravnica ↔ ni zdravnice* (4: po 2 v vsako smer)<br>**3.** *ni treba ↔ ne sme ↔ ne more* (8) | `vezljivost_in_predlogi` (10), `rodilnik_zanikanja` (4), `skladnja_in_slog` (8) | `izbira`, `vnos` | **22** → 526 | **Codex** (+ TTS Gemini) | po H-UI | `npm run preveri:naloge`, `npm run build`, +22 `.mp3`, **Andrej pregleda razlage pred H2!** |
+| **H2** | **4. Zaimki:** *svoj↔njegov*, navezne oblike (*zanj/vanj*), oziralni (*ki/kateri/kdor/kar*), *nihče/nobeden*, *kdo/marsikdo* (3 z izrecnim osebkom), *se↔si* (4 z istim glagolom) | po b): `vezljivost_in_predlogi`, `rodilnik_zanikanja`, `skladnja_in_slog` | `izbira`, `vnos`, `popravek_napake` | **28** → 554 | **Codex** (+ TTS Gemini) | po potrditvi H1 | `npm run preveri:naloge`, `npm run build`, +28 `.mp3`, brez dvojnih oblik kot distraktorjev |
+| **H3** | **5. Količina in ujemanje** (*pet prijav je prispelo*; ločeno sklon samostalnika vs. ujemanje glagola — 10)<br>**6. Predlogi kraja/smeri** U3 (*kje↔kam, iz↔s/z* — 10) | `skladnja_in_slog` (10), nova podkat. v `vezljivost_in_predlogi` (10) | `izbira`, `vnos` | **20** → 574 | **Codex** (+ TTS Gemini) | po H2 | `npm run preveri:naloge`, `npm run build`, +20 `.mp3`, samo *veliko/malo/precej* in števniki ≥5 |
+| **H4** | **7. Pravopis:** vejica (*da/ki/ko/če/ali* — vključno s popravkom: pred *ali* v odvisnem vprašanju vejica JE!) + velika/mala začetnica (prazniki, nagrade, naselja, jeziki) | **MOD-09 `pravopis`** (če ≥15; Claude doda `pravopis: 'Pravopis'` v `KATEGORIJE`) ali `skladnja_in_slog` | `popravek_napake`, `izbira` | **15** → 589 | **Codex** (+ Claude 1 vrstica + TTS Gemini) | po H3 | `npm run preveri:naloge`, `npm run build`, ≥15 v MOD-09, 1 težava/poved, brez neobveznih vejic, +15 `.mp3` |
+| **H5** | **8.** *razen* + rodilnik (5)<br>**(9.)** U5 *Ni ga videl* (0–2, le če Codex potrdi vrzel v obstoječih vajah) | `vezljivost_in_predlogi` (5), `skladnja_in_slog` (0–2) | `izbira`, `stavcni_puzzle` (samo U5) | **5–7** → 594–596 | **Codex** (+ TTS Gemini) | po H4 | `npm run preveri:naloge`, `npm run build`, +5–7 `.mp3` |
+
+---
+
+### 3. Kaj gre v Cikel 2 (53–71 nalog, po potrditvi izpitnega kataloga B2) in kaj izpustimo
+
+* **Cikel 2 (vrstni red potrjen po točki h):**
+  1. **Vezniki in povezovanje povedi (~15):** *kajti/saj/namreč*, *in sicer / to se pravi*, *niti … niti* (samo `izbira` pomena).
+  2. **Besedišče in kolokacije (~20) + odvisni govor (~6):** biografska vezljivost (U8), glagoli premikanja, tematske kolokacije (U15) po sporazumevalnih opravilih; odvisni govor kot ločen cilj.
+  3. **Števniki ≥5 + sklanjanje lastnih imen in priimkov (~12):** *Maje Potrč ↔ Marka Potrča*, *v filmu Casablanca*.
+  4. **Trpnik (≤6, izbirno):** samo prepoznava in vodena pretvorba (**ne** celotna preglednica).
+  5. **Frazemi (≤12, izbirno):** samo sodobni in pogosti, po preverjanju pokritosti.
+* **Izven obeh ciklov (izpuščeno / ločena odločitev):**
+  - **§7.3 bralno razumevanje** (zahteva nov tip naloge in UI — ločena produktna odločitev);
+  - **deležnik na *-č***, ***zamejec/zdomec***, **ženska sklanjatev na soglasnik** (nizek pomen za B2).
+
+---
+
+### 4. Seznam norme za obvezno preverjanje pred vnosom (SP 2001 / e-SP / Jezikovna svetovalnica)
+
+Preden Codex vnese posamezen paket, preveri naslednja sporna mesta (iz §5 handoffa učbenika):
+1. *niti … niti ne* (ali je *ne* obvezen) — pred Ciklom 2.
+2. *pred nekaj dnevi* ↔ *pred nekaj dni* — pred H3.
+3. *kljub veliko trpljenja* — pred H3.
+4. *zaželen/zaželjen*, *prinesen/prinešen*, *doživljen/doživet* — pred Ciklom 2 (trpnik).
+5. *meji na* ↔ *meji z*; *iznad*; *preko* = *čez* — pred H3 / Ciklom 2.
+6. Vejica pred *in* za vrinjenim stavkom; *ga.* kot okrajšava; imena nagrad — pred H4 (Pravopis).
+7. **Prepovedani distraktorji (obe obliki sta pravilni):** *ničesar/nič*, *nihče/nobeden* (kadar sta zamenljiva), *s sto/stotimi*, *v tisoč/tisočih letih*, *kljub temu da / kljub temu, da*, *rumeni tisk / rumeni časopis*.
+8. **Ne uporabljati v razlagah B2:** *prilastek, namenilnik, glagolnik, tvornik, naklon* (opozorilo: obstoječe razlage imajo 19× »glagolnik« — ob priložnosti očistiti).
+
+
