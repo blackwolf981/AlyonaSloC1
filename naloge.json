@@ -14603,6 +14603,450 @@
         "se_si",
         "zvezek_sbz3a_s116"
       ]
+    },
+    {
+      "id": "C1-SKL-106",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kolicina_in_ujemanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno glagolsko obliko.",
+      "kontekst": "Do zaključka razpisa ___ pet prijav za vodenje skupnostnega vrta.",
+      "moznosti": [
+        "so prispele",
+        "je prispelo",
+        "je prispela"
+      ],
+      "pravilni_odgovor": "je prispelo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob številih od pet dalje uporabimo je in obliko na -lo: »Šest sporočil je prispelo pravočasno.«",
+      "tipicna_napaka": "Ob pet prijav ne uporabimo množinske oblike so prispele.",
+      "oznake": [
+        "MOD-06",
+        "kolicina_in_ujemanje",
+        "ucbenik_sbz3a_s22"
+      ]
+    },
+    {
+      "id": "C1-SKL-107",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kolicina_in_ujemanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno glagolsko obliko.",
+      "kontekst": "Pri spletnem posvetu o prenovi soseske ___ veliko ljudi.",
+      "moznosti": [
+        "je sodeloval",
+        "so sodelovali",
+        "je sodelovalo"
+      ],
+      "pravilni_odgovor": "je sodelovalo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob veliko ljudi uporabimo je sodelovalo: »Veliko obiskovalcev je ostalo do konca.«",
+      "tipicna_napaka": "Beseda ljudi ne zahteva množinskega so sodelovali, kadar stoji ob veliko.",
+      "oznake": [
+        "MOD-06",
+        "kolicina_in_ujemanje",
+        "ucbenik_sbz3a_s22"
+      ]
+    },
+    {
+      "id": "C1-SKL-108",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kolicina_in_ujemanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno glagolsko obliko.",
+      "kontekst": "Po preverjanju vseh prilog ___ malo časa za oddajo elektronske vloge.",
+      "moznosti": [
+        "je ostalo",
+        "je ostal",
+        "so ostali"
+      ],
+      "pravilni_odgovor": "je ostalo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob malo časa uporabimo obliko je ostalo: »Za pogovor je ostalo malo časa.«",
+      "tipicna_napaka": "Ne ravnamo se po spolu besede čas: malo časa je ostalo, ne je ostal.",
+      "oznake": [
+        "MOD-06",
+        "kolicina_in_ujemanje",
+        "ucbenik_sbz3a_s22"
+      ]
+    },
+    {
+      "id": "C1-SKL-109",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kolicina_in_ujemanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno glagolsko obliko.",
+      "kontekst": "Zaradi okvare ogrevanja v učilnicah včeraj ___ pouka.",
+      "moznosti": [
+        "ni bil",
+        "ni bilo",
+        "niso bili"
+      ],
+      "pravilni_odgovor": "ni bilo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ko povemo, da nečesa ni bilo, uporabimo obliko bilo: »Včeraj ni bilo sestanka.«",
+      "tipicna_napaka": "Pouka tu ne povežemo z obliko ni bil.",
+      "oznake": [
+        "MOD-06",
+        "kolicina_in_ujemanje",
+        "ucbenik_sbz3a_s22"
+      ]
+    },
+    {
+      "id": "C1-SKL-110",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kolicina_in_ujemanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno glagolsko obliko.",
+      "kontekst": "Med večerno izmeno ___ usposobljenih tehnikov za odpravo napake.",
+      "moznosti": [
+        "so primanjkovali",
+        "je primanjkoval",
+        "je primanjkovalo"
+      ],
+      "pravilni_odgovor": "je primanjkovalo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ko nečesa primanjkuje, v preteklosti uporabimo je primanjkovalo: »Primanjkovalo je rezervnih delov.«",
+      "tipicna_napaka": "Ne uporabimo so primanjkovali, čeprav govorimo o več tehnikih.",
+      "oznake": [
+        "MOD-06",
+        "kolicina_in_ujemanje",
+        "ucbenik_sbz3a_s22"
+      ]
+    },
+    {
+      "id": "C1-SKL-111",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kolicina_in_ujemanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko samostalniške zveze.",
+      "kontekst": "Na uvodnem seminarju smo dobili veliko ___ o varni rabi spletnih storitev.",
+      "moznosti": [
+        "uporabne informacije",
+        "uporabnih informacij",
+        "uporabnimi informacijami"
+      ],
+      "pravilni_odgovor": "uporabnih informacij",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za veliko uporabimo obliko, ki odgovarja na vprašanje koga ali česa: »Veliko koristnih nasvetov sem dobila.«",
+      "tipicna_napaka": "Ob veliko ne uporabimo oblike uporabne informacije.",
+      "oznake": [
+        "MOD-06",
+        "kolicina_in_ujemanje",
+        "ucbenik_sbz3a_s103"
+      ]
+    },
+    {
+      "id": "C1-SKL-112",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kolicina_in_ujemanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko samostalniške zveze.",
+      "kontekst": "Ker imamo malo ___, bomo najprej pregledali najnujnejše stroške.",
+      "moznosti": [
+        "razpoložljiv denar",
+        "razpoložljivemu denarju",
+        "razpoložljivega denarja"
+      ],
+      "pravilni_odgovor": "razpoložljivega denarja",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za malo uporabimo obliko za vprašanje česa: »Za izlet imamo malo prostega časa.«",
+      "tipicna_napaka": "Malo razpoložljiv denar ni pravilna zveza.",
+      "oznake": [
+        "MOD-06",
+        "kolicina_in_ujemanje",
+        "ucbenik_sbz3a_s103"
+      ]
+    },
+    {
+      "id": "C1-SKL-113",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kolicina_in_ujemanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko samostalniške zveze.",
+      "kontekst": "Za pomoč pri digitalnem opismenjevanju se je prijavilo precej ___.",
+      "moznosti": [
+        "izkušenih prostovoljcev",
+        "izkušeni prostovoljci",
+        "izkušenim prostovoljcem"
+      ],
+      "pravilni_odgovor": "izkušenih prostovoljcev",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob precej uporabimo rodilnik: »Na tečaj hodi precej upokojenih učiteljev.«",
+      "tipicna_napaka": "Za precej ne uporabimo oblike izkušeni prostovoljci.",
+      "oznake": [
+        "MOD-06",
+        "kolicina_in_ujemanje",
+        "ucbenik_sbz3a_s103"
+      ]
+    },
+    {
+      "id": "C1-SKL-114",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kolicina_in_ujemanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko samostalniške zveze.",
+      "kontekst": "Občina bo za izposojo med prebivalci kupila sedem ___.",
+      "moznosti": [
+        "električna kolesa",
+        "električnimi kolesi",
+        "električnih koles"
+      ],
+      "pravilni_odgovor": "električnih koles",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob številih od pet dalje uporabimo rodilnik množine: »Kupili so osem novih koles.«",
+      "tipicna_napaka": "Za sedem ne uporabimo oblike električna kolesa.",
+      "oznake": [
+        "MOD-06",
+        "kolicina_in_ujemanje",
+        "ucbenik_sbz3a_s103"
+      ]
+    },
+    {
+      "id": "C1-SKL-115",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "kolicina_in_ujemanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko samostalniške zveze.",
+      "kontekst": "Pred odprtjem razstave moramo natisniti še deset ___.",
+      "moznosti": [
+        "dvojezični katalogi",
+        "dvojezičnih katalogov",
+        "dvojezične kataloge"
+      ],
+      "pravilni_odgovor": "dvojezičnih katalogov",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za deset uporabimo rodilnik množine: »Naročili smo deset novih zvezkov.«",
+      "tipicna_napaka": "Ob deset ne uporabimo oblike dvojezične kataloge.",
+      "oznake": [
+        "MOD-06",
+        "kolicina_in_ujemanje",
+        "ucbenik_sbz3a_s103"
+      ]
+    },
+    {
+      "id": "C1-VEZ-090",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "predlogi_kraja_in_smeri",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zvezo, ki pravilno dopolni poved.",
+      "kontekst": "Sodelavka danes dela od doma, jaz pa ostajam ___, ker pričakujem serviserja.",
+      "moznosti": [
+        "v pisarno",
+        "v pisarni",
+        "iz pisarne"
+      ],
+      "pravilni_odgovor": "v pisarni",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Na vprašanje kje odgovorimo v pisarni: »Dokumente hranimo v omari.«",
+      "tipicna_napaka": "V pisarno izraža cilj premikanja, ne kraja, kjer ostajamo.",
+      "oznake": [
+        "MOD-01",
+        "predlogi_kraja_in_smeri",
+        "ucbenik_sbz3a_s43"
+      ]
+    },
+    {
+      "id": "C1-VEZ-091",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "predlogi_kraja_in_smeri",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zvezo, ki pravilno dopolni poved.",
+      "kontekst": "Po končanem projektu se bomo za konec tedna odpeljali ___, kjer imamo rezerviran apartma.",
+      "moznosti": [
+        "na obali",
+        "z obale",
+        "na obalo"
+      ],
+      "pravilni_odgovor": "na obalo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Na vprašanje kam odgovorimo na obalo: »Poleti gremo na morje.«",
+      "tipicna_napaka": "Na obali pove, kje smo, ne kam se bomo odpeljali.",
+      "oznake": [
+        "MOD-01",
+        "predlogi_kraja_in_smeri",
+        "ucbenik_sbz3a_s43"
+      ]
+    },
+    {
+      "id": "C1-VEZ-092",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "predlogi_kraja_in_smeri",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zvezo, ki pravilno dopolni poved.",
+      "kontekst": "Ker kašelj ne mine, grem po službi ___ na pregled.",
+      "moznosti": [
+        "k zdravniku",
+        "pri zdravniku",
+        "od zdravnika"
+      ],
+      "pravilni_odgovor": "k zdravniku",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ko gremo do osebe, uporabimo k, ko smo tam, pa pri: »Grem k zobozdravniku; čakam pri zobozdravniku.«",
+      "tipicna_napaka": "Pri zdravniku ne izraža cilja poti.",
+      "oznake": [
+        "MOD-01",
+        "predlogi_kraja_in_smeri",
+        "ucbenik_sbz3a_s43"
+      ]
+    },
+    {
+      "id": "C1-VEZ-093",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "predlogi_kraja_in_smeri",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zvezo, ki pravilno dopolni poved.",
+      "kontekst": "Gostja je prejšnji teden predavala v Mariboru in se je sinoči vrnila ___ v domači kraj.",
+      "moznosti": [
+        "z Maribora",
+        "s Maribora",
+        "iz Maribora"
+      ],
+      "pravilni_odgovor": "iz Maribora",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "K zvezi v Mariboru sodi iz Maribora: »Živim v Italiji in se vračam iz Italije.«",
+      "tipicna_napaka": "Z Maribora ni ustrezna zveza za vrnitev iz tega mesta.",
+      "oznake": [
+        "MOD-01",
+        "predlogi_kraja_in_smeri",
+        "ucbenik_sbz3a_s44"
+      ]
+    },
+    {
+      "id": "C1-VEZ-094",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "predlogi_kraja_in_smeri",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zvezo, ki pravilno dopolni poved.",
+      "kontekst": "Po pohodu na Pohorju smo se še pred nevihto spustili ___ v dolino.",
+      "moznosti": [
+        "iz Pohorja",
+        "s Pohorja",
+        "z Pohorja"
+      ],
+      "pravilni_odgovor": "s Pohorja",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "K zvezi na Pohorju sodi s Pohorja; pred p uporabimo s: »Vračamo se s Krasa.«",
+      "tipicna_napaka": "Pred besedo Pohorje uporabimo s, ne z; zveza iz Pohorja tu ni ustrezna.",
+      "oznake": [
+        "MOD-01",
+        "predlogi_kraja_in_smeri",
+        "ucbenik_sbz3a_s44"
+      ]
+    },
+    {
+      "id": "C1-VEZ-095",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "predlogi_kraja_in_smeri",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zvezo, ki pravilno dopolni poved.",
+      "kontekst": "Ko smo končali obisk pri sorodnikih na Gorenjskem, smo se vrnili ___ v Ljubljano.",
+      "moznosti": [
+        "z Gorenjskega",
+        "iz Gorenjskega",
+        "s Gorenjskega"
+      ],
+      "pravilni_odgovor": "z Gorenjskega",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "K zvezi na Gorenjskem sodi z Gorenjskega: »Po dopustu se vračamo z morja.«",
+      "tipicna_napaka": "Pred Gorenjskega uporabimo z, ne s, in ohranimo povezavo na–z.",
+      "oznake": [
+        "MOD-01",
+        "predlogi_kraja_in_smeri",
+        "ucbenik_sbz3a_s44"
+      ]
+    },
+    {
+      "id": "C1-VEZ-096",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "predlogi_kraja_in_smeri",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Dopolnite s časovno zvezo iz besed čez + pet minut. Vpišite celotno zvezo.",
+      "kontekst": "Ura je 9.55; spletni posvet se bo začel ___, točno ob desetih.",
+      "moznosti": [],
+      "pravilni_odgovor": "čez pet minut",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Čez pove, koliko časa bo minilo do dogodka: »Pokličem te čez eno uro.«",
+      "tipicna_napaka": "Pred petimi minutami bi pomenilo, da je bil dogodek že v preteklosti.",
+      "oznake": [
+        "MOD-01",
+        "predlogi_kraja_in_smeri",
+        "ucbenik_sbz3a_s45"
+      ]
+    },
+    {
+      "id": "C1-VEZ-097",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "predlogi_kraja_in_smeri",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Besedo noč postavite v ustrezno obliko in vpišite celotno zvezo s predlogom sredi.",
+      "kontekst": "Alarm nas je zbudil ___, ko smo že več ur spali.",
+      "moznosti": [],
+      "pravilni_odgovor": "sredi noči",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za sredi uporabimo rodilnik: »Elektrike je zmanjkalo sredi večerje.«",
+      "tipicna_napaka": "Za sredi ne uporabimo oblike noč.",
+      "oznake": [
+        "MOD-01",
+        "predlogi_kraja_in_smeri",
+        "ucbenik_sbz3a_s45"
+      ]
+    },
+    {
+      "id": "C1-VEZ-098",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "predlogi_kraja_in_smeri",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Besedo poldne postavite v ustrezno obliko in vpišite celotno zvezo s predlogom okoli.",
+      "kontekst": "Dostavljavec bo prišel ___; točne ure zaradi prometa ne more obljubiti.",
+      "moznosti": [],
+      "pravilni_odgovor": "okoli poldneva",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Okoli označuje približen čas, ob pa lahko točen čas: »Pridem okoli enih, sestanek pa je ob dveh.«",
+      "tipicna_napaka": "Za okoli uporabimo poldneva, ne poldne.",
+      "oznake": [
+        "MOD-01",
+        "predlogi_kraja_in_smeri",
+        "ucbenik_sbz3a_s45"
+      ]
+    },
+    {
+      "id": "C1-VEZ-099",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "predlogi_kraja_in_smeri",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Besedo sestanek postavite v ustrezno obliko in vpišite celotno zvezo s predlogom pred.",
+      "kontekst": "Poročilo moramo poslati ___, da ga bodo udeleženci lahko pravočasno prebrali.",
+      "moznosti": [],
+      "pravilni_odgovor": "pred sestankom",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pred pove, da se nekaj zgodi prej: »Dokumente preglej pred podpisom.«",
+      "tipicna_napaka": "Za pred v tej časovni zvezi ne uporabimo oblike sestanek ali sestanka.",
+      "oznake": [
+        "MOD-01",
+        "predlogi_kraja_in_smeri",
+        "ucbenik_sbz3a_s45"
+      ]
     }
   ]
 }
