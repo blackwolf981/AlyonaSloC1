@@ -268,7 +268,21 @@
 
 ### 1. Gemini (Krog 3)
 <!-- section:gemini:k3:start -->
-*(čaka na Gemini)*
+#### Konsenz in končni prednostni seznam paketov
+
+- **Cikel 1 (~90 nalog):** Jedro vključuje zaimke (svoj/njegov, navezne, oziralni, se/si) ~28, nosilce stanja ~10, nujne modalne izraze (*ni treba/ne sme/ne more*) ~8, količino in ujemanje ~10, krajevne predloge *kje↔kam, iz↔s/z* ~10, pravopis (vejica in začetnica) ~15 ter U12 (zanikanje poklica vs. obstoja) ~4. Zraven dodamo še *razen* + rodilnik (5), če ostane prostor.
+- **Cikel 2:** Prestavimo širše sklanjanje števnikov, veznike (*kajti, in sicer, niti…niti*), kolokacije, biografsko vezljivost, bralno razumevanje (§7.3), najnujnejše frazeme (do 12) ter celotno preglednico trpnika.
+
+#### Strinjam se ali Ločeno mnenje po točkah a)–h)
+
+- **a) Strinjam se:** Nova kategorija MOD-09 `pravopis` se odpre, če zberemo vsaj 15 atomarnih nalog; sicer vsebina ostane v `skladnja_in_slog`.
+- **b) Strinjam se:** Zaimki ne dobijo nove samostojne kategorije, temveč jih smiselno razporedimo po obstoječih (navezne v `vezljivost_in_predlogi`, ostale v `skladnja_in_slog` in `rodilnik_zanikanja`).
+- **c) Strinjam se:** Paketi U-A/U-B/U-C se ne uvajajo samostojno, temveč dopolnjujejo obstoječe sklope (z izjemo namenske podkategorije za krajevne predloge).
+- **d) Strinjam se:** V Ciklu 1 je 0 frazemov; v Cikel 2 jih gre največ 12 najbolj sodobnih.
+- **e) Strinjam se:** Funkcija »🎧 Narek« deluje z obstoječimi posnetki; ločila v Ciklu 1 služijo le kot opozorilo brez odbitkov točk (č, š, ž se štejejo).
+- **f) Strinjam se:** Uporabimo oznake `ucbenik_sbz3a_sNN` in `zvezek_sbz3a_sNN`, v MOD-08 pa dodamo pojasnilo o obstoječih starejših oznakah.
+- **g) Strinjam se:** Obseg Cikla 1 naj bo okoli 90 nalog, preostanek pa se izvede v Ciklu 2.
+- **h) Strinjam se:** Končni seznam pred prireditvijo potrdi človeški nosilec (Andrej ali Aljonina učiteljica) glede na uradni izpitni katalog B2.
 <!-- section:gemini:k3:end -->
 
 ### 2. Claude Code (Krog 3)
