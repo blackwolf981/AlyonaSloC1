@@ -63,7 +63,34 @@
 
 ### 2. Claude Code (Krog 1)
 <!-- section:claude:k1:start -->
-*(čaka na Claude)*
+#### Kaj pokaže `naloge.json` (ciljne podkategorije, ne le mimogredne pojavitve)
+- **Nasičeno (ne dodajaj):** `frazem_v_povedi` (~45) + pregovori/parafraze, `vljudna_prosnja` (~15), `slogovni_register` (~20), `naslonski_niz` (~25), `oba_in_obe` (13), `vid_v_kontekstu` (~25), `vezljivost_glagolov` (~30). Tu je nova vaja samo ponavljanje.
+- ***svoj ↔ njegov*:** *svoj* se pojavi ~60× **mimogrede**, ciljne podkategorije ni → **NOVO**, B2 = 1.
+- **Navezne oblike, *ki/kateri/kdor/kar* v sklonih:** samo `kateri_za_predlogom` (1) in *zanj/nanj* po 1× mimogrede → **NOVO**, B2 = 1.
+- ***nihče/nič/nobeden*:** `zaimek_ob_zanikanju` (2) + `nikalno_ujemanje` (1) → **DOPOLNI** (malo), B2 = 2.
+- ***ni treba ↔ ne sme ↔ ne more*:** `odsotnost_obveznosti` (1 naloga) → **DOPOLNI**, B2 = 1 (tipična izpitna past).
+- **Nosilec stanja (U2: *skrbi me, sram ga je, mudi se mi*):** 0 zadetkov → **NOVO**, B2 = 1, zanesljivo preverljivo (en pravilen sklon).
+- ***razen* + rodilnik (U4):** obstaja le `pogoj_z_razen_ce` (1) → **NOVO** kot majhen paket (≤6), B2 = 2.
+- **Ujemanje deležnika na *-l* s količino (U1/U6: *veliko ljudi je prišlo*):** 0 ciljnih → **NOVO**, B2 = 1.
+- **Predlogi kraja *kje↔kam, iz↔s/z* (U3):** `predlozno_dopolnilo` (~15) je usmerjen v vezljivost, ne v kraj/smer → **DOPOLNI**, B2 = 1.
+- **Vejica:** `vejica_pred_ker` (8), `vejici_ob_vrinjenem_ki` (1), `vejica_pred_temvec` (1), `odvisno_vprasanje` (6, preveri, ali gre za vejico ali za skladnjo) → **DOPOLNI** (vejica pred *da, ki, ko, če, ali*), **začetnica = NOVO**. B2 = 2 (pisni del).
+- **Števniki (G4/U6), trpni deležnik (G2):** 0 ciljnih → **NOVO**, B2 = 2.
+
+#### Izvedljivost samodejnega preverjanja
+- `stavcni_puzzle` (338) preverja **besedni red**, ne končnic. Za sklone, zaimke in števnike naj nove naloge bodo `izbira`/`vnos`/`popravek_napake`, sicer učenka zloži pravilno ponujene oblike in se ne nauči ničesar.
+- Za `vnos` je treba ob vsaki nalogi navesti **vse** sprejemljive odgovore (npr. *nanj* in *na njega* pri poudarku). Če je pravilnih več kot dve, je bolje uporabiti `izbira`.
+- **Pravopis/vejica:** najzanesljivejša sta `popravek_napake` (vstavi/odstrani vejico) in `izbira` med dvema zapisoma. Za `vnos` je to krhko (presledki, narekovaji).
+- **Narek (§7.1):** tehnično izvedljiv brez novih nalog. Primerjava naj bo neobčutljiva na velike črke in odvečne presledke, **č/š/ž pa se štejejo**. Ločila naj bodo v Ciklu 1 izklopljena (ali le opozorilo), sicer bo veliko lažno napačnih odgovorov.
+
+#### Tveganje norme (predlagam izpustiti ali odložiti)
+- **Trpnik z *biti* + deležnik:** v sodobni rabi je pogost *se*-pasiv, pretirana vaja trpnika je nenaravna. Predlagam le prepoznavo in pretvorbo (≤6), ne celotne preglednice.
+- **Deležnik na *-č*, *kajti*, *zamejec/zdomec*, ženska sklanjatev na soglasnik:** malo pomembni za B2 (3) → naslednji cikel ali izpust.
+- **§7.3 bralno razumevanje:** ne paše v atomarni model in zahteva nov tip ter UI → izven tega posveta.
+- **U13 ~45 frazemov:** MOD-03 je že pri 64. Predlagam izpust v tem ciklu.
+
+#### Predlog jedra za Cikel 1 (~70–80 ciljnih nalog)
+- Zaimki (*svoj*, navezne, oziralni) ~24 · nosilec stanja ~10 · *ni treba/ne sme/ne more* ~8 · ujemanje s količino ~8 · kje↔kam, iz↔s/z ~10 · vejica + začetnica ~15 · *razen* ~5.
+- Funkcijo »🎧 Narek« prevzamem jaz (`src/`, 0 novih nalog), po potrebi vzporedno s Ciklom 1.
 <!-- section:claude:k1:end -->
 
 ### 3. DeepSeek (Krog 1)
