@@ -328,7 +328,44 @@ Vrstni red je določen po tveganju norme: najprej enoznačni paketi, nato tisti,
 
 ### 3. DeepSeek (Krog 3)
 <!-- section:deepseek:k3:start -->
-*(čaka na DeepSeek)*
+#### Končni prednostni seznam — Cikel 1 (90 nalog, zgornja meja 92)
+
+Vrstni red po tveganju norme in zanesljivosti samodejnega preverjanja; prvi trije paketi so kontrolna točka.
+
+| # | Paket | Obseg | Tip | Kategorija / podkategorija |
+|---|-------|-------|-----|----------------------------|
+| 1 | Nosilec stanja (*skrbi me, sram ga je, mudi se mi*) | 10 | `izbira`, `vnos` | `vezljivost_in_predlogi` |
+| 2 | U12 *ni zdravnica ↔ ni zdravnice* | 4 | `izbira` | `rodilnik_zanikanja` |
+| 3 | *ni treba ↔ ne sme ↔ ne more* | 8 | `izbira` | `skladnja_in_slog` |
+| 4 | Zaimki: *svoj/njegov*, navezne oblike, oziralni v sklonih, *nihče/nobeden*, *kdo/marsikdo*, *se/si* | 28 | `izbira`, `vnos`, `popravek_napake` | po b) |
+| 5 | Količina in ujemanje (*pet prijav je prispelo*) | 10 | `izbira` | `skladnja_in_slog` |
+| 6 | *kje↔kam, iz↔s/z* | 10 | `izbira`, `vnos` | nova podkat. v `vezljivost_in_predlogi` |
+| 7 | Pravopis: vejica pred *da/ki/ko/če/ali*, začetnica | 15 | `popravek_napake`, `izbira` | MOD-09 ali `skladnja_in_slog` (po a) |
+| 8 | *razen* + rodilnik | 5 | `izbira` | `vezljivost_in_predlogi` |
+| (9) | U5 *Ni ga videl* | 0–2 | `stavcni_puzzle` | le ob potrjeni vrzeli |
+
+- **Merilo sprejema:** ena naloga = ena odločitev o obliki; `stavcni_puzzle` samo pri U5 (besedni red); pri `vnos` navedene vse sprejemljive variante, sicer `izbira`; razlaga 1–2 stavka + zgled; povedi avtorske, vir označen `ucbenik_sbz3a_sNN` / `zvezek_sbz3a_sNN`.
+- **Nosilci:** osnutke pišeta Gemini/DeepSeek, jezikovni pregled mejnih primerov (U12, *se/si*, *kdo*, vejica) Codex; Claude vzporedno »🎧 Narek« v `src/` (0 novih nalog). Za ~90 novih nalog je treba ustvariti `.mp3` (`sl-SI-PetraNeural`), sicer jih narek ne zajame.
+- **Kontrolna točka:** po paketih 1–3 (22 nalog) Andrej pregleda razlage, šele nato paketi 4–8.
+
+#### Cikel 2 (~60–70 nalog, vrstni red zamrznjen šele po h)
+1. Vezniki (*kajti/saj/namreč*, *in sicer / to se pravi*, *niti … niti*) — samo `izbira` pomena, ~15.
+2. Besedišče in kolokacije (§7.2 + U8 + U15 po sporazumevalnem opravilu), ~20; odvisni govor ~6 kot ločen cilj.
+3. Sklanjanje števnikov od 5 dalje + lastna imena in priimki (*Maje Potrč ↔ Marka Potrča*), ~12.
+4. Trpnik: samo prepoznava in pretvorba, ≤6 — **ne** celotna preglednica.
+5. Frazemi: največ 12 sodobnih, šele po preverjanju, da jih ne vadimo ciljno.
+- **Izven obeh ciklov:** §7.3 bralno razumevanje (nov tip + UI, ločena odločitev); deležnik na *-č*, *zamejec/zdomec*, ženska sklanjatev na soglasnik.
+
+#### Strinjam se / Ločeno mnenje po a)–h)
+- **a) Strinjam se:** MOD-09 `pravopis` šele ob ≥15 atomarnih nalogah; odločitev po zaključenem paketu 7, ne vnaprej.
+- **b) Strinjam se:** brez nove kategorije; navezne oblike → `vezljivost_in_predlogi`, *svoj/njegov*/oziralni/*se-si* → `skladnja_in_slog`, *nihče/nobeden* → `rodilnik_zanikanja`.
+- **c) Strinjam se:** U-A/U-B/U-C kot kontrolni seznam, ne samostojni paketi; izjema U3 z lastno podkategorijo.
+- **d) Strinjam se:** Cikel 1 = 0 frazemov, Cikel 2 ≤12.
+- **e) Strinjam se:** narek prevzame Claude; primerjava neobčutljiva na velike črke in odvečne presledke, **č/š/ž se štejejo**, ločila v Ciklu 1 le opozorilo; napaka označena z znakom, ne le z barvo.
+- **f) Strinjam se:** `ucbenik_sbz3a_sNN` / `zvezek_sbz3a_sNN`; v MOD-08 pojasnilo, da `zvezek_sNN_nNN` (46 obstoječih) in `ucbenik_s92–s97` pripadata prejšnjemu viru in se ne preimenujeta; pojav, ki ga obravnavata oba vira, se šteje enkrat.
+- **g) Strinjam se:** 90 nalog, zgornja meja 92; presežek v Cikel 2.
+- **h) Strinjam se s Claudeovo pripombo:** potrditev kataloga (Andrej ali Aljonina učiteljica, Center za slovenščino kot drugi in tuji jezik) **ne** blokira Cikla 1, zamrzne pa vrstni red Cikla 2.
+- **Ločeno mnenje (manjše, h Geminijevemu Ciklu 2):** §7.3 ne sodi v Cikel 2, trpnik ne v obliki celotne preglednice.
 <!-- section:deepseek:k3:end -->
 
 ### 4. Codex (Krog 3)
