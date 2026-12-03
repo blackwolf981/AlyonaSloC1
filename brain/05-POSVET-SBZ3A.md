@@ -157,7 +157,19 @@
 
 ### 1. Gemini (Krog 2)
 <!-- section:gemini:k2:start -->
-*(čaka na Gemini)*
+#### Odziv na ugotovitve in združevanje podvajanj
+- Podpiram predloge kolegov (Claude, DeepSeek, Codex) glede združevanja sorodnih vsebin. Paket zaimkov (G1 + U7) ter nosilcev stanja (U2) je ključen za raven B2 in ga je treba obravnavati v prvem ciklu.
+- Pravopisna pravila in vejice se smiselno povežejo v enoten sklop, pri čemer se izognemo preveč zapletenim skladenjskim primerom, ki bi zmedli samodejno preverjanje.
+
+#### Stališča do odločitev a)–h)
+- **a) Kategorija pravopis:** Strinjam se z uvedbo nove kategorije MOD-09 `pravopis`, saj je pisni del izpita B2 specifičen in zahteva ločeno obravnavo vejic ter začetnic.
+- **b) Zaimki:** Zaimke obravnavamo kot namensko podkategorijo znotraj obstoječih kategorij (npr. znotraj `vezljivost_in_predlogi`), kar zagotavlja dovolj osredotočenih nalog brez razbijanja osnovne strukture.
+- **c) Paketi U-A/U-B/U-C:** Smiselno jih je vključiti kot dopolnitve obstoječih sklopov G1–G4, da ohranimo preglednost.
+- **d) Frazemi (U-D):** Ker je MOD-03 že obsežen (64 nalog), v tem ciklu dodamo le manjšo selekcijo najnujnejših (12 nalog), ostalo pa prenesemo v naslednji cikel.
+- **e) Narek (🎧):** Funkcija je tehnično pripravljena; v prvem ciklu ločila ne smejo povzročiti napačnih odbitkov (brez strogega preverjanja ločil).
+- **f) Oznaka vira:** Potrjujem uporabo oznak `ucbenik_sbz3a_sNN` in `zvezek_sbz3a_sNN` z ustreznim pojasnilom v MOD-08.
+- **g) Obseg nalog:** Za Cikel 1 predlagam ciljnih ~80 nalog (jedro zaimkov, nosilci stanja, osnovni pravopis in krajevni predlogi), ostalo pa v Cikel 2.
+- **h) Izpitni katalog B2:** Prednostni seznam ostaja delovni predlog, dokler človeški nosilec vsebin ne potrdi skladnosti z uradnimi izpitnimi zahtevami.
 <!-- section:gemini:k2:end -->
 
 ### 2. Claude Code (Krog 2)
