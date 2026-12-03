@@ -22,16 +22,27 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 Pripravljeno za objavo (3. 12. 2026: **589 nalog** — 565 B2 / 24 C1, **9 kategorij**, min 15/kategorijo; **561** `.mp3` posnetkov `sl-SI-PetraNeural`; **»🎧 Narek«** + **H1 +22** + **H2 +28** + **H3 +20** + **H4 Pravopis MOD-09 +15 B2**; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
-* **Obseg nalog:** 589 nalog pripravljenih: 565 B2 in 24 C1; vseh 9 kategorij ima najmanj **15** nalog (`pravopis`: 15, `prakticna_besedila`: 28, ostalih 7 kategorij: 64–115); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
-* **Tematski moduli:** MOD-01 do MOD-07 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **20** nalog (MOD-01 in MOD-02 po 21, MOD-03 dosegel cilj 20).
-* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **338 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 450 nalog), kviz »Sestavi poved« (samo nerešene).
-* **Spletni vmesnik (Claude Code):** Izbirnik »Izberi raven nalog« (»Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«) na vrhu glave; v stranski plošči razdelki Napredek / Kviz (»Splošni kviz« in »Sestavi poved (N)«) / Filtri seznama; v kvizu gumb »← Nazaj na vse naloge«; gumb »🔊 Izgovori« šele po pravilni rešitvi (predvaja `audio/<id>.mp3`, sicer `speechSynthesis`).
+* **Status:** 🟢 Pripravljeno za objavo (3. 12. 2026: **596 nalog** — 572 B2 / 24 C1, **9 kategorij**, min 15/kategorijo; **568** `.mp3` posnetkov `sl-SI-PetraNeural`; **Cikel 1 SBŽ 3a zaključen**: **»🎧 Narek«** + **H1–H5 = +92 B2 nalog**; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
+* **Obseg nalog:** 596 nalog pripravljenih: 572 B2 in 24 C1; vseh 9 kategorij ima najmanj **15** nalog (`pravopis`: 15, `prakticna_besedila`: 28, ostalih 7 kategorij: 64–117); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
+* **Tematski moduli:** MOD-01 do MOD-09 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **15** nalog.
+* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **340 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 568 nalog brez dopisov), kviz »Sestavi poved« (samo nerešene).
+* **Spletni vmesnik (Claude Code):** Izbirnik »Izberi raven nalog« (»Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«) na vrhu glave; v stranski plošči razdelki Napredek / Kviz (»Splošni kviz«, »Sestavi poved (N)« in **»🎧 Narek (10 nalog)«**) / Filtri seznama; v kvizu gumb »← Nazaj na vse naloge«; gumb »🔊 Izgovori« šele po pravilni rešitvi (predvaja `audio/<id>.mp3`, sicer `speechSynthesis`).
 * **Lock datoteke:** Ni aktivnih lock datotek.
 
 ---
 
 ## 📝 Dnevnik dela (Work Log)
+### [3. 12. 2026] — Gemini (Avtonomni posvet SBŽ 3a + popolna izvedba Cikla 1 H-UI → H5: 504 → 596 nalog, 9 kategorij)
+* **3-krožni avtonomni posvet (Prometnik v2.0, 12 korakov, 293,6 s, `0,8447 USD`):** vsi 4 AI (`gemini`, `claude`, `deepseek`, `codex`) so v `brain/05-POSVET-SBZ3A.md` in `brain/04-DOPOLNITEV-UCBENIKI.md` (`ab0e308`) uskladili Akcijski načrt za *Slovenska beseda v živo 3a* (Cikel 1 = +90–92 B2 nalog + 🎧 Narek; Cikel 2 čaka na potrditev izpitnega kataloga B2).
+* **Avtonomna izvedba Cikla 1 (vse avtorske B2 priredbe, brez kopiranja):**
+  - **H-UI (`e3bf13c`, Claude Code):** način vadbe **»🎧 Narek«** (`src/narek.ts`, `src/main.ts`, `src/style.css`; stikalo `0.8×`, šumniki `č/š/ž` se štejejo, ločila kot opozorilo brez odbitka, prikaz napak besedo za besedo z znakom, ločena statistika).
+  - **H1 (`bc65e43` Codex + `a519867` TTS):** +22 B2 (`504 → 526`; nosilec stanja 10, U12 *ni zdravnica ↔ ni zdravnice* 4, *ni treba / ne sme / ne more* 8) + 22 `.mp3`; Andrej potrdil razlage na kontrolni točki.
+  - **H2 (`dc9b8c2` Codex + `8d69a31` TTS):** +28 B2 zaimkov (`526 → 554`; navezne oblike, *nihče/nobeden*, *svoj↔njegov*, oziralni, *kdo/marsikdo*, *se↔si*) + 28 `.mp3`.
+  - **H3 (`540e440` Codex + `4199532` TTS):** +20 B2 (`554 → 574`; količina in ujemanje 10, predlogi kraja in smeri U3 10) + 20 `.mp3`.
+  - **H4 (`a3cba3f` Claude H4-UI + `7470e44` Codex + `73af8d7` Claude H4-FIX + `419abb0` TTS):** nova 9. kategorija **MOD-09 `pravopis`** (+15 B2: vejica 8 vključno pred *ali* v odvisnem vprašanju + velika začetnica 7; `574 → 589`) + popravek občutljivosti na velikost črk pri `velika_zacetnica` v `src/preverjanje.ts` (ujel Codex!) + 15 `.mp3`.
+  - **H5 (Codex + TTS):** +7 B2 (`589 → 596`; *razen* + rodilnik 5, U5 `stavcni_puzzle` besedni red v zanikanem stavku 2 → `340/340` sestavljank OK) + 7 `.mp3` → skupaj **568 `.mp3`**.
+* **Odprto:** Cikel 2 SBŽ 3a (53–71 nalog: vezniki, kolokacije, odvisni govor, števniki/lastna imena, izbirno trpnik/frazemi) po preverbi izpitnega kataloga B2; F2 (C1) zamrznjena do opravljenega izpita B2.
+
 ### [1. 12. 2026] — Gemini (3-krožni posvet vseh 4 AI + popolna B2 izvedba F0 → F4b: 450 → 504 nalog)
 * **3-krožni posvet (Gemini, Claude Code, DeepSeek, ChatGPT/Codex):** v `brain/04-DOPOLNITEV-UCBENIKI.md` (`ca4cf65`) usklajen celoten načrt po `ucbeniki/analiza_u_nega_gradiva_sloven_ina_c1.md` (Codex ujel napačne popravke v prvotni analizi; soglasno zaporedno izvajanje `F3a → F1`).
 * **Odločitev uporabnika:** do opravljenega izpita B2 delamo izključno **B2** (F2/C1 zamrznjena; filter čip »Iz učbenika« opuščen za čist enoten vmesnik).
