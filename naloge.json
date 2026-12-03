@@ -15047,6 +15047,315 @@
         "predlogi_kraja_in_smeri",
         "ucbenik_sbz3a_s45"
       ]
+    },
+    {
+      "id": "C1-PRV-001",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravopisno pravilen zapis za vrzel.",
+      "kontekst": "Upravnica je ___ bo dvigalo popravljeno do petka.",
+      "moznosti": [
+        "potrdila da",
+        "potrdila, da"
+      ],
+      "pravilni_odgovor": "potrdila, da",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pred da postavimo vejico, kadar uvaja vsebino sporočila. Primer: »Sporočili so, da zamujajo.«",
+      "tipicna_napaka": "Pred da v tej povedi ne izpustimo vejice.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "zvezek_sbz3a_s68"
+      ]
+    },
+    {
+      "id": "C1-PRV-002",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravopisno pravilen zapis za vrzel.",
+      "kontekst": "Za delo od doma iščemo ___ ima zanesljivo spletno povezavo.",
+      "moznosti": [
+        "stanovanje, ki",
+        "stanovanje ki"
+      ],
+      "pravilni_odgovor": "stanovanje, ki",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Del povedi s ki ločimo z vejico. Primer: »Iščem sobo, ki ima balkon.«",
+      "tipicna_napaka": "Pred ki manjka vejica, če izberemo stanovanje ki.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "zvezek_sbz3a_s68"
+      ]
+    },
+    {
+      "id": "C1-PRV-003",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite eno napako pri vejici in prepišite celotno poved.",
+      "kontekst": "Obvestilo o dostavi sem prebrala ko sem končala sestanek.",
+      "moznosti": [],
+      "pravilni_odgovor": "Obvestilo o dostavi sem prebrala, ko sem končala sestanek.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Del povedi s ko pove čas dogajanja in ga ločimo z vejico. Primer: »Pokličem te, ko pridem.«",
+      "tipicna_napaka": "Pred ko je treba dodati vejico.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "zvezek_sbz3a_s68"
+      ]
+    },
+    {
+      "id": "C1-PRV-004",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite eno napako pri vejici in prepišite celotno poved.",
+      "kontekst": "Stroške prevoza vam bomo povrnili če boste priložili vozovnico.",
+      "moznosti": [],
+      "pravilni_odgovor": "Stroške prevoza vam bomo povrnili, če boste priložili vozovnico.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Del povedi s če izraža pogoj in ga ločimo z vejico. Primer: »Pridem, če bom imel čas.«",
+      "tipicna_napaka": "Pred če ne smemo izpustiti vejice.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "zvezek_sbz3a_s68"
+      ]
+    },
+    {
+      "id": "C1-PRV-005",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravopisno pravilen zapis za vrzel.",
+      "kontekst": "Organizatorka je ___ za spletno delavnico potrebujemo kamero.",
+      "moznosti": [
+        "vprašala ali",
+        "vprašala, ali"
+      ],
+      "pravilni_odgovor": "vprašala, ali",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pred ali pišemo vejico, kadar uvaja odvisno vprašanje. Primer: »Zanima me, ali prideš.«",
+      "tipicna_napaka": "Tu ali uvaja vprašanje o potrebni opremi, zato pred njim stoji vejica.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "zvezek_sbz3a_s68"
+      ]
+    },
+    {
+      "id": "C1-PRV-006",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite eno napako pri vejici in prepišite celotno poved.",
+      "kontekst": "Sporočite nam ali lahko račun poravnamo v dveh obrokih.",
+      "moznosti": [],
+      "pravilni_odgovor": "Sporočite nam, ali lahko račun poravnamo v dveh obrokih.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Vejica loči poziv od odvisnega vprašanja z ali. Primer: »Povej mi, ali imaš čas.«",
+      "tipicna_napaka": "Pred ali manjka vejica; tu ne gre za izbiro med dvema možnostma.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "zvezek_sbz3a_s68"
+      ]
+    },
+    {
+      "id": "C1-PRV-007",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravopisno pravilen zapis za vrzel.",
+      "kontekst": "Prijavo na delavnico lahko oddate ___ po navadni pošti.",
+      "moznosti": [
+        "elektronsko ali",
+        "elektronsko, ali"
+      ],
+      "pravilni_odgovor": "elektronsko ali",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Kadar ali povezuje dve možnosti, pred njim ni vejice. Primer: »Plačate lahko z gotovino ali s kartico.«",
+      "tipicna_napaka": "Vejica med elektronsko in ali je odveč, saj ali ne uvaja odvisnega vprašanja.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "zvezek_sbz3a_s68"
+      ]
+    },
+    {
+      "id": "C1-PRV-008",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite eno napako pri vejici in prepišite celotno poved.",
+      "kontekst": "Vlogo sem oddala pravočasno vendar še nisem prejela odgovora.",
+      "moznosti": [],
+      "pravilni_odgovor": "Vlogo sem oddala pravočasno, vendar še nisem prejela odgovora.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pred vendar postavimo vejico, ker povezuje nasprotni trditvi. Primer: »Pohitel sem, vendar sem zamudil.«",
+      "tipicna_napaka": "Pred vendar je treba dodati vejico.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "zvezek_sbz3a_s68"
+      ]
+    },
+    {
+      "id": "C1-PRV-009",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravopisno pravilen zapis za vrzel.",
+      "kontekst": "Zaradi dežurstva bomo letošnji ___ praznovali pri sodelavki.",
+      "moznosti": [
+        "Božič",
+        "božič"
+      ],
+      "pravilni_odgovor": "božič",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Imena praznikov navadno pišemo z malo začetnico: božič, velika noč, dan državnosti. Primer: »Za božič bomo doma.«",
+      "tipicna_napaka": "Ime praznika božič sredi povedi nima velike začetnice.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "zvezek_sbz3a_s66"
+      ]
+    },
+    {
+      "id": "C1-PRV-010",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravopisno pravilen zapis za vrzel.",
+      "kontekst": "Kulturno društvo za ___ pripravlja brezplačno branje poezije.",
+      "moznosti": [
+        "Prešernov dan",
+        "prešernov dan"
+      ],
+      "pravilni_odgovor": "Prešernov dan",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V imenu praznika Prešernov dan ohranimo veliko začetnico besede iz priimka. Primer: »Za Prešernov dan obiščemo muzej.«",
+      "tipicna_napaka": "Besede Prešernov ne pišemo z malo začetnico.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "zvezek_sbz3a_s66"
+      ]
+    },
+    {
+      "id": "C1-PRV-011",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravopisno pravilen zapis za vrzel.",
+      "kontekst": "V razpravi o znanstvenih dosežkih je bila omenjena ___.",
+      "moznosti": [
+        "nobelova nagrada",
+        "Nobelova nagrada"
+      ],
+      "pravilni_odgovor": "Nobelova nagrada",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Po SP 2001 besedo na -ov iz osebnega imena pišemo z veliko začetnico tudi v imenu nagrade. Primer: »Podeljena je bila Prešernova nagrada.«",
+      "tipicna_napaka": "V zvezi Nobelova nagrada je velika samo začetnica besede Nobelova.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "zvezek_sbz3a_s66"
+      ]
+    },
+    {
+      "id": "C1-PRV-012",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravopisno pravilen zapis za vrzel.",
+      "kontekst": "Na službeno izobraževanje se bomo z vlakom odpeljali v ___.",
+      "moznosti": [
+        "Novo mesto",
+        "Novo Mesto"
+      ],
+      "pravilni_odgovor": "Novo mesto",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V večbesednih imenih naselij besedo mesto pišemo z malo začetnico. Primer: »Izlet v Novo mesto je uspel.«",
+      "tipicna_napaka": "V imenu Novo mesto besede mesto ne pišemo z veliko začetnico.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "zvezek_sbz3a_s66"
+      ]
+    },
+    {
+      "id": "C1-PRV-013",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite eno napako pri veliki ali mali začetnici in prepišite celotno poved.",
+      "kontekst": "Za prizorišče strokovnega srečanja je bila izbrana Kranjska gora.",
+      "moznosti": [],
+      "pravilni_odgovor": "Za prizorišče strokovnega srečanja je bila izbrana Kranjska Gora.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V imenu naselja Kranjska Gora pišemo obe besedi z veliko začetnico. Primer: »Kranjska Gora gosti tekmovanje.«",
+      "tipicna_napaka": "Pri naselju Kranjska Gora ne uporabimo zapisa gora kot pri imenu vzpetine Šmarna gora.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "zvezek_sbz3a_s66"
+      ]
+    },
+    {
+      "id": "C1-PRV-014",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite eno napako pri veliki ali mali začetnici in prepišite celotno poved.",
+      "kontekst": "Turistična predstavitev je pokazala številne možnosti za izlete po Beli Krajini.",
+      "moznosti": [],
+      "pravilni_odgovor": "Turistična predstavitev je pokazala številne možnosti za izlete po Beli krajini.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V imenu pokrajine Bela krajina pišemo drugo besedo z malo začetnico. Primer: »Poleti bomo raziskovali Belo krajino.«",
+      "tipicna_napaka": "Beseda krajina v tem imenu pokrajine nima velike začetnice.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "zvezek_sbz3a_s66"
+      ]
+    },
+    {
+      "id": "C1-PRV-015",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Popravite eno napako pri veliki ali mali začetnici in prepišite celotno poved.",
+      "kontekst": "Za prijavo na razpis mora biti življenjepis preveden v Slovenski jezik.",
+      "moznosti": [],
+      "pravilni_odgovor": "Za prijavo na razpis mora biti življenjepis preveden v slovenski jezik.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Imena jezikov in pridevnike na -ski ali -ški iz zemljepisnih imen pišemo z malo začetnico. Primer: »Učim se slovenščino in berem slovenske časopise.«",
+      "tipicna_napaka": "Beseda slovenski sredi povedi ne potrebuje velike začetnice.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "zvezek_sbz3a_s66"
+      ]
     }
   ]
 }
