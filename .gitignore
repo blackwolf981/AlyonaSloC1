@@ -35,6 +35,8 @@ desktop.ini
 
 # Multi-agent delovni tok in Obsidian
 *.lock
+/.locks/
+/.queue/
 .ai-tasks/
 brain/.obsidian/workspace.json
 

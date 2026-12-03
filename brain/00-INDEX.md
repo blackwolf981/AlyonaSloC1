@@ -9,6 +9,7 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 * [[02-SLOVENSCINA]] — Jezikovna pravila, norme in smernice za Codex (slovnica, slog, oblike nalog).
 * [[03-STRANSKI-PROJEKT]] — naš stranski projekt (Multi-Agent Development Playbook).
 * [[04-DOPOLNITEV-UCBENIKI]] — 3-krožni posvet vseh 4 AI sodelavcev za dopolnitev vadnice po `ucbeniki/analiza_u_nega_gradiva_sloven_ina_c1.md`.
+* [[05-POSVET-SBZ3A]] — 3-krožni avtonomni posvet (Prometnik) za dopolnitev B2 vadnice po učbeniku in delovnem zvezku *Slovenska beseda v živo 3a*.
 
 ---
 

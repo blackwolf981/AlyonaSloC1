@@ -1,3 +1,151 @@
+# [OPRAVLJENO] 1. 12. 2026 — Faza F4b: +7 nalog B2 tipa `razvrsti_dele` (»Uredi dopis«, 497 → 504 nalog) (commit `11ef0f5`, sanity check Gemini OK)
+
+Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`). Pred delom preveri lock (`*.lock`), ustvari `codexprevajam.lock`, po koncu poženi `npm run preveri:naloge` in `npm run build`, izbriši lock in naredi lokalni commit (brez `git push`).
+
+## Cilj (samo B2!)
+Dodaj **7 novih nalog ravni `B2`** tipa **`razvrsti_dele`** (»Uredi dopis«) v kategorijo **`prakticna_besedila`** (MOD-08) na konec `naloge.json` (497 → **504 naloge**, 28 v MOD-08). Obstoječih 497 nalog **ne spreminjaj**.
+
+## Natančna razporeditev ID-jev in žanrov (7 nalog B2)
+
+| Žanr (`podkategorija`) | ID-ji | Št. |
+| :--- | :--- | :---: |
+| `pritozba` | `C1-PRA-022`, `C1-PRA-023` | 2 |
+| `prosnja` | `C1-PRA-024`, `C1-PRA-025` | 2 |
+| `obvestilo` | `C1-PRA-026` | 1 |
+| `vabilo` | `C1-PRA-027` | 1 |
+| `odjava` | `C1-PRA-028` | 1 |
+
+## Obvezna pravila za `razvrsti_dele` (usklajeno s Claude F4a `7811a75`)
+1. **Samo raven `B2`**, `kategorija: "prakticna_besedila"`, `tip_naloge: "razvrsti_dele"`, `kontekst: ""`.
+2. **`navodilo`:** **`Uredi dele v smiseln dopis.`** (po želji z enim kratkim stavkom konteksta, npr. za kakšen dopis gre).
+3. **`moznosti`:** **5–7 premešanih delov** dopisa v zapisu **`Oznaka::besedilo`** (delitev pri prvem `::`, npr. `Pošiljatelj::Maja Kovač, Cesta 4, 1000 Ljubljana`, `Kraj in datum::Ljubljana, 14. marca 2026`, `Naslovnik::...`, `Zadeva::Zadeva: ...`, `Jedro::...`, `Pozdrav::Lepo vas pozdravljam,`, `Podpis::Maja Kovač`).
+   - Deli v `moznosti` morajo biti **premešani** (ne v pravilnem vrstnem redu).
+   - Upoštevaj dejansko zgradbo žanra (obvestilo in vabilo brez poštne glave/zadeve!).
+   - Brez ponavljanja `::` v oznaki.
+4. **`pravilni_odgovor`:** natanko **besedila delov (brez `Oznaka::`)** v pravilnem vrstnem redu, ločena z **`\n\n`**.
+5. **`alternativni_odgovori`:** vključi vse jezikovno/žanrsko dopustne druge ureditve (npr. pri obvestilu datum na začetku ali na koncu; pri zamenljivih odstavkih jedra oba vrstna reda), prav tako **samo besedila delov (brez `Oznaka::`), ločena z `\n\n`**.
+6. **Sodobne avtorske priredbe:** letnice 2026, jedrnati dopisi (~60–120 besed skupaj), brez podvajanja `pravilni_odgovor` z obstoječimi 497 nalogami.
+7. **Shema & oznake:** natanko 13 polj, UTF-8 brez BOM, 3 oznake (npr. `["MOD-08", "pritozba", "ucbenik_s92"]`), B2 razlage (1–2 kratki povedi + praktični zgled).
+8. **Validacija:** po vnosu obvezno poženi `npm run preveri:naloge` in `npm run build`.
+
+## Zaključek
+- Izbriši `codexprevajam.lock`.
+- `git add naloge.json` in `git commit -m "[Codex]: F4b — +7 B2 nalog razvrsti_dele (Uredi dopis; 497 -> 504)"` — brez `git push`.
+- Obvezni `[Feedback za Cline]` (3–4 vrstice).
+
+---
+
+# [OPRAVLJENO] 1. 12. 2026 — Faza F3c: Razširitev `prakticna_besedila` (MOD-08, +6 nalog B2: vabilo, odjava, izjava) (commit `08e8b67`, sanity check Gemini OK — 497 nalog)
+
+Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`). Pred delom preveri lock (`*.lock`), ustvari `codexprevajam.lock`, po koncu poženi `npm run preveri:naloge` in `npm run build`, izbriši lock in naredi lokalni commit (brez `git push`).
+
+## Cilj (samo B2!)
+Dodaj **6 novih nalog ravni `B2`** v kategorijo **`prakticna_besedila`** (MOD-08) na konec `naloge.json` (491 → **497 nalog**, 21 v MOD-08). Obstoječih 491 nalog **ne spreminjaj**.
+
+## Natančna razporeditev ID-jev in žanrov (6 nalog B2)
+
+| Žanr (`podkategorija`) | ID-ji | Št. | Značilnosti žanra (sodobne B2 priredbe) |
+| :--- | :--- | :---: | :--- |
+| `vabilo` | `C1-PRA-016`, `C1-PRA-017` | 2 | Javno/strokovno vabilo (organizator, dogodek, datum, ura, kraj, tema, rok/način prijave, kontakt). Brez klasične poštne glave in brez `Zadeva:`. |
+| `odjava` | `C1-PRA-018`, `C1-PRA-019` | 2 | Odjava tečaja/naročnine z utemeljitvijo in prošnjo za povračilo/zaključek obračuna (pošiljatelj, kraj/datum, naslovnik, `Zadeva:`, nagovor, jedro, pozdrav, podpis). |
+| `izjava` | `C1-PRA-020`, `C1-PRA-021` | 2 | Osebna/uradna izjava (npr. izjava o izgubi osebnega dokumenta ali odsotnosti; podatki izjavitelja, kraj/datum, naslovnik, naslov `IZJAVA`, zaporedje dogodkov/dejstev, seznam prilog/dokazil, pozdrav, podpis). **Brez** zastarelih zakonskih členov (npr. 42. člen RTV 2005). |
+
+## Obvezna pravila (enako kot F3b)
+1. **Vseh 6 nalog je ravni `B2`** (`"raven": "B2"` — brez C1!).
+2. **Sodobne avtorske priredbe:** letnice 2026, jedrnata dolžina (**~90–150 besed**), brez okrasnih podčrtajev `___` (edini `___` je dejanska vrzel).
+3. **Tip naloge:** **`izbira`** (3–4 jasne možnosti, `pravilni_odgovor` = natančno besedilo pravilne možnosti).
+4. **Shema:** natanko 13 polj, UTF-8 brez BOM, brez podvojenih ID-jev ali podvojenih `pravilni_odgovor`.
+5. **Oznake (`oznake`):** 3 oznake, npr. `["MOD-08", "vabilo", "ucbenik_s94"]` (`ucbenik_s96` za odjavo, `ucbenik_s97` za izjavo).
+6. **B2 razlage:** 1–2 kratki povedi v vsakdanji slovenščini + praktični zgled.
+7. **Validacija:** po vnosu obvezno poženi `npm run preveri:naloge` in `npm run build`.
+
+## Zaključek
+- Izbriši `codexprevajam.lock`.
+- `git add naloge.json` in `git commit -m "[Codex]: F3c — MOD-08 prakticna_besedila (+6 B2 nalog: vabilo, odjava, izjava; 491 -> 497)"` — brez `git push`.
+- Obvezni `[Feedback za Cline]` (3–4 vrstice).
+
+---
+
+# [OPRAVLJENO] 1. 12. 2026 — Faza F3b: Nova kategorija `prakticna_besedila` (MOD-08, +15 nalog B2) (commit `35ae0d0`, sanity check Gemini OK — 491 nalog)
+
+Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`). Pred delom preveri lock (`*.lock`), ustvari `codexprevajam.lock`, po koncu poženi `npm run preveri:naloge` in `npm run build`, izbriši lock in naredi lokalni commit (brez `git push`).
+
+## Cilj (samo B2!)
+Atomarno dodaj **15 novih nalog ravni `B2`** v novo kategorijo **`prakticna_besedila`** (MOD-08) na konec `naloge.json` (476 → **491 nalog**). Obstoječih 476 nalog **ne spreminjaj**.
+
+## Natančna razporeditev ID-jev in žanrov (15 nalog B2)
+
+| Žanr (`podkategorija`) | ID-ji | Št. | 5 ciljev znotraj žanra |
+| :--- | :--- | :---: | :--- |
+| `pritozba` | `C1-PRA-001` … `C1-PRA-005` | 5 | (1) namen in naslovnik, (2) prepoznavanje dela besedila, (3) manjkajoč bistveni podatek, (4) pomenska povezava med odstavkoma, (5) ustrezen zaključek glede na cilj |
+| `prosnja` | `C1-PRA-006` … `C1-PRA-010` | 5 | Enakih 5 ciljev (npr. prošnja za tečaj, vračilo preplačila, potrdilo, prilagoditev termina, štipendijo/sofinanciranje) |
+| `obvestilo` | `C1-PRA-011` … `C1-PRA-015` | 5 | Enakih 5 ciljev (npr. obnova kopalnice/zaprtje vode, selitev/hrup, sprememba delovnega časa, sestanek stanovalcev, izgubljen predmet) |
+
+## Obvezna pravila (po F0, F3a in F3a-B)
+1. **Samo raven `B2`** (`"raven": "B2"` za vseh 15 nalog).
+2. **Sodobne avtorske priredbe:** izmišljena sodobna imena, letnice 2026, brez dobesednega prepisa učbenika (str. 92–95).
+3. **Dolžina dopisov (ključno po meritvi 375 px):** vsak dopis naj bo jedrnat (**~90–160 besed**), da je na telefonu odlično berljiv!
+4. **Oblika `kontekst` z `\n` in `\n\n`:**
+   - Pri `pritozba` in `prosnja`: glava pošiljatelja, kraj in datum, naslovnik, vrstica `Zadeva: ...` (ta sproži zložljivo glavo na telefonu in povzetek v kvizu!), jedro, pozdrav, podpis (in priloga, kjer je smiselna).
+   - Pri `obvestilo`: **brez** poštne glave in brez `Zadeva:` (nagovor npr. `Spoštovani sosedi!`, kratko jedro, pozdrav, podpis + kontakt, kraj in datum na koncu).
+   - **Brez okrasnih podčrtajev `___`** (npr. za podpis) — `___` sme biti v `kontekst` samo tam, kjer je dejanska vrzel!
+5. **Tip naloge:** privzeto **`izbira`** (jasne pomenske razlike, 3–4 možnosti, `pravilni_odgovor` = natančno besedilo pravilne možnosti). Če uporabiš `vnos`, dodaj vse smiselne alternative v `alternativni_odgovori` in ne uporabljaj `;` znotraj odgovora.
+6. **Shema:** natanko 13 polj, UTF-8 brez BOM, brez podvojenih ID-jev ali podvojenih `pravilni_odgovor`.
+7. **Oznake (`oznake`):** 3 oznake, npr. `["MOD-08", "pritozba", "ucbenik_s92"]` (oz. `ucbenik_s93` za prošnjo, `ucbenik_s95` za obvestilo).
+8. **B2 razlage:** kratke (1–2 povedi v vsakdanji slovenščini) + praktični zgled.
+9. **Validacija:** po vnosu obvezno poženi `npm run preveri:naloge` in `npm run build`.
+
+## Zaključek
+- Izbriši `codexprevajam.lock`.
+- `git add naloge.json` in `git commit -m "[Codex]: F3b — MOD-08 prakticna_besedila (+15 B2 nalog: pritozba, prosnja, obvestilo; 476 -> 491)"` — brez `git push`.
+- Obvezni `[Feedback za Cline]` (3–4 vrstice).
+
+---
+
+# [OPRAVLJENO] 1. 12. 2026 — Faza F1: Paket A (+26 nalog B2 po analizi delovnega zvezka) (commit `76cdb97`, sanity check Gemini OK — 476 nalog)
+
+Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`). Pred delom preveri lock (`*.lock`), ustvari `codexprevajam.lock`, po koncu poženi `npm run preveri:naloge` in `npm run build`, izbriši lock in naredi lokalni commit (brez `git push`).
+
+## Cilj
+Dodaj **26 novih nalog ravni `B2`** (sodobne avtorske priredbe pojavov iz `ucbeniki/analiza_u_nega_gradiva_sloven_ina_c1.md`, **brez** napačnih popravkov iz prvotne analize!) na konec `naloge.json` (450 → **476 nalog**). Obstoječih 450 nalog **ne spreminjaj**.
+
+## Natančna razporeditev ID-jev in blokov (26 nalog B2)
+
+| Blok | Kategorija (Modul) | ID-ji (od–do) | Tipi in število | Vsebinski fokus |
+| :--- | :--- | :--- | :--- | :--- |
+| **B1** | `skladnja_in_slog` (MOD-06) | `C1-SKL-065` … `C1-SKL-074` (10) | `izbira` 4, `popravek_napake` 3, `parafraza` 1, `stavcni_puzzle` 2 | Naslonke in stopnjevalno priredje (*da mi izdelek ni všeč*, *ampak je postal tudi*, *ampak jih tudi ne proda*; pri parafrazi ohrani pomen brez dodajanja *odlično*). Če katera od 2 sestavljank ne prestane preverbe enoličnosti (7–9 različnih sestavin), jo zamenjaj z `izbira` in to zapiši v Feedback. |
+| **B2** | `vezljivost_in_predlogi` (MOD-01) | `C1-VEZ-066` … `C1-VEZ-073` (8) | `izbira` 5, `vnos` 1, `popravek_napake` 2 | *slediti + 3.* (*ji*), *ustaviti komu* (*mi*, avtostop) proti *ustaviti koga* (*me*, varnostnica), povratni glagoli + 2./3. sklon (*držati se*, *dotakniti se*, *veseliti se* + 2.; *čuditi se*, *izogniti se* + 3.); pri *čuditi se lepotam dežele* (`vnos`) v navodilu izrecno določi: *lepota* v množini, *dežela* v ednini. |
+| **B3** | `skladnja_in_slog` (MOD-06) | `C1-SKL-075` … `C1-SKL-078` (4) | `vnos` 3, `izbira` 1 | **Glagolnik v različnih sklonih** (*risanje*, *ribarjenje*, *modelarjenje* v povedih; *življenje* / *življenja* kot obliki istega samostalnika). Pri tvorbi osnovne oblike izrecno zahtevaj imenovalnik ednine. |
+| **B4** | `skladnja_in_slog` (MOD-06) | `C1-SKL-079` … `C1-SKL-080` (2) | `izbira` 2 | Vprašanje z *kaj* (ednina) in odgovor v množini (*Kaj ga zanima? – Otoki ga zanimajo.*). Podano kot **razjasnitev pravila** (brez oznake »prej si se zmotila«). |
+| **B5** | `rodilnik_zanikanja` (MOD-02) | `C1-ROD-066` … `C1-ROD-067` (2) | `izbira` 1, `popravek_napake` 1 | Rodilniški *je* ob dejanskem zanikanju (*… ampak **je** tudi nismo gledali.*); obravnavaj ločeno od vprašanja besednega reda. |
+
+## Obvezna pravila (po F0 in `brain/02-SLOVENSCINA.md`)
+1. **Shema:** natanko 13 polj, UTF-8 brez BOM, nobenega podvojenega ID-ja in nobenega podvojenega `pravilni_odgovor` z obstoječimi 450 nalogami.
+2. **Oznake (`oznake`):** natanko 3 oznake v obliki `["MOD-0X", "<ucni_pojav>", "zvezek_sXX_nYY"]` (npr. `zvezek_s14_n19`, `zvezek_s12_n17`, `zvezek_s08`), kjer sta stran in številka v analizi znani (strani ne ugibamo — če številke naloge ni, uporabi `zvezek_s08`). Pri novih sestavljankah `stavcni_puzzle` ta 3. oznaka vira nadomesti redundantno oznako `stavcni_puzzle` (`scripts/preveri-puzzle.cjs` to že podpira).
+3. **B2 razlage:** kratke (1–2 povedi v vsakdanji slovenščini) + praktični zgled, brez težkega jezikoslovja.
+4. **Več vrzeli (`vnos`):** odgovori ločeni z `; `, posamezni odgovori ne smejo vsebovati `;`.
+5. **Validacija:** po vnosu obvezno poženi `npm run preveri:naloge` (mora izpisati `VSE PREVERBE OK`) in `npm run build`.
+
+## Zaključek
+- Izbriši `codexprevajam.lock`.
+- `git add naloge.json` in `git commit -m "[Codex]: F1 Paket A — 26 ciljnih B2 nalog po delovnem zvezku (450 -> 476)"` — brez `git push`.
+- Obvezni `[Feedback za Cline]` (3–4 vrstice): kaj narejeno, spremenjene datoteke, stanje lock, izid `npm run preveri:naloge` in `npm run build`.
+
+---
+
+# [OPRAVLJENO] 1. 12. 2026 — 3-krožni posvet za dopolnitev vadnice (`brain/04-DOPOLNITEV-UCBENIKI.md`)
+
+**Pomembno:** To je **načrtovalni posvet** (brez posegov v `naloge.json` ali `src/`). V tem posvetu urejaš **izključno svoj razdelek** v `brain/04-DOPOLNITEV-UCBENIKI.md`.
+
+## Postopek za vsak krog (1, 2 in 3)
+1. Preberi `ucbeniki/analiza_u_nega_gradiva_sloven_ina_c1.md` in **vse dosedanje prispevke** v `brain/04-DOPOLNITEV-UCBENIKI.md`.
+2. Ne briši in ne spreminjaj prispevkov drugih agentov.
+3. Izpolni samo svoj razdelek `### 4. ChatGPT / Codex (Krog X)` glede na krog, ki ga uporabnik zahteva (fokus: jezikovne nianse, konkretne vzorčne naloge iz učbenika/delovnega zvezka, Aljonine tipične napake, praktična besedila).
+4. Naredi lokalni commit za `brain/04-DOPOLNITEV-UCBENIKI.md` (`[Codex]: Krog X posveta za dopolnitev vadnice`) — brez `git push`.
+5. Vrni obvezni `[Feedback za Cline]` (3–4 vrstice).
+
+---
+
 # [OPRAVLJENO] 28. 11. 2026 — 300 novih sestavljank `stavcni_puzzle` (B2) (commit `a1d0c95`, sanity check DeepSeek OK — baza 450 nalog / 338 sestavljank)
 
 Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`). Pred delom preveri lock (ustavi se, če lock zaseda tvojo domeno ali skupno datoteko), ustvari `codexprevajam.lock`, po koncu validacija + `npm run build`, izbriši lock in lokalni commit (brez `git push`).

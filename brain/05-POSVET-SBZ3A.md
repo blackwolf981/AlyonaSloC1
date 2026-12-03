@@ -1,0 +1,114 @@
+# 📚 Avtonomni 3-krožni posvet: *Slovenska beseda v živo 3a* → dopolnitev vadnice B2
+
+**Cilj:** Skupaj ugotoviti, katere vaje Aljonina vadnica (`naloge.json`, 504 naloge) že ima in katere glede na delovni zvezek in učbenik *Slovenska beseda v živo 3a* še manjkajo, razrešiti odprte odločitve `a)–h)` ter določiti prednostni seznam paketov za **akcijski načrt**.  
+**Nepreklicno pravilo:** **Samo B2 do opravljenega izpita!** Nič kopiranja povedi/besedil iz knjig (samo seznam pojavov → sodobne avtorske priredbe). Razlage B2: 1–2 stavka + zgled, brez težkih terminov (*prilastek, namenilnik, glagolnik, tvornik*). Med zanko se `src/` in `naloge.json` **ne** spreminjata.
+
+---
+
+## 1. Stanje vadnice (`naloge.json`, preverjeno 3. 12. 2026)
+* **Skupaj:** **504 naloge** (480 B2 / 24 C1), 135 podkategorij, 476 ima `.mp3` (`sl-SI-PetraNeural`).
+* **8 kategorij:** `vezljivost_in_predlogi` (73), `rodilnik_zanikanja` (67), `frazeologija_in_pregovori` (64), `dvojina` (64), `skladnja_in_slog` (80), `glagolski_vid` (64), `slog_in_sopomenke` (64), `prakticna_besedila` (28).
+* **6 tipov:** `stavcni_puzzle` (338), `izbira` (75), `vnos` (46), `popravek_napake` (23), `parafraza` (15), `razvrsti_dele` (7).
+
+## 2. Povzetek vrzeli in paketov iz obeh handoffov (~275 predlogov = PREVEČ za en cikel!)
+* **Zvezek (`ucbeniki/handoff_slovenska_beseda_v_zivo_zvezek_3a.md`):**
+  - **G1 zaimki (~30):** *svoj↔njegov*, *se↔si*, navezne oblike (*zanj/vanj/nanj*), *ki/kateri/kdor/kar* v sklonih, nedoločni/nikalni (*nekomu, z nikomer*).
+  - **G2 glagolske oblike (~20):** trpnik/trpni deležnik, *ni treba↔ne sme↔ne more*, deležnik na *-č*, namenilnik.
+  - **G3 pravopis (≥15):** začetnica + vejica (predlog nove kategorije `pravopis` MOD-09). **Popravek:** pred *ali* v odvisnem vprašanju vejica JE (*Vprašal je, ali …*).
+  - **G4 (~20):** števniki, besedotvorje (prebivalci, vrstni/snovni pridevniki), *kajti/saj/namreč*, ženska sklanjatev na soglasnik.
+  - **§7.1 funkcija »🎧 Narek«** (Claude, `src/`; uporabi obstoječih 476 `.mp3`, 0 novih nalog).
+  - **§7.2 (~30):** glagoli premikanja, odvisni govor, kolokacije, stopnjevanje, sklanjanje lastnih imen.
+  - **§7.3:** bralno razumevanje (avtorska besedila do 150 besed).
+* **Učbenik (`ucbeniki/handoff_slovenska_beseda_v_zivo_ucbenik_3a.md`):**
+  - **Prioriteta 1:** U1 ujemanje deležnika na *-l* brez osebka (*veliko ljudi je prišlo*), U2 nosilec stanja v 3./4. sklonu (*skrbi me, sram ga je, mudi se mi*), U3 predlogi kraja/časa (*kje↔kam, iz↔s/z*), U4 *razen* + rodilnik, U5 zanikani besedni red (*Ni ga videl*), U6 količinski izrazi s sklonom, U7 ujemanje s *kdo/marsikdo*, U8 biografska vezljivost.
+  - **Prioriteta 2–3:** U9 predložne zveze, U10 *in sicer/to se pravi*, U11 *niti…niti*, U12 *ni zdravnik↔ni zdravnika*, U13 ~45 frazemov, U14 strinjanje po registru, U15 tematske kolokacije (politika/zgodovina), U16 *zamejec/zdomec*.
+  - **Paketi učbenika (~107):** U-A sklon/ujemanje (~26), U-B predlogi (~19), U-C vezniki/besedni red (~18), U-D frazemi (~24), U-E besedišče (~20).
+  - **Dopolnitve G1–G4 (~55):** *nihče↔nobeden*, *marsikdo*, *kar* za celim stavkom, celotna preglednica trpnega deležnika, števniki od 5 dalje, oziralni prislovi (*ko↔kadar*, *dokler ne* + dovršnik), ženski/moški priimki (*Maje Potrč ↔ Marka Potrča*).
+  - **Oznaka vira:** `ucbenik_sbz3a_sNN` / `zvezek_sbz3a_sNN` (tiskana stran; loči od MOD-08 `ucbenik_s92–s97`).
+
+## 3. Odprte odločitve `a)–h)`
+* **a)** Nova kategorija MOD-09 `pravopis` (≥15 atomarno) ali ostane v `skladnja_in_slog`?
+* **b)** Zaimki: lastna kategorija ali razporeditev po obstoječih?
+* **c)** U-A/U-B/U-C samostojni paketi ali razširitev G1–G4?
+* **d)** Frazemi (U-D): nadkvota v MOD-03 (64 → ~88) ali samo 12 najpogostejših (ali naslednji cikel)?
+* **e)** Funkcija »🎧 Narek«: da/ne; ali se štejejo ločila?
+* **f)** Oznaka vira `ucbenik_sbz3a_sNN` / `zvezek_sbz3a_sNN` + pojasnilo za MOD-08?
+* **g)** Koliko nalog na cikel (predlog: največ ~80–100) in kaj gre v **ta cikel** vs. **naslednji cikel**?
+* **h)** Izpitni katalog B2 še ni preverjen: kdo in kako ga preveri, preden prioritete postanejo končne?
+
+## 4. Navodila po krogih (za vsakega agenta, do ~40 vrstic na korak)
+* **KROG 1 (neodvisen pregled):** Oceni glavne pojave (NOVO / DOPOLNI / ŽE POKRITO, pomen za B2 1–3, izvedljivost samodejnega preverjanja, tveganje norme; CLI agenti naj preverijo tudi `naloge.json` za ciljne vs. mimogredne naloge). Predlagaj, kaj dodati in kaj izpustiti.
+* **KROG 2 (navzkrižna kritika):** Odzovi se na ugotovitve ostalih treh, združi podvajanja (`G1+U7`, `G4+U6`, `G4+U10`, `§7.2+U8+U15`, `G3+dopolnitve`) in zavzemi jasno stališče do **vseh** odločitev `a)–h)`.
+* **KROG 3 (konsenz):** Predlagaj končni prednostni seznam paketov za **Cikel 1 (~80–100 nalog)** in **Cikel 2** (obseg, vrstni red, nosilec) ter izrecno zapiši **`Strinjam se`** ali **`Ločeno mnenje`** po točkah `a)–h)`.
+
+---
+
+## 🔄 KROG 1 — Neodvisen pregled in ocena vrzeli
+
+### 1. Gemini (Krog 1)
+<!-- section:gemini:k1:start -->
+*(čaka na Gemini)*
+<!-- section:gemini:k1:end -->
+
+### 2. Claude Code (Krog 1)
+<!-- section:claude:k1:start -->
+*(čaka na Claude)*
+<!-- section:claude:k1:end -->
+
+### 3. DeepSeek (Krog 1)
+<!-- section:deepseek:k1:start -->
+*(čaka na DeepSeek)*
+<!-- section:deepseek:k1:end -->
+
+### 4. Codex (Krog 1)
+<!-- section:codex:k1:start -->
+*(čaka na Codex)*
+<!-- section:codex:k1:end -->
+
+---
+
+## 🔄 KROG 2 — Navzkrižna kritika, združevanje podvajanj in odločitve `a)–h)`
+
+### 1. Gemini (Krog 2)
+<!-- section:gemini:k2:start -->
+*(čaka na Gemini)*
+<!-- section:gemini:k2:end -->
+
+### 2. Claude Code (Krog 2)
+<!-- section:claude:k2:start -->
+*(čaka na Claude)*
+<!-- section:claude:k2:end -->
+
+### 3. DeepSeek (Krog 2)
+<!-- section:deepseek:k2:start -->
+*(čaka na DeepSeek)*
+<!-- section:deepseek:k2:end -->
+
+### 4. Codex (Krog 2)
+<!-- section:codex:k2:start -->
+*(čaka na Codex)*
+<!-- section:codex:k2:end -->
+
+---
+
+## 🔄 KROG 3 — Konsenz in prednostni seznam paketov
+
+### 1. Gemini (Krog 3)
+<!-- section:gemini:k3:start -->
+*(čaka na Gemini)*
+<!-- section:gemini:k3:end -->
+
+### 2. Claude Code (Krog 3)
+<!-- section:claude:k3:start -->
+*(čaka na Claude)*
+<!-- section:claude:k3:end -->
+
+### 3. DeepSeek (Krog 3)
+<!-- section:deepseek:k3:start -->
+*(čaka na DeepSeek)*
+<!-- section:deepseek:k3:end -->
+
+### 4. Codex (Krog 3)
+<!-- section:codex:k3:start -->
+*(čaka na Codex)*
+<!-- section:codex:k3:end -->
