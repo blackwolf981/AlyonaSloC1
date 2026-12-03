@@ -21,6 +21,7 @@ const KATEGORIJE: Record<string, string> = {
   skladnja_in_slog: 'Skladnja',
   slog_in_sopomenke: 'Slog',
   prakticna_besedila: 'Praktična besedila',
+  pravopis: 'Pravopis',
 };
 const oznakaKategorije = (k: string) =>
   KATEGORIJE[k] ?? (k.charAt(0).toUpperCase() + k.slice(1)).replaceAll('_', ' ');
