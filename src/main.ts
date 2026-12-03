@@ -3,6 +3,7 @@ import { naloziNaloge } from './data';
 import type { Naloga, Raven, TipNaloge } from './types';
 import { jePravilno, normaliziraj, sprejemljiviOdgovori } from './preverjanje';
 import { preberiNapredek, shraniNapredek, pobrisiNapredek, type Napredek, type Rezultat } from './napredek';
+import { primerjajNarek, steviloBesed, type DelPrimerjave, type IzidNareka } from './narek';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
@@ -81,12 +82,13 @@ interface Kviz {
   izbor: string; // opis filtra, iz katerega so naloge
   koncan: boolean;
 }
-/** 'sestavljanke': kviz »Sestavi poved« iz še nerešenih sestavljank (brez filtrov). */
-type Pogled = 'seznam' | 'kviz' | 'sestavljanke';
+/** 'sestavljanke': kviz »Sestavi poved« iz še nerešenih sestavljank (brez filtrov).
+    'narek': »🎧 Narek« z lastnim stanjem (ne piše v napredek). */
+type Pogled = 'seznam' | 'kviz' | 'sestavljanke' | 'narek';
 let pogled: Pogled = 'seznam';
 let kviz: Kviz | null = null;
 const VELIKOST_KVIZA = 10;
-const vKvizu = () => pogled !== 'seznam' && !!kviz && !kviz.koncan;
+const vKvizu = () => (pogled === 'kviz' || pogled === 'sestavljanke') && !!kviz && !kviz.koncan;
 /** Bazen kviza »Sestavi poved«: vse sestavljanke, ki še niso rešene pravilno (ne glede na filtre in raven). */
 const nereseneSestavljanke = () => naloge.filter((n) => n.tip_naloge === 'stavcni_puzzle' && !napredek[n.id]?.pravilno);
 const KONEC_SESTAVLJANK = 'To je to, naredila si vse.';
@@ -346,11 +348,15 @@ function ustaviBranje() {
   if (ttsNaVoljo) window.speechSynthesis.cancel();
 }
 
-/** Najprej predposneti `public/audio/<id>.mp3`; če ga ni, tiho pade nazaj na speechSynthesis. */
-function izgovori(n: Naloga) {
+/** Najprej predposneti `public/audio/<id>.mp3`; če ga ni, tiho pade nazaj na speechSynthesis.
+    `hitrost` < 1 upočasni predvajanje (narek: 0.8×). */
+function izgovori(n: Naloga, hitrost = 1) {
   ustaviBranje();
   const moj = ++stevecBranja;
   const zvok = new Audio(`${import.meta.env.BASE_URL}audio/${encodeURIComponent(n.id)}.mp3`);
+  // nalaganje ponastavi playbackRate na defaultPlaybackRate, zato nastavimo oboje
+  zvok.defaultPlaybackRate = hitrost;
+  zvok.playbackRate = hitrost;
   trenutniZvok = zvok;
   let padel = false;
   const padecNazaj = () => {
@@ -358,19 +364,19 @@ function izgovori(n: Naloga) {
     padel = true;
     zvok.pause();
     if (trenutniZvok === zvok) trenutniZvok = null;
-    izgovoriSinteza(n);
+    izgovoriSinteza(n, hitrost);
   };
   zvok.addEventListener('error', padecNazaj, { once: true });
   zvok.play().catch(padecNazaj);
 }
 
-function izgovoriSinteza(n: Naloga) {
+function izgovoriSinteza(n: Naloga, hitrost = 1) {
   if (!ttsNaVoljo) return;
   const s = window.speechSynthesis;
   s.cancel();
   const u = new SpeechSynthesisUtterance(besediloZaBranje(n));
   u.lang = 'sl-SI';
-  u.rate = 0.95;
+  u.rate = 0.95 * hitrost;
   const glas = s.getVoices().find((v) => v.lang?.toLowerCase().startsWith('sl'));
   if (glas) u.voice = glas;
   s.speak(u);
@@ -809,7 +815,16 @@ function pospraviKviz() {
   }
 }
 
-function trakKviza(k: Kviz): string {
+/** Skupno za kviz in narek: potek z rezultati po nalogah (za trak in glavo). */
+interface PotekVaje {
+  ids: string[];
+  indeks: number;
+  koncan: boolean;
+  izbor: string;
+  rezultati: Map<string, { pravilno: boolean }>;
+}
+
+function trakKviza(k: PotekVaje): string {
   const segmenti = k.ids
     .map((id, i) => {
       const r = k.rezultati.get(id);
@@ -822,7 +837,7 @@ function trakKviza(k: Kviz): string {
   return `<ol class="kviz-trak" aria-label="Potek kviza">${segmenti}</ol>`;
 }
 
-function kvizGlavaVsebina(k: Kviz): string {
+function kvizGlavaVsebina(k: PotekVaje): string {
   return `
     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
       <p class="kviz-korak">Naloga <strong>${k.indeks + 1}</strong> / ${k.ids.length}</p>
@@ -981,8 +996,255 @@ function kvizGumbi(): string {
                 title="Kviz iz sestavljank, ki še niso rešene pravilno">
           <span aria-hidden="true">🧩</span> <span>Sestavi poved (<span data-st-sestavljank>${st}</span>)</span>
         </button>
+        <button type="button" class="gumb gumb-tih plosca-kviz-gumb plosca-kviz-gumb-siroki" data-akcija="pogled" data-vrednost="narek"
+                title="Poslušajte kratko poved in jo zapišite; rezultati nareka se štejejo ločeno">
+          <span aria-hidden="true">🎧</span> Narek (${VELIKOST_KVIZA} nalog)
+        </button>
       </div>
     </section>`;
+}
+
+/* ---------- »🎧 Narek« (predposneti .mp3, ločena statistika) ---------- */
+
+/** Rezultat ene povedi v nareku; ne gre v `napredek`, ostane le v seji nareka. */
+type NarekRezultat = IzidNareka & { odgovor: string };
+interface Narek extends PotekVaje {
+  rezultati: Map<string, NarekRezultat>;
+}
+let narek: Narek | null = null;
+let narekOsnutek = '';
+let narekPocasi = false; // 0.8× velja za vse povedi v seji
+const NAREK_HITROST = 0.8;
+const NAREK_NAJVEC_BESED = 15;
+
+/** Kandidati za narek: krajše povedi s predposnetim zvokom (brez dopisov in »Uredi dopis«). */
+const zaNarek = (n: Naloga) =>
+  n.kategorija !== KAT_DOPIS && !jeRazvrsti(n) && !jeDopis(n) && steviloBesed(besediloZaBranje(n)) <= NAREK_NAJVEC_BESED;
+
+/** Do 10 naključnih povedi izbrane ravni; povedi iz prejšnjega nareka pridejo na vrsto zadnje. */
+function zacniNarek() {
+  ustaviBranje();
+  const nabor = naRavni().filter(zaNarek);
+  const prej = new Set(narek?.ids ?? []);
+  const vrstni = [...premesaj(nabor.filter((n) => !prej.has(n.id))), ...premesaj(nabor.filter((n) => prej.has(n.id)))];
+  narek = {
+    ids: vrstni.slice(0, VELIKOST_KVIZA).map((n) => n.id),
+    indeks: 0,
+    koncan: false,
+    izbor: `Narek · ${ravenFilter === 'vse' ? 'vse ravni' : `raven ${ravenFilter}`}`,
+    rezultati: new Map(),
+  };
+  narekOsnutek = '';
+}
+
+const narekTrenutna = () => (narek && !narek.koncan ? poId(narek.ids[narek.indeks]) : undefined);
+
+function gumbHitrost(): string {
+  return `
+    <button type="button" id="narek-hitrost" class="gumb gumb-tih narek-hitrost" data-akcija="narek-hitrost"
+            aria-pressed="${narekPocasi}" title="Predvajanje s hitrostjo ${NAREK_HITROST}× (počasneje)">
+      <span aria-hidden="true">${narekPocasi ? '✓' : '🐢'}</span> Počasneje (${NAREK_HITROST}×)
+    </button>`;
+}
+
+/** Primerjava besedo za besedo: vsaka napaka ima znak »!« in prečrtan zapis + krepko pravilno besedo (ne le barvo). */
+function primerjavaHtml(deli: DelPrimerjave[]): string {
+  const znak = (z: string) => `<span class="nb-znak" aria-hidden="true">${z}</span>`;
+  return deli
+    .map((d) => {
+      switch (d.vrsta) {
+        case 'ok':
+          return `<span class="nb nb-ok">${znak('✓')}${esc(d.beseda)}</span>`;
+        case 'zamenjava':
+          return `<span class="nb nb-napaka">${znak('!')}<s class="nb-vpis"><span class="sr-only">napisano </span>${esc(d.vpisano)}</s><span aria-hidden="true">→</span><strong class="nb-prav"><span class="sr-only">, pravilno </span>${esc(d.beseda)}</strong>${d.sumnik ? '<span class="nb-opis">(č, š, ž)</span>' : ''}</span>`;
+        case 'manjka':
+          return `<span class="nb nb-napaka">${znak('!')}<span class="nb-opis">manjka</span><strong class="nb-prav nb-manjka">${esc(d.beseda)}</strong></span>`;
+        case 'odvec':
+          return `<span class="nb nb-napaka">${znak('!')}<s class="nb-vpis">${esc(d.vpisano)}</s><span class="nb-opis">(odveč)</span></span>`;
+      }
+    })
+    .join(' ');
+}
+
+function opombeLocilHtml(opombe: string[]): string {
+  if (!opombe.length) return '';
+  return `
+    <div class="narek-opomba">
+      <span class="narek-opomba-znak" aria-hidden="true">!</span>
+      <div class="min-w-0">
+        <p><strong>Besede so pravilne — preveri še ločila:</strong></p>
+        <ul class="narek-opombe-seznam">${opombe.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
+        <p class="text-xs text-[var(--muted)]">V tem ciklu ločila ne odbijajo točk.</p>
+      </div>
+    </div>`;
+}
+
+function narekOdzivHtml(n: Naloga, rez: NarekRezultat): string {
+  const poved = besediloZaBranje(n);
+  if (rez.pravilno) {
+    return `
+      <div class="odziv odziv-ok narek-odziv" role="status">
+        <span class="odziv-znak" aria-hidden="true">✓</span>
+        <div class="min-w-0 flex-1 space-y-2">
+          <p><strong>Pravilno! 🎉</strong>${rez.opombeLocil.length ? '' : ' Tudi ločila so pravilna.'}</p>
+          <p class="text-sm">Poved: <span class="resitev">${esc(poved)}</span></p>
+          ${opombeLocilHtml(rez.opombeLocil)}
+        </div>
+      </div>`;
+  }
+  return `
+    <div class="odziv odziv-napaka narek-odziv" role="status">
+      <span class="odziv-znak" aria-hidden="true">!</span>
+      <div class="min-w-0 flex-1 space-y-2">
+        <p><strong>Ni povsem pravilno.</strong> Primerjava po besedah:</p>
+        <p class="narek-primerjava">${primerjavaHtml(rez.deli)}</p>
+        <p class="narek-legenda"><span aria-hidden="true">✓</span> pravilna beseda · <span aria-hidden="true">!</span> napaka: <s>prečrtano</s> je vaš zapis, <strong>krepko</strong> pravilna beseda</p>
+        <div>
+          <p class="text-sm font-semibold">Pravilna poved:</p>
+          <p class="resitev">${esc(poved)}</p>
+        </div>
+      </div>
+    </div>`;
+}
+
+function narekKartica(n: Naloga, k: Narek): string {
+  const rez = k.rezultati.get(n.id);
+  const odgovor = rez?.odgovor ?? narekOsnutek;
+  const razred = rez ? (rez.pravilno ? 'kartica-ok' : 'kartica-napaka') : '';
+  const stanje = rez
+    ? rez.pravilno
+      ? '<span class="znacka znacka-ok"><span aria-hidden="true">✓</span> Pravilno</span>'
+      : '<span class="znacka znacka-napaka"><span aria-hidden="true">!</span> Napačno</span>'
+    : '';
+  const zadnja = k.indeks === k.ids.length - 1;
+  const gumb = rez
+    ? `<button type="button" class="gumb gumb-glavni" data-akcija="narek-naprej">
+         ${zadnja ? 'Zaključi narek <span aria-hidden="true">🏁</span>' : 'Naslednja poved <span aria-hidden="true">➔</span>'}
+       </button>`
+    : `<button type="button" class="gumb gumb-glavni" data-akcija="narek-preveri" ${odgovor.trim() ? '' : 'disabled'}>
+         <span aria-hidden="true">✓</span> Preveri
+       </button>`;
+  return `
+    <article class="kartica narek-kartica ${razred}" id="narek-kartica">
+      <header class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="znacka znacka-tip"><span aria-hidden="true">🎧</span> Narek</span>
+        <span class="znacka znacka-raven" title="Raven">${esc(n.raven)}</span>
+        ${stanje ? `<span class="ml-auto">${stanje}</span>` : ''}
+      </header>
+      <p class="navodilo"><span class="navodilo-oznaka">Navodilo</span>Poslušajte poved in jo zapišite. Posnetek lahko predvajate, kolikokrat želite.</p>
+      <div class="narek-predvajanje" role="group" aria-label="Predvajanje posnetka">
+        <button type="button" class="gumb gumb-glavni" data-akcija="narek-predvajaj">
+          <span aria-hidden="true">🔊</span> Predvajaj
+        </button>
+        ${gumbHitrost()}
+      </div>
+      <label class="sestavljanje-oznaka narek-oznaka" for="narek-vnos">Vaš zapis</label>
+      <textarea id="narek-vnos" class="vnos vnos-dolg" data-narek-vnos rows="2" placeholder="Zapišite slišano poved …"
+                autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" ${rez ? 'readonly' : ''}>${esc(odgovor)}</textarea>
+      ${rez ? '' : '<p class="namig">Tipka Enter preveri zapis (Shift + Enter = nova vrstica). Velike začetnice ne štejejo, č, š in ž pa.</p>'}
+      ${rez ? narekOdzivHtml(n, rez) : ''}
+      <div class="mt-4 flex flex-wrap gap-2">${gumb}</div>
+    </article>`;
+}
+
+function vrsticaNareka(n: Naloga, r: NarekRezultat | undefined, i: number): string {
+  const ok = !!r?.pravilno;
+  return `
+    <li class="povzetek-vrstica ${ok ? 'povzetek-ok' : 'povzetek-napaka'}">
+      <span class="odziv-znak" aria-hidden="true">${ok ? '✓' : '!'}</span>
+      <div class="min-w-0 flex-1 space-y-1">
+        <p class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-semibold">${i + 1}.</span>
+          <span class="font-mono text-[var(--muted)]">${esc(n.id)}</span>
+          <span class="sr-only">${ok ? 'pravilno' : 'napačno'}</span>
+          ${ok && r!.opombeLocil.length ? '<span class="znacka narek-znacka-locila"><span aria-hidden="true">!</span> ločila</span>' : ''}
+        </p>
+        <p class="text-sm">Poved: <span class="resitev">${esc(besediloZaBranje(n))}</span></p>
+        ${
+          !r
+            ? '<p class="text-sm text-[var(--muted)]">Vaš zapis: –</p>'
+            : ok
+            ? `<p class="text-sm text-[var(--muted)]">Vaš zapis: ${esc(r.odgovor)}</p>${
+                r.opombeLocil.length ? `<p class="text-sm">Ločila: ${esc(r.opombeLocil.join('; '))}</p>` : ''
+              }`
+            : `<p class="text-sm">Vaš zapis po besedah:</p><p class="narek-primerjava">${primerjavaHtml(r.deli)}</p>`
+        }
+      </div>
+    </li>`;
+}
+
+function povzetekNarekaHtml(k: Narek): string {
+  const skupaj = k.ids.length;
+  const pravilne = k.ids.filter((id) => k.rezultati.get(id)?.pravilno).length;
+  const zLocili = k.ids.filter((id) => {
+    const r = k.rezultati.get(id);
+    return r?.pravilno && r.opombeLocil.length > 0;
+  }).length;
+  const odstotek = Math.round((pravilne / skupaj) * 100);
+  return `
+    <section class="povzetek" aria-labelledby="povzetek-naslov">
+      <div class="povzetek-glava">
+        <p class="kviz-oznaka">Narek zaključen · ${esc(k.izbor)}</p>
+        <h2 id="povzetek-naslov" class="povzetek-rezultat" tabindex="-1">
+          <span class="povzetek-st">${pravilne} / ${skupaj}</span> pravilno
+        </h2>
+        <p class="povzetek-odstotek">${odstotek} % uspešnost</p>
+        ${zLocili ? `<p class="text-sm"><span aria-hidden="true">!</span> Od tega z opombo o ločilih: ${zLocili}</p>` : ''}
+        <p class="text-sm text-[var(--muted)]">Rezultati nareka se štejejo ločeno in ne vplivajo na napredek nalog.</p>
+        ${trakKviza(k)}
+      </div>
+      <ol class="povzetek-seznam" aria-label="Pregled zapisov">
+        ${k.ids.map((id, i) => vrsticaNareka(poId(id)!, k.rezultati.get(id), i)).join('')}
+      </ol>
+      <div class="povzetek-gumbi">
+        <button type="button" class="gumb gumb-glavni" data-akcija="narek-nov">
+          <span aria-hidden="true">↻</span> Nov narek
+        </button>
+        <button type="button" class="gumb gumb-tih" data-akcija="kviz-izhod">
+          <span aria-hidden="true">✕</span> Nazaj na celotno vadnico
+        </button>
+      </div>
+    </section>`;
+}
+
+function narekHtml(): string {
+  const k = narek;
+  if (!k) return '';
+  const vrh = `
+    <div class="kviz-vrh">
+      <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="kviz-izhod">
+        <span aria-hidden="true">←</span> Nazaj na vse naloge
+      </button>
+    </div>`;
+  if (!k.ids.length) {
+    return `${vrh}
+      <div class="povzetek-glava">
+        <p>Na izbrani ravni ni povedi za narek. Izberite drugo raven nalog.</p>
+      </div>`;
+  }
+  if (k.koncan) return vrh + povzetekNarekaHtml(k);
+  return `${vrh}
+    <div id="kviz-glava" class="kviz-glava" tabindex="-1">${kvizGlavaVsebina(k)}</div>
+    ${narekKartica(poId(k.ids[k.indeks])!, k)}
+    <div class="flex flex-wrap justify-center gap-2">
+      <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="kviz-izhod">
+        <span aria-hidden="true">✕</span> Prekini narek
+      </button>
+    </div>`;
+}
+
+function narekPreveri() {
+  const k = narek;
+  const n = narekTrenutna();
+  if (!k || !n || k.rezultati.has(n.id)) return;
+  const odgovor = narekOsnutek.trim();
+  if (!odgovor) {
+    document.getElementById('narek-vnos')?.focus();
+    return;
+  }
+  k.rezultati.set(n.id, { odgovor, ...primerjajNarek(besediloZaBranje(n), odgovor) });
+  izrisiPogled();
+  document.querySelector<HTMLElement>('[data-akcija="narek-naprej"]')?.focus({ preventScroll: true });
 }
 
 /** Po vsakem rezultatu posodobi števce nerešenih sestavljank (samo besedilo, fokus ostane). */
@@ -1032,8 +1294,8 @@ function izrisiPogled() {
     osveziPlosco();
     osveziSeznam();
   } else {
-    el.innerHTML = `<main id="kviz" class="kviz">${kvizHtml()}</main>`;
-    el.querySelectorAll<HTMLTextAreaElement>('textarea[data-vnos]').forEach(prilagodiVisino);
+    el.innerHTML = `<main id="kviz" class="kviz">${pogled === 'narek' ? narekHtml() : kvizHtml()}</main>`;
+    el.querySelectorAll<HTMLTextAreaElement>('textarea[data-vnos], textarea[data-narek-vnos]').forEach(prilagodiVisino);
   }
 }
 
@@ -1054,7 +1316,7 @@ function fokusNaVsebino() {
   const dotik = matchMedia('(pointer: coarse)').matches;
   const cilj =
     v.querySelector<HTMLElement>('#povzetek-naslov') ??
-    (dotik ? null : v.querySelector<HTMLElement>('[data-vnos]:not([readonly]), [data-akcija="izberi"]:not(:disabled), [data-akcija="sestavina"]:not(:disabled)')) ??
+    (dotik ? null : v.querySelector<HTMLElement>('[data-akcija="narek-predvajaj"], [data-vnos]:not([readonly]), [data-akcija="izberi"]:not(:disabled), [data-akcija="sestavina"]:not(:disabled)')) ??
     v.querySelector<HTMLElement>('#kviz-glava');
   cilj?.focus({ preventScroll: true });
 }
@@ -1294,6 +1556,8 @@ app.addEventListener('click', (e) => {
       if (pogled === 'kviz') {
         pospraviKviz();
         zacniKviz(); // kviz se začne znova z nalogami nove ravni
+      } else if (pogled === 'narek') {
+        zacniNarek(); // narek se začne znova s povedmi nove ravni
       }
       izrisiPogled();
       document.querySelector<HTMLElement>(`[data-akcija="raven"][aria-pressed="true"]`)?.focus();
@@ -1301,12 +1565,14 @@ app.addEventListener('click', (e) => {
     }
     case 'pogled': {
       const v = el.dataset.vrednost;
-      const nov: Pogled = v === 'kviz' || v === 'sestavljanke' ? v : 'seznam';
+      const nov: Pogled = v === 'kviz' || v === 'sestavljanke' || v === 'narek' ? v : 'seznam';
       if (nov === pogled) break;
-      if (pogled !== 'seznam') pospraviKviz(); // zapuščamo enega od kvizov
+      if (pogled === 'narek') ustaviBranje();
+      else if (pogled !== 'seznam') pospraviKviz(); // zapuščamo enega od kvizov
       pogled = nov;
       if (nov === 'kviz') zacniKviz();
       else if (nov === 'sestavljanke') zacniKvizSestavljanke();
+      else if (nov === 'narek') zacniNarek();
       izrisiPogled();
       fokusNaVsebino();
       break;
@@ -1326,9 +1592,43 @@ app.addEventListener('click', (e) => {
       izrisiPogled();
       fokusNaVsebino();
       break;
+    case 'narek-predvajaj': {
+      const t = narekTrenutna();
+      if (t) izgovori(t, narekPocasi ? NAREK_HITROST : 1);
+      break;
+    }
+    case 'narek-hitrost': {
+      narekPocasi = !narekPocasi;
+      if (trenutniZvok) trenutniZvok.playbackRate = narekPocasi ? NAREK_HITROST : 1; // velja tudi med predvajanjem
+      const g = document.getElementById('narek-hitrost');
+      if (g) {
+        g.outerHTML = gumbHitrost();
+        document.getElementById('narek-hitrost')?.focus({ preventScroll: true });
+      }
+      break;
+    }
+    case 'narek-preveri':
+      narekPreveri();
+      break;
+    case 'narek-naprej':
+      if (narek) {
+        ustaviBranje();
+        if (narek.indeks >= narek.ids.length - 1) narek.koncan = true;
+        else narek.indeks++;
+        narekOsnutek = '';
+        izrisiPogled();
+        fokusNaVsebino();
+      }
+      break;
+    case 'narek-nov':
+      zacniNarek();
+      izrisiPogled();
+      fokusNaVsebino();
+      break;
     case 'kviz-izhod': {
       const prej = pogled;
-      pospraviKviz();
+      ustaviBranje();
+      if (prej !== 'narek') pospraviKviz();
       pogled = 'seznam';
       izrisiPogled();
       // fokus nazaj na gumb, s katerim je bil kviz zagnan (v stranski plošči)
@@ -1366,6 +1666,13 @@ app.addEventListener(
 
 app.addEventListener('input', (e) => {
   const t = e.target;
+  if (t instanceof HTMLTextAreaElement && t.matches('[data-narek-vnos]')) {
+    narekOsnutek = t.value;
+    const gumb = document.querySelector<HTMLButtonElement>('[data-akcija="narek-preveri"]');
+    if (gumb) gumb.disabled = !t.value.trim();
+    prilagodiVisino(t);
+    return;
+  }
   if (!(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement) || !t.matches('[data-vnos]')) return;
   const k = t.closest<HTMLElement>('[data-id]');
   const n = poId(k?.dataset.id);
@@ -1383,6 +1690,13 @@ app.addEventListener('input', (e) => {
 app.addEventListener('keydown', (e) => {
   const t = e.target;
   if (e.key !== 'Enter' || e.isComposing) return;
+  // narek: poved je ena vrstica, zato Enter preveri (Shift + Enter = nova vrstica)
+  if (t instanceof HTMLTextAreaElement && t.matches('[data-narek-vnos]')) {
+    if (e.shiftKey || t.readOnly) return;
+    e.preventDefault();
+    narekPreveri();
+    return;
+  }
   if (!(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement) || !t.matches('[data-vnos]') || t.readOnly) return;
   const jeVrstica = t instanceof HTMLInputElement;
   if (!jeVrstica && !(e.ctrlKey || e.metaKey)) return; // v textarea Enter = nova vrstica
