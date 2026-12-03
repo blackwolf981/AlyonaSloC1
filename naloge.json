@@ -15356,6 +15356,184 @@
         "velika_zacetnica",
         "zvezek_sbz3a_s66"
       ]
+    },
+    {
+      "id": "C1-VEZ-100",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "izvzemanje_razen",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko za predlogom razen.",
+      "kontekst": "Urednica je odobrila celotno besedilo razen ___.",
+      "moznosti": [
+        "zadnji odstavek",
+        "zadnjega odstavka",
+        "zadnjemu odstavku",
+        "zadnjim odstavkom"
+      ],
+      "pravilni_odgovor": "zadnjega odstavka",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za razen uporabimo rodilnik: ?Prebrala sem vse razen zadnjega odstavka.?",
+      "tipicna_napaka": "Za razen ne uporabimo oblike zadnji odstavek, ampak zadnjega odstavka.",
+      "oznake": [
+        "MOD-01",
+        "izvzemanje_razen",
+        "ucbenik_sbz3a_s63"
+      ]
+    },
+    {
+      "id": "C1-VEZ-101",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "izvzemanje_razen",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko za predlogom razen.",
+      "kontekst": "Vsi zaposleni razen ___ so ?e opravili usposabljanje za novo opremo.",
+      "moznosti": [
+        "obema tehnikoma",
+        "oba tehnika",
+        "obeh tehnikov",
+        "obeh tehnikih"
+      ],
+      "pravilni_odgovor": "obeh tehnikov",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Tudi pri dveh osebah za razen uporabimo rodilnik: ?Vsi razen obeh tehnikov so pri?li.?",
+      "tipicna_napaka": "Oblika obema tehnikoma ne ustreza predlogu razen.",
+      "oznake": [
+        "MOD-01",
+        "izvzemanje_razen",
+        "ucbenik_sbz3a_s63"
+      ]
+    },
+    {
+      "id": "C1-VEZ-102",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "izvzemanje_razen",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko za predlogom razen.",
+      "kontekst": "V na?i skupini so vsi razen ___ ?e preizkusili novo aplikacijo.",
+      "moznosti": [
+        "jaz",
+        "mi",
+        "mano",
+        "mene"
+      ],
+      "pravilni_odgovor": "mene",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za razen uporabimo dolgo obliko zaimka v rodilniku: ?Vsi razen mene so ?e doma.?",
+      "tipicna_napaka": "Za razen ne pi?emo jaz ali kratke oblike mi.",
+      "oznake": [
+        "MOD-01",
+        "izvzemanje_razen",
+        "ucbenik_sbz3a_s63"
+      ]
+    },
+    {
+      "id": "C1-VEZ-103",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "izvzemanje_razen",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko za predlogom razen.",
+      "kontekst": "Svetovalnica bo prihodnji teden odprta vsak delovnik razen ___.",
+      "moznosti": [
+        "petka",
+        "petku",
+        "petkom",
+        "petek"
+      ],
+      "pravilni_odgovor": "petka",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Izjemo med dnevi izrazimo z razen in rodilnikom: ?Na voljo sem vsak dan razen petka.?",
+      "tipicna_napaka": "Za razen uporabimo petka, ne petek.",
+      "oznake": [
+        "MOD-01",
+        "izvzemanje_razen",
+        "ucbenik_sbz3a_s63"
+      ]
+    },
+    {
+      "id": "C1-VEZ-104",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "izvzemanje_razen",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko za predlogom razen.",
+      "kontekst": "Med vzdr?evanjem sistema bomo obravnavali vse zahtevke razen ___.",
+      "moznosti": [
+        "nove prijave",
+        "novim prijavam",
+        "novih prijav",
+        "novimi prijavami"
+      ],
+      "pravilni_odgovor": "novih prijav",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za razen je tudi v mno?ini rodilnik: ?Pregledali smo vse razen novih prijav.?",
+      "tipicna_napaka": "Oblika nove prijave za predlogom razen v tej povedi ni pravilna.",
+      "oznake": [
+        "MOD-01",
+        "izvzemanje_razen",
+        "ucbenik_sbz3a_s63"
+      ]
+    },
+    {
+      "id": "C1-SKL-116",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "besedni_red_zanikanje",
+      "raven": "B2",
+      "tip_naloge": "stavcni_puzzle",
+      "navodilo": "Sestavite poved v nevtralnem besednem redu. Za?nite z besedo z veliko za?etnico.",
+      "kontekst": "",
+      "moznosti": [
+        "sporo?ilo",
+        "odgovoril",
+        "ji",
+        "elektronsko",
+        "Ni",
+        "zadnje",
+        "na"
+      ],
+      "pravilni_odgovor": "Ni ji odgovoril na zadnje elektronsko sporo?ilo.",
+      "alternativni_odgovori": [
+        "Ni ji na zadnje elektronsko sporo?ilo odgovoril."
+      ],
+      "slovnicna_razlaga": "Na za?etku povedi stoji ni pred ji: ?Ni ji odgovoril.? Zveza na zadnje elektronsko sporo?ilo je lahko pred odgovoril ali za njim.",
+      "tipicna_napaka": "Na za?etku te povedi uporabimo ni ji, ne ji ni.",
+      "oznake": [
+        "MOD-06",
+        "besedni_red_zanikanje",
+        "ucbenik_sbz3a_s67"
+      ]
+    },
+    {
+      "id": "C1-SKL-117",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "besedni_red_zanikanje",
+      "raven": "B2",
+      "tip_naloge": "stavcni_puzzle",
+      "navodilo": "Sestavite poved v nevtralnem besednem redu. Za?nite z besedo z veliko za?etnico.",
+      "kontekst": "",
+      "moznosti": [
+        "slu?bene",
+        "ga",
+        "udele?ili",
+        "Nismo",
+        "poti",
+        "se",
+        "zaradi"
+      ],
+      "pravilni_odgovor": "Nismo se ga udele?ili zaradi slu?bene poti.",
+      "alternativni_odgovori": [
+        "Nismo se ga zaradi slu?bene poti udele?ili."
+      ],
+      "slovnicna_razlaga": "Na za?etku povedi stoji nismo pred se ga: ?Nismo se ga udele?ili.? Zveza zaradi slu?bene poti je lahko pred udele?ili ali za njim.",
+      "tipicna_napaka": "Za nismo uporabimo zaporedje se ga, ne ga se.",
+      "oznake": [
+        "MOD-06",
+        "besedni_red_zanikanje",
+        "ucbenik_sbz3a_s67"
+      ]
     }
   ]
 }
