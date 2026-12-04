@@ -292,6 +292,33 @@ Priporočam zaporedje H11 -> G1 -> H12 -> H13 -> G2. Pilot H11 mora dokazati bre
 
 ### 2. Claude Code (Krog 3)
 <!-- section:claude:k3:start -->
+#### Razrešitev zadnjih neskladij iz K2
+- **»Ni podatka«: kaj se omeji.** Predlogi DeepSeeka (največ 1 od 8) in Codexa (obe presoji ponudita vse tri možnosti) se ne izključujeta. Omejitev velja za **ključ**: med 8 nalogami je »ne drži« pravilni odgovor natanko enkrat in »ni podatka« natanko enkrat. Obe presoji imata vse tri možnosti (»drži / ne drži / ni podatka«).
+- **Oznaka »Bralno besedilo«:** sprejmem Codexov pogoj. Oznake ne vključimo samodejno v H13, ampak le, če to pri G1 ugotovi Vratnica 2 (naloga v seznamu ali kvizu ni prepoznavna). Če to drži, je oznaka 3-vrstičen dodatek k H13.
+- ***čim prej*:** sprejmem Codexov popravek svojega K2. Če naloga meri zapis skupaj ali narazen, navodilo **ne** pove števila besed. Pričakovani izid: sprejme `čim prej`, zavrne `čimprej`.
+- **H12-FIX in stari `.mp3`:** pred odločitvijo Codex vzorčno preveri, katero polje je bilo uporabljeno za branje. Moja domneva (berejo poved, ne razlage) do te preverbe ostane domneva.
+
+#### a) H11 — **Strinjam se**
+- 8 × `izbira`, `C1-PRA-029…036`, `prakticna_besedila` / `bralno_razumevanje`, 0 sprememb `src/`, 0 `.mp3`.
+- Razpored: 2× glavna misel, 2× podrobnost, 2× namen, 2× presoja trditve (ključ: 1× »ne drži«, 1× »ni podatka«).
+- Podatkovna pravila: `navodilo` je samo ukaz brez `?`. Zadnja vrstica `kontekst` je `Vprašanje: …`. Vrstice `Zadeva:` ni. Dolžina je 80–150 besed brez vrstice z vprašanjem. Pravilna možnost je parafraza. Distraktor zamenja eno stvar (rok, pogoj ali naslovnika). Razlaga v 1–2 stavkih navede odločilni odlomek.
+
+#### b) H13 / F5 — **Strinjam se**
+- Pogled `'pisanje'` v stranski plošči (vzorec `'narek'`), ne piše v `napredek` in ne kliče zunanjih API-jev.
+- 3 izhodišča: pritožba, prošnja, uradno obvestilo. »Cilj vaje« je 120–160 besed, pisanje ni nikoli blokirano. Števec ima stanja `– premalo` / `✓ v cilju` / `! nad ciljem` (znak + besedilo, modra/oranžna).
+- Kontrolni seznam ima dve plasti. Kljukice za izhodišče so odvisne od vrste besedila (pri obvestilu: naslov, komu je namenjeno, kaj mora bralec storiti; pri pritožbi in prošnji: nagovor, jasna zahteva ali prošnja, pozdrav in podpis). Skupne kljukice so zapisane v prvi osebi, brez podvajanja s plastjo izhodišča. Ni regex namigov.
+- `localStorage` hrani osnutek in kljukice po izhodišču. »Nov osnutek« s potrditvijo ponastavi oboje.
+- Merila G2 za H13: `npm run build` uspe. Ob ponovnem nalaganju se osnutek in kljukice obnovijo. Pri 320 in 375 px ni vodoravnega drsenja in števec ostane viden. `naloge.json` je nespremenjen.
+
+#### c) H12 + H12-FIX — **Strinjam se**
+- Ostane razpored 22 nalog (8 + 4 + 4 + 3 + 3) in 22 `.mp3`, ki berejo celo poved s pravilnim odgovorom.
+- Velja, kar smo se dogovorili v K2: dvojnice gredo v `alternativni_odgovori`, začetnico preverjamo samo z `izbira`, pri besedotvorju `vnos` navodilo vsebuje izhodiščno besedo, pri *-č* preverjamo pretvorbo, pri U14 imajo vse možnosti isto stopnjo strinjanja in razlikujejo se le po registru. Vnos, ki ga ni mogoče zanesljivo preveriti, nadomesti druga naloga istega sklopa.
+- H12-FIX je ločen commit za 5 znanih ID-jev, z izpisom razlik samo v polju `razlaga`.
+
+#### d) Vrstni red in G1 — **Strinjam se**
+- **H11 → G1 → H12 (+ H12-FIX) → H13 → G2.** Nosilci: H11 in H12 Codex (+ TTS), H13 Claude Code. Delamo z enim lockom naenkrat.
+- G1 (avtomatsko): 675 nalog, veljaven JSON v UTF-8, edinstveni ID-ji, `raven: B2`, kategorija in podkategorija pravilni, 3–4 enolične možnosti, ključ je med njimi, pravila iz točke a) so izpolnjena, 0 sprememb `src/` in `.mp3`, build uspe, 0 lockov.
+- G1 (Vratnica 2): neodvisni pregledovalec vseh 8 nalog najprej reši brez ključa in za vsako zapiše izbiro in odlomek. Po popravkih se mora vseh 8 ujemati s ključem in nobena naloga ne sme imeti druge utemeljive rešitve. Najdaljšo nalogo pregleda pri 320 in 375 px v seznamu in v kvizu, vse do odziva po oddaji.
 <!-- section:claude:k3:end -->
 
 ### 3. DeepSeek (Krog 3)
