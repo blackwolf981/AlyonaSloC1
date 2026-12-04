@@ -2,7 +2,7 @@
 
 **Zadnja posodobitev:** 4. december 2026  
 **Ekipa (Playbook v3.0):** Antigravity/Gemini (vodja & brskalniški QA) · Claude Code (`src/`, `scripts/`) · Codex (`naloge.json`) · DeepSeek (neodvisni revizor)  
-**Status projekta:** 🟢 Aktivno — **675 nalog** (651 B2 / 24 C1), **9 kategorij**, **639 `.mp3`** (`sl-SI-PetraNeural`); Cikel 1 in Cikel 2 objavljena, v Ciklu 3 opravljen pilot H11 (+8 bralno razumevanje B2)
+**Status projekta:** 🟢 **Cikel 3 zaključen (čaka G2 `objavi`)** — **697 nalog** (673 B2 / 24 C1), **9 kategorij**, **661 `.mp3`** (`sl-SI-PetraNeural`), nov pogled **»✍️ Pisanje (samopregled)«** + 18/18 unit testov
 
 ---
 
@@ -10,10 +10,10 @@
 
 | Metrika | Vrednost | Cilj |
 | :--- | :--- | :--- |
-| **Nalog v bazi B2–C1** | `675` (651 B2, 24 C1) | `≥ 110` ✅ |
-| **Zvočni posnetki (`.mp3`)** | `639` (`sl-SI-PetraNeural`, vse naloge razen 36 `prakticna_besedila`) | 100 % pokritost ✅ |
+| **Nalog v bazi B2–C1** | `697` (673 B2, 24 C1) | `≥ 110` ✅ |
+| **Zvočni posnetki (`.mp3`)** | `661` (`sl-SI-PetraNeural`, vse naloge razen 36 `prakticna_besedila`) | 100 % pokritost ✅ |
 | **Tematski moduli z nalogami** | `9 / 9` (vse kategorije ≥ 15 nalog ✅) | `9 / 9` ✅ |
-| **Spletni vmesnik (Frontend)** | 🟢 Interaktivna vadnica + Splošni kviz + 🧩 Sestavi poved (340) + 🎧 Narek + Uredi dopis (`razvrsti_dele`) + filter B2/C1 + TTS `.mp3` | Delujoča aplikacija ✅ |
+| **Spletni vmesnik (Frontend)** | 🟢 Interaktivna vadnica + Splošni kviz + 🧩 Sestavi poved (340) + 🎧 Narek + ✍️ Pisanje (samopregled) + Uredi dopis (`razvrsti_dele`) + filter B2/C1 + TTS `.mp3` | Delujoča aplikacija ✅ |
 
 ---
 
@@ -67,16 +67,16 @@ Razvrstitev je začetna uredniška ocena zahtevnosti posamezne naloge, ne uradna
 
 | Šifra | Tematski modul (kategorija) | B2 | C1 | Skupaj | Cilj |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **MOD-01** | Vezljivost in predlogi (`vezljivost_in_predlogi`) | 110 | 6 | 116 | 15 |
+| **MOD-01** | Vezljivost in predlogi (`vezljivost_in_predlogi`) | 113 | 6 | 119 | 15 |
 | **MOD-02** | Rodilnik ob zanikanju (`rodilnik_zanikanja`) | 63 | 13 | 76 | 15 |
 | **MOD-03** | Frazeologija in pregovori (`frazeologija_in_pregovori`) | 74 | 2 | 76 | 20 |
 | **MOD-04** | Glagolski vid (`glagolski_vid`) | 73 | 1 | 74 | 15 |
 | **MOD-05** | Dvojina in ujemanje (`dvojina`) | 63 | 1 | 64 | 15 |
-| **MOD-06** | Skladnja in deležniki (`skladnja_in_slog`) | 145 | 1 | 146 | 15 |
-| **MOD-07** | Slog in sopomenke (`slog_in_sopomenke`) | 72 | 0 | 72 | 15 |
+| **MOD-06** | Skladnja in deležniki (`skladnja_in_slog`) | 148 | 1 | 149 | 15 |
+| **MOD-07** | Slog in sopomenke (`slog_in_sopomenke`) | 88 | 0 | 88 | 15 |
 | **MOD-08** | Praktična besedila (`prakticna_besedila`) | 36 | 0 | 36 | 15 |
 | **MOD-09** | Pravopis (`pravopis`) | 15 | 0 | 15 | 15 |
-| **SKUPAJ** | | **651** | **24** | **675** | **135+** |
+| **SKUPAJ** | | **673** | **24** | **697** | **135+** |
 
 ---
 

@@ -25,16 +25,22 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 Pripravljeno za dokončanje Cikla 3 po Playbook v3.0 (4. 12. 2026: **675 nalog** — 651 B2 / 24 C1, **9 kategorij**, min 15/kategorijo; **639** `.mp3` posnetkov `sl-SI-PetraNeural`; **Cikel 2 zaključen** in objavljen; v **Ciklu 3** opravljen pilot **H11** +8 bralno razumevanje B2 `aa1d893`; za naslednjo sejo ostajata **H12** in **H13/F5**; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
-* **Obseg nalog:** 675 nalog: 651 B2 in 24 C1; vseh 9 kategorij ima najmanj **15** nalog (`pravopis`: 15, `prakticna_besedila`: 36, ostalih 7 kategorij: 64–146); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
+* **Status:** 🟢 **Cikel 3 zaključen — čaka zapornico G2 (`objavi`)** (4. 12. 2026: **697 nalog** — 673 B2 / 24 C1, **9 kategorij**, min 15/kategorijo; **661** `.mp3` posnetkov `sl-SI-PetraNeural`; nov pogled **»✍️ Pisanje (samopregled)«** + 18/18 unit testov; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
+* **Obseg nalog:** 697 nalog: 673 B2 in 24 C1; vseh 9 kategorij ima najmanj **15** nalog (`pravopis`: 15, `prakticna_besedila`: 36, ostalih 7 kategorij: 64–149); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
 * **Tematski moduli:** MOD-01 do MOD-09 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **15** nalog.
-* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **340 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 639 nalog brez dopisov/bralnih besedil), kviz »Sestavi poved« (samo nerešene).
-* **Spletni vmesnik (Claude Code):** Izbirnik »Izberi raven nalog« (»Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«) na vrhu glave; v stranski plošči razdelki Napredek / Kviz (»Splošni kviz«, »Sestavi poved (N)« in **»🎧 Narek (10 nalog)«**) / Filtri seznama; v kvizu gumb »← Nazaj na vse naloge«; gumb »🔊 Izgovori« šele po pravilni rešitvi (predvaja `audio/<id>.mp3`, sicer `speechSynthesis`).
+* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **340 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 661 nalog brez dopisov/bralnih besedil), kviz »Sestavi poved« (samo nerešene).
+* **Spletni vmesnik (Claude Code):** Izbirnik »Izberi raven nalog« (»Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«) na vrhu glave; v stranski plošči razdelki Napredek / Kviz (»Splošni kviz«, »Sestavi poved (N)«, **»🎧 Narek (10 nalog)«** in **»✍️ Pisanje (samopregled)«**) / Filtri seznama; v kvizu gumb »← Nazaj na vse naloge«; gumb »🔊 Izgovori« šele po pravilni rešitvi (predvaja `audio/<id>.mp3`, sicer `speechSynthesis`).
 * **Lock datoteke:** Ni aktivnih lock datotek.
 
 ---
 
 ## 📝 Dnevnik dela (Work Log)
+### [4. 12. 2026] — Antigravity / Gemini (Zaključek Cikla 3 po Playbook v3.0: H12 + H12-FIX + H13/F5 → 697 nalog, 661 mp3, čaka G2)
+* **H12 (`c7c030f`, Codex + DeepSeek + TTS):** +22 novih B2 nalog za preostale teme SBŽ 3a (`675 → 697`: besedotvorje 8, U14 register 4, stopnjevanje 4, ž. sklanjatev na soglasnik 3, deležnik na *-č* 3); stroga validacija (shema, brez BOM, 0 poškodovanih šumnikov, `340/340` sestavljank OK, `npm run build` zelen); DeepSeek neodvisni pregled 5 vzorcev **ODOBRENO**; +22 `.mp3` (`639 → 661`).
+* **H12-FIX (`4d04620`, Codex):** popravljenih 5 starih H5 razlag (`C1-VEZ-101/102/104`, `C1-SKL-116/117`: `?` → `»…«` in `zažetku` → `začetku`); validacija + build zelena.
+* **H13 / F5 (`55d90b8`, Codex vzorci → Claude Code + DeepSeek):** najprej 3 avtorska B2 izhodišča (pritožba, prošnja, uradno obvestilo) in dvo-nivojski kontrolni seznam (Codex → `.ai-tasks/h13-vzorci-pisanje.json`), nato nov pogled **»✍️ Pisanje (samopregled)«** (`src/pisanje.ts`, `src/main.ts`, `src/style.css`, 100 % lokalno, `localStorage` po izhodišču, lepljiv števec 120–160 besed s 3 dostopnimi stanji, brez regex namigov) + **18/18 unit testov** (`scripts/test-pisanje.mjs`, `npm test`, 0 novih odvisnosti). DeepSeek pregled diffa **ODOBRENO**. Opozorilo: interaktivni brskalniški podagent ni dosegel Chrome DevTools (`DevToolsActivePort` ni vklopljen), odzivna CSS pravila (`min-width: 0`, `overflow-wrap: anywhere`, `position: sticky`) in unit testi preverjeni.
+* **Stanje:** čaka potrditev uporabnika **»objavi« (zapornica G2)** pred `git push origin main` + živo preverbo; nato po želji začetek **Cikla 4** (`[[08-CIKEL-4-NACRT]]`).
+
 ### [4. 12. 2026] — Antigravity / Gemini (Prehod na Playbook v3.0 — Varianta B + uskladitev pravil in stanja)
 * **Centralni štab (`C:\AIProgs\multiagent-handoff`):** posodobljen na **Playbook v3.0 (Varianta B)** — 4 nepodvojene vloge (Antigravity/Gemini = Glavni vodja & Brskalniški QA, Claude Code = `src/` + `scripts/`, Codex = vsebina + vzorci pred kodo, DeepSeek = Neodvisni revizor), enotna pravila za commite/locke, 3 tokovi dela (vzorec pred kodo, TTS na koncu, živa preverba po `git push`), centralni zagon novih projektov brez kopiranja + prenovljena **`ZACNI-TUKAJ.html`** z 1-klik kopiranjem promptov.
 * **Uskladitev `AlyonaSloC1`:** posodobljeni `AGENTS.md`, `CLAUDE.md`, `.clinerules`, `brain/00-INDEX.md` in `napredek.md` (osvežen na dejanskih **675 nalog**: 651 B2 / 24 C1, 9 kategorij, H11 že zaključen).
