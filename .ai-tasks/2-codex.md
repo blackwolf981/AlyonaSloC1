@@ -1,4 +1,4 @@
-# [V DELU] 4. 12. 2026 — Faza H11 (Cikel 3, pilot, zapornica G1): Bralno razumevanje B2 (+8 nalog; 667 → 675)
+# [V DELU] 4. 12. 2026 — Faza H12 (Cikel 3): Preostale B2 teme iz SBŽ 3a (+22 nalog; 675 → 697)
 
 **Način:** avtonomni (Playbook v2.1, `07-AVTONOMNA-IZVEDBA.md`).
 Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`, ne `package.json`, ne `.mp3`).
@@ -7,40 +7,28 @@ Pred delom preveri lock (`*.lock` in `.locks/`), ustvari `codexprevajam.lock`, p
 
 ---
 
-## Cilj (samo B2! Pilot H11 Cikla 3 po 4/4 konsenzu v `brain/07-POSVET-CIKEL-3.md`)
-Dodaj natanko **8 novih avtorskih nalog bralnega razumevanja ravni `B2`** na konec polja `naloge` v `naloge.json` (667 → **675 nalog**). Obstoječih 667 nalog **ne spreminjaj**.
+## Cilj (samo B2! Faza H12 Cikla 3 po 4/4 konsenzu v `brain/07-POSVET-CIKEL-3.md`)
+Dodaj natanko **22 novih avtorskih nalog ravni `B2`** na konec polja `naloge` v `naloge.json` (675 → **697 nalog**).
+**Obstoječih 675 nalog v tej fazi NE spreminjaj!** (Popravek 5 starih H5 razlag bo ločena faza **H12-FIX** z ločenim commitom.)
 
-## Natančna razporeditev ID-jev in tipov vprašanj (8 nalog B2)
-* **Kategorija (Modul):** `prakticna_besedila` (MOD-08)
-* **Podkategorija:** `bralno_razumevanje`
-* **ID-ji:** `C1-PRA-029` … `C1-PRA-036` (natanko 8 nalog)
-* **Raven:** `"B2"` · **Tip naloge:** `"izbira"` za vseh 8 nalog · **Brez TTS** (ne ustvarjaj `.mp3`).
-* **Razporeditev vprašanj (obvezno):**
-  1. `C1-PRA-029` — **Glavna misel** (kratko obvestilo / sprememba storitve)
-  2. `C1-PRA-030` — **Glavna misel** (kratka lokalna/kulturna novica)
-  3. `C1-PRA-031` — **Podrobnost** (oglas za tečaj / delavnico / dogodek — napačne možnosti zamenjajo 1 konkreten podatek: rok, pogoj ali naslovnika)
-  4. `C1-PRA-032` — **Podrobnost** (vabilo / praktično navodilo — napačne možnosti zamenjajo 1 konkreten podatek)
-  5. `C1-PRA-033` — **Namen besedila** (obvestilo / poziv — vse 3–4 možnosti naj bodo iste vrste, npr. različni možni razlogi za objavo)
-  6. `C1-PRA-034` — **Namen besedila** (povzetek ankete / pobude — vse 3–4 možnosti iste vrste)
-  7. `C1-PRA-035` — **Presoja trditve — ključ: `"Ne drži."`** (ponudi vse 3 možnosti: `["Drži.", "Ne drži.", "V besedilu ni podatka."]` ali naravne kratke oblike; v besedilu je podatek, ki trditev nedvoumno ovrže)
-  8. `C1-PRA-036` — **Presoja trditve — ključ: `"V besedilu ni podatka."`** (ponudi iste 3 možnosti; s celotnim besedilom sta združljivi tako trditev kot njeno nasprotje, ker ključni podatek ni naveden)
+## Natančna razporeditev ID-jev in podsklopov (22 nalog B2)
 
-## Obvezna pravila za podatke (4/4 konsenz G0)
-1. **Avtorske priredbe:** 100 % nova, sodobna slovenska besedila — **nič kopiranja** iz *Slovenska beseda v živo 3a*.
-2. **Dolžina besedila:** natanko **80–150 besed** (šteto **brez** zadnje vrstice `Vprašanje: …`).
-3. **`navodilo`:** samo kratek ukaz **brez vprašaja `?`** (npr. `"Preberite obvestilo in izberite pravilni odgovor."` ali `"Preberite kratko novico in presodite trditev."`).
-4. **`kontekst`:**
-   - **NE sme vsebovati vrstice `Zadeva:`** (da `razdeliDopis()` na telefonu ne zloži začetka besedila v `<details>`).
-   - Uporabi 2–3 kratke, berljive odstavke (ločene z `\n\n`), da se besedilo lepo bere na telefonu (320–375 px).
-   - **Zadnja vrstica `kontekst`** naj bo ločena s prazno vrstico (`\n\n`) in naj se začne z **`Vprašanje: `** (pri `C1-PRA-035` in `C1-PRA-036` naj vključuje trditev v narekovajih `»…«`, npr. `Vprašanje: Ali drži trditev »…«?`).
-5. **`moznosti` in `pravilni_odgovor`:**
-   - **3–4 enolične možnosti**, `pravilni_odgovor` je natanko ena izmed njih, `alternativni_odgovori: []`.
-   - Pri nalogah `029`–`034` naj bo pravilna možnost zapisana kot **parafraza** (ne dobeseden citat iz besedila), vsak distraktor pa naj ima oporo v besedilu, vendar naj bo **nedvoumno napačen** (brez druge utemeljive rešitve!).
-6. **`slovnicna_razlaga`:** 1–2 kratka stavka v vsakdanji slovenščini, ki povesta, **kateri odlomek v besedilu odloči odgovor** (pri `C1-PRA-036` povej, katerega podatka besedilo ne navede). **Prepovedani termini:** *prilastek, namenilnik, glagolnik, tvornik, naklon*.
-7. **`tipicna_napaka`:** kratko praktično opozorilo (1 stavek), na katero bralno past naj bo učenka pozorna.
-8. **`oznake`:** 3 oznake z virom s tiskano stranjo: `["MOD-08", "bralno_razumevanje", "ucbenik_sbz3a_s58"]` (oz. `s116` / `s135`).
-9. **Shema in kodiranje:** natanko 13 polj (`id, kategorija, podkategorija, raven, tip_naloge, navodilo, kontekst, moznosti, pravilni_odgovor, alternativni_odgovori, slovnicna_razlaga, tipicna_napaka, oznake`), UTF-8 brez BOM, brezhibni šumniki (`č, š, ž`), pravilni slovenski narekovaji `»…«` (nikoli `?` namesto narekovajev), brez podvojenih ID-jev.
-10. **Samopreverjanje:** po vnosu preveri veljavnost JSON, število besed (80–150 brez `Vprašanje:`), odsotnost `Zadeva:`, odsotnost `?` v `navodilo`, `npm run preveri:naloge`.
+| Podsklop | Kategorija (Modul) | Podkategorija | ID-ji (od–do) | Tipi in število | Vsebinski fokus in obvezna pravila (4/4 konsenz) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Besedotvorje (G4 #9)** | `slog_in_sopomenke` (MOD-07) | `besedotvorje_pridevniki_prebivalci` | `C1-SLO-073` … `080` (8) | `izbira` 4, `vnos` 4 | Vrstni pridevniki iz zemljepisnih imen (*kraški, dunajski, koprski*), snovni pridevniki (*lesen, usnjen, papirnat*), prebivalska imena (*Koprčan, Kranjčanka, Rusinja* — ne *Rusinka*). **OBVEZNO:** `normaliziraj()` ne loči velikih/malih črk, zato **veliko/malo začetnico preverjaj izključno z `izbira`**! Pri `vnos` (4×) preverjaj le besedotvorno obliko/pripono/spol in **v navodilu vedno podaj izhodiščno besedo** (npr. `(Koper → prebivalec)` ali `(les → snovni pridevnik)`), da je rešitev enolična. Izogibaj se spornim dvojnicam ali pa vse knjižne dvojnice navedi v `alternativni_odgovori`. |
+| **2. Strinjanje po registru (U14) + Stopnjevanje (§7.2)** | `slog_in_sopomenke` (MOD-07) | `register_strinjanje_in_stopnjevanje` | `C1-SLO-081` … `088` (8) | `izbira` 6, `vnos` 2 | **4× U14 strinjanje/nestrinjanje po registru** (`izbira`): navodilo jasno določi naslovnika, odnos in položaj (uradno vs. prijateljsko); vse možnosti naj izražajo **isto stopnjo strinjanja**, napačne možnosti pa naj bodo **jasno neprimerne po registru** (ne le »manj lepe«); razlaga naj imenuje naslovnika/položaj. **4× stopnjevanje** (2× `izbira`, 2× `vnos`): *boljši, večji, slabši, čim prej, vedno več*. Pri `vnos` samo enolične oblike (npr. *dober → boljši* ali *čim prej*; nikoli *bolj/najbolj + pridevnik* z dvojnicami). **Pravilo za *čim prej*:** če naloga meri zapis skupaj/narazen, navodilo **ne** razkrije števila besed; preverjanje mora sprejeti `čim prej` in zavrniti `čimprej`. |
+| **3. Ženska sklanjatev na soglasnik (G4 #12)** | `vezljivost_in_predlogi` (MOD-01) | `zenska_sklanjatev_soglasnik` | `C1-VEZ-117` … `119` (3) | `izbira` 2, `vnos` 1 | Samostalniki na *-ost*, *pot*, *kri*, *sol* s pridevnikom (npr. *kljub številnim prepovedim, s pomočjo, na poti, s soljo, s krvjo, s potjo*). Kontekst za *pot* mora biti nedvoumen (ženski spol = cesta/potovanje, ne znoj). Pri `vnos` (1×) uporabi enolično obliko na *-ost* (npr. orodnik ali dajalnik/mestnik) z izhodiščno besedo v navodilu. |
+| **4. Deležnik na *-č* (G2 #8)** | `skladnja_in_slog` (MOD-06) | `deleznik_na_c` | `C1-SKL-147` … `149` (3) | `izbira` 3 | **Samo pridevniška raba in pretvorba najpogostejših sodobnih oblik** (*voda, ki teče → tekoča voda*; *stranka, ki vlada → vladajoča stranka*; *zadeva, ki se ponavlja / prihajajoči teden / pričakujoči* ipd., brez prislovnih oblik na *-e/-aje* in brez arhaičnih oblik ter brez dvoumne razlike pri *sodelujoči*). Možnosti naj ohranijo isti samostalnik in slovnično ujemanje, da odgovor odloči pomen ciljne oblike. |
+
+*Opomba o zamenjavi tipa:* če predvideni `vnos` kljub zožitvi navodila dopušča preveč rešitev, ga zamenjaj z drugo nalogo istega sklopa, ki omogoča povsem enoličen `vnos`, da razmerje tipov v sklopu ostane enako.
+
+## Obvezna pravila (enako kot Cikel 2 + konsenz G0)
+1. **Avtorske priredbe:** 100 % nove, sodobne slovenske povedi — **nič kopiranja** iz SBŽ 3a.
+2. **Ena naloga = ena odločitev.** Pri `vnos` je v `kontekst` natanko ena vrzel `___`, `moznosti: []`, brez `;` v `pravilni_odgovor`. Pri `izbira` je v `kontekst` natanko ena vrzel `___` (da TTS zanesljivo prebere celo poved z vstavljenim pravilnim odgovorom!), 3–4 enolične možnosti, ključ med njimi.
+3. **Razlage B2 (`slovnicna_razlaga`):** 1–2 kratka stavka v vsakdanji slovenščini + praktični zgled z narekovaji `»…«`; **prepovedani termini:** *prilastek, namenilnik, glagolnik, tvornik, naklon*.
+4. **Oznake (`oznake`):** 3 oznake z virom s tiskano stranjo: `["MOD-07", "besedotvorje_pridevniki_prebivalci", "zvezek_sbz3a_s75"]` (oz. dejanska stran SBŽ 3a: `ucbenik_sbz3a_sNN` / `zvezek_sbz3a_sNN`).
+5. **Shema in kodiranje:** natanko 13 polj (`id, kategorija, podkategorija, raven, tip_naloge, navodilo, kontekst, moznosti, pravilni_odgovor, alternativni_odgovori, slovnicna_razlaga, tipicna_napaka, oznake`), UTF-8 brez BOM, brezhibni šumniki (`č, š, ž`), brez podvojenih ID-jev ali podvojenih `pravilni_odgovor`.
+6. **Validacija in preizkus `vnos`:** po vnosu preveri veljavnost JSON, UTF-8, `npm run preveri:naloge`, `npm run build` ter za vsak nov `vnos` preveri, da `normaliziraj` iz `src/preverjanje.ts` sprejme `pravilni_odgovor` (in vse `alternativni_odgovori`) ter zavrne bližnjo napačno obliko.
 
 ## Zaključek
 - Izbriši `codexprevajam.lock` (brez `git commit` in brez `git push`).
