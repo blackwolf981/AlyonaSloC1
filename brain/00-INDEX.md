@@ -11,6 +11,8 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 * [[04-DOPOLNITEV-UCBENIKI]] — 3-krožni posvet vseh 4 AI sodelavcev za dopolnitev vadnice po `ucbeniki/analiza_u_nega_gradiva_sloven_ina_c1.md`.
 * [[05-POSVET-SBZ3A]] — 3-krožni avtonomni posvet (Prometnik) za dopolnitev B2 vadnice po učbeniku in delovnem zvezku *Slovenska beseda v živo 3a*.
 * [[06-CIKEL-3-NACRT]] — Načrt za avtonomno izvedbo **Cikla 3** (H11 bralno razumevanje B2 + H12 preostale B2 teme SBŽ 3a + H13/F5 samopregled prostega pisanja B2).
+* [[07-POSVET-CIKEL-3]] — 3-krožni avtonomni posvet (Prometnik, 4/4 soglasje) za Cikel 3.
+* [[08-CIKEL-4-NACRT]] — Osnutek načrta za **Cikel 4** (📖 Bralni članki B2: daljši avtorski članki o slovenskem turizmu, jedeh, običajih in vsakdanjem življenju s 5–6 vprašanji na članek) — za 3-krožni posvet po zaključku Cikla 3.
 
 ---
 
