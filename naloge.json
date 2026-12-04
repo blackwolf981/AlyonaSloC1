@@ -16997,6 +16997,484 @@
       "slovnicna_razlaga": "Novica omenja zbiralnik, ne pove pa, kdo ga je plačal. Na primer: podatek, da so ga pokazali obiskovalcem, še ne razkrije plačnika.",
       "tipicna_napaka": "Če plačnik ni naveden, trditve ne morete niti potrditi niti ovreči.",
       "oznake": ["MOD-08", "bralno_razumevanje", "ucbenik_sbz3a_s135"]
+    },
+    {
+      "id": "C1-SLO-073",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "besedotvorje_pridevniki_prebivalci",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno zapisani pridevnik, izpeljan iz imena Kras.",
+      "kontekst": "Na sejmu so predstavili ___ med z zaščitenim poreklom.",
+      "moznosti": [
+        "Kraški",
+        "kraški",
+        "krasovski"
+      ],
+      "pravilni_odgovor": "kraški",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pridevnik iz imena Kras je kraški in ga pišemo z malo začetnico. Zgled: »Kupila je kraški med.«",
+      "tipicna_napaka": "Pridevnika kraški sredi povedi ne pišemo z veliko začetnico.",
+      "oznake": [
+        "MOD-07",
+        "besedotvorje_pridevniki_prebivalci",
+        "zvezek_sbz3a_s40"
+      ]
+    },
+    {
+      "id": "C1-SLO-074",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "besedotvorje_pridevniki_prebivalci",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno zapisani pridevnik, izpeljan iz imena Dunaj.",
+      "kontekst": "Na potovanju smo obiskali ___ muzej z obsežno zbirko slik.",
+      "moznosti": [
+        "dunajevski",
+        "Dunajski",
+        "dunajski"
+      ],
+      "pravilni_odgovor": "dunajski",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Iz imena Dunaj tvorimo pridevnik dunajski z malo začetnico. Zgled: »Ogledali smo si dunajski muzej.«",
+      "tipicna_napaka": "Ne izberite oblike dunajevski ali velike začetnice.",
+      "oznake": [
+        "MOD-07",
+        "besedotvorje_pridevniki_prebivalci",
+        "zvezek_sbz3a_s40"
+      ]
+    },
+    {
+      "id": "C1-SLO-075",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "besedotvorje_pridevniki_prebivalci",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno zapisani pridevnik, izpeljan iz imena Koper.",
+      "kontekst": "Zaradi prenove bo ___ potniški terminal začasno zaprt.",
+      "moznosti": [
+        "koprski",
+        "Koprski",
+        "koperski"
+      ],
+      "pravilni_odgovor": "koprski",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Iz imena Koper tvorimo pridevnik koprski z malo začetnico. Zgled: »Obiskali smo koprski terminal.«",
+      "tipicna_napaka": "Pri tvorbi pridevnika izpustimo e iz imena Koper.",
+      "oznake": [
+        "MOD-07",
+        "besedotvorje_pridevniki_prebivalci",
+        "zvezek_sbz3a_s40"
+      ]
+    },
+    {
+      "id": "C1-SLO-076",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "besedotvorje_pridevniki_prebivalci",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno tvorjeno in zapisano poimenovanje prebivalke Rusije.",
+      "kontekst": "Nova sodelavka je ___, ki že več let živi v Sloveniji.",
+      "moznosti": [
+        "Rusinka",
+        "rusinja",
+        "Rusinja"
+      ],
+      "pravilni_odgovor": "Rusinja",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Prebivalka Rusije je Rusinja, ime prebivalke pa pišemo z veliko začetnico. Zgled: »Moja soseda je Rusinja.«",
+      "tipicna_napaka": "Oblika Rusinka ni pravilno poimenovanje prebivalke Rusije.",
+      "oznake": [
+        "MOD-07",
+        "besedotvorje_pridevniki_prebivalci",
+        "zvezek_sbz3a_s40"
+      ]
+    },
+    {
+      "id": "C1-SLO-077",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "besedotvorje_pridevniki_prebivalci",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Dopolnite s poimenovanjem moškega prebivalca (Koper → prebivalec).",
+      "kontekst": "Na razpravi je domačin povedal, da kot ___ dobro pozna težave pristanišča.",
+      "moznosti": [],
+      "pravilni_odgovor": "Koprčan",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Moški prebivalec Kopra je Koprčan. Zgled: »Moj sodelavec je Koprčan.«",
+      "tipicna_napaka": "Ne uporabite oblike Koperčan; pri tvorbi izpustimo e.",
+      "oznake": [
+        "MOD-07",
+        "besedotvorje_pridevniki_prebivalci",
+        "zvezek_sbz3a_s40"
+      ]
+    },
+    {
+      "id": "C1-SLO-078",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "besedotvorje_pridevniki_prebivalci",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Dopolnite s poimenovanjem ženske prebivalke (Kranj → prebivalka).",
+      "kontekst": "Prostovoljka se je predstavila kot ___, ki pomaga pri mestnih prireditvah.",
+      "moznosti": [],
+      "pravilni_odgovor": "Kranjčanka",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ženska prebivalka Kranja je Kranjčanka. Zgled: »Vodnica je Kranjčanka.«",
+      "tipicna_napaka": "Za prebivalko uporabite žensko obliko Kranjčanka, ne moške oblike Kranjčan.",
+      "oznake": [
+        "MOD-07",
+        "besedotvorje_pridevniki_prebivalci",
+        "zvezek_sbz3a_s40"
+      ]
+    },
+    {
+      "id": "C1-SLO-079",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "besedotvorje_pridevniki_prebivalci",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Dopolnite s snovnim pridevnikom iz besede les; pridevnik naj pove, iz česa je zaboj.",
+      "kontekst": "Za prevoz občutljive opreme so naročili ___ zaboj z dodatno zaščito.",
+      "moznosti": [],
+      "pravilni_odgovor": "lesen",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za predmet iz lesa uporabimo pridevnik lesen. Zgled: »Orodje hranimo v lesenem zaboju.«",
+      "tipicna_napaka": "Pridevnik lesni ne pove istega kot lesen: lesna industrija predeluje les.",
+      "oznake": [
+        "MOD-07",
+        "besedotvorje_pridevniki_prebivalci",
+        "zvezek_sbz3a_s40"
+      ]
+    },
+    {
+      "id": "C1-SLO-080",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "besedotvorje_pridevniki_prebivalci",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Dopolnite s snovnim pridevnikom iz besede papir; pridevnik naj pove, iz česa je ovoj.",
+      "kontekst": "Za darilo so izbrali ___ ovoj, ki ga je mogoče reciklirati.",
+      "moznosti": [],
+      "pravilni_odgovor": "papirnat",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za predmet iz papirja uporabimo pridevnik papirnat. Zgled: »Sendvič je zavit v papirnat ovoj.«",
+      "tipicna_napaka": "Pridevnik papirni uporabljamo na primer v zvezi papirna industrija; tukaj potrebujemo papirnat.",
+      "oznake": [
+        "MOD-07",
+        "besedotvorje_pridevniki_prebivalci",
+        "zvezek_sbz3a_s40"
+      ]
+    },
+    {
+      "id": "C1-SLO-081",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "register_strinjanje_in_stopnjevanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Pišete uradni odgovor občinski uslužbenki, ki je ne poznate in jo vikate. Izberite primerno popolno strinjanje z njenim predlogom.",
+      "kontekst": "Spoštovana gospa Novak, ___.",
+      "moznosti": [
+        "ja, itak, čist se strinjam s tabo",
+        "z vašim predlogom se v celoti strinjam",
+        "ej, valda, tvoj predlog čist podpiram"
+      ],
+      "pravilni_odgovor": "z vašim predlogom se v celoti strinjam",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V uradnem odgovoru neznani uslužbenki uporabimo vikanje in knjižni jezik. Zgled: »Z vašim predlogom se v celoti strinjam.«",
+      "tipicna_napaka": "Tikanje in izrazi itak, čist ali valda ne sodijo v ta uradni odgovor.",
+      "oznake": [
+        "MOD-07",
+        "register_strinjanje_in_stopnjevanje",
+        "ucbenik_sbz3a_s120"
+      ]
+    },
+    {
+      "id": "C1-SLO-082",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "register_strinjanje_in_stopnjevanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "V uradnem dopisu direktorju, ki ga ne poznate in ga vikate, vljudno izrazite popolno nestrinjanje z njegovim predlogom.",
+      "kontekst": "Spoštovani gospod direktor, ___.",
+      "moznosti": [
+        "ej, s tem tvojim predlogom se sploh ne strinjam",
+        "ma ne, tvojega predloga niti malo ne podpiram",
+        "z vašim predlogom se nikakor ne morem strinjati"
+      ],
+      "pravilni_odgovor": "z vašim predlogom se nikakor ne morem strinjati",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Neznanemu direktorju tudi nestrinjanje sporočimo vljudno in z vikanjem. Zgled: »Z vašim predlogom se nikakor ne morem strinjati.«",
+      "tipicna_napaka": "Uradnega naslovnika ne tikamo in ne nagovarjamo z ej ali ma ne.",
+      "oznake": [
+        "MOD-07",
+        "register_strinjanje_in_stopnjevanje",
+        "ucbenik_sbz3a_s120"
+      ]
+    },
+    {
+      "id": "C1-SLO-083",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "register_strinjanje_in_stopnjevanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "V sproščenem zasebnem sporočilu tesni prijateljici, ki jo vedno tikate, brez šale izrazite popolno strinjanje z njenim načrtom za izlet.",
+      "kontekst": "Živjo, Maja, ___.",
+      "moznosti": [
+        "čisto se strinjam s tabo glede izleta",
+        "s tem dopisom uradno potrjujem popolno soglasje z Vašim predlogom izleta",
+        "v zvezi z Vašo pobudo podajam izjavo o brezpogojnem soglasju"
+      ],
+      "pravilni_odgovor": "čisto se strinjam s tabo glede izleta",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Tesni prijateljici v zasebnem sporočilu odgovorimo sproščeno in jo tikamo. Zgled: »Čisto se strinjam s tabo glede izleta.«",
+      "tipicna_napaka": "Uradne izjave in vikanje ne ustrezajo temu sproščenemu pogovoru s prijateljico.",
+      "oznake": [
+        "MOD-07",
+        "register_strinjanje_in_stopnjevanje",
+        "ucbenik_sbz3a_s120"
+      ]
+    },
+    {
+      "id": "C1-SLO-084",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "register_strinjanje_in_stopnjevanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "V sproščenem zasebnem sporočilu bratu, ki ga vedno tikate, brez šale izrazite popolno nestrinjanje z njegovo zamislijo o prodaji kolesa.",
+      "kontekst": "Hej, ___.",
+      "moznosti": [
+        "s tem dopisom izražam popolno nestrinjanje z Vašo pobudo o prodaji kolesa",
+        "s tvojo zamislijo o prodaji kolesa se sploh ne strinjam",
+        "na podlagi Vašega predloga podajam izjavo o popolnem nesoglasju s prodajo kolesa"
+      ],
+      "pravilni_odgovor": "s tvojo zamislijo o prodaji kolesa se sploh ne strinjam",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Bratu v zasebnem sporočilu nestrinjanje povemo neposredno in s tikanjem. Zgled: »S tvojo zamislijo se sploh ne strinjam.«",
+      "tipicna_napaka": "Uradno vikanje in obrazci za izjave ne ustrezajo sproščenemu sporočilu bratu.",
+      "oznake": [
+        "MOD-07",
+        "register_strinjanje_in_stopnjevanje",
+        "ucbenik_sbz3a_s120"
+      ]
+    },
+    {
+      "id": "C1-SLO-085",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "register_strinjanje_in_stopnjevanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite primernik pridevnika velik.",
+      "kontekst": "Po združitvi oddelkov potrebujemo ___ prostor od sedanjega.",
+      "moznosti": [
+        "največji",
+        "velik",
+        "večji"
+      ],
+      "pravilni_odgovor": "večji",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Primernik pridevnika velik je večji. Zgled: »Ta prostor je večji od prejšnjega.«",
+      "tipicna_napaka": "Pri primerjavi dveh prostorov uporabite večji, ne največji ali velik.",
+      "oznake": [
+        "MOD-07",
+        "register_strinjanje_in_stopnjevanje",
+        "zvezek_sbz3a_s45"
+      ]
+    },
+    {
+      "id": "C1-SLO-086",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "register_strinjanje_in_stopnjevanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zvezo, ki pove, da število prijav iz tedna v teden narašča.",
+      "kontekst": "Ker se glas o delavnici širi, prejemamo ___ prijav.",
+      "moznosti": [
+        "vedno največ",
+        "vedno več",
+        "vedno manj"
+      ],
+      "pravilni_odgovor": "vedno več",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Zveza vedno več pove, da količina narašča. Zgled: »Na tečaj prihaja vedno več ljudi.«",
+      "tipicna_napaka": "Vedno manj pomeni upadanje, največ pa največjo količino v primerjavi z drugimi.",
+      "oznake": [
+        "MOD-07",
+        "register_strinjanje_in_stopnjevanje",
+        "zvezek_sbz3a_s45"
+      ]
+    },
+    {
+      "id": "C1-SLO-087",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "register_strinjanje_in_stopnjevanje",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite primernik pridevnika dober v ustrezni obliki.",
+      "kontekst": "Po dodatnem usposabljanju je njegov prevod ___ od prejšnjega.",
+      "moznosti": [],
+      "pravilni_odgovor": "boljši",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Primernik pridevnika dober je boljši. Zgled: »Novi prevod je boljši od starega.«",
+      "tipicna_napaka": "Ne tvorite oblike bolj dober; uporabite boljši.",
+      "oznake": [
+        "MOD-07",
+        "register_strinjanje_in_stopnjevanje",
+        "zvezek_sbz3a_s45"
+      ]
+    },
+    {
+      "id": "C1-SLO-088",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "register_strinjanje_in_stopnjevanje",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Dopolnite z ustaljeno zvezo iz besed čim in prej, ki pomeni kar najhitreje; pazite na zapis.",
+      "kontekst": "Zaradi priprave razporeda nam spremembo termina sporočite ___.",
+      "moznosti": [],
+      "pravilni_odgovor": "čim prej",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Zvezo čim prej pišemo narazen. Zgled: »Odgovorite mi čim prej.«",
+      "tipicna_napaka": "Zapis čimprej skupaj ni pravilen.",
+      "oznake": [
+        "MOD-07",
+        "register_strinjanje_in_stopnjevanje",
+        "zvezek_sbz3a_s45"
+      ]
+    },
+    {
+      "id": "C1-VEZ-117",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "zenska_sklanjatev_soglasnik",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko zveze strma pot; pot tukaj pomeni stezo do koče.",
+      "kontekst": "Planinci so se pred odhodom pogovarjali o ___ do koče.",
+      "moznosti": [
+        "strmi poti",
+        "strmem potu",
+        "strme poti"
+      ],
+      "pravilni_odgovor": "strmi poti",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pot v pomenu steze je ženskega spola: o strmi poti. Zgled: »Govorili smo o ozki poti.«",
+      "tipicna_napaka": "Poti v pomenu steze ne zamenjajte z moškim samostalnikom pot v pomenu znoja.",
+      "oznake": [
+        "MOD-01",
+        "zenska_sklanjatev_soglasnik",
+        "zvezek_sbz3a_s61"
+      ]
+    },
+    {
+      "id": "C1-VEZ-118",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "zenska_sklanjatev_soglasnik",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko zveze morska sol za vrzel za predlogom s.",
+      "kontekst": "Kuhar je pečeno zelenjavo začinil s ___.",
+      "moznosti": [
+        "morsko soli",
+        "morske soli",
+        "morsko soljo"
+      ],
+      "pravilni_odgovor": "morsko soljo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za predlogom s uporabimo obliko morsko soljo. Zgled: »Juho začinimo z morsko soljo.«",
+      "tipicna_napaka": "Samostalnik sol ima tukaj obliko soljo, pridevnik pa morsko.",
+      "oznake": [
+        "MOD-01",
+        "zenska_sklanjatev_soglasnik",
+        "zvezek_sbz3a_s61"
+      ]
+    },
+    {
+      "id": "C1-VEZ-119",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "zenska_sklanjatev_soglasnik",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite samostalnik odgovornost v ustrezni obliki za predlogom z.",
+      "kontekst": "Vodja se je zavedala, da je novo delovno mesto povezano z veliko ___.",
+      "moznosti": [],
+      "pravilni_odgovor": "odgovornostjo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za zvezo z veliko uporabimo obliko odgovornostjo. Zgled: »Nalogo je sprejela z veliko odgovornostjo.«",
+      "tipicna_napaka": "Pri tej obliki ne izpustite j: odgovornostjo, ne odgovornosto.",
+      "oznake": [
+        "MOD-01",
+        "zenska_sklanjatev_soglasnik",
+        "zvezek_sbz3a_s61"
+      ]
+    },
+    {
+      "id": "C1-SKL-147",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "deleznik_na_c",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zvezo, ki pomeni voda, ki teče.",
+      "kontekst": "Za izpiranje pripomočkov je primerna ___.",
+      "moznosti": [
+        "stoječa voda",
+        "tekoča voda",
+        "vrela voda"
+      ],
+      "pravilni_odgovor": "tekoča voda",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Tekoča voda je voda, ki teče. Zgled: »Roke speremo pod tekočo vodo.«",
+      "tipicna_napaka": "Stoječa voda ne teče, vrela voda pa je zelo vroča.",
+      "oznake": [
+        "MOD-06",
+        "deleznik_na_c",
+        "ucbenik_sbz3a_s124"
+      ]
+    },
+    {
+      "id": "C1-SKL-148",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "deleznik_na_c",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zvezo, ki pomeni stranka, ki trenutno vlada.",
+      "kontekst": "Predlog spremembe zakona je predstavila ___.",
+      "moznosti": [
+        "opozicijska stranka",
+        "nekdanja stranka",
+        "vladajoča stranka"
+      ],
+      "pravilni_odgovor": "vladajoča stranka",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Vladajoča stranka je stranka, ki ima oblast in vlada. Zgled: »Vladajoča stranka je napovedala reformo.«",
+      "tipicna_napaka": "Opozicijska stranka ne vlada, nekdanja pa pove le nekaj o preteklosti.",
+      "oznake": [
+        "MOD-06",
+        "deleznik_na_c",
+        "ucbenik_sbz3a_s124"
+      ]
+    },
+    {
+      "id": "C1-SKL-149",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "deleznik_na_c",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite zvezo, ki pomeni težava, ki se večkrat ponavlja.",
+      "kontekst": "Serviser je pojasnil, da je prekinjanje povezave ___.",
+      "moznosti": [
+        "ponavljajoča se težava",
+        "odpravljena težava",
+        "enkratna težava"
+      ],
+      "pravilni_odgovor": "ponavljajoča se težava",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ponavljajoča se težava se pojavi večkrat. Zgled: »Zamujanje dostave je ponavljajoča se težava.«",
+      "tipicna_napaka": "Pri obliki ponavljajoča se ohranimo se; enkratna težava se pojavi samo enkrat.",
+      "oznake": [
+        "MOD-06",
+        "deleznik_na_c",
+        "ucbenik_sbz3a_s124"
+      ]
     }
   ]
 }

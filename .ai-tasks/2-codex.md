@@ -1,10 +1,9 @@
-# [V DELU] 4. 12. 2026 — Faza H12 (Cikel 3): Preostale B2 teme iz SBŽ 3a (+22 nalog; 675 → 697)
+# [OPRAVLJENO] 4. 12. 2026 — Faza H12 (Cikel 3): Preostale B2 teme iz SBŽ 3a (+22 nalog; 675 → 697)
 
-**Način:** avtonomni (Playbook v2.1, `07-AVTONOMNA-IZVEDBA.md`).
-Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`, ne `package.json`, ne `.mp3`).
+**Način:** `[AVTONOMNO]` (Playbook v3.0, Varianta B — `07-AVTONOMNA-IZVEDBA.md`).
+Spreminjaj **samo `naloge.json`** (ne `src/`, ne `scripts/`, ne `brain/`, ne `napredek.md`, ne `package.json`, ne `.mp3`).
 **STROGO PRAVILO (varčevanje z žetoni):** **NE odpiraj nobenih PDF-jev v `ucbeniki/` in ne zaganjaj Pythona za slike/PDF!** Vse točne oznake strani so že navedene spodaj v pravilu 4.
-Pred delom preveri lock (`*.lock` in `.locks/`), ustvari `codexprevajam.lock`, po koncu izbriši `codexprevajam.lock`.
-**NE commitaj, NE izvajaj `git push`, NE briši tujih datotek — na koncu vrni kratek povzetek (`[Feedback za Cline]`).**
+**`[AVTONOMNO]` pravila:** NE ustvarjaj lock datoteke, NE izvajaj `git commit`, NE izvajaj `git push`, NE briši tujih datotek — na koncu vrni `[Feedback za vodjo]`.
 
 ---
 
@@ -37,5 +36,5 @@ Dodaj natanko **22 novih avtorskih nalog ravni `B2`** na konec polja `naloge` v 
 6. **Validacija in preizkus `vnos`:** po vnosu preveri veljavnost JSON, UTF-8, `npm run preveri:naloge`, `npm run build` ter za vsak nov `vnos` preveri, da `normaliziraj` iz `src/preverjanje.ts` sprejme `pravilni_odgovor` (in vse `alternativni_odgovori`) ter zavrne bližnjo napačno obliko.
 
 ## Zaključek
-- Izbriši `codexprevajam.lock` (brez `git commit` in brez `git push`).
-- Vrni obvezni `[Feedback za Cline]` (3–4 vrstice).
+- Brez lock datoteke, brez `git commit` in brez `git push`.
+- Vrni obvezni `[Feedback za vodjo]` (Narejeno, Spremenjene datoteke, Stanje lock / commit, Opozorila / Vprašanja).
