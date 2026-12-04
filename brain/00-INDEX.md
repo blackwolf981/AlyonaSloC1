@@ -22,8 +22,8 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 Pripravljeno za objavo (3. 12. 2026: **596 nalog** — 572 B2 / 24 C1, **9 kategorij**, min 15/kategorijo; **568** `.mp3` posnetkov `sl-SI-PetraNeural`; **Cikel 1 SBŽ 3a zaključen**: **»🎧 Narek«** + **H1–H5 = +92 B2 nalog**; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
-* **Obseg nalog:** 596 nalog pripravljenih: 572 B2 in 24 C1; vseh 9 kategorij ima najmanj **15** nalog (`pravopis`: 15, `prakticna_besedila`: 28, ostalih 7 kategorij: 64–117); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
+* **Status:** 🟢 Pripravljeno za objavo (4. 12. 2026: **667 nalog** — 643 B2 / 24 C1, **9 kategorij**, min 15/kategorijo; **639** `.mp3` posnetkov `sl-SI-PetraNeural`; **Cikel 2 SBŽ 3a zaključen**: **H6–H10 = +71 B2 nalog** + **H5-FIX** 28 šumnikov; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
+* **Obseg nalog:** 667 nalog pripravljenih: 643 B2 in 24 C1; vseh 9 kategorij ima najmanj **15** nalog (`pravopis`: 15, `prakticna_besedila`: 28, ostalih 7 kategorij: 64–146); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
 * **Tematski moduli:** MOD-01 do MOD-09 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **15** nalog.
 * **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **340 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 568 nalog brez dopisov), kviz »Sestavi poved« (samo nerešene).
 * **Spletni vmesnik (Claude Code):** Izbirnik »Izberi raven nalog« (»Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«) na vrhu glave; v stranski plošči razdelki Napredek / Kviz (»Splošni kviz«, »Sestavi poved (N)« in **»🎧 Narek (10 nalog)«**) / Filtri seznama; v kvizu gumb »← Nazaj na vse naloge«; gumb »🔊 Izgovori« šele po pravilni rešitvi (predvaja `audio/<id>.mp3`, sicer `speechSynthesis`).
@@ -32,6 +32,16 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📝 Dnevnik dela (Work Log)
+### [4. 12. 2026] — Gemini (Avtonomna izvedba Cikla 2 SBŽ 3a po Playbook v2.1: H6–H10 + H5-FIX: 596 → 667 nalog, 639 mp3)
+* **Avtonomna izvedba celotnega Cikla 2** (`codex.exe` + TTS `sl-SI-PetraNeural`, vse faze v 1. poskusu, 6/6 varovalk OK, brez posegov v `src/`):
+  - **H6 — pilot (G1 potrjen in objavljen na `origin/main`):** `74816b7` Codex + `6d095bd` TTS (+15 B2 vezniki in časovni/vid: *kajti/saj/namreč*, *in sicer/to se pravi*, *niti…niti*, *ko↔kadar*, *dokler ne*; `596 → 611`, +15 `.mp3`).
+  - **H5-FIX (`42ab4d8`):** Codex popravil 28 poškodovanih šumnikov v H5 (`C1-VEZ-101/102/104`, `C1-SKL-116/117`) + ponovno zgeneriranih 5 `.mp3` posnetkov → **0 poškodovanih šumnikov v celotni bazi**.
+  - **H7 (`31eacc8` Codex + `c486e17` TTS):** +26 B2 (`611 → 637`; biografska vezljivost 6, glagoli premikanja 6, tematske kolokacije 8, odvisni govor 6) + 26 `.mp3`.
+  - **H8 (`4003883` Codex + `bd4c402` TTS):** +12 B2 (`637 → 649`; števniki od 5 dalje / *en↔eden* / datumi 6, sklanjanje lastnih imen in priimkov 6) + 12 `.mp3`.
+  - **H9 (`fa8002e` Codex + `ae8780e` TTS):** +6 B2 (`649 → 655`; trpnik — prepoznava in vodena pretvorba) + 6 `.mp3`.
+  - **H10 (`06be5a6` Codex + `cba19b3` TTS):** +12 B2 (`655 → 667`; 12 preverjeno prostih sodobnih frazemov iz SBŽ 3a U13) + 12 `.mp3` → skupaj **639 `.mp3`**.
+* **Končno stanje:** `667` nalog (`643` B2 / `24` C1), `340/340` sestavljank OK, `npm run build` zelen, ni aktivnih lock datotek. Čaka na **zapornico G2 (`objavi`)** za `git push origin main`.
+
 ### [3. 12. 2026] — Gemini (Avtonomni posvet SBŽ 3a + popolna izvedba Cikla 1 H-UI → H5: 504 → 596 nalog, 9 kategorij)
 * **3-krožni avtonomni posvet (Prometnik v2.0, 12 korakov, 293,6 s, `0,8447 USD`):** vsi 4 AI (`gemini`, `claude`, `deepseek`, `codex`) so v `brain/05-POSVET-SBZ3A.md` in `brain/04-DOPOLNITEV-UCBENIKI.md` (`ab0e308`) uskladili Akcijski načrt za *Slovenska beseda v živo 3a* (Cikel 1 = +90–92 B2 nalog + 🎧 Narek; Cikel 2 čaka na potrditev izpitnega kataloga B2).
 * **Avtonomna izvedba Cikla 1 (vse avtorske B2 priredbe, brez kopiranja):**
