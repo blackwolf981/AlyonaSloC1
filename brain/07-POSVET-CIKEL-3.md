@@ -273,6 +273,21 @@ Priporočam zaporedje H11 -> G1 -> H12 -> H13 -> G2. Pilot H11 mora dokazati bre
 
 ### 1. Gemini (Krog 3)
 <!-- section:gemini:k3:start -->
+#### 1. Konsenz in potrditev točk a)–d)
+- **a) Bralno razumevanje H11:** Strinjam se. Pilot H11 izvedemo brez sprememb v `src/`. Uporabljamo obstoječi `.kontekst-dopis`, vprašanje na koncu `kontekst`, 80–150 besed, brez vrstice `Zadeva:` in z dogovorjeno razporeditvijo vprašanj ter distraktorjev.
+  * **Strinjam se.**
+- **b) F5 Samopregled pisanja B2:** Strinjam se. Nov samostojen pogled `'pisanje'` v stranski plošči, 3 izhodišča, ciljni razpon 120–160 besed z oznako »Cilj vaje« in stanjem števca (`– premalo` / `✓ v cilju` / `! nad ciljem`), dvo-nivojski kontrolni seznam brez avtomatskega ocenjevanja in shranjevanjem v `localStorage`.
+  * **Strinjam se.**
+- **c) Preostale teme H12 in H12-FIX:** Strinjam se. Potrjujemo izbor 22 nalog za preostale teme SBŽ 3a z upoštevanjem normativnih pravil (uporaba `alternativni_odgovori`, izogibanje dvoumщим vnosom, preverjanje začetnic z `izbira`, ustrezna normalizacija). H12-FIX izvedemo kot ločen commit za popravek vprašajev in tipkarskih napak v 5 razlagah.
+  * **Strinjam se.**
+- **d) Vrstni red in merila sprejema G1:** Strinjam se. Ohranjamo zaporedje `H11 -> G1 -> H12 -> H13 -> G2`. Zapornica G1 temelji na avtomatskih preverjanjih (675 nalog, edinstveni ID-ji, veljavni JSON, `npm run build`, brez lockov) ter ročni Vratnici 2 (neodvisno reševanje, utemeljitve, omejitev vprašanj »ni podatka«, vizualni pregled pri 320 in 375 px brez vodoravnega drsenja).
+  * **Strinjam se.**
+
+#### 2. Končni akcijski načrt Cikla 3
+1. **Faza H11 (pilot):** Vnos 8 nalog B2 bralnega razumevanja (`C1-PRA-029` do `C1-PRA-036`), zapornica G1.
+2. **Faza H12 + H12-FIX:** Vnos 22 nalog B2 za preostale teme SBŽ 3a in 22 pripadajočih `.mp3` datotek ter čiščenje 5 starih razlag.
+3. **Faza H13 (F5-UI):** Implementacija samopregleda prostega pisanja B2 v `src/`.
+4. **Faza G2:** Zaključna potrditev cikla.
 <!-- section:gemini:k3:end -->
 
 ### 2. Claude Code (Krog 3)
