@@ -323,6 +323,39 @@ Priporočam zaporedje H11 -> G1 -> H12 -> H13 -> G2. Pilot H11 mora dokazati bre
 
 ### 3. DeepSeek (Krog 3)
 <!-- section:deepseek:k3:start -->
+#### Razrešitev zadnjih odprtin iz K2
+- **»Ni podatka«:** sprejemam Claudeovo formulacijo iz K3 — omejitev velja za **ključ** (natanko 1× »ne drži« in 1× »ni podatka« med 8 nalogami), obe presoji pa ponudita vse tri možnosti. S tem odpadeta moja strožja meja »največ 1 od 8« in Codexova zahteva po obeh ključih hkrati.
+- **Oznaka »Bralno besedilo«:** pogojna, le če Vratnica 2 pri G1 ugotovi neprepoznavnost; takrat 3-vrstični dodatek k H13, nikoli v H11.
+- ***čim prej*:** sprejemam Codexov popravek — če naloga meri zapis skupaj/narazen, navodilo ne razkrije števila besed; pričakovani izid je `čim prej` sprejeto, `čimprej` zavrnjeno.
+- **H12-FIX in stari `.mp3`:** moja domneva iz K2 (berejo povedi, ne razlag) ostane domneva do Codexove vzorčne preverbe; brez preverbe ne trdimo, da ponovni TTS ni potreben.
+
+#### a) Bralno razumevanje H11 — **Strinjam se**
+- 8 × `izbira`, `C1-PRA-029…036`, `prakticna_besedila` / `bralno_razumevanje`, 80–150 besed, 0 sprememb `src/`, 0 novih `.mp3`.
+- Razpored: 2× glavna misel, 2× podrobnost, 2× namen, 2× presoja trditve (ključ: 1× »ne drži«, 1× »ni podatka«).
+- Pravila podatkov: `navodilo` samo ukaz brez `?`; zadnja vrstica `kontekst` je `Vprašanje: …`; brez vrstice `Zadeva:`; pravilna možnost je parafraza; distraktor zamenja natanko eno stvar (rok, pogoj ali naslovnika); razlaga v 1–2 stavkih navede odločilni odlomek.
+
+#### b) F5 samopregled pisanja B2 (H13) — **Strinjam se**
+- Ločen pogled `'pisanje'` (vzorec `'narek'`), ne piše v `napredek`, brez zunanjih API-jev.
+- 3 izhodišča (pritožba, prošnja, uradno obvestilo); »Cilj vaje« 120–160 besed; pisanje ni nikoli blokirano; stanja števca `– premalo` / `✓ v cilju` / `! nad ciljem` z znakom in besedilom.
+- Dvo-nivojski kontrolni seznam (kljukice izhodišča + skupne točke v prvi osebi, brez podvajanja), brez regex namigov in brez avtomatske ocene.
+- `localStorage` po izhodišču hrani osnutek in kljukice; »Nov osnutek« s potrditvijo ponastavi oboje.
+
+#### c) Preostale teme H12 + H12-FIX — **Strinjam se**
+- Razpored 22 nalog (8 + 4 + 4 + 3 + 3) in 22 `.mp3`, ki berejo celo poved s pravilnim odgovorom, nikoli z vrzeljo.
+- Veljajo dogovori iz K2: dvojnice v `alternativni_odgovori`; začetnico preverjamo samo z `izbira`; pri besedotvorju `vnos` navodilo vsebuje izhodiščno besedo; pri *-č* preverjamo pretvorbo (*voda, ki teče → tekoča voda*); pri U14 vse možnosti iste stopnje strinjanja, razlika le v registru, razlaga imenuje naslovnika; ž. sklanjatev na soglasnik z nedvoumnim kontekstom za *pot*.
+- Vnos, ki ga ni mogoče zanesljivo preveriti, nadomesti druga naloga istega sklopa.
+- H12-FIX je ločen commit za 5 znanih ID-jev, izpis razlik samo v polju `razlaga`, po popravku `grep` za `\?[A-ZČŠŽ]` in kontrola, da drugih `?` nismo spremenili.
+
+#### d) Vrstni red in merila G1 — **Strinjam se**
+- **H11 → G1 → H12 (+ H12-FIX) → H13 → G2.** Nosilci: H11 in H12 Codex (+ TTS), H13 Claude Code; en lock naenkrat.
+- G1 avtomatsko: 675 nalog; veljaven JSON v UTF-8; edinstveni ID-ji; vsi `raven: B2`, `tip: izbira`; kategorija in podkategorija pravilni; 3–4 enolične možnosti s ključem med njimi; pravila iz a) izpolnjena; 0 sprememb `src/` in `.mp3`; `npm run build` uspe; 0 lockov.
+- G1 Vratnica 2: neodvisni pregledovalec vseh 8 najprej reši brez ključa in za vsak ID zapiše izbiro + utemeljitveni odlomek (pri manjkajočem podatku: kateri podatek bi moral biti naveden); po popravkih se mora vseh 8 ujemati s ključem in nobena naloga ne sme imeti druge utemeljive rešitve; vizualni pregled najdaljše naloge pri 320 in 375 px v seznamu in kvizu, vse do odziva po oddaji, brez vodoravnega drsenja.
+
+#### Končna potrditev akcijskega načrta Cikla 3
+- **H11 (pilot, G1):** 8 nalog bralnega razumevanja B2, podatkovni pilot brez posegov v `src/`; zapornica G1 po zgornjih merilih.
+- **H12 (+ H12-FIX):** 22 nalog preostalih tem SBŽ 3a + 22 `.mp3`; ločen commit za čiščenje 5 starih razlag.
+- **H13 (F5-UI):** samopregled pisanja B2 v `src/`, 0 sprememb `naloge.json`; merila G2: build uspe, obnovitev osnutka in kljukic po ponovnem nalaganju, brez vodoravnega drsenja pri 320 in 375 px, števec viden.
+- **G2:** zaključna potrditev cikla; F2/C1 ostaja zamrznjena do opravljenega izpita B2.
 <!-- section:deepseek:k3:end -->
 
 ### 4. Codex (Krog 3)
