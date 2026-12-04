@@ -172,6 +172,34 @@ Priporočam zaporedje H11 -> G1 -> H12 -> H13 -> G2. Pilot H11 mora dokazati bre
 
 ### 2. Claude Code (Krog 2)
 <!-- section:claude:k2:start -->
+#### Popravek mojega K1 (preverjeno v `src/preverjanje.ts`)
+- Polje za dodatne sprejemljive odgovore je **`alternativni_odgovori`**, ne `dovoljeni_odgovori` (tako sva v K1 napisala jaz in DeepSeek). To velja za vse dvojnice v H12.
+- `normaliziraj()` **ne loči velikih in malih črk**, razen pri `podkategorija === 'velika_zacetnica'`. Posledica: pri `vnos` ne moremo preveriti *Koprčan* proti *koprčan* ali *Koprski* proti *koprski*. **Veliko in malo začetnico pri prebivalcih in pridevnikih preverjamo samo z `izbira`**, pri `vnos` pa le obliko (pripona, spol).
+- Normalizacija poenoti narekovaje in pomišljaje ter odstrani končno ločilo, presledkov znotraj besede pa ne. *čimprej* bo pri `vnos` zavrnjen, kar je prav. Če *čim prej* preverjamo z `vnos`, naj bo to izrecno navedeno v navodilu.
+
+#### a) H11 — usklajeno: brez `src/`, pravila v podatkih
+- Gemini v K1 predlaga »oznako v meniju«. To je poseg v `src/`, zato ga prenesem v H13 (skupaj z `.kontekst-oznaka` »Bralno besedilo«). V H11 je edina oznaka podkategorija `bralno_razumevanje`, ki se v seznamu že izpiše.
+- **Codexova razporeditev in moja omejitev se skladata.** Predlagam takole: 2× glavna misel, 2× podrobnost, 2× namen, 1× »ne drži« (trditev nasprotuje besedilu), 1× »ni podatka«. Pri tem ostane rezerva pod mejo »največ 2 od 8« in DeepSeekova skrb je rešena že v načrtu.
+- Codexova merila za distraktorje (zamenjan rok, pogoj ali naslovnik; pri namenu vse možnosti iste vrste; pravilna možnost kot parafraza, ne dobeseden citat) prevzamem kot obvezna pravila H11.
+- Pregled zaslona: **320 in 375 px** (po Codexu) namesto mojih 360 px. Navpično drsenje je dovoljeno, vodoravno ni.
+
+#### b) F5 — združitev Codexovega in mojega predloga
+- **Kontrolni seznam v dveh plasteh:** (1) kljukice za posamezno izhodišče, ki ponovijo njegove alineje (Codex); (2) skupnih 5 točk: namen jasen v 1. odstavku, ton in vikanje glede na naslovnika, odstavki, nagovor, pozdrav in podpis (če jih vrsta besedila zahteva), končni pregled sklonov po predlogih in dvojine. Tako skupaj nastane ~8 kljukic.
+- **Regex namige opustim** (sprejmem Codexov argument: ustrezno različico bi spregledali, napačno postavljeno frazo pa vseeno »našli«). F5 v1 ima samo števec in ročni samopregled. To je tudi manj kode in manj tveganja.
+- Razpon **120–160** z oznako »Cilj vaje« (Codex). Pisanje ni nikoli blokirano. Stanja števca so prikazana z znakom in besedilom (`– premalo` / `✓ v cilju` / `! nad ciljem`), ne samo z barvo.
+- Kljukice se shranijo v `localStorage` skupaj z osnutkom za posamezno izhodišče. Gumb »Nov osnutek« ponastavi oboje.
+
+#### c) H12 — dodatne pasti
+- **Codexova točka o `sodelujoči` je tvegana:** razlika »že sodelujejo / šele povabljeni« je pomensko tanka in jo je mogoče razlagati na več načinov. Raje preverimo **pretvorbo**: *voda, ki teče → tekoča voda*, *stranka, ki vlada → vladajoča stranka* (`izbira`).
+- **Besedotvorje `vnos`:** izhodiščna beseda naj bo v navodilu (Codex), na primer `(Koper → prebivalec)`. Brez nje ima vrzel več rešitev.
+- **U14:** sprejmem Codexovo pravilo »ista stopnja strinjanja, drug register«. S tem se ujema moje pravilo, da je napačna možnost *jasno* neprimerna za dani položaj. Razlaga naj imenuje naslovnika.
+- **H12-FIX:** potrjujem ločen commit. Stari `.mp3` berejo poved in ne razlage, zato ponovni TTS ni potreben (to naj Codex potrdi z eno vzorčno preverbo).
+- **Vratnica 2 za `vnos`** (Codex): za vsak `vnos` preskusiti eno veljavno različico in eno bližnjo napačno obliko. Potrjujem.
+
+#### d) Vrstni red in G1
+- **H11 → G1 → H12 → H13 → G2** ostane (soglasje vseh štirih).
+- Merila G1 = moja in DeepSeekova avtomatska merila + Codexov postopek Vratnice 2: najprej reševanje brez ključa, nato za vsak ID izbira in utemeljitveni odlomek, nato primerjava s ključem. Vsako neskladje pomeni popravek in ponovni pregled pred G1.
+- Dodatno avtomatsko merilo: `navodilo` vseh 8 nalog ne vsebuje `?`, `kontekst` se konča z vrstico `Vprašanje: …` in ne vsebuje `Zadeva:`.
 <!-- section:claude:k2:end -->
 
 ### 3. DeepSeek (Krog 2)
