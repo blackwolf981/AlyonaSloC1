@@ -15397,7 +15397,7 @@
       ],
       "pravilni_odgovor": "obeh tehnikov",
       "alternativni_odgovori": [],
-      "slovnicna_razlaga": "Tudi pri dveh osebah za razen uporabimo rodilnik: ?Vsi razen obeh tehnikov so prišli.?",
+      "slovnicna_razlaga": "Tudi pri dveh osebah za razen uporabimo rodilnik: »Vsi razen obeh tehnikov so prišli.«",
       "tipicna_napaka": "Oblika obema tehnikoma ne ustreza predlogu razen.",
       "oznake": [
         "MOD-01",
@@ -15421,7 +15421,7 @@
       ],
       "pravilni_odgovor": "mene",
       "alternativni_odgovori": [],
-      "slovnicna_razlaga": "Za razen uporabimo dolgo obliko zaimka v rodilniku: ?Vsi razen mene so že doma.?",
+      "slovnicna_razlaga": "Za razen uporabimo dolgo obliko zaimka v rodilniku: »Vsi razen mene so že doma.«",
       "tipicna_napaka": "Za razen ne pižemo jaz ali kratke oblike mi.",
       "oznake": [
         "MOD-01",
@@ -15469,7 +15469,7 @@
       ],
       "pravilni_odgovor": "novih prijav",
       "alternativni_odgovori": [],
-      "slovnicna_razlaga": "Za razen je tudi v množini rodilnik: ?Pregledali smo vse razen novih prijav.?",
+      "slovnicna_razlaga": "Za razen je tudi v množini rodilnik: »Pregledali smo vse razen novih prijav.«",
       "tipicna_napaka": "Oblika nove prijave za predlogom razen v tej povedi ni pravilna.",
       "oznake": [
         "MOD-01",
@@ -15498,7 +15498,7 @@
       "alternativni_odgovori": [
         "Ni ji na zadnje elektronsko sporočilo odgovoril."
       ],
-      "slovnicna_razlaga": "Na zažetku povedi stoji ni pred ji: ?Ni ji odgovoril.? Zveza na zadnje elektronsko sporočilo je lahko pred odgovoril ali za njim.",
+      "slovnicna_razlaga": "Na začetku povedi stoji ni pred ji: »Ni ji odgovoril.« Zveza na zadnje elektronsko sporočilo je lahko pred odgovoril ali za njim.",
       "tipicna_napaka": "Na zažetku te povedi uporabimo ni ji, ne ji ni.",
       "oznake": [
         "MOD-06",
@@ -15527,7 +15527,7 @@
       "alternativni_odgovori": [
         "Nismo se ga zaradi službene poti udeležili."
       ],
-      "slovnicna_razlaga": "Na zažetku povedi stoji nismo pred se ga: ?Nismo se ga udeležili.? Zveza zaradi službene poti je lahko pred udeležili ali za njim.",
+      "slovnicna_razlaga": "Na začetku povedi stoji nismo pred se ga: »Nismo se ga udeležili.« Zveza zaradi službene poti je lahko pred udeležili ali za njim.",
       "tipicna_napaka": "Za nismo uporabimo zaporedje se ga, ne ga se.",
       "oznake": [
         "MOD-06",
