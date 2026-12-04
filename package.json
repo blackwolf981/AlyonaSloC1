@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "preveri:naloge": "node scripts/preveri-puzzle.cjs"
+    "preveri:naloge": "node scripts/preveri-puzzle.cjs",
+    "test": "node --test scripts/test-pisanje.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

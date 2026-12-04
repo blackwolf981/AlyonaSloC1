@@ -4,6 +4,26 @@ import type { Naloga, Raven, TipNaloge } from './types';
 import { jePravilno, normaliziraj, sprejemljiviOdgovori } from './preverjanje';
 import { preberiNapredek, shraniNapredek, pobrisiNapredek, type Napredek, type Rezultat } from './napredek';
 import { primerjajNarek, steviloBesed, type DelPrimerjave, type IzidNareka } from './narek';
+import {
+  IZHODISCA,
+  SKUPNE_KLJUKICE,
+  OZNAKE_CILJA,
+  poIdIzhodisca,
+  vseKljukice,
+  prestejBesede,
+  oblikaBesed,
+  ocenaCilja,
+  preberiStanje,
+  shraniStanje,
+  pobrisiStanje,
+  preberiIzbrano,
+  shraniIzbrano,
+  preklopiKljukico,
+  type Izhodisce,
+  type Kljukica,
+  type Shramba,
+  type StanjePisanja,
+} from './pisanje';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
@@ -84,8 +104,9 @@ interface Kviz {
   koncan: boolean;
 }
 /** 'sestavljanke': kviz »Sestavi poved« iz še nerešenih sestavljank (brez filtrov).
-    'narek': »🎧 Narek« z lastnim stanjem (ne piše v napredek). */
-type Pogled = 'seznam' | 'kviz' | 'sestavljanke' | 'narek';
+    'narek': »🎧 Narek« z lastnim stanjem (ne piše v napredek).
+    'pisanje': »✍️ Pisanje (samopregled)« — osnutki v lastnem localStorage, ne piše v napredek. */
+type Pogled = 'seznam' | 'kviz' | 'sestavljanke' | 'narek' | 'pisanje';
 let pogled: Pogled = 'seznam';
 let kviz: Kviz | null = null;
 const VELIKOST_KVIZA = 10;
@@ -997,9 +1018,13 @@ function kvizGumbi(): string {
                 title="Kviz iz sestavljank, ki še niso rešene pravilno">
           <span aria-hidden="true">🧩</span> <span>Sestavi poved (<span data-st-sestavljank>${st}</span>)</span>
         </button>
-        <button type="button" class="gumb gumb-tih plosca-kviz-gumb plosca-kviz-gumb-siroki" data-akcija="pogled" data-vrednost="narek"
+        <button type="button" class="gumb gumb-tih plosca-kviz-gumb" data-akcija="pogled" data-vrednost="narek"
                 title="Poslušajte kratko poved in jo zapišite; rezultati nareka se štejejo ločeno">
           <span aria-hidden="true">🎧</span> Narek (${VELIKOST_KVIZA} nalog)
+        </button>
+        <button type="button" class="gumb gumb-tih plosca-kviz-gumb" data-akcija="pogled" data-vrednost="pisanje"
+                title="Napišite uradno besedilo (120–160 besed) in ga sami preverite s kontrolnim seznamom">
+          <span aria-hidden="true">✍️</span> Pisanje (samopregled)
         </button>
       </div>
     </section>`;
@@ -1248,6 +1273,172 @@ function narekPreveri() {
   document.querySelector<HTMLElement>('[data-akcija="narek-naprej"]')?.focus({ preventScroll: true });
 }
 
+/* ---------- »✍️ Pisanje (samopregled)« (100 % lokalno, brez ocenjevanja) ---------- */
+
+/** localStorage ali — če ni dostopen (zasebni način, blokiran) — tiha shramba, ki ne hrani ničesar. */
+const nicnaShramba: Shramba = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+function shrambaPisanja(): Shramba {
+  try {
+    return localStorage;
+  } catch {
+    return nicnaShramba;
+  }
+}
+
+let pisanjeIz: Izhodisce = preberiIzbrano(shrambaPisanja());
+let pisanjeStanje: StanjePisanja = preberiStanje(shrambaPisanja(), pisanjeIz);
+let pisanjeTimer: ReturnType<typeof setTimeout> | undefined;
+let pisanjeShranjeno = true; // zadnje shranjevanje uspelo?
+const PISANJE_ZAKASNITEV = 500; // ms
+
+/** Takojšnje shranjevanje (ob blur, menjavi izhodišča, kljukici, odhodu s pogleda). */
+function shraniPisanje() {
+  clearTimeout(pisanjeTimer);
+  pisanjeTimer = undefined;
+  pisanjeShranjeno = shraniStanje(shrambaPisanja(), pisanjeIz.id, pisanjeStanje);
+  osveziPisanjeShranjeno();
+}
+
+/** Shranjevanje med tipkanjem z zakasnitvijo (debounce). */
+function shraniPisanjeKasneje() {
+  clearTimeout(pisanjeTimer);
+  pisanjeTimer = setTimeout(shraniPisanje, PISANJE_ZAKASNITEV);
+}
+
+const besediloShranjeno = () =>
+  pisanjeShranjeno
+    ? 'Osnutek in kljukice se samodejno shranjujejo v tem brskalniku.'
+    : '! Osnutka ni bilo mogoče shraniti v brskalnik — besedilo si skopirajte.';
+
+function osveziPisanjeShranjeno() {
+  const el = document.getElementById('pisanje-shranjeno');
+  if (el) el.textContent = besediloShranjeno();
+}
+
+function stevecBesedHtml(st: number, iz: Izhodisce): string {
+  const ocena = ocenaCilja(st, iz.cilj_min, iz.cilj_max);
+  const o = OZNAKE_CILJA[ocena];
+  return `
+    <span class="pisanje-stevec-st">${st} ${oblikaBesed(st)}</span>
+    <span class="pisanje-cilj pisanje-cilj-${ocena}"><span aria-hidden="true">${o.znak}</span> ${esc(o.besedilo)}</span>`;
+}
+
+const steviloOznacenih = () => `Označenih: ${pisanjeStanje.kljukice.length} / ${vseKljukice(pisanjeIz).length}`;
+
+function kljukicaHtml(k: Kljukica): string {
+  const oznaceno = pisanjeStanje.kljukice.includes(k.id);
+  return `
+    <li>
+      <label class="pisanje-kljukica">
+        <input type="checkbox" data-pisanje-kljukica="${esc(k.id)}" ${oznaceno ? 'checked' : ''} />
+        <span>${esc(k.besedilo)}</span>
+      </label>
+    </li>`;
+}
+
+function pisanjeHtml(): string {
+  const iz = pisanjeIz;
+  const st = prestejBesede(pisanjeStanje.besedilo);
+  const zavihki = IZHODISCA.map(
+    (i) => `
+      <button type="button" class="preklop-gumb" data-akcija="pisanje-izhodisce" data-vrednost="${esc(i.id)}" aria-pressed="${i.id === iz.id}">
+        ${i.id === iz.id ? '<span aria-hidden="true">✓</span>' : ''}${esc(i.naslov)}
+      </button>`,
+  ).join('');
+  return `
+    <div class="kviz-vrh">
+      <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="kviz-izhod">
+        <span aria-hidden="true">←</span> Nazaj na vse naloge
+      </button>
+    </div>
+    <div id="pisanje-glava" class="kviz-glava" tabindex="-1">
+      <p class="kviz-oznaka"><span aria-hidden="true">✍️</span> Pisanje (samopregled) · raven B2</p>
+      <p class="text-sm text-[var(--muted)]">Izberite izhodišče, napišite besedilo in ga nato sami preverite s kontrolnim seznamom. Besedila se ne ocenjuje samodejno.</p>
+      <div class="preklopnik preklopnik-3" role="group" aria-label="Izhodišče za pisanje">${zavihki}</div>
+    </div>
+    <article class="kartica pisanje-kartica" aria-labelledby="pisanje-naslov">
+      <h2 id="pisanje-naslov" class="pisanje-naslov">${esc(iz.naslov)}</h2>
+      <p class="pisanje-situacija">${esc(iz.situacija)}</p>
+      <ul class="pisanje-alineje">${iz.alineje.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+      <p class="pisanje-cilj-vaje"><strong>Cilj vaje: ${iz.cilj_min}–${iz.cilj_max} besed</strong></p>
+
+      <div class="pisanje-polje">
+        <label class="sestavljanje-oznaka pisanje-oznaka" for="pisanje-vnos">Vaše besedilo (${esc(iz.vrsta)})</label>
+        <textarea id="pisanje-vnos" class="vnos pisanje-vnos" data-pisanje-vnos rows="12"
+                  aria-describedby="pisanje-stevec pisanje-shranjeno" spellcheck="true" lang="sl"
+                  placeholder="Spoštovani, …">${esc(pisanjeStanje.besedilo)}</textarea>
+        <div id="pisanje-stevec" class="pisanje-stevec">${stevecBesedHtml(st, iz)}</div>
+      </div>
+      <p id="pisanje-stanje-cilja" class="sr-only" role="status" aria-live="polite"></p>
+      <p id="pisanje-shranjeno" class="namig">${esc(besediloShranjeno())}</p>
+    </article>
+
+    <section class="kartica pisanje-samopregled" aria-labelledby="pisanje-samopregled-naslov">
+      <div class="pisanje-samopregled-glava">
+        <h2 id="pisanje-samopregled-naslov" class="pisanje-naslov">Kontrolni seznam</h2>
+        <p id="pisanje-oznacenih" class="pisanje-oznacenih" role="status" aria-live="polite">${steviloOznacenih()}</p>
+      </div>
+      <fieldset class="pisanje-skupina">
+        <legend>1. Zahteve izhodišča</legend>
+        <ul class="pisanje-kljukice">${iz.kljukice.map(kljukicaHtml).join('')}</ul>
+      </fieldset>
+      <fieldset class="pisanje-skupina">
+        <legend>2. Splošni samopregled</legend>
+        <ul class="pisanje-kljukice">${SKUPNE_KLJUKICE.map(kljukicaHtml).join('')}</ul>
+      </fieldset>
+    </section>
+
+    <div class="flex flex-wrap justify-center gap-2">
+      <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="pisanje-nov">
+        <span aria-hidden="true">↻</span> Nov osnutek
+      </button>
+    </div>`;
+}
+
+/** Med tipkanjem posodobi le števec (brez ponovnega izrisa, da fokus in kazalec ostaneta). */
+let pisanjeZadnjaOcena: string | undefined;
+function osveziPisanjeStevec() {
+  const st = prestejBesede(pisanjeStanje.besedilo);
+  const el = document.getElementById('pisanje-stevec');
+  if (el) el.innerHTML = stevecBesedHtml(st, pisanjeIz);
+  // bralnikom zaslona sporočimo le spremembo stanja, ne vsake besede
+  const ocena = ocenaCilja(st, pisanjeIz.cilj_min, pisanjeIz.cilj_max);
+  if (ocena !== pisanjeZadnjaOcena) {
+    const zivo = document.getElementById('pisanje-stanje-cilja');
+    if (zivo && pisanjeZadnjaOcena !== undefined) zivo.textContent = `${st} ${oblikaBesed(st)}: ${OZNAKE_CILJA[ocena].besedilo}`;
+    pisanjeZadnjaOcena = ocena;
+  }
+}
+
+function izberiIzhodisce(id: string | undefined) {
+  const novo = poIdIzhodisca(id);
+  if (!novo || novo.id === pisanjeIz.id) return;
+  shraniPisanje(); // osnutek prejšnjega izhodišča takoj v shrambo
+  pisanjeIz = novo;
+  pisanjeStanje = preberiStanje(shrambaPisanja(), novo);
+  pisanjeZadnjaOcena = undefined;
+  shraniIzbrano(shrambaPisanja(), novo.id);
+  izrisiPogled();
+  document.querySelector<HTMLElement>(`[data-akcija="pisanje-izhodisce"][aria-pressed="true"]`)?.focus({ preventScroll: true });
+}
+
+function novOsnutek() {
+  const imaKaj = pisanjeStanje.besedilo.trim() || pisanjeStanje.kljukice.length;
+  if (imaKaj && !window.confirm(`Ali res želite začeti nov osnutek? Besedilo in kljukice za »${pisanjeIz.naslov}« bodo izbrisani.`)) return;
+  clearTimeout(pisanjeTimer);
+  pisanjeTimer = undefined;
+  pobrisiStanje(shrambaPisanja(), pisanjeIz.id);
+  pisanjeStanje = { besedilo: '', kljukice: [] };
+  pisanjeZadnjaOcena = undefined;
+  izrisiPogled();
+  document.getElementById('pisanje-vnos')?.focus({ preventScroll: true });
+}
+
+// ob zapiranju/skrivanju strani ne izgubimo zadnjih ~500 ms tipkanja
+window.addEventListener('pagehide', () => {
+  if (pisanjeTimer !== undefined) shraniPisanje();
+});
+
 /** Po vsakem rezultatu posodobi števce nerešenih sestavljank (samo besedilo, fokus ostane). */
 function osveziStevecSestavljank() {
   const st = String(nereseneSestavljanke().length);
@@ -1295,7 +1486,7 @@ function izrisiPogled() {
     osveziPlosco();
     osveziSeznam();
   } else {
-    el.innerHTML = `<main id="kviz" class="kviz">${pogled === 'narek' ? narekHtml() : kvizHtml()}</main>`;
+    el.innerHTML = `<main id="kviz" class="kviz">${pogled === 'narek' ? narekHtml() : pogled === 'pisanje' ? pisanjeHtml() : kvizHtml()}</main>`;
     el.querySelectorAll<HTMLTextAreaElement>('textarea[data-vnos], textarea[data-narek-vnos]').forEach(prilagodiVisino);
   }
 }
@@ -1318,7 +1509,7 @@ function fokusNaVsebino() {
   const cilj =
     v.querySelector<HTMLElement>('#povzetek-naslov') ??
     (dotik ? null : v.querySelector<HTMLElement>('[data-akcija="narek-predvajaj"], [data-vnos]:not([readonly]), [data-akcija="izberi"]:not(:disabled), [data-akcija="sestavina"]:not(:disabled)')) ??
-    v.querySelector<HTMLElement>('#kviz-glava');
+    v.querySelector<HTMLElement>('#kviz-glava, #pisanje-glava');
   cilj?.focus({ preventScroll: true });
 }
 
@@ -1566,14 +1757,16 @@ app.addEventListener('click', (e) => {
     }
     case 'pogled': {
       const v = el.dataset.vrednost;
-      const nov: Pogled = v === 'kviz' || v === 'sestavljanke' || v === 'narek' ? v : 'seznam';
+      const nov: Pogled = v === 'kviz' || v === 'sestavljanke' || v === 'narek' || v === 'pisanje' ? v : 'seznam';
       if (nov === pogled) break;
       if (pogled === 'narek') ustaviBranje();
+      else if (pogled === 'pisanje') shraniPisanje();
       else if (pogled !== 'seznam') pospraviKviz(); // zapuščamo enega od kvizov
       pogled = nov;
       if (nov === 'kviz') zacniKviz();
       else if (nov === 'sestavljanke') zacniKvizSestavljanke();
       else if (nov === 'narek') zacniNarek();
+      else if (nov === 'pisanje') pisanjeZadnjaOcena = undefined;
       izrisiPogled();
       fokusNaVsebino();
       break;
@@ -1621,6 +1814,12 @@ app.addEventListener('click', (e) => {
         fokusNaVsebino();
       }
       break;
+    case 'pisanje-izhodisce':
+      izberiIzhodisce(el.dataset.vrednost);
+      break;
+    case 'pisanje-nov':
+      novOsnutek();
+      break;
     case 'narek-nov':
       zacniNarek();
       izrisiPogled();
@@ -1629,7 +1828,8 @@ app.addEventListener('click', (e) => {
     case 'kviz-izhod': {
       const prej = pogled;
       ustaviBranje();
-      if (prej !== 'narek') pospraviKviz();
+      if (prej === 'pisanje') shraniPisanje();
+      else if (prej !== 'narek') pospraviKviz();
       pogled = 'seznam';
       izrisiPogled();
       // fokus nazaj na gumb, s katerim je bil kviz zagnan (v stranski plošči)
@@ -1667,6 +1867,12 @@ app.addEventListener(
 
 app.addEventListener('input', (e) => {
   const t = e.target;
+  if (t instanceof HTMLTextAreaElement && t.matches('[data-pisanje-vnos]')) {
+    pisanjeStanje = { ...pisanjeStanje, besedilo: t.value };
+    osveziPisanjeStevec();
+    shraniPisanjeKasneje();
+    return;
+  }
   if (t instanceof HTMLTextAreaElement && t.matches('[data-narek-vnos]')) {
     narekOsnutek = t.value;
     const gumb = document.querySelector<HTMLButtonElement>('[data-akcija="narek-preveri"]');
@@ -1686,6 +1892,22 @@ app.addEventListener('input', (e) => {
   const ponastavi = k.querySelector<HTMLButtonElement>('[data-akcija="ponastavi-nalogo"]');
   if (ponastavi) ponastavi.hidden = !imaStanje(n);
   if (t instanceof HTMLTextAreaElement) prilagodiVisino(t);
+});
+
+// »✍️ Pisanje«: kljukice samopregleda se shranijo takoj
+app.addEventListener('change', (e) => {
+  const t = e.target;
+  if (!(t instanceof HTMLInputElement) || !t.dataset.pisanjeKljukica) return;
+  pisanjeStanje = preklopiKljukico(pisanjeIz, pisanjeStanje, t.dataset.pisanjeKljukica, t.checked);
+  shraniPisanje();
+  const el = document.getElementById('pisanje-oznacenih');
+  if (el) el.textContent = steviloOznacenih();
+});
+
+// »✍️ Pisanje«: ob odhodu iz polja osnutek shranimo takoj (brez čakanja na zakasnitev)
+app.addEventListener('focusout', (e) => {
+  const t = e.target;
+  if (t instanceof HTMLTextAreaElement && t.matches('[data-pisanje-vnos]')) shraniPisanje();
 });
 
 app.addEventListener('keydown', (e) => {
