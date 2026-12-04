@@ -360,4 +360,32 @@ Priporočam zaporedje H11 -> G1 -> H12 -> H13 -> G2. Pilot H11 mora dokazati bre
 
 ### 4. Codex (Krog 3)
 <!-- section:codex:k3:start -->
+#### a) H11 Bralno razumevanje — Strinjam se
+
+- Codex pripravi osem avtorskih nalog B2 tipa `izbira` (`C1-PRA-029`–`C1-PRA-036`) v `prakticna_besedila` / `bralno_razumevanje`. Pilot uporabi obstoječi prikaz v seznamu in splošnem kvizu ter obsega samo podatke, brez novih posnetkov.
+- Vsako besedilo ima 80–150 besed brez vprašanja. `navodilo` vsebuje kratek ukaz brez vprašaja, zadnja vrstica `kontekst` je `Vprašanje: …`, vrstico `Zadeva:` pa izpustimo.
+- Razpored je 2 × glavna misel, 2 × podrobnost, 2 × namen in 2 × presoja trditve. Obe presoji ponudita vse tri možnosti. Ključ je enkrat »ne drži« in enkrat »ni podatka«.
+- Pri »ne drži« besedilo trditev ovrže. Pri »ni podatka« sta z besedilom združljivi trditev in njeno nasprotje. Pri drugih nalogah pravilna možnost parafrazira besedilo, razlaga pa v 1–2 kratkih stavkih pokaže, kaj odloči odgovor.
+
+#### b) H13 Samopregled pisanja — Strinjam se
+
+- Claude Code v `src/` pripravi samostojen pogled v stranski plošči s tremi izhodišči za pritožbo, prošnjo in uradno obvestilo. Števec označi 120–160 besed kot »Cilj vaje« in z besedilom pokaže, ali je osnutek pod ciljem, v njem ali nad njim. Pisanje je mogoče pri vsaki dolžini.
+- Ročni samopregled združi kljukice izhodišča in skupne kljukice v prvi osebi. Vsaka zahteva je navedena enkrat. Nagovor, pozdrav in podpis preverjamo tam, kjer jih zahteva oblika besedila.
+- Osnutek in kljukice se hranijo lokalno po izhodišču. »Nov osnutek« po potrditvi ponastavi oboje za izbrano izhodišče. Prva različica vključuje števec in ročni samopregled.
+- Za G2 preverimo obnovitev osnutka in kljukic po ponovnem nalaganju, ponastavitev izbranega izhodišča, vidnost števca pri 320 in 375 px brez vodoravnega drsenja ter uspešen build. Oznako »Bralno besedilo« dodamo v H13 le ob ugotovljeni težavi s prepoznavnostjo pri G1.
+
+#### c) H12 in H12-FIX — Strinjam se
+
+- Codex pripravi 22 avtorskih nalog B2 v razporedu 8 + 4 + 4 + 3 + 3 za besedotvorje, register, stopnjevanje, žensko sklanjatev na soglasnik in oblike na *-č*. TTS pripravi 22 posnetkov celih povedi s pravilnim odgovorom.
+- Pri besedotvornem vnosu podamo izhodiščno besedo, začetnico preverjamo z `izbira`, knjižne dvojnice pa navedemo v `alternativni_odgovori`. Pri vsakem vnosu preskusimo pričakovani odgovor, vse navedene dvojnice in bližnjo napačno obliko.
+- Pri registru ohranimo isto stopnjo strinjanja, pri besedi *pot* pomen določi kontekst, pri oblikah na *-č* uporabimo izbiro ustrezne pretvorbe. Če preverjamo zapis *čim prej*, navodilo ne razkrije števila besed, preverjanje pa sprejme `čim prej` in zavrne `čimprej`.
+- H12-FIX vključimo kot ločen commit s popravki polja `razlaga` pri petih dogovorjenih ID-jih. O morebitni obnovi starih posnetkov odločimo po vzorčni preverbi besedila, uporabljenega za TTS.
+
+#### d) Vrstni red in sprejem H11 — Strinjam se
+
+- Za G0 potrjujem zaporedje **H11 → G1 → H12 (+ H12-FIX) → H13 → G2**. Vse nove naloge ostanejo na ravni B2. Orkestrator zbere dokazila za G1 pred začetkom H12.
+- Samodejni pregled potrdi veljaven JSON v UTF-8, natanko 675 nalog, prisotnost vseh osmih predvidenih ID-jev in enoličnost ID-jev v zbirki. Za pilot potrdi dogovorjeno raven, tip, kategorijo, podkategorijo, obliko in dolžino besedil ter 3–4 enolične možnosti s ključem med njimi.
+- Pregled razlik potrdi nič sprememb v `src/` in nič sprememb posnetkov. Za G1 zahtevamo še uspešen `npm run build` in nič aktivnih lockov.
+- Pri neodvisni Vratnici 2 pregledovalec najprej reši vseh osem nalog brez ključa. Za vsak ID zapiše izbiro in odločilni odlomek, pri »ni podatka« pa navede manjkajočo informacijo. G1 se odpre, ko se po popravkih in ponovnem pregledu vseh osem rešitev ujema s ključem in nobena druga možnost ni utemeljiva.
+- Pri 320 in 375 px v seznamu in splošnem kvizu preverimo najdaljšo nalogo od prvega odstavka do odziva po oddaji. Vprašanje in vse možnosti morajo biti dosegljivi z navpičnim drsenjem, brez vodoravnega drsenja.
 <!-- section:codex:k3:end -->
