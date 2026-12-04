@@ -1,0 +1,102 @@
+# 📚 Avtonomni 3-krožni posvet: **Cikel 3** — Bralno razumevanje B2, preostale teme SBŽ 3a in samopregled pisanja B2 (F5)
+
+**Cilj:** Uskladiti odprte odločitve `a)–d)` iz `brain/06-CIKEL-3-NACRT.md` ter potrditi končni akcijski načrt in merila sprejema za avtonomno izvedbo **Cikla 3** po Playbook v2.1 (`H11 → G1 → H12 → H13 → G2`).  
+**Nepreklicno pravilo:** **Samo B2 do opravljenega izpita!** (F2/C1 ostaja zamrznjena.) Vse naloge morajo biti 100 % avtorske priredbe brez kopiranja iz *Slovenska beseda v živo 3a*. Razlage B2: 1–2 kratka stavka + zgled, brez težkih terminov (*prilastek, namenilnik, glagolnik, tvornik, naklon*). Med posvetom se `src/` in `naloge.json` **ne** spreminjata.
+
+---
+
+## 1. Stanje vadnice (`naloge.json` in `src/`, preverjeno 4. 12. 2026, `origin/main` `6ad834b`)
+* **Skupaj nalog:** **667** (**643 B2** / 24 C1), **9 kategorij**, **639 `.mp3`** (`sl-SI-PetraNeural`), **0** aktivnih lock datotek.
+* **Kategorije:** `vezljivost_in_predlogi` (116), `rodilnik_zanikanja` (76), `frazeologija_in_pregovori` (76), `dvojina` (64), `skladnja_in_slog` (146), `glagolski_vid` (74), `slog_in_sopomenke` (72), `prakticna_besedila` (28), `pravopis` (15).
+* **Tipi nalog:** `stavcni_puzzle` (340), `izbira` (189), `vnos` (76), `popravek_napake` (35), `parafraza` (20), `razvrsti_dele` (7).
+* **Aktualni UI (`src/main.ts`):**
+  - `type Pogled = 'seznam' | 'kviz' | 'sestavljanke' | 'narek'` — stranska plošča vsebuje gumbe za splošni kviz, »Sestavi poved« in »🎧 Narek (10 nalog)«.
+  - `.kontekst-dopis` (`kategorija === 'prakticna_besedila'`): ohrani prelome vrstic; če besedilo vsebuje vrstico `Zadeva:`, zloži glavo pred njo na telefonu in poudari `Zadeva:`; če `Zadeva:` ni, izriše celotno besedilo v `<div class="kontekst kontekst-dopis"><div class="dopis-telo">...</div></div>`. TTS in »🎧 Narek« kategorijo `prakticna_besedila` že samodejno preskočita.
+* **Opažena mikro-napaka iz H5 (kandidat za H12-FIX):** v 5 starih razlagah (`C1-VEZ-101/102/104`, `C1-SKL-116/117`) so namesto narekovajev vprašaji (`?Vsi razen mene so že doma.?`), v `C1-SKL-116` in `C1-SKL-117` pa še zatipk `Na zažetku povedi` (namesto `Na začetku povedi`).
+
+---
+
+## 2. Izhodiščni predlog Cikla 3 (iz `brain/06-CIKEL-3-NACRT.md`)
+1. **Faza H11 (pilot, zapornica G1): Bralno razumevanje B2 (§7.3)** — **+8 nalog B2** (`667 → 675`), `codex`, `prakticna_besedila` (MOD-08), podkategorija `bralno_razumevanje`, ID-ji `C1-PRA-029` … `C1-PRA-036`, vse `izbira`. 8 kratkih sodobnih avtorskih besedil dolžine **80–150 besed** (obvestilo, kratka novica, oglas, vabilo/navodilo, povzetek ankete) v `.kontekst-dopis`, z jasnim vprašanjem razumevanja (glavna misel, podrobnost, namen ali »drži / ne drži / ni podatka«). Brez TTS.
+2. **Faza H12: Preostale B2 teme iz SBŽ 3a + TTS** — **+22 nalog B2** (`675 → 697`) + **22 `.mp3`** (`639 → 661`), `codex` + TTS:
+   - **Besedotvorje (G4 #9):** `slog_in_sopomenke` (MOD-07), `besedotvorje_pridevniki_prebivalci`, `C1-SLO-073`…`080` (8: `izbira` 4, `vnos` 4) — vrstni pridevniki (*kraški, dunajski, koprski*), snovni (*lesen, usnjen, papirnat*), prebivalska imena (*Koprčan, Kranjčanka, Rusinja*).
+   - **Strinjanje po registru (U14) + Stopnjevanje (§7.2):** `slog_in_sopomenke` (MOD-07), `register_strinjanje_in_stopnjevanje`, `C1-SLO-081`…`088` (8: `izbira` 6, `vnos` 2) — 4× U14 strinjanje/nestrinjanje po registru + 4× stopnjevanje (*boljši, večji, slabši, čim prej, vedno več*).
+   - **Ženska sklanjatev na soglasnik (G4 #12):** `vezljivost_in_predlogi` (MOD-01), `zenska_sklanjatev_soglasnik`, `C1-VEZ-117`…`119` (3: `izbira` 2, `vnos` 1) — *-ost, pot, kri, sol* s pridevnikom.
+   - **Deležnik na *-č* (G2 #8):** `skladnja_in_slog` (MOD-06), `deleznik_na_c`, `C1-SKL-147`…`149` (3: `izbira` 3) — samo prepoznava in najpogostejše sodobne oblike (*tekoča voda, vladajoča stranka, sodelujoči*).
+   - **Opcijsko (H12-FIX):** popravek `?` → `»…«` in `zažetku` → `začetku` v 5 starih H5 razlagah.
+3. **Faza H13 (F5-UI): Samopregled prostega pisanja B2 (`src/`)** — `claude` (samo `src/`, 0 sprememb `naloge.json`), 100 % lokalno (brez zunanjih API-jev): izbira izpitnega izhodišča (pritožba, prošnja, uradno obvestilo), polje za pisanje s števcem besed (ciljni razpon B2), interaktivni kontrolni seznam za samopregled, shranjevanje osnutka v `localStorage`, odzivno na telefonu (320–375 px).
+
+---
+
+## 3. Odprte odločitve `a)–d)`
+* **a) Bralno razumevanje (§7.3):** ali zadošča obstoječi `.kontekst-dopis` + `izbira` brez sprememb `src/`, ali je smiselna manjša prilagoditev prikaza (npr. ločitev besedila in vprašanja na telefonu, naslov/oznaka besedila, izključitev iz splošnega kviza ali ne)?
+* **b) F5 Samopregled dopisa B2 (Claude Code):** naj bo ločen pogled iz stranske plošče (kot »🎧 Narek«) ali razdelek v MOD-08? Kateri konkretni elementi kontrolnega seznama, koliko izhodišč in kateri ciljni razpon besed (npr. 100–160 vs. 120–180) so najboljši za izpit B2?
+* **c) Preostale teme H12 (Codex):** potrditev izbora 22 nalog (besedotvorje, U14 register, stopnjevanje, ženska sklanjatev na soglasnik, deležnik na *-č*) + normativne pasti, ki se jim moramo izogniti + ali vključimo mikro-čiščenje H12-FIX (vprašaji in `zažetku` v 5 H5 razlagah)?
+* **d) Vrstni red in merila sprejema pilota H11** pred zapornico G1 (kaj točno preverimo v H11, vključno z neodvisno Vratnico 2, ter ali naj H13 ostane po H12 ali prej).
+
+---
+
+## 4. Navodila po krogih (za vsakega agenta, jedrnato ~25–45 vrstic na korak)
+* **KROG 1 (neodvisen pregled):** Oceni vse štiri odločitve `a)–d)` s svojega zornega kota (arhitektura, UI/UX na telefonu, jezikovna norma B2, tveganja avtomatskega preverjanja in obseg). Predlagaj konkretne izboljšave ali opustitve.
+* **KROG 2 (navzkrižna kritika):** Odzovi se na ugotovitve ostalih treh, razreši neskladja (zlasti pri `a)` glede `src/` v H11, pri `b)` glede obsega F5 in pri `c)` glede normativnih pasti) in predlagaj usklajene rešitve za `a)–d)`.
+* **KROG 3 (konsenz):** Zapiši končno potrditev akcijskega načrta Cikla 3 (H11, H12, H13 — obseg, vrstni red, nosilci, merila sprejema pilota H11 pred G1) ter izrecno zapiši **`Strinjam se`** ali **`Ločeno mnenje`** po vsaki točki `a)–d)`.
+
+---
+
+## 🔄 KROG 1 — Neodvisen pregled
+
+### 1. Gemini (Krog 1)
+<!-- section:gemini:k1:start -->
+<!-- section:gemini:k1:end -->
+
+### 2. Claude Code (Krog 1)
+<!-- section:claude:k1:start -->
+<!-- section:claude:k1:end -->
+
+### 3. DeepSeek (Krog 1)
+<!-- section:deepseek:k1:start -->
+<!-- section:deepseek:k1:end -->
+
+### 4. Codex (Krog 1)
+<!-- section:codex:k1:start -->
+<!-- section:codex:k1:end -->
+
+---
+
+## 🔁 KROG 2 — Navzkrižna kritika
+
+### 1. Gemini (Krog 2)
+<!-- section:gemini:k2:start -->
+<!-- section:gemini:k2:end -->
+
+### 2. Claude Code (Krog 2)
+<!-- section:claude:k2:start -->
+<!-- section:claude:k2:end -->
+
+### 3. DeepSeek (Krog 2)
+<!-- section:deepseek:k2:start -->
+<!-- section:deepseek:k2:end -->
+
+### 4. Codex (Krog 2)
+<!-- section:codex:k2:start -->
+<!-- section:codex:k2:end -->
+
+---
+
+## ✅ KROG 3 — Konsenz in končni načrt Cikla 3
+
+### 1. Gemini (Krog 3)
+<!-- section:gemini:k3:start -->
+<!-- section:gemini:k3:end -->
+
+### 2. Claude Code (Krog 3)
+<!-- section:claude:k3:start -->
+<!-- section:claude:k3:end -->
+
+### 3. DeepSeek (Krog 3)
+<!-- section:deepseek:k3:start -->
+<!-- section:deepseek:k3:end -->
+
+### 4. Codex (Krog 3)
+<!-- section:codex:k3:start -->
+<!-- section:codex:k3:end -->
