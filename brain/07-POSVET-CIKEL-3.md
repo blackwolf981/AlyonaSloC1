@@ -204,6 +204,36 @@ Priporočam zaporedje H11 -> G1 -> H12 -> H13 -> G2. Pilot H11 mora dokazati bre
 
 ### 3. DeepSeek (Krog 2)
 <!-- section:deepseek:k2:start -->
+#### Popravek mojega K1 (preverjeno v `src/preverjanje.ts`)
+- Sprejemam popravek Claude Code: polje je **`alternativni_odgovori`**, ne `dovoljeni_odgovori`. V K1 sem napačno navedel ime; v H12 se uporablja `alternativni_odgovori`.
+- Posledica za H12: `normaliziraj()` ne loči velikih/malih črk (razen pri `velika_zacetnica`). Zato **veliko začetnico preverjamo samo z `izbira`**; pri `vnos` preverjamo le obliko (pripona, spol, končnica). To velja za prebivalce in pridevnike.
+- *čim prej* pri `vnos` bo normalizacija zavrnila, kar je pravilno; če to preverjamo, mora biti v navodilu izrecno zapisano »dve besedi«.
+
+#### a) H11 — usklajeno: brez `src/`, pravila v podatkih
+- Pridružujem se soglasju: v H11 **ni posegov v `src/`**. Gemini predlog »oznaka v meniju« prenesem v H13 (skupaj s `.kontekst-oznaka` »Bralno besedilo«); v H11 je oznaka le podkategorija `bralno_razumevanje`.
+- **Razporeditev 8 vprašanj** (Claude K2) sprejemam: 2× glavna misel, 2× podrobnost, 2× namen, 1× »ne drži«, 1× »ni podatka«. S tem je moja skrb iz K1 (omejitev »ni podatka«) rešena že v načrtu, ne šele pri Vratnici 2.
+- Codexova pravila za distraktorje (zamenjan rok/pogoj/naslovnik; pri namenu vse možnosti iste vrste; pravilna možnost kot parafraza) prevzamem kot obvezna.
+- Pregled na **320 in 375 px**; navpično drsenje dovoljeno, vodoravno ne. Dodatno avtomatsko merilo: `navodilo` brez `?`, `kontekst` se konča z `Vprašanje: …` in ne vsebuje `Zadeva:`.
+
+#### b) F5 — združitev predlogov
+- Potrjujem **ločen pogled `'pisanje'`** (vzorec `'narek'`), ne razdelek v MOD-08. Razpon **120–160** z oznako »Cilj vaje«; pisanje ni nikoli blokirano.
+- **Kontrolni seznam v dveh plasteh** (Claude K2): (1) kljukice, ki ponovijo alineje izbranega izhodišča; (2) skupnih 5 točk (namen v 1. odstavku, ton/vikanje, odstavki, nagovor/pozdrav/podpis, končni pregled sklonov po predlogih in dvojine) — skupaj ~8 kljukic.
+- **Regex namige opuščam** (sprejemam Codexov argument o lažni zanesljivosti). F5 v1 = števec + ročni samopregled; stanja števca z znakom in besedilom, ne le barvo.
+- Kljukice se shranijo v `localStorage` skupaj z osnutkom po izhodišču; »Nov osnutek« ponastavi oboje.
+
+#### c) H12 — dodatne pasti in H12-FIX
+- **Codexovo razlikovanje pri `sodelujoči`** (že sodelujejo / šele povabljeni) je pomensko pretanko — sprejemam Claudeov popravek: preverjamo **pretvorbo** (*voda, ki teče → tekoča voda*; *stranka, ki vlada → vladajoča stranka*) z `izbira`.
+- **Besedotvorje `vnos`:** izhodiščna beseda v navodilu (npr. `Koper → prebivalec`), sicer ima vrzel več rešitev. Dvojnice v `alternativni_odgovori` ali izločene.
+- **U14:** napačna možnost *jasno* neprimerna za položaj; vse možnosti iste stopnje strinjanja, razlika le v registru; razlaga imenuje naslovnika.
+- **Ž. sklanjatev na soglasnik:** orodnik *s soljo, s krvjo, s potjo*; kontekst za *pot* nedvoumen (znoj = moški spol); `vnos` raje za *-ost*.
+- **H12-FIX ločen commit:** `?` → `»…«` in `zažetku` → `začetku` v 5 razlagah; po popravku `grep` za `\?[A-ZČŠŽ]` in kontrola, da drugih `?` nismo spremenili. Stari `.mp3` berejo povedi, ne razlag — ponovni TTS ni potreben (Codex naj potrdi z vzorčno preverbo).
+- **Vratnica 2 za `vnos`:** za vsak `vnos` ena veljavna in ena bližnja napačna oblika; če veljavnega odgovora ni mogoče zanesljivo sprejeti, preoblikujmo v `izbira`.
+
+#### d) Vrstni red in merila G1
+- **H11 → G1 → H12 → H13 → G2** ostane (soglasje vseh štirih). H13 je od `naloge.json` neodvisen, a en lock naenkrat pomeni, da vzporednost ne prinese nič.
+- **Avtomatska merila G1:** 675 nalog; `C1-PRA-029…036` edinstveni; vsi `raven: B2`, `tip: izbira`; 80–150 besed brez vrstice `Vprašanje:`; natanko ena pravilna med `moznosti`; 3–4 možnosti; 0 novih `.mp3`; 0 posegov v `src/`; `npm run build` uspešen; 0 lockov.
+- **Vratnica 2 (ročno):** reševanje vseh 8 brez ključa → za vsak ID izbira + utemeljitveni odlomek (pri manjkajočem podatku: kateri podatek bi moral biti naveden) → primerjava s ključem; vsako neskladje = popravek in ponovni pregled pred G1. Največ 1 od 8 vprašanj tipa »ni podatka« (strožje od prejšnjih 2, ker je v razporeditvi že samo eno).
+- Vizualni pregled najdaljšega besedila pri 320 in 375 px: vrstni red odstavkov, dostop do vprašanja in vseh možnosti, povratna informacija po oddaji, brez vodoravnega drsenja.
 <!-- section:deepseek:k2:end -->
 
 ### 4. Codex (Krog 2)
