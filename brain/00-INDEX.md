@@ -10,6 +10,7 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 * [[03-STRANSKI-PROJEKT]] — naš stranski projekt (Multi-Agent Development Playbook).
 * [[04-DOPOLNITEV-UCBENIKI]] — 3-krožni posvet vseh 4 AI sodelavcev za dopolnitev vadnice po `ucbeniki/analiza_u_nega_gradiva_sloven_ina_c1.md`.
 * [[05-POSVET-SBZ3A]] — 3-krožni avtonomni posvet (Prometnik) za dopolnitev B2 vadnice po učbeniku in delovnem zvezku *Slovenska beseda v živo 3a*.
+* [[06-CIKEL-3-NACRT]] — Načrt za avtonomno izvedbo **Cikla 3** (H11 bralno razumevanje B2 + H12 preostale B2 teme SBŽ 3a + H13/F5 samopregled prostega pisanja B2).
 
 ---
 
@@ -40,7 +41,8 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
   - **H8 (`4003883` Codex + `bd4c402` TTS):** +12 B2 (`637 → 649`; števniki od 5 dalje / *en↔eden* / datumi 6, sklanjanje lastnih imen in priimkov 6) + 12 `.mp3`.
   - **H9 (`fa8002e` Codex + `ae8780e` TTS):** +6 B2 (`649 → 655`; trpnik — prepoznava in vodena pretvorba) + 6 `.mp3`.
   - **H10 (`06be5a6` Codex + `cba19b3` TTS):** +12 B2 (`655 → 667`; 12 preverjeno prostih sodobnih frazemov iz SBŽ 3a U13) + 12 `.mp3` → skupaj **639 `.mp3`**.
-* **Končno stanje:** `667` nalog (`643` B2 / `24` C1), `340/340` sestavljank OK, `npm run build` zelen, ni aktivnih lock datotek. Čaka na **zapornico G2 (`objavi`)** za `git push origin main`.
+* **Končno stanje:** `667` nalog (`643` B2 / `24` C1), `340/340` sestavljank OK, `npm run build` zelen, ni aktivnih lock datotek. **Objavljeno na `origin/main`** (`6ad834b`).
+* **Naslednji načrtovani cikel:** **Cikel 3** zapisan v `[[06-CIKEL-3-NACRT]]` (H11 bralno razumevanje +8, H12 preostale B2 teme +22 + TTS, H13/F5 samopregled prostega pisanja B2) — pripravljen za avtonomno izvedbo v novi seji.
 
 ### [3. 12. 2026] — Gemini (Avtonomni posvet SBŽ 3a + popolna izvedba Cikla 1 H-UI → H5: 504 → 596 nalog, 9 kategorij)
 * **3-krožni avtonomni posvet (Prometnik v2.0, 12 korakov, 293,6 s, `0,8447 USD`):** vsi 4 AI (`gemini`, `claude`, `deepseek`, `codex`) so v `brain/05-POSVET-SBZ3A.md` in `brain/04-DOPOLNITEV-UCBENIKI.md` (`ab0e308`) uskladili Akcijski načrt za *Slovenska beseda v živo 3a* (Cikel 1 = +90–92 B2 nalog + 🎧 Narek; Cikel 2 čaka na potrditev izpitnega kataloga B2).
