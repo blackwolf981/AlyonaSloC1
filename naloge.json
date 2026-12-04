@@ -15759,6 +15759,591 @@
       "slovnicna_razlaga": "Preverite označuje zaključeno preverjanje, ki mora biti opravljeno pred oddajo. Primer: »Ne odidi, dokler ne zakleneš vrat.«",
       "tipicna_napaka": "Ni dovolj, da podatke začnete preverjati; pred oddajo morate preveriti vse.",
       "oznake": ["MOD-04", "casovni_vezniki_in_vid", "ucbenik_sbz3a_s122"]
+    },
+    {
+      "id": "C1-VEZ-105",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "biografska_vezljivost",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Po nekaj letih dela se je vpisala ___, ker je želela napredovati v poklicu.",
+      "navodilo": "Izberite ustrezno zvezo ob vpisala se je.",
+      "moznosti": [
+        "v študij ekonomije",
+        "na študij ekonomije",
+        "pri študiju ekonomije",
+        "s študijem ekonomije"
+      ],
+      "pravilni_odgovor": "na študij ekonomije",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob vpisati se uporabljamo na: »Vpisala se je na tečaj.«",
+      "tipicna_napaka": "Ne zamenjajte zvez vpisati se na študij in vključiti se v študij.",
+      "oznake": [
+        "MOD-01",
+        "biografska_vezljivost",
+        "ucbenik_sbz3a_s54"
+      ]
+    },
+    {
+      "id": "C1-VEZ-106",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "biografska_vezljivost",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Na ljubljanski univerzi je diplomirala ___, nato pa se zaposlila v laboratoriju.",
+      "navodilo": "Izberite zvezo, ki pravilno poimenuje področje diplome.",
+      "moznosti": [
+        "s kemijo",
+        "pri kemiji",
+        "iz kemije",
+        "za kemijo"
+      ],
+      "pravilni_odgovor": "iz kemije",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Področje navedemo z iz, ustanovo pa lahko z na: »Diplomirala je iz biologije na univerzi.«",
+      "tipicna_napaka": "Za področje diplome ne uporabljamo zveze za kemijo.",
+      "oznake": [
+        "MOD-01",
+        "biografska_vezljivost",
+        "ucbenik_sbz3a_s54"
+      ]
+    },
+    {
+      "id": "C1-VEZ-107",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "biografska_vezljivost",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Z inovativnim projektom se je uvrstil ___ v državi.",
+      "navodilo": "Izberite pravilno obliko za uvrstil se je med.",
+      "moznosti": [
+        "med najuspešnejšimi raziskovalci",
+        "med najuspešnejših raziskovalcev",
+        "med najuspešnejšim raziskovalcem",
+        "med najuspešnejše raziskovalce"
+      ],
+      "pravilni_odgovor": "med najuspešnejše raziskovalce",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Uvrstiti se med zahteva tožilnik: »Uvrstil se je med finaliste.«",
+      "tipicna_napaka": "Ob uvrstil se je med ne uporabimo oblike raziskovalci; ta ustreza zvezi je med raziskovalci.",
+      "oznake": [
+        "MOD-01",
+        "biografska_vezljivost",
+        "ucbenik_sbz3a_s54"
+      ]
+    },
+    {
+      "id": "C1-VEZ-108",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "biografska_vezljivost",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Po uspešno izvedeni prenovi je arhitektka v stroki veljala ___.",
+      "navodilo": "Izberite ustrezno dopolnilo ob veljala je za.",
+      "moznosti": [
+        "za vodilno strokovnjakinjo",
+        "kot vodilne strokovnjakinje",
+        "za vodilni strokovnjakinji",
+        "z vodilno strokovnjakinjo"
+      ],
+      "pravilni_odgovor": "za vodilno strokovnjakinjo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Veljati za pove, kako ljudje nekoga ocenjujejo: »Velja za dobrega mentorja.«",
+      "tipicna_napaka": "Ob veljati za uporabimo obliko strokovnjakinjo, ne strokovnjakinji.",
+      "oznake": [
+        "MOD-01",
+        "biografska_vezljivost",
+        "ucbenik_sbz3a_s54"
+      ]
+    },
+    {
+      "id": "C1-VEZ-109",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "biografska_vezljivost",
+      "tip_naloge": "vnos",
+      "raven": "B2",
+      "kontekst": "Po izvolitvi je postal član ___.",
+      "navodilo": "Zvezo strokovno združenje postavite v ustrezno obliko.",
+      "moznosti": [],
+      "pravilni_odgovor": "strokovnega združenja",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Vprašamo se član česa: »Postal je član društva.«",
+      "tipicna_napaka": "Za član ne uporabimo oblike strokovno združenje.",
+      "oznake": [
+        "MOD-01",
+        "biografska_vezljivost",
+        "ucbenik_sbz3a_s54"
+      ]
+    },
+    {
+      "id": "C1-VEZ-110",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "biografska_vezljivost",
+      "tip_naloge": "vnos",
+      "raven": "B2",
+      "kontekst": "Dobitnik državne nagrade je znan ___, ki jih razvija za šole.",
+      "navodilo": "Vpišite predlog po in ustrezno obliko zveze izobraževalni programi.",
+      "moznosti": [],
+      "pravilni_odgovor": "po izobraževalnih programih",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Znan po pove, po čem nekoga poznamo: »Pisateljica je znana po romanih.«",
+      "tipicna_napaka": "Ob po v tej zvezi ne uporabimo programov ali programe.",
+      "oznake": [
+        "MOD-01",
+        "biografska_vezljivost",
+        "ucbenik_sbz3a_s54"
+      ]
+    },
+    {
+      "id": "C1-VID-069",
+      "kategorija": "glagolski_vid",
+      "podkategorija": "glagoli_premikanja",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Odkar stanuje blizu pisarne, vsak delovnik ___; danes je zaradi dežja izjemoma vzela taksi.",
+      "navodilo": "Izberite zvezo, ki izraža redno ponavljajočo se pot peš.",
+      "moznosti": [
+        "pride iz službe peš",
+        "hodi v službo peš",
+        "odide iz službe peš",
+        "preide cesto peš"
+      ],
+      "pravilni_odgovor": "hodi v službo peš",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Hoditi uporabimo za ponavljajoče se poti: »Vsak teden hodim v knjižnico.«",
+      "tipicna_napaka": "Prihoda iz službe ne zamenjajte z redno potjo v službo.",
+      "oznake": [
+        "MOD-04",
+        "glagoli_premikanja",
+        "zvezek_sbz3a_s28"
+      ]
+    },
+    {
+      "id": "C1-VID-070",
+      "kategorija": "glagolski_vid",
+      "podkategorija": "glagoli_premikanja",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Sodelavka sprašuje, kam sem namenjena prav zdaj: »Ravno ___, se vidiva po pregledu.«",
+      "navodilo": "Izberite obliko glagola iti za govorkino trenutno pot.",
+      "moznosti": [
+        "hodim k zdravniku",
+        "greš k zdravniku",
+        "grem k zdravniku",
+        "gredo k zdravniku"
+      ],
+      "pravilni_odgovor": "grem k zdravniku",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Grem opisuje mojo trenutno pot, hodim pa lahko redne obiske: »Zdaj grem na pošto.«",
+      "tipicna_napaka": "Hodim ne izraža istega kot grem pri eni konkretni poti prav zdaj.",
+      "oznake": [
+        "MOD-04",
+        "glagoli_premikanja",
+        "zvezek_sbz3a_s28"
+      ]
+    },
+    {
+      "id": "C1-VID-071",
+      "kategorija": "glagolski_vid",
+      "podkategorija": "glagoli_premikanja",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Avtobusa danes ni, zato me sosed prav zdaj ___; običajno se tja vozim z avtobusom.",
+      "navodilo": "Izberite obliko glagola peljati za eno trenutno vožnjo soseda.",
+      "moznosti": [
+        "peljem na postajo",
+        "pelješ na postajo",
+        "peljemo na postajo",
+        "pelje na postajo"
+      ],
+      "pravilni_odgovor": "pelje na postajo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Sosed me pelje pomeni, da me prevaža na tej poti: »Oče me pelje na pregled.«",
+      "tipicna_napaka": "Ob sosed uporabimo pelje; peljem bi se nanašalo na govorca.",
+      "oznake": [
+        "MOD-04",
+        "glagoli_premikanja",
+        "zvezek_sbz3a_s28"
+      ]
+    },
+    {
+      "id": "C1-VID-072",
+      "kategorija": "glagolski_vid",
+      "podkategorija": "glagoli_premikanja",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Ob devetih je prišla v pisarno, ob petih pa je odšla domov.",
+      "navodilo": "Izberite razlago, ki pravilno razlikuje priti in oditi.",
+      "moznosti": [
+        "Prišla označuje prihod v pisarno, odšla pa odhod iz nje.",
+        "Obe besedi pomenita prihod v pisarno.",
+        "Odšla pomeni, da je ostala v pisarni.",
+        "Prišla pomeni redno vsakodnevno pot brez podatka o prihodu."
+      ],
+      "pravilni_odgovor": "Prišla označuje prihod v pisarno, odšla pa odhod iz nje.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Priti poudari prihod, oditi pa zapustitev kraja: »Gost je prišel ob šestih in odšel ob osmih.«",
+      "tipicna_napaka": "Priti in oditi ne označujeta iste smeri premikanja.",
+      "oznake": [
+        "MOD-04",
+        "glagoli_premikanja",
+        "zvezek_sbz3a_s28"
+      ]
+    },
+    {
+      "id": "C1-VID-073",
+      "kategorija": "glagolski_vid",
+      "podkategorija": "glagoli_premikanja",
+      "tip_naloge": "vnos",
+      "raven": "B2",
+      "kontekst": "Pred koncem izmene mora dostavljavec ___ pakete na pet različnih naslovov.",
+      "navodilo": "Iz glagola voziti s predpono raz- tvorite glagol za dostavo na več krajev in ga vpišite v nedoločniku.",
+      "moznosti": [],
+      "pravilni_odgovor": "razvoziti",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Razvoziti pomeni z vožnjo dostaviti na različne kraje: »Zjutraj mora razvoziti kruh.«",
+      "tipicna_napaka": "Samo voziti ne pove, da mora blago dostaviti na več različnih krajev.",
+      "oznake": [
+        "MOD-04",
+        "glagoli_premikanja",
+        "zvezek_sbz3a_s28"
+      ]
+    },
+    {
+      "id": "C1-VID-074",
+      "kategorija": "glagolski_vid",
+      "podkategorija": "glagoli_premikanja",
+      "tip_naloge": "vnos",
+      "raven": "B2",
+      "kontekst": "Zaradi zapore glavne poti smo morali ___ na drugo stran potoka.",
+      "navodilo": "Iz glagola iti s predpono pre- tvorite ustrezen glagol in ga vpišite v nedoločniku.",
+      "moznosti": [],
+      "pravilni_odgovor": "preiti",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Preiti lahko pomeni priti z ene strani na drugo: »Po brvi smo prešli na drugi breg.«",
+      "tipicna_napaka": "Glagol oditi pove, da kraj zapustimo, ne pa tudi, da pridemo na drugo stran.",
+      "oznake": [
+        "MOD-04",
+        "glagoli_premikanja",
+        "zvezek_sbz3a_s28"
+      ]
+    },
+    {
+      "id": "C1-SLO-065",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "tematske_kolokacije",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Poslanci bodo po končani razpravi glasovali, ali naj ___ o dostopnosti javnih stavb.",
+      "navodilo": "Izberite običajno besedno zvezo za potrditev zakona.",
+      "moznosti": [
+        "opravijo zakon",
+        "izrazijo zakon",
+        "sprejmejo zakon",
+        "vložijo zakon v veljavo"
+      ],
+      "pravilni_odgovor": "sprejmejo zakon",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Zakon sprejmemo, ko ga pristojni organ potrdi: »Parlament je sprejel zakon.«",
+      "tipicna_napaka": "Opraviti uporabljamo na primer ob izpitu, ne za potrditev zakona.",
+      "oznake": [
+        "MOD-07",
+        "tematske_kolokacije",
+        "ucbenik_sbz3a_s97"
+      ]
+    },
+    {
+      "id": "C1-SLO-066",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "tematske_kolokacije",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Pristojni organ je sklenil ___, na katerem bodo volivci odločali o predlogu.",
+      "navodilo": "Izberite običajno zvezo za uradno določitev glasovanja.",
+      "moznosti": [
+        "skleniti referendum",
+        "razpisati referendum",
+        "izraziti referendum",
+        "opraviti referendum v veljavo"
+      ],
+      "pravilni_odgovor": "razpisati referendum",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Razpisati pomeni uradno določiti izvedbo: »Občina je razpisala referendum.«",
+      "tipicna_napaka": "Sklenemo lahko premirje, referendum pa razpišemo.",
+      "oznake": [
+        "MOD-07",
+        "tematske_kolokacije",
+        "ucbenik_sbz3a_s97"
+      ]
+    },
+    {
+      "id": "C1-SLO-067",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "tematske_kolokacije",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Ko volivec označi svojo izbiro, mora ___ v volilno skrinjico.",
+      "navodilo": "Izberite ustrezno zvezo za zadnji korak pri glasovanju.",
+      "moznosti": [
+        "sprejeti glasovnico",
+        "razpisati glasovnico",
+        "skleniti glasovnico",
+        "oddati glasovnico"
+      ],
+      "pravilni_odgovor": "oddati glasovnico",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Izpolnjeno glasovnico oddamo: »Volivka je oddala glasovnico.«",
+      "tipicna_napaka": "Prejem glasovnice pred izpolnjevanjem ni isto kot oddaja v skrinjico.",
+      "oznake": [
+        "MOD-07",
+        "tematske_kolokacije",
+        "ucbenik_sbz3a_s97"
+      ]
+    },
+    {
+      "id": "C1-SLO-068",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "tematske_kolokacije",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Po več tednih pogajanj sta sprti strani privolili, da bosta ___ in začasno ustavili spopade.",
+      "navodilo": "Izberite običajno zvezo za dogovor o prekinitvi bojevanja.",
+      "moznosti": [
+        "sklenili premirje",
+        "opravili premirje",
+        "oddali premirje",
+        "izrazili premirje"
+      ],
+      "pravilni_odgovor": "sklenili premirje",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Skleniti premirje pomeni dogovoriti se za prekinitev bojevanja: »Strani sta sklenili premirje.«",
+      "tipicna_napaka": "Premirja ne oddamo kakor obrazca; sklenemo ga z drugo stranjo.",
+      "oznake": [
+        "MOD-07",
+        "tematske_kolokacije",
+        "ucbenik_sbz3a_s97"
+      ]
+    },
+    {
+      "id": "C1-SLO-069",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "tematske_kolokacije",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Raziskovalka je povzela ugotovitve: »___, da redni odmori izboljšajo zbranost.«",
+      "navodilo": "Izberite naravno zvezo za predstavitev ugotovitev raziskave.",
+      "moznosti": [
+        "Rezultati vlagajo",
+        "Rezultati opravljajo",
+        "Rezultati kažejo",
+        "Rezultati razpisujejo"
+      ],
+      "pravilni_odgovor": "Rezultati kažejo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Z zvezo rezultati kažejo predstavimo ugotovitev: »Rezultati kažejo napredek.«",
+      "tipicna_napaka": "Rezultati ne vlagajo ali razpisujejo; to počnejo ljudje oziroma ustanove.",
+      "oznake": [
+        "MOD-07",
+        "tematske_kolokacije",
+        "ucbenik_sbz3a_s97"
+      ]
+    },
+    {
+      "id": "C1-SLO-070",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "tematske_kolokacije",
+      "tip_naloge": "vnos",
+      "raven": "B2",
+      "kontekst": "Za podaljšanje dovoljenja morate pravočasno ___.",
+      "navodilo": "Uporabite besedi vložiti in prošnja; vpišite celotno zvezo v ustrezni obliki.",
+      "moznosti": [],
+      "pravilni_odgovor": "vložiti prošnjo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Vložiti prošnjo pomeni uradno zaprositi za nekaj: »Vložila je prošnjo za štipendijo.«",
+      "tipicna_napaka": "Ob vložiti uporabimo prošnjo, ne prošnje.",
+      "oznake": [
+        "MOD-07",
+        "tematske_kolokacije",
+        "ucbenik_sbz3a_s97"
+      ]
+    },
+    {
+      "id": "C1-SLO-071",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "tematske_kolokacije",
+      "tip_naloge": "vnos",
+      "raven": "B2",
+      "kontekst": "Za pridobitev potrdila mora kandidat uspešno ___.",
+      "navodilo": "Uporabite besedi opraviti in izpit; vpišite celotno zvezo v ustrezni obliki.",
+      "moznosti": [],
+      "pravilni_odgovor": "opraviti izpit",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Uspešno opraviti izpit pomeni doseči zahtevani rezultat: »Včeraj sem opravila izpit.«",
+      "tipicna_napaka": "Pristopiti k izpitu še ne pomeni, da ga uspešno opravimo.",
+      "oznake": [
+        "MOD-07",
+        "tematske_kolokacije",
+        "ucbenik_sbz3a_s97"
+      ]
+    },
+    {
+      "id": "C1-SLO-072",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "tematske_kolokacije",
+      "tip_naloge": "vnos",
+      "raven": "B2",
+      "kontekst": "Na javni razpravi ima vsak udeleženec možnost ___.",
+      "navodilo": "Uporabite besedi izraziti in mnenje; vpišite celotno zvezo v ustrezni obliki.",
+      "moznosti": [],
+      "pravilni_odgovor": "izraziti mnenje",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Izraziti mnenje pomeni povedati, kaj mislimo: »Na sestanku je izrazila svoje mnenje.«",
+      "tipicna_napaka": "Mnenja ne razpišemo kakor referenduma; izrazimo ga.",
+      "oznake": [
+        "MOD-07",
+        "tematske_kolokacije",
+        "ucbenik_sbz3a_s97"
+      ]
+    },
+    {
+      "id": "C1-SKL-129",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "odvisni_govor",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Maja je rekla: »Prišla bom na posvet.« Maja je rekla, ___.",
+      "navodilo": "Izberite poročilo o Majini napovedi prihoda.",
+      "moznosti": [
+        "da bom prišla na posvet",
+        "da bo prišla na posvet",
+        "ali bo prišla na posvet",
+        "naj pride na posvet"
+      ],
+      "pravilni_odgovor": "da bo prišla na posvet",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ko poročamo o Majini napovedi, bom spremenimo v bo: »Rekla je, da bo poklicala.«",
+      "tipicna_napaka": "Bom bi se nanašalo na osebo, ki poroča, ne na Majo.",
+      "oznake": [
+        "MOD-06",
+        "odvisni_govor",
+        "ucbenik_sbz3a_s128"
+      ]
+    },
+    {
+      "id": "C1-SKL-130",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "odvisni_govor",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Vodja je vprašal: »Ali je poročilo pripravljeno?« Vodja je vprašal, ___.",
+      "navodilo": "Izberite ustrezno poročilo o vprašanju.",
+      "moznosti": [
+        "da je poročilo pripravljeno",
+        "naj bo poročilo pripravljeno",
+        "ker je poročilo pripravljeno",
+        "ali je poročilo pripravljeno"
+      ],
+      "pravilni_odgovor": "ali je poročilo pripravljeno",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Vprašanje z ali ohranimo tudi pri poročanju: »Vprašal je, ali je kosilo pripravljeno.«",
+      "tipicna_napaka": "Da bi vprašanje spremenilo v trditev.",
+      "oznake": [
+        "MOD-06",
+        "odvisni_govor",
+        "ucbenik_sbz3a_s128"
+      ]
+    },
+    {
+      "id": "C1-SKL-131",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "odvisni_govor",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Mentorica je prosila: »Pošljite mi osnutek.« Mentorica je prosila, ___.",
+      "navodilo": "Izberite poročilo, ki ohrani prošnjo za pošiljanje osnutka mentorici.",
+      "moznosti": [
+        "naj ji pošljejo osnutek",
+        "da ji je poslala osnutek",
+        "ali ji je poslala osnutek",
+        "ker ji je poslala osnutek"
+      ],
+      "pravilni_odgovor": "naj ji pošljejo osnutek",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Prošnjo pogosto prenesemo z naj, mi pa se spremeni v ji: »Prosila je, naj ji pomagajo.«",
+      "tipicna_napaka": "S trditvijo o že poslanem osnutku ne ohranimo pomena prošnje.",
+      "oznake": [
+        "MOD-06",
+        "odvisni_govor",
+        "ucbenik_sbz3a_s128"
+      ]
+    },
+    {
+      "id": "C1-SKL-132",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "odvisni_govor",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "V ponedeljek je Nina rekla: »Danes delam od doma.« V petek sodelavec poroča: »Nina je v ponedeljek rekla, ___.«",
+      "navodilo": "Izberite poročilo, ki še vedno govori o Nininem delu v ponedeljek.",
+      "moznosti": [
+        "da danes dela od doma",
+        "da naslednji dan dela od doma",
+        "da tisti dan dela od doma",
+        "da prejšnji dan dela od doma"
+      ],
+      "pravilni_odgovor": "da tisti dan dela od doma",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pri poznejšem poročanju danes nadomestimo s tisti dan; sedanjik lahko ohranimo: »Povedala je, da tisti dan dela.«",
+      "tipicna_napaka": "Danes bi se v petkovem poročilu nanašalo na petek, ne na ponedeljek.",
+      "oznake": [
+        "MOD-06",
+        "odvisni_govor",
+        "ucbenik_sbz3a_s128"
+      ]
+    },
+    {
+      "id": "C1-SKL-133",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "odvisni_govor",
+      "tip_naloge": "parafraza",
+      "raven": "B2",
+      "kontekst": "Luka je vprašal: »Kje je vhod?«",
+      "navodilo": "Premi govor pretvorite v odvisnega. Začnite z Luka je vprašal, in ohranite besede kje, je in vhod.",
+      "moznosti": [],
+      "pravilni_odgovor": "Luka je vprašal, kje je vhod.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pri poročanju o vprašanju ohranimo vprašalnico: »Vprašala je, kje je postaja.«",
+      "tipicna_napaka": "Vprašalnice kje ne zamenjamo z da; poved se tu konča s piko.",
+      "oznake": [
+        "MOD-06",
+        "odvisni_govor",
+        "ucbenik_sbz3a_s128"
+      ]
+    },
+    {
+      "id": "C1-SKL-134",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "odvisni_govor",
+      "tip_naloge": "parafraza",
+      "raven": "B2",
+      "kontekst": "Sara je rekla: »Počakam lahko zunaj.«",
+      "navodilo": "Premi govor pretvorite v odvisnega. Začnite z Sara je rekla, da in ohranite glagol počakati v sedanjiku ter besedi lahko in zunaj.",
+      "moznosti": [],
+      "pravilni_odgovor": "Sara je rekla, da lahko počaka zunaj.",
+      "alternativni_odgovori": [
+        "Sara je rekla, da zunaj lahko počaka.",
+        "Sara je rekla, da lahko zunaj počaka.",
+        "Sara je rekla, da počaka lahko zunaj.",
+        "Sara je rekla, da zunaj počaka lahko.",
+        "Sara je rekla, da počaka zunaj lahko."
+      ],
+      "slovnicna_razlaga": "Ko govorimo o Sari, počakam spremenimo v počaka: »Rekla je, da počaka pred vhodom.«",
+      "tipicna_napaka": "Ne ohranimo počakam, saj zdaj poročamo o Sari, ne o sebi.",
+      "oznake": [
+        "MOD-06",
+        "odvisni_govor",
+        "ucbenik_sbz3a_s128"
+      ]
     }
   ]
 }
