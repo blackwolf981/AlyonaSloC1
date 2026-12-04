@@ -2,6 +2,7 @@
 
 **Način:** avtonomni (Playbook v2.1, `07-AVTONOMNA-IZVEDBA.md`).
 Spreminjaj **samo `naloge.json`** (ne `src/`, ne `brain/`, ne `napredek.md`, ne `package.json`, ne `.mp3`).
+**STROGO PRAVILO (varčevanje z žetoni):** **NE odpiraj nobenih PDF-jev v `ucbeniki/` in ne zaganjaj Pythona za slike/PDF!** Vse točne oznake strani so že navedene spodaj v pravilu 4.
 Pred delom preveri lock (`*.lock` in `.locks/`), ustvari `codexprevajam.lock`, po koncu izbriši `codexprevajam.lock`.
 **NE commitaj, NE izvajaj `git push`, NE briši tujih datotek — na koncu vrni kratek povzetek (`[Feedback za Cline]`).**
 
@@ -26,7 +27,12 @@ Dodaj natanko **22 novih avtorskih nalog ravni `B2`** na konec polja `naloge` v 
 1. **Avtorske priredbe:** 100 % nove, sodobne slovenske povedi — **nič kopiranja** iz SBŽ 3a.
 2. **Ena naloga = ena odločitev.** Pri `vnos` je v `kontekst` natanko ena vrzel `___`, `moznosti: []`, brez `;` v `pravilni_odgovor`. Pri `izbira` je v `kontekst` natanko ena vrzel `___` (da TTS zanesljivo prebere celo poved z vstavljenim pravilnim odgovorom!), 3–4 enolične možnosti, ključ med njimi.
 3. **Razlage B2 (`slovnicna_razlaga`):** 1–2 kratka stavka v vsakdanji slovenščini + praktični zgled z narekovaji `»…«`; **prepovedani termini:** *prilastek, namenilnik, glagolnik, tvornik, naklon*.
-4. **Oznake (`oznake`):** 3 oznake z virom s tiskano stranjo: `["MOD-07", "besedotvorje_pridevniki_prebivalci", "zvezek_sbz3a_s75"]` (oz. dejanska stran SBŽ 3a: `ucbenik_sbz3a_sNN` / `zvezek_sbz3a_sNN`).
+4. **Oznake (`oznake`):** 3 oznake — uporabi **točno te predpisane oznake vira** (brez odpiranja PDF-jev!):
+   - `C1-SLO-073`…`080` (besedotvorje): `["MOD-07", "besedotvorje_pridevniki_prebivalci", "zvezek_sbz3a_s40"]` (ali `s44` / `s50` / `s63`)
+   - `C1-SLO-081`…`084` (U14 register): `["MOD-07", "register_strinjanje_in_stopnjevanje", "ucbenik_sbz3a_s120"]`
+   - `C1-SLO-085`…`088` (stopnjevanje): `["MOD-07", "register_strinjanje_in_stopnjevanje", "zvezek_sbz3a_s45"]`
+   - `C1-VEZ-117`…`119` (ž. sklanjatev na soglasnik): `["MOD-01", "zenska_sklanjatev_soglasnik", "zvezek_sbz3a_s61"]` (ali `s62` / `s63`)
+   - `C1-SKL-147`…`149` (deležnik na *-č*): `["MOD-06", "deleznik_na_c", "ucbenik_sbz3a_s124"]` (ali `zvezek_sbz3a_s125`)
 5. **Shema in kodiranje:** natanko 13 polj (`id, kategorija, podkategorija, raven, tip_naloge, navodilo, kontekst, moznosti, pravilni_odgovor, alternativni_odgovori, slovnicna_razlaga, tipicna_napaka, oznake`), UTF-8 brez BOM, brezhibni šumniki (`č, š, ž`), brez podvojenih ID-jev ali podvojenih `pravilni_odgovor`.
 6. **Validacija in preizkus `vnos`:** po vnosu preveri veljavnost JSON, UTF-8, `npm run preveri:naloge`, `npm run build` ter za vsak nov `vnos` preveri, da `normaliziraj` iz `src/preverjanje.ts` sprejme `pravilni_odgovor` (in vse `alternativni_odgovori`) ter zavrne bližnjo napačno obliko.
 
