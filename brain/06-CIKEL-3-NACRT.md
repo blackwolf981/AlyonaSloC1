@@ -1,9 +1,19 @@
 # 📋 Cikel 3 — Načrt za avtonomno izvedbo (B2)
 
-**Namen:** Zaključni B2 paket po Playbook v2.1 (`c:\AIProgs\multiagent-handoff\07-AVTONOMNA-IZVEDBA.md`), ki združuje preostale tri B2 točke izven Ciklov 1–2:
+**Namen:** Zaključni B2 paket po celotnem življenjskem ciklu **Playbook v2.1**:
+1. **Najprej 3-krožni avtonomni posvetni loop (Prometnik, Režim A — `c:\AIProgs\multiagent-handoff\06-AVTONOMNI-AGENTNI-LOOP.md`):** vsi 4 AI (`gemini`, `claude`, `deepseek`, `codex`) uskladijo odprte odločitve za Cikel 3 → **zapornica G0 (potrditev načrta)**.
+2. **Nato avtonomna izvedba po fazah (`c:\AIProgs\multiagent-handoff\07-AVTONOMNA-IZVEDBA.md`):** pilot **H11 → zapornica G1** → **H12 (+ TTS) → H13 (F5-UI)** → **zapornica G2 (`objavi`)**.
+
+**Obseg Cikla 3 (tri B2 točke izven Ciklov 1–2):**
 1. **§7.3 Bralno razumevanje B2**
 2. **F5 Samopregled prostega pisanja B2**
 3. **Preostale manjše B2 teme iz SBŽ 3a** (besedotvorje, strinjanje po registru U14, stopnjevanje, ženska sklanjatev na soglasnik, deležnik na *-č*)
+
+### Odprte odločitve za 3-krožni posvetni loop (Režim A)
+* **a) Bralno razumevanje (§7.3):** ali zadošča obstoječi `.kontekst-dopis` + `izbira` brez sprememb `src/`, ali je smiselna manjša prilagoditev prikaza (npr. ločitev besedila in vprašanja na telefonu)?
+* **b) F5 Samopregled dopisa B2 (Claude Code):** naj bo ločen pogled iz stranske plošče (kot »🎧 Narek«) ali razdelek v MOD-08? Kateri elementi kontrolnega seznama in ciljni razpon besed (npr. 100–160) so najboljši za B2 izpit?
+* **c) Preostale teme H12 (Codex):** potrditev izbora 22 nalog (besedotvorje, U14 register, stopnjevanje, ženska sklanjatev na soglasnik, deležnik na *-č*) + normativne pasti (katerih spornih oblik se izogniti) + ali vključimo mikro-čiščenje narekovajev v starih H5 razlagah.
+* **d) Vrstni red in merila sprejema pilota H11** pred zapornico G1.
 
 **Izhodišče (4. 12. 2026, objavljeno na `origin/main` `6ad834b`):**
 * **667 nalog** (**643 B2** / 24 C1), **9 kategorij**, **639 `.mp3`** (`sl-SI-PetraNeural`), **0** poškodovanih šumnikov, **0** aktivnih lock datotek.
@@ -47,9 +57,9 @@
 * **Skupaj nalog:** **697** (**673 B2** / 24 C1)
 * **Skupaj TTS posnetkov:** **661 `.mp3`**
 * **Nova funkcija v UI:** **»✍️ Samopregled dopisa (B2)«**
-* **Zapornice:** G1 po pilotu **H11** → nadaljevanje **H12 → H13** → **G2 (`objavi`)** pred `git push origin main`.
+* **Zapornice:** **3-krožni posvetni loop (Režim A) → G0 (potrditev načrta)** → pilot **H11 → G1** → nadaljevanje **H12 → H13** → **G2 (`objavi`)** pred `git push origin main`.
 
 ## Hitri zagon v novi seji
 ```text
-CIKEL 3 za vadnico — preberi AGENTS.md, brain/00-INDEX.md in brain/06-CIKEL-3-NACRT.md ter začni avtonomno izvedbo po 07-AVTONOMNA-IZVEDBA.md (najprej pilot H11 do zapornice G1).
+CIKEL 3 za vadnico — preberi AGENTS.md, brain/00-INDEX.md in brain/06-CIKEL-3-NACRT.md. Najprej pripravi in zaženi 3-krožni avtonomni posvetni loop (Prometnik, Režim A po 06-AVTONOMNI-AGENTNI-LOOP.md) za uskladitev odprtih odločitev a)–d) do zapornice G0, nato pa po potrditvi nadaljujva z avtonomno izvedbo (07-AVTONOMNA-IZVEDBA.md: H11 → G1 → H12 → H13 → G2).
 ```
