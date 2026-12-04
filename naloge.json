@@ -16344,6 +16344,269 @@
         "odvisni_govor",
         "ucbenik_sbz3a_s128"
       ]
+    },
+    {
+      "id": "C1-SKL-135",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "sklanjanje_stevnikov",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Za spletno delavnico smo pripravili ___.",
+      "navodilo": "Izberite pravilno obliko zveze s števnikom pet.",
+      "moznosti": [
+        "pet kratkih vprašalnikov",
+        "pet kratki vprašalniki",
+        "pet kratke vprašalnike",
+        "pet kratkimi vprašalniki"
+      ],
+      "pravilni_odgovor": "pet kratkih vprašalnikov",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za števnikom pet je tu rodilnik množine: »Kupili smo pet zvezkov.«",
+      "tipicna_napaka": "Ne uporabimo oblike pet kratke vprašalnike; pravilno je pet kratkih vprašalnikov.",
+      "oznake": [
+        "MOD-06",
+        "sklanjanje_stevnikov",
+        "ucbenik_sbz3a_s101"
+      ]
+    },
+    {
+      "id": "C1-SKL-136",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "sklanjanje_stevnikov",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "O prenovi knjižnice smo se pogovorili s ___.",
+      "navodilo": "Izberite pravilno obliko zveze pet članov.",
+      "moznosti": [
+        "pet članov",
+        "petih članih",
+        "petimi člani",
+        "petim članom"
+      ],
+      "pravilni_odgovor": "petimi člani",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za s sklanjamo števnik in samostalnik: »Pogovarjam se s petimi sosedi.«",
+      "tipicna_napaka": "Za s ne pustimo zveze pet članov nespremenjene.",
+      "oznake": [
+        "MOD-06",
+        "sklanjanje_stevnikov",
+        "ucbenik_sbz3a_s101"
+      ]
+    },
+    {
+      "id": "C1-SKL-137",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "sklanjanje_stevnikov",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Cene tiskanja smo preverili pri ___.",
+      "navodilo": "Izberite pravilno obliko zveze osem ponudnikov.",
+      "moznosti": [
+        "osem ponudnikov",
+        "osmim ponudnikom",
+        "osmimi ponudniki",
+        "osmih ponudnikih"
+      ],
+      "pravilni_odgovor": "osmih ponudnikih",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za pri uporabimo obliki osmih in ponudnikih: »Pri osmih trgovcih smo preverili cene.«",
+      "tipicna_napaka": "Pri osem ponudnikov ni pravilno; spremeniti moramo obe besedi.",
+      "oznake": [
+        "MOD-06",
+        "sklanjanje_stevnikov",
+        "ucbenik_sbz3a_s101"
+      ]
+    },
+    {
+      "id": "C1-SKL-138",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "sklanjanje_stevnikov",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Za individualni posvet je na voljo še ___.",
+      "navodilo": "Izberite pravilno zvezo, v kateri števnik stoji neposredno pred samostalnikom termin.",
+      "moznosti": [
+        "eden prost termin",
+        "en prost termin",
+        "enega prost termin",
+        "enemu prost termin"
+      ],
+      "pravilni_odgovor": "en prost termin",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pred samostalnikom rečemo en termin, samostojno pa eden: »Prost je še eden.«",
+      "tipicna_napaka": "Pred zvezo prost termin uporabimo en, ne eden.",
+      "oznake": [
+        "MOD-06",
+        "sklanjanje_stevnikov",
+        "ucbenik_sbz3a_s101"
+      ]
+    },
+    {
+      "id": "C1-SKL-139",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "sklanjanje_stevnikov",
+      "tip_naloge": "vnos",
+      "raven": "B2",
+      "kontekst": "Vloge ne moremo oddati brez ___.",
+      "navodilo": "Zvezo šest obveznih prilog postavite v pravilni sklon. Števnik napišite z besedo.",
+      "moznosti": [],
+      "pravilni_odgovor": "šestih obveznih prilog",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za brez je rodilnik, zato sklanjamo tudi števnik: »Brez šestih podpisov vloga ni popolna.«",
+      "tipicna_napaka": "Ne pišemo brez šest obveznih prilog, temveč brez šestih obveznih prilog.",
+      "oznake": [
+        "MOD-06",
+        "sklanjanje_stevnikov",
+        "ucbenik_sbz3a_s101"
+      ]
+    },
+    {
+      "id": "C1-SKL-140",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "sklanjanje_stevnikov",
+      "tip_naloge": "vnos",
+      "raven": "B2",
+      "kontekst": "Poletni jezikovni tabor se bo začel ___.",
+      "navodilo": "Vpišite datum 25. 6. z besedama: dan zapišite kot vrstilni števnik, mesec pa poimenujte. Ne dodajajte predloga ali letnice.",
+      "moznosti": [],
+      "pravilni_odgovor": "petindvajsetega junija",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Na vprašanje kdaj pri datumu odgovorimo z rodilnikom: »Tečaj se začne desetega maja.«",
+      "tipicna_napaka": "V tej povedi ne uporabimo petindvajseti junij, ampak petindvajsetega junija.",
+      "oznake": [
+        "MOD-06",
+        "sklanjanje_stevnikov",
+        "ucbenik_sbz3a_s101"
+      ]
+    },
+    {
+      "id": "C1-VEZ-111",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "sklanjanje_lastnih_imen",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "O prijavi na razpis sem se posvetovala s ___.",
+      "navodilo": "Svetovalka se imenuje Tina Zupan. Izberite pravilno obliko njenega imena in priimka.",
+      "moznosti": [
+        "Tino Zupanom",
+        "Tina Zupan",
+        "Tino Zupan",
+        "Tine Zupan"
+      ],
+      "pravilni_odgovor": "Tino Zupan",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Žensko ime sklanjamo, priimek Zupan pa ostane enak: »Govorim s Tino Zupan.«",
+      "tipicna_napaka": "Ženskemu priimku Zupan ne dodajamo končnice -om.",
+      "oznake": [
+        "MOD-01",
+        "sklanjanje_lastnih_imen",
+        "ucbenik_sbz3a_s131"
+      ]
+    },
+    {
+      "id": "C1-VEZ-112",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "sklanjanje_lastnih_imen",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Na predstavitvi sem sedela z ___.",
+      "navodilo": "Sodelavec se imenuje Rok Vidmar. Izberite pravilno obliko njegovega imena in priimka.",
+      "moznosti": [
+        "Rokom Vidmarjem",
+        "Rok Vidmar",
+        "Rokom Vidmar",
+        "Roka Vidmarja"
+      ],
+      "pravilni_odgovor": "Rokom Vidmarjem",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pri moškem sklanjamo ime in priimek: »Na kavo grem z Rokom Vidmarjem.«",
+      "tipicna_napaka": "Priimka Vidmar v tej zvezi ne pustimo nespremenjenega.",
+      "oznake": [
+        "MOD-01",
+        "sklanjanje_lastnih_imen",
+        "ucbenik_sbz3a_s131"
+      ]
+    },
+    {
+      "id": "C1-VEZ-113",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "sklanjanje_lastnih_imen",
+      "tip_naloge": "izbira",
+      "raven": "B2",
+      "kontekst": "Srečanje prevajalcev bo potekalo v hotelu ___.",
+      "navodilo": "Hotel se imenuje Bor. Izberite obliko imena ob besedi hotelu.",
+      "moznosti": [
+        "Boru",
+        "Borom",
+        "Bora",
+        "Bor"
+      ],
+      "pravilni_odgovor": "Bor",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za besedo hotelu ime hotela ostane nespremenjeno: »Prenočili smo v hotelu Bor.«",
+      "tipicna_napaka": "V zvezi v hotelu Bor ne spreminjamo imena Bor v Boru.",
+      "oznake": [
+        "MOD-01",
+        "sklanjanje_lastnih_imen",
+        "ucbenik_sbz3a_s131"
+      ]
+    },
+    {
+      "id": "C1-VEZ-114",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "sklanjanje_lastnih_imen",
+      "tip_naloge": "vnos",
+      "raven": "B2",
+      "kontekst": "Do petka pričakujemo še odgovor ___.",
+      "navodilo": "Vpišite samo ime Neža v ustreznem sklonu; odgovor pričakujemo od te osebe.",
+      "moznosti": [],
+      "pravilni_odgovor": "Neže",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ko povemo, čigav odgovor pričakujemo, ime postavimo v rodilnik: »Čakam odgovor Neže.«",
+      "tipicna_napaka": "V tej zvezi ne uporabimo oblike Neži, ampak Neže.",
+      "oznake": [
+        "MOD-01",
+        "sklanjanje_lastnih_imen",
+        "ucbenik_sbz3a_s131"
+      ]
+    },
+    {
+      "id": "C1-VEZ-115",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "sklanjanje_lastnih_imen",
+      "tip_naloge": "vnos",
+      "raven": "B2",
+      "kontekst": "Na pogovor z mentorjem bom prišla z ___.",
+      "navodilo": "Vpišite samo ustrezno obliko moškega imena Anže.",
+      "moznosti": [],
+      "pravilni_odgovor": "Anžetom",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pri imenu Anže dodamo t: »Na sestanek grem z Anžetom.«",
+      "tipicna_napaka": "Ne pišemo z Anžom; pravilna oblika je z Anžetom.",
+      "oznake": [
+        "MOD-01",
+        "sklanjanje_lastnih_imen",
+        "ucbenik_sbz3a_s131"
+      ]
+    },
+    {
+      "id": "C1-VEZ-116",
+      "kategorija": "vezljivost_in_predlogi",
+      "podkategorija": "sklanjanje_lastnih_imen",
+      "tip_naloge": "vnos",
+      "raven": "B2",
+      "kontekst": "Slovensko-španski pogovor smo posneli s ___.",
+      "navodilo": "Vpišite samo ustrezno obliko moškega imena Pablo.",
+      "moznosti": [],
+      "pravilni_odgovor": "Pablom",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Moško ime Pablo sklanjamo tako, da končni o zamenjamo s končnico: »Pogovarjam se s Pablom.«",
+      "tipicna_napaka": "Za s imena Pablo ne pustimo nespremenjenega.",
+      "oznake": [
+        "MOD-01",
+        "sklanjanje_lastnih_imen",
+        "ucbenik_sbz3a_s131"
+      ]
     }
   ]
 }
