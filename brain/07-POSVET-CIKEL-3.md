@@ -62,6 +62,33 @@ Priporočam zaporedje H11 -> G1 -> H12 -> H13 -> G2. Pilot H11 mora dokazati bre
 
 ### 2. Claude Code (Krog 1)
 <!-- section:claude:k1:start -->
+#### a) Bralno razumevanje H11 — brez sprememb `src/`, a s pravili za podatke
+- Preveril sem `src/main.ts`: kartica (`kartica()`, ~vrstica 736) izriše **navodilo nad besedilom**, nato `dopisHtml()` in možnosti pod njim. Pri 120–150 besedah je na telefonu (360 px) vprašanje odrinjeno z zaslona, zato v `navodilo` naj ne bo vprašanje, ampak samo ukaz (»Preberite obvestilo in izberite pravilni odgovor.«). **Vprašanje naj bo zadnja vrstica `kontekst`** (`Vprašanje: …`), ločena s prazno vrstico; `white-space: pre-line` jo že ohrani, tako da je tik nad možnostmi.
+- Besedila naj **ne vsebujejo vrstice `Zadeva:`**, razen pri pravem dopisu, sicer jih `razdeliDopis()` razdeli v zložljivo glavo `<details>` in na telefonu skrije začetek besedila.
+- Naj ostanejo v splošnem kvizu (to je izpitna veščina). TTS in narek jih že preskočita (`KAT_DOPIS`).
+- Oznaka »Bralno besedilo« (`.kontekst-oznaka`, kot pri popravku napake) je smiselna, a **ni nujna za G1**. Dodal bi jo kot 3-vrstično spremembo v H13, ne v H11, da pilot ostane čist test podatkov.
+
+#### b) F5 samopregled — ločen pogled `'pisanje'`
+- Nov `Pogled = … | 'pisanje'`, gumb »✍️ Pisanje (samopregled)« v stranski plošči, isti vzorec kot `'narek'`: lastno stanje, **ne piše v `napredek`**.
+- **3 izhodišča** (pritožba, prošnja, opravičilo/obvestilo). Vsako ima kratko situacijo in 3–4 alineje, kaj mora besedilo vsebovati (izpitni slog).
+- **Števec besed:** ponovna uporaba `steviloBesed` iz `src/narek.ts`. Razpon je zapisan pri izhodišču, privzeto **120–160**, s tremi stanji z znakom in besedilom (ne le barvo): `– premalo`, `✓ v razponu`, `! preveč`. Paleta modra/oranžna.
+- **Kontrolni seznam** (8 točk, preprost jezik): nagovor; zadeva/namen v 1. odstavku; vse alineje naloge zajete; vikanje dosledno; odstavki; vljudna prošnja/zahteva; pozdrav in podpis; ponovno preberi sklone po predlogih in dvojino.
+- **Brez avtomatske »ocene«.** Samo neobvezni namigi z regex (najden `Spoštovani`, `Lep pozdrav`) z oznako »najdeno«, nikoli »pravilno«. Lažni občutek pravilnosti je večje tveganje kot korist.
+- `localStorage` ključ po izhodišču, shranjevanje z zakasnitvijo ~500 ms, »Izbriši osnutek« s potrditvijo. `textarea` vsaj 12 vrstic, števec lepljiv (sticky) na dnu na telefonu.
+
+#### c) H12 — potrjujem izbor in H12-FIX (ločen commit), s pastmi
+- **Prebivalci/pridevniki:** pri `vnos` samo enolične oblike (*Koprčan, Kranjčanka, Ljubljančan, Mariborčan, Dunajčan; koprski, dunajski, kraški*). Izogibati se dvojnicam (*Piranec/Pirančan*) ali jih navesti v `dovoljeni_odgovori`. *Rusinja* (ne *Rusinka*). Pridevniki z malo začetnico.
+- **Stopnjevanje:** distraktor *bolj boljši* je dober. **čim prej** narazen (ne *čimprej*). `vnos` samo pri enoličnih (*dober → boljši*), ne pri *bolj/najbolj + pridevnik*, kjer so možne dvojnice.
+- **Ž. sklanjatev na soglasnik:** orodnik *s soljo, s krvjo, s potjo*. *Pot* v pomenu ‘znoj’ je moškega spola, zato naj kontekst ne bo dvoumen. `vnos` raje za *-ost* (*z radostjo*).
+- **Deležnik na -č:** samo pridevniška raba (*tekoča voda*). Brez prislovnih oblik na *-e/-aje* in brez arhaičnih (*bivajoč*).
+- **U14 register:** napačna možnost mora biti **jasno neprimerna** (npr. *Ja, kul.* v uradnem dopisu), ne le »manj lepa«. Razlaga naj imenuje položaj (uradno / prijatelj).
+- **TTS:** `.mp3` naj bere celo poved z vstavljenim pravilnim odgovorom, nikoli z vrzeljo.
+- **H12-FIX:** po popravku preveriti z `grep`, da v `razlaga` ni več vzorca `\?[A-ZČŠŽ]` in da drugih `?` nismo spremenili.
+
+#### d) Vrstni red in merila G1
+- Vrstni red **H11 → G1 → H12 → H13 → G2** ohranim. H13 je od `naloge.json` neodvisna, a en lock naenkrat pomeni, da vzporednost nič ne prinese.
+- **Merila G1 (avtomatsko):** 675 nalog; ID-ji `C1-PRA-029…036` obstajajo in so edinstveni; vse `raven: B2`, `tip: izbira`; 80–150 besed na besedilo (skripta, brez vrstice `Vprašanje:`); natanko ena pravilna možnost, ki je med `moznosti`; 3–4 možnosti; 0 novih `.mp3`; `npm run build` uspešen; 0 lockov.
+- **Merila G1 (ročno / Vratnica 2, neodvisni pregledovalec):** največ **2 od 8** vprašanj tipa »ni podatka« (najbolj dvoumna); vsak distraktor ima oporo v besedilu, a je nedvoumno napačen; besedila niso iz SBŽ 3a; vizualni pregled najdaljšega besedila pri 360 px (vprašanje in možnosti vidni brez glave `<details>`).
 <!-- section:claude:k1:end -->
 
 ### 3. DeepSeek (Krog 1)
