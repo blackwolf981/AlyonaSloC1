@@ -47,6 +47,17 @@
 
 ### 1. Gemini (Krog 1)
 <!-- section:gemini:k1:start -->
+#### 1. Ocena odločitve a) Bralno razumevanje H11
+Obstoječi .kontekst-dopis v kombinaciji z vrsto naloge izbira popolnoma zadostuje za izvedbo pilota H11 brez posegov v src/. Format 80–150 besed je ustrezen za raven B2. Predlagam, da se naloge jasno označijo v meniju, da uporabnik takoj prepozna bralni sklop.
+
+#### 2. Ocena odločitve b) F5 Samopregled pisanja B2
+F5 naj bo samostojen pogled v stranski plošči, podobno kot 🎧 Narek. Ciljni obseg besed naj bo med 120 in 160 besedami, kar ustreza izpitnim zahtevam za krajša uradna in poluradna besedila na stopnji B2. Kontrolni seznam naj vsebuje preverjanje nagovora, pozdrava, jasnosti namena in ustreznosti registra.
+
+#### 3. Ocena odločitve c) Preostale teme H12
+Izbor 22 nalog za preostale teme SBŽ 3a je metodološko ustrezno utemeljen. Mikro-čiščenje H12-FIX (popravek vprašajev in tipkarske napake v 5 starih razlagah) je nujno za ohranitev visoke jezikovne kakovosti vadnice.
+
+#### 4. Ocena odločitve d) Vrstni red in merila za G1
+Priporočam zaporedje H11 -> G1 -> H12 -> H13 -> G2. Pilot H11 mora dokazati brezhibno delovanje novih nalog in pravilno upodabljanje konteksta na mobilnih napravah preden preidemo na H12.
 <!-- section:gemini:k1:end -->
 
 ### 2. Claude Code (Krog 1)
