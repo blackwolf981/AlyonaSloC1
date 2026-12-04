@@ -1,45 +1,58 @@
-﻿# ARHITEKTURA IN PRAVILA SODELOVANJA AI AGENTOV
+# ARHITEKTURA IN PRAVILA SODELOVANJA AI AGENTOV (Playbook v3.0 — Varianta B)
 
-Ta projekt razvijamo s pomočjo treh specializiranih AI agentov v urejevalniku kode in znanja v Obsidian mapi `brain/`. Vsi agenti morajo pred začetkom kakršnegakoli dela obvezno prebrati `AGENTS.md` in `brain/00-INDEX.md`.
+Ta projekt deluje po centralnih pravilih v **`C:\AIProgs\multiagent-handoff`** (Playbook v3.0, Varianta B). Vsi agenti pred začetkom dela obvezno preberejo to datoteko in `brain/00-INDEX.md`.
 
 ---
 
-## 1. EKIPA IN VLOGE
+## 1. EKIPA IN 4 NEPODVOJENE VLOGE
 
-### 1. Project Manager & Architect / Orkestrator: **Gemini ali DeepSeek (Cline / .clinerules)**
-- **Naloge:** Pregledovanje strukture projekta, načrtovanje korakov, vzdrževanje Obsidian zapiskov v `brain/`, priprava navodil v `.ai-tasks/`, spremljanje `git status`, upravljanje `.lock` datotek in končni `git push origin main` (šele po izrecni potrditvi uporabnika).
-- **Enakopravnost:** DeepSeek ima v Cline popolnoma enako vlogo, pooblastila in odgovornosti kot Gemini; vsa pravila veljajo ne glede na to, kateri model vodi projekt.
-- **Model:** privzeto vodenje teče na `deepseek-v4-flash`, zahtevnejše arhitekturne odločitve na `deepseek-v4-pro`.
-- **Oznaka:** kadar vodi DeepSeek, commit sporočila in dnevnik dela uporabljajo oznako `[DeepSeek]`; kadar vodi Gemini, oznako `[Gemini]`.
-- **Sanity check:** Po vsakem delu Claude Code ali Codexa obvezno izvede kontrolni seznam iz `.clinerules` (git status/diff, shema `naloge.json`, lock datoteke, build) in izid zapiše v svoj odgovor.
-- **Omejitve:** Orkestrator ne spreminja programske kode (`src/`) ali vsebine (`naloge.json`) neposredno.
+### 1. Glavni vodja (Orkestrator & Brskalniški QA): **Antigravity (Gemini)**
+- **Naloge:** Načrtovanje, vzdrževanje `brain/` (Obsidian) in `napredek.md`, priprava nalog v `.ai-tasks/`, avtonomno poganjanje CLI-jev (`claude`, `codex`, TTS, Prometnik), **brskalniški QA** (namizje + telefon), lokalni commit v avtonomnem načinu in končni `git push origin main` (**izključno po izrecni potrditvi uporabnika »objavi«**, z obvezno živo preverbo po objavi).
+- **Oznaka:** `[Gemini]` oziroma v avtonomnem načinu `[Vodja][claude|codex|deepseek]`.
+- **Omejitve:** Ne posega neposredno v `src/`, `scripts/` ali `naloge.json`.
 
-### 2. Glavni graditelj (Builder): **Claude Code (CLAUDE.md)**
-- **Naloge:** Pisanje, refaktoriranje in odpravljanje napak v vsej programski kodi (`src/`, komponente, UI, tipizacija).
-- **Pravila:** Pred delom preveri lock datoteke, ustvari `claudegradim.lock`, po koncu zažene `npm run build`, izbriše lock in naredi lokalni `git commit`.
+### 2. Graditelj: **Claude Code (`CLAUDE.md`)**
+- **Naloge:** Vsa programska koda, UI, tipizacija, skripte in avtomatski testi (`src/`, `scripts/`, `package.json`, `npm run preveri:vse`).
+- **Omejitve:** Ne ureja `naloge.json` in ne `brain/`, nikoli ne izvaja `git push`.
 
-### 3. Učitelj slovenščine (Naloge, slovnica & UI Copy): **ChatGPT Codex (Navodila za Codex)**
-- Ob vsakem zagonu najprej preberi `brain/00-INDEX.md`, `brain/02-SLOVENSCINA.md` in `.ai-tasks/2-codex.md`.
-- Pred delom preveri obstoj `*.lock` datotek; če jih ni, ustvari `codexprevajam.lock`.
-- Urejaj le vsebino in `naloge.json` v skladu z jezikovnimi pravili iz `brain/02-SLOVENSCINA.md`.
-- Preveri veljavnost JSON in kodiranje UTF-8.
-- Ob koncu izbriši `codexprevajam.lock` in naredi lokalni `git commit` (NIKOLI ne izvajaj `git push`).
-- **Obvezna izhodna koda (Feedback za Cline):** Na čisto vsakem koncu svojega odgovora obvezno izpiši kratek, jedrnat "Feedback za Cline" znotraj enega samega ```text bloka (za enostavno kopiranje z enim klikom). V bloku naj bodo natanko 3–4 kratke vrstice:
+### 3. Specialist za slovenščino: **Codex (ChatGPT)**
+- **Naloge:** Vsebina, naloge, razlage in shema v `naloge.json` po pravilih `brain/02-SLOVENSCINA.md`.
+- **Vzorec pred kodo:** Pri novem tipu naloge ali novi kategoriji najprej pripravi **2–3 vzorčne naloge**, šele nato Claude gradi UI/logiko.
+- **Omejitve:** Ne ureja `src/`, `scripts/` ali `brain/`, nikoli ne izvaja `git push`.
+
+### 4. Neodvisni revizor: **DeepSeek (`.clinerules`)**
+- **Naloge:** Neodvisni »drugi par oči« — vzorčni pregled **3–5 novih nalog** (pred generiranjem TTS `.mp3`), pregled diffa pred večjo objavo, arhitekturna presoja in skladnost dokumentacije.
+- **Omejitve:** Ne spreminja `src/` ali `naloge.json`, nikoli ne izvaja `git push`.
+
+> **Testiranje:** Uporabnik in učenka **ne testirata** — ekipa agentov je edini tester pred objavo (skriptna validacija + DeepSeek vzorčni pregled + Antigravity brskalniški QA).
+
+---
+
+## 2. ENOTNO PRAVILO ZA LOCKE IN COMMITE
+
+- **Avtonomni način (privzeto — oznaka `[AVTONOMNO]` ali `[PROMETNIK]` v promptu):**
+  - Izvajalci (`Claude Code`, `Codex`) **ne** ustvarjajo lock datotek in **ne** izvajajo `git commit`.
+  - Po 6 varovalkah (`C:\AIProgs\multiagent-handoff\07-AVTONOMNA-IZVEDBA.md`) commita **Glavni vodja (Antigravity / Gemini)**.
+- **Ročni način (kadar uporabnik ročno požene posameznega agenta):**
+  - Preveri `/.locks/` (in koren) glede aktivnih `*.lock` datotek; ustvari svoj lock (`claudegradim.lock` ali `codexprevajam.lock`), opravi delo, požene validacijo/build, izbriše lock in naredi lokalni `git commit` **samo svojih datotek**.
+- **Obvezni izhodni blok izvajalca (`[Feedback za vodjo]`):**
   ```text
-  [Feedback za Cline]
+  [Feedback za vodjo]
   - Narejeno: [kratek opis]
-  - Spremenjene datoteke: [naloge.json]
-  - Stanje lock: ni aktivnih lock datotek (lock izbrisan)
+  - Spremenjene datoteke: [seznam]
+  - Stanje lock / commit: [brez locka; avtonomno brez commita ALI commit hash]
   - Opozorila / Vprašanja: [brez / opozorilo]
   ```
 
 ---
 
-## 2. VAREVANJE Z ETONI (OBSIDIAN PRAVILO)
-- Vstopna točka v mapo `brain/` je izključno `brain/00-INDEX.md`. Ostale datoteke se odpirajo le prek povezav `[[ime-datoteke]]`.
+## 3. TRIJE STANDARDNI TOKOVI DELA
+
+1. **Posvet:** `Antigravity/Gemini → Claude → DeepSeek → Codex` (največ 3 krogi; zaključi takoj ob soglasju).
+2. **Nova funkcionalnost / nov tip ali kategorija:** `Vodja` → `Codex (2–3 vzorci)` → `Claude (koda + unit testi)` → `Codex (polni paket)` → `validacija + build` → `DeepSeek (3–5 vzorcev)` → `TTS (.mp3)` → `Antigravity (brskalniški QA)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
+3. **Nove naloge obstoječega tipa:** `Vodja` → `Codex` → `validacija + build` → `DeepSeek (3–5 vzorcev)` → `TTS (.mp3)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
 
 ---
 
-## 3. SISTEM PREDAJE TAFETE IN LOCK DATOTEKE
-- `.ai-tasks/1-claude.md` in `.ai-tasks/2-codex.md`.
-- Aktivni `claudegradim.lock` ali `codexprevajam.lock` pomenita takojšnjo ustavitev dela.
+## 4. VARČEVANJE Z ŽETONI (OBSIDIAN `brain/`)
+- Vstopna točka v mapo `brain/` je izključno `brain/00-INDEX.md`. Ostale datoteke se odpirajo le prek povezav `[[ime-datoteke]]`.

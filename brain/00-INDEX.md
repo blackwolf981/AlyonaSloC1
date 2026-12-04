@@ -16,25 +16,30 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 
 ---
 
-## 🔗 Naš stranski projekt
-* **Ime:** Multi-Agent Development Playbook (»the playbook«)
-* **Mapa:** `c:\AIProgs\multiagent-handoff`
-* **Namen:** prenosljiv sistem za vodenje razvoja s **4 AI sodelavci** (Cline = orkestrator, Claude Code = graditelj, Codex = specialist, Google Antigravity = verifikator) + Obsidian `brain` — za zagon v kateremkoli novem projektu.
-* **Podrobnosti:** [[03-STRANSKI-PROJEKT]] · preprosta navodila za človeka: `ZACNI-TUKAJ.md` v isti mapi.
+## 🔗 Naš stranski projekt (Centralni štab — Playbook v3.0)
+* **Ime:** Multi-Agent Development Playbook v3.0 (Varianta B — Centralni štab)
+* **Mapa:** `c:\AIProgs\multiagent-handoff` *(ostane na enem mestu; novi projekti se le sklicujejo nanjo, brez kopiranja)*
+* **Namen:** prenosljiv sistem s **4 nepodvojenimi vlogami**: **Antigravity (Gemini)** = Glavni vodja & Brskalniški QA, **Claude Code** = Graditelj (`src/`, `scripts/`), **Codex** = Specialist (`naloge.json`, vzorci pred kodo), **DeepSeek** = Neodvisni revizor + Obsidian `brain`.
+* **Podrobnosti:** [[03-STRANSKI-PROJEKT]] · 1-klik navodila za človeka: `ZACNI-TUKAJ.html` v centralni mapi.
 
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 Pripravljeno za objavo (4. 12. 2026: **667 nalog** — 643 B2 / 24 C1, **9 kategorij**, min 15/kategorijo; **639** `.mp3` posnetkov `sl-SI-PetraNeural`; **Cikel 2 SBŽ 3a zaključen**: **H6–H10 = +71 B2 nalog** + **H5-FIX** 28 šumnikov; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
-* **Obseg nalog:** 667 nalog pripravljenih: 643 B2 in 24 C1; vseh 9 kategorij ima najmanj **15** nalog (`pravopis`: 15, `prakticna_besedila`: 28, ostalih 7 kategorij: 64–146); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
+* **Status:** 🟢 Pripravljeno za dokončanje Cikla 3 po Playbook v3.0 (4. 12. 2026: **675 nalog** — 651 B2 / 24 C1, **9 kategorij**, min 15/kategorijo; **639** `.mp3` posnetkov `sl-SI-PetraNeural`; **Cikel 2 zaključen** in objavljen; v **Ciklu 3** opravljen pilot **H11** +8 bralno razumevanje B2 `aa1d893`; za naslednjo sejo ostajata **H12** in **H13/F5**; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
+* **Obseg nalog:** 675 nalog: 651 B2 in 24 C1; vseh 9 kategorij ima najmanj **15** nalog (`pravopis`: 15, `prakticna_besedila`: 36, ostalih 7 kategorij: 64–146); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
 * **Tematski moduli:** MOD-01 do MOD-09 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **15** nalog.
-* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **340 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 568 nalog brez dopisov), kviz »Sestavi poved« (samo nerešene).
+* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **340 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 639 nalog brez dopisov/bralnih besedil), kviz »Sestavi poved« (samo nerešene).
 * **Spletni vmesnik (Claude Code):** Izbirnik »Izberi raven nalog« (»Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«) na vrhu glave; v stranski plošči razdelki Napredek / Kviz (»Splošni kviz«, »Sestavi poved (N)« in **»🎧 Narek (10 nalog)«**) / Filtri seznama; v kvizu gumb »← Nazaj na vse naloge«; gumb »🔊 Izgovori« šele po pravilni rešitvi (predvaja `audio/<id>.mp3`, sicer `speechSynthesis`).
 * **Lock datoteke:** Ni aktivnih lock datotek.
 
 ---
 
 ## 📝 Dnevnik dela (Work Log)
+### [4. 12. 2026] — Antigravity / Gemini (Prehod na Playbook v3.0 — Varianta B + uskladitev pravil in stanja)
+* **Centralni štab (`C:\AIProgs\multiagent-handoff`):** posodobljen na **Playbook v3.0 (Varianta B)** — 4 nepodvojene vloge (Antigravity/Gemini = Glavni vodja & Brskalniški QA, Claude Code = `src/` + `scripts/`, Codex = vsebina + vzorci pred kodo, DeepSeek = Neodvisni revizor), enotna pravila za commite/locke, 3 tokovi dela (vzorec pred kodo, TTS na koncu, živa preverba po `git push`), centralni zagon novih projektov brez kopiranja + prenovljena **`ZACNI-TUKAJ.html`** z 1-klik kopiranjem promptov.
+* **Uskladitev `AlyonaSloC1`:** posodobljeni `AGENTS.md`, `CLAUDE.md`, `.clinerules`, `brain/00-INDEX.md` in `napredek.md` (osvežen na dejanskih **675 nalog**: 651 B2 / 24 C1, 9 kategorij, H11 že zaključen).
+* **Naslednji koraki:** v naslednji (2.) seji dokončamo **Cikel 3** (H12 + H13/F5) že 100 % po Playbook v3.0; v 3. seji začnemo **Cikel 4** (`[[08-CIKEL-4-NACRT]]`).
+
 ### [4. 12. 2026] — Gemini (Avtonomna izvedba Cikla 2 SBŽ 3a po Playbook v2.1: H6–H10 + H5-FIX: 596 → 667 nalog, 639 mp3)
 * **Avtonomna izvedba celotnega Cikla 2** (`codex.exe` + TTS `sl-SI-PetraNeural`, vse faze v 1. poskusu, 6/6 varovalk OK, brez posegov v `src/`):
   - **H6 — pilot (G1 potrjen in objavljen na `origin/main`):** `74816b7` Codex + `6d095bd` TTS (+15 B2 vezniki in časovni/vid: *kajti/saj/namreč*, *in sicer/to se pravi*, *niti…niti*, *ko↔kadar*, *dokler ne*; `596 → 611`, +15 `.mp3`).

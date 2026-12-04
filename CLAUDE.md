@@ -1,22 +1,22 @@
-﻿# Navodila za Claude Code (Glavni graditelj)
+# Navodila za Claude Code (Graditelj — Playbook v3.0)
 
-> **Vodenje projekta:** Projekt vodita orkestratorja **Gemini** ali **DeepSeek** (Cline) s popolnoma enakimi pooblastili. Ta navodila veljajo enako ne glede na to, kateri vodi; oznaka v commit sporočilih ostane `[Claude]`.
+> **Vodenje projekta:** Glavni vodja projekta je **Antigravity (Gemini)**. Centralna pravila so v `C:\AIProgs\multiagent-handoff`.
 
 Ob vsakem zagonu in pred vsakim delom:
-1. **Obvezno branje:** Preberi `brain/00-INDEX.md`, `brain/01-ARHITEKTURA.md` in `.ai-tasks/1-claude.md`.
-2. **Zaščita pred sočasnim delom:** Preveri, ali v korenski mapi obstajata `claudegradim.lock` ali `codexprevajam.lock`. Če katera obstaja, **TAKOJ USTAVI DELO**.
-3. **Zaklepanje:** Če lock datotek ni, ustvari prazno datoteko `claudegradim.lock`.
-4. **Obseg dela:** Spreminjaj izključno kodo in uporabniški vmesnik v `src/` (ne urejaj vsebine v `naloge.json`, razen če je izrecno naročeno).
-5. **Zaključek dela:**
-   - Izvedi `npm run build` za preverjanje tipov in gradnje.
-   - Izbriši datoteko `claudegradim.lock`.
-   - Naredi lokalni `git add src/` in `git commit -m "[Claude]: <kratek opis>"` (NIKOLI ne izvajaj `git push`).
-   - Pusti repozitorij pripravljen na sanity check orkestratorja: brez `*.lock` datotek, uspešen `npm run build` in commitane samo tvoje datoteke.
-   - **Obvezna izhodna koda (Feedback za Cline):** Na čisto vsakem koncu svojega odgovora obvezno izpiši kratek, jedrnat "Feedback za Cline" znotraj enega samega ```text bloka (za enostavno kopiranje z enim klikom). V bloku naj bodo natanko 3–4 kratke vrstice:
-     ```text
-     [Feedback za Cline]
-     - Narejeno: [kratek opis]
-     - Spremenjene datoteke: [seznam datotek]
-     - Stanje lock: ni aktivnih lock datotek (lock izbrisan)
-     - Opozorila / Vprašanja: [brez / opozorilo]
-     ```
+1. **Obvezno branje:** Preberi `AGENTS.md`, `brain/00-INDEX.md`, `brain/01-ARHITEKTURA.md` in `.ai-tasks/1-claude.md`.
+2. **Obseg dela (lastništvo):** Spreminjaj izključno programsko kodo, UI, skripte in avtomatske teste v `src/`, `scripts/`, `package.json`, `index.html`. Ne urejaj vsebine v `naloge.json` in ne `brain/` (razen če je izrecno naročeno).
+3. **Avtonomni način (`[AVTONOMNO]` ali `[PROMETNIK]` v promptu — privzeto):**
+   - **NE** ustvarjaj lock datotek in **NE** izvajaj `git commit`.
+   - Pri spremembi logike (npr. `src/preverjanje.ts`) dodaj/posodobi avtomatske teste.
+   - Po koncu vrni kratek blok `[Feedback za vodjo]` — validacijo, build in lokalni commit opravi Glavni vodja.
+4. **Ročni način (kadar uporabnik ročno požene sejo brez oznake `[AVTONOMNO]`):**
+   - Preveri `/.locks/` in koren za aktivne `*.lock` datoteke; če katera zaseda tvojo domeno, **TAKOJ USTAVI DELO**.
+   - Ustvari `/.locks/claudegradim.lock`, opravi delo, poženi `npm run build`, izbriši lock in naredi lokalni `git commit -m "[Claude]: <kratek opis>"` samo za svoje datoteke (NIKOLI `git push`).
+5. **Obvezni povzetek na koncu vsakega odgovora:**
+   ```text
+   [Feedback za vodjo]
+   - Narejeno: [kratek opis]
+   - Spremenjene datoteke: [seznam datotek]
+   - Stanje lock / commit: [brez locka; avtonomno brez commita ALI commit hash]
+   - Opozorila / Vprašanja: [brez / opozorilo]
+   ```

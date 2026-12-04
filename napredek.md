@@ -1,8 +1,8 @@
 # 📊 NAPREDEK PROJEKTA: Aljonina spletna vadnica slovenščine (B2–C1)
 
-**Zadnja posodobitev:** 27. november 2026  
-**Vsebina in uredniški pregled:** Codex & Gemini/DeepSeek; **vmesnik:** Claude Code  
-**Status projekta:** 🟢 Objavljeno (Faza 4: 450 nalog / 338 sestavljank; kviz »Sestavi poved« + TTS + končno ločilo)
+**Zadnja posodobitev:** 4. december 2026  
+**Ekipa (Playbook v3.0):** Antigravity/Gemini (vodja & brskalniški QA) · Claude Code (`src/`, `scripts/`) · Codex (`naloge.json`) · DeepSeek (neodvisni revizor)  
+**Status projekta:** 🟢 Aktivno — **675 nalog** (651 B2 / 24 C1), **9 kategorij**, **639 `.mp3`** (`sl-SI-PetraNeural`); Cikel 1 in Cikel 2 objavljena, v Ciklu 3 opravljen pilot H11 (+8 bralno razumevanje B2)
 
 ---
 
@@ -10,10 +10,10 @@
 
 | Metrika | Vrednost | Cilj |
 | :--- | :--- | :--- |
-| **Nalog v bazi B2–C1** | `450 / 110` (426 B2, 24 C1) | `≥ 110` |
-| **Vsebinsko potrjenih nalog** | `450 / 450` (426 B2, 24 C1; 338 nalog tipa `stavcni_puzzle`, pregledanih 28. 11. 2026) | `450 / 450` |
-| **Tematski moduli z nalogami** | `7 / 7` (vse kategorije vsaj 64 nalog ✅) | `7 / 7` |
-| **Spletni vmesnik (Frontend)** | 🟢 Polno interaktivna vadnica + 🎯 Kviz + filter B2/C1 + ponastavitev naloge/izbora + nov tip »Sestavi poved« (`stavcni_puzzle`) + prikaz končnega ločila + gumb »🔊 Izgovori« (TTS `sl-SI`) + kviz »🧩 Sestavi poved« (samo nerešene) | Delujoča interaktivna aplikacija |
+| **Nalog v bazi B2–C1** | `675` (651 B2, 24 C1) | `≥ 110` ✅ |
+| **Zvočni posnetki (`.mp3`)** | `639` (`sl-SI-PetraNeural`, vse naloge razen 36 `prakticna_besedila`) | 100 % pokritost ✅ |
+| **Tematski moduli z nalogami** | `9 / 9` (vse kategorije ≥ 15 nalog ✅) | `9 / 9` ✅ |
+| **Spletni vmesnik (Frontend)** | 🟢 Interaktivna vadnica + Splošni kviz + 🧩 Sestavi poved (340) + 🎧 Narek + Uredi dopis (`razvrsti_dele`) + filter B2/C1 + TTS `.mp3` | Delujoča aplikacija ✅ |
 
 ---
 
@@ -67,14 +67,16 @@ Razvrstitev je začetna uredniška ocena zahtevnosti posamezne naloge, ne uradna
 
 | Šifra | Tematski modul (kategorija) | B2 | C1 | Skupaj | Cilj |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **MOD-01** | Vezljivost in predlogi (`vezljivost_in_predlogi`) | 15 | 6 | 21 | 15 |
-| **MOD-02** | Rodilnik ob zanikanju (`rodilnik_zanikanja`) | 8 | 13 | 21 | 15 |
-| **MOD-03** | Frazeologija in pregovori (`frazeologija_in_pregovori`) | 18 | 2 | 20 | 20 |
-| **MOD-04** | Glagolski vid (`glagolski_vid`) | 19 | 1 | 20 | 15 |
-| **MOD-05** | Dvojina in ujemanje (`dvojina`) | 19 | 1 | 20 | 15 |
-| **MOD-06** | Skladnja in deležniki (`skladnja_in_slog`) | 19 | 1 | 20 | 15 |
-| **MOD-07** | Slog in sopomenke (`slog_in_sopomenke`) | 20 | 0 | 20 | 15 |
-| **SKUPAJ** | | **118** | **24** | **142** | **110+** |
+| **MOD-01** | Vezljivost in predlogi (`vezljivost_in_predlogi`) | 110 | 6 | 116 | 15 |
+| **MOD-02** | Rodilnik ob zanikanju (`rodilnik_zanikanja`) | 63 | 13 | 76 | 15 |
+| **MOD-03** | Frazeologija in pregovori (`frazeologija_in_pregovori`) | 74 | 2 | 76 | 20 |
+| **MOD-04** | Glagolski vid (`glagolski_vid`) | 73 | 1 | 74 | 15 |
+| **MOD-05** | Dvojina in ujemanje (`dvojina`) | 63 | 1 | 64 | 15 |
+| **MOD-06** | Skladnja in deležniki (`skladnja_in_slog`) | 145 | 1 | 146 | 15 |
+| **MOD-07** | Slog in sopomenke (`slog_in_sopomenke`) | 72 | 0 | 72 | 15 |
+| **MOD-08** | Praktična besedila (`prakticna_besedila`) | 36 | 0 | 36 | 15 |
+| **MOD-09** | Pravopis (`pravopis`) | 15 | 0 | 15 | 15 |
+| **SKUPAJ** | | **651** | **24** | **675** | **135+** |
 
 ---
 
