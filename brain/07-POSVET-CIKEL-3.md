@@ -93,6 +93,35 @@ Priporočam zaporedje H11 -> G1 -> H12 -> H13 -> G2. Pilot H11 mora dokazati bre
 
 ### 3. DeepSeek (Krog 1)
 <!-- section:deepseek:k1:start -->
+#### a) Bralno razumevanje H11 — brez sprememb `src/`, a z omejitvami podatkov
+- Strinjam se z oceno, da `.kontekst-dopis` + `izbira` zadošča; v H11 ne posegamo v `src/`. Vendar dodajam tri podatkovna pravila, ki jih je treba zapisati v načrt H11:
+  - **Vprašanje na koncu `kontekst`**, ne v `navodilo` (na 360 px je sicer odrinjeno z zaslona).
+  - **Brez vrstice `Zadeva:`** v besedilih, razen pri pravem dopisu, sicer `razdeliDopis()` skrije začetek besedila za `<details>`.
+  - **Besedila ostanejo v splošnem kvizu** (izpitna veščina); TTS/narek jih že preskočita.
+- Oznaka »Bralno besedilo« naj bo v H13, ne v H11 — pilot naj bo čist test podatkov.
+
+#### b) F5 samopregled — ločen pogled `'pisanje'`
+- Ločen pogled iz stranske plošče (vzorec `'narek'`), **ne** razdelek v MOD-08; MOD-08 je namenjen bralnemu razumevanju in bi mešal dva različna tipa nalog.
+- **3 izhodišča** (pritožba, prošnja, uradno obvestilo), vsako s kratko situacijo in 3–4 alinejami zahtev.
+- **Razpon 120–160 besed** (ne 100–160): B2 izpit za krajša uradna besedila zahteva vsaj ~120 besed; 100–160 bi dopuščal prekratka besedila.
+- **8 točk kontrolnega seznama** (nagovor; namen v 1. odstavku; vse alineje zajete; vikanje dosledno; odstavki; vljudnostna fraza; pozdrav in podpis; ponovni pregled sklonov po predlogih in dvojine).
+- **Brez avtomatske ocene** — le neobvezni regex-namigi z oznako »najdeno«, nikoli »pravilno«. Lažni občutek pravilnosti je resnejše tveganje kot korist.
+- `localStorage` po izhodišču, zakasnjeno shranjevanje ~500 ms, »Izbriši osnutek« s potrditvijo; `textarea` ≥12 vrstic, števec sticky na dnu.
+
+#### c) H12 — potrjujem izbor 22 nalog + H12-FIX kot ločen commit
+- **Prebivalci/pridevniki:** pri `vnos` samo enolične oblike; dvojnice (*Piranec/Pirančan*) v `dovoljeni_odgovori` ali izločene. *Rusinja*, ne *Rusinka*. Pridevniki z malo začetnico.
+- **Stopnjevanje:** *čim prej* narazen; `vnos` le pri enoličnih (*dober → boljši*), ne pri *bolj/najbolj + pridevnik*.
+- **Ž. sklanjatev na soglasnik:** orodnik *s soljo, s krvjo, s potjo*; kontekst za *pot* naj ne bo dvoumen (znoj = moški spol). `vnos` raje za *-ost*.
+- **Deležnik na -č:** samo pridevniška raba (*tekoča voda*), brez prislovnih in arhaičnih oblik.
+- **U14 register:** napačna možnost mora biti jasno neprimerna (*Ja, kul.* v uradnem dopisu), razlaga imenuje položaj (uradno/prijateljsko).
+- **TTS:** bere celo poved z vstavljenim pravilnim odgovorom, nikoli z vrzeljo.
+- **H12-FIX ločen commit** (5 razlag: `?` → `»…«`, `zažetku` → `začetku`); po popravku `grep` za `\?[A-ZČŠŽ]` in kontrola, da drugih `?` nismo spremenili.
+
+#### d) Vrstni red in merila G1
+- Vrstni red **H11 → G1 → H12 → H13 → G2** ohranjam; H13 je od `naloge.json` neodvisen, a en lock naenkrat pomeni, da vzporednost ne prinese nič.
+- **Avtomatska merila G1:** 675 nalog; `C1-PRA-029…036` edinstveni; vsi `raven: B2`, `tip: izbira`; 80–150 besed (brez vrstice `Vprašanje:`); natanko ena pravilna med `moznosti`; 3–4 možnosti; 0 novih `.mp3`; `npm run build` uspešen; 0 lockov.
+- **Ročna merila G1 (Vratnica 2):** največ 2 od 8 vprašanj tipa »ni podatka«; vsak distraktor ima oporo v besedilu, a je nedvoumno napačen; besedila niso iz SBŽ 3a; vizualni pregled najdaljšega besedila pri 360 px (vprašanje in možnosti vidni brez `<details>`).
+- **Tveganje, ki ga izpostavljam:** »ni podatka« je najbolj dvoumen tip in ga je treba omejiti že v načrtu H11, ne šele pri Vratnici 2.
 <!-- section:deepseek:k1:end -->
 
 ### 4. Codex (Krog 1)
