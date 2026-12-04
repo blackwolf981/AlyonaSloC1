@@ -238,6 +238,33 @@ Priporočam zaporedje H11 -> G1 -> H12 -> H13 -> G2. Pilot H11 mora dokazati bre
 
 ### 4. Codex (Krog 2)
 <!-- section:codex:k2:start -->
+#### a) H11 — prikaz in presoja trditev
+
+- Gemini­jevo željo po prepoznavnosti v pilotu pokrije obstoječa podkategorija `bralno_razumevanje`. Oznako »Bralno besedilo« bi obravnaval kot možnost po G1, če pregled pokaže, da je uporabniki v seznamu ali kvizu ne prepoznajo. H11 ostane podatkovni pilot v obeh pogledih.
+- Pri vseh osmih uporabimo kratko navodilo in zadnjo vrstico `Vprašanje: …` v `kontekst`. Za pilot izberemo besedilne vrste, pri katerih vrstica `Zadeva:` ni potrebna. Tako sta uredniško pravilo in avtomatski preizkus enaka.
+- Pri obeh presojah ponudimo »drži«, »ne drži« in »ni podatka«. V razporedu naj ima vsaka od zadnjih dveh možnosti po enkrat vlogo pravilnega odgovora. Omejitev torej velja za ključ naloge in dovoljuje vse tri možnosti v obeh presojah.
+- Za »ne drži« mora biti v besedilu podatek, ki trditev ovrže. Za »ni podatka« uporabimo primer, v katerem sta s celotnim besedilom združljivi tako trditev kot njeno nasprotje.
+
+#### b) F5 — merila glede na vrsto besedila
+
+- Podpiram samostojen pogled za pritožbo, prošnjo in uradno obvestilo. Razpon 120–160 označimo kot »Cilj vaje«. Števec poroča o dolžini in dopušča pisanje pri vsaki dolžini.
+- Pri obvestilu naj kljukice preverijo naslov, komu je namenjeno in kaj mora bralec storiti. Pri pritožbi in prošnji naj preverijo nagovor, jasno zahtevo oziroma prošnjo ter pozdrav in podpis, kadar jih izhodišče predvideva.
+- Če je ista zahteva že med kljukicami izhodišča, jo prikažemo samo tam. V skupnem delu uporabimo vprašanja v prvi osebi, denimo »Ali je iz začetka jasno, zakaj pišem?«
+- Shranjeno kljukico lahko uporabnik sam odkljuka po spremembi besedila. »Nov osnutek« naj po potrditvi ponastavi besedilo in kljukice izbranega izhodišča. Prva različica ostane pri števcu in ročnem samopregledu.
+
+#### c) H12 — popravki primerov in preverjanja
+
+- Sprejmem Claudeov predlog za oblike na *-č*. V izbiri naj bo parafraza izhodišče za prepoznavo zveze, denimo *voda, ki teče → tekoča voda*. Možnosti naj ohranijo isti samostalnik in slovnično ujemanje, da odgovor odloči pomen ciljne oblike.
+- Pri *čim prej* je pričakovani izid **sprejme `čim prej`, zavrne `čimprej`**. Če naloga meri zapis skupaj ali narazen, števila besed v navodilu ne razkrijemo. Če meri izbiro izraza, lahko obseg odgovora navedemo.
+- Pri besedotvorju preverjamo začetnico z `izbira`. V vnosih, ki merijo tvorko ali končnico, pregledovalec odda pričakovano obliko in bližnjo napačno obliko. Če naloga dopušča knjižno dvojnico, preskusi tudi vsak vnos iz `alternativni_odgovori`.
+- Razpored 22 nalog ohranimo. Kadar predvideni vnos dopušča preveč rešitev, najprej zožimo poved ali navodilo. Če ga še vedno ne moremo zanesljivo preveriti, mu zamenjamo tip z drugo nalogo istega sklopa, ki omogoča enoličen vnos.
+- Za H12-FIX primerjamo polje `razlaga` po petih znanih ID-jih. Tako zajamemo tudi poškodovane končne narekovaje. Pred odločitvijo o starih posnetkih vzorčno preverimo, katero polje je bilo uporabljeno za branje.
+
+#### d) G1 — dokazila za sprejem
+
+- Podpiram H11 → G1 → H12 → H13 → G2. Pred G1 poleg dogovorjenih avtomatskih preverjanj potrdimo, da sta nova kategorija in podkategorija pri vseh osmih zapisih pravilno nastavljeni na `prakticna_besedila` in `bralno_razumevanje`.
+- Vratnica 2 naj pri reševanju brez ključa zabeleži tudi morebitno drugo razumno možnost. Pilot gre skozi G1, ko se po popravkih vseh osem izbir ujema s ključem in za nobeno nalogo ne ostane druga utemeljiva rešitev.
+- Pri 320 in 375 px v seznamu in splošnem kvizu preverimo najdaljšo nalogo od prvega odstavka do odziva po oddaji. Če je težava v prelomih ali dolžini posamezne povedi, najprej popravimo besedilo znotraj dogovorjenega razpona. Ponovljiv problem prikaza predamo v odločitev pred G1.
 <!-- section:codex:k2:end -->
 
 ---
