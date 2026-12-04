@@ -126,6 +126,35 @@ Priporočam zaporedje H11 -> G1 -> H12 -> H13 -> G2. Pilot H11 mora dokazati bre
 
 ### 4. Codex (Krog 1)
 <!-- section:codex:k1:start -->
+#### a) H11 — kaj naj meri bralna naloga
+
+- Obstoječi prikaz zadošča za pilot. Naloge naj ostanejo v splošnem kvizu. Pri G1 preverimo, ali je pri 320 in 375 px mogoče prebrati celotno besedilo in izbrati odgovor brez vodoravnega drsenja. Navpično drsenje je sprejemljivo.
+- Med osem nalog razporedimo po dve vprašanji o glavni misli, podrobnosti in namenu ter dve presoji trditve. Pri presoji naj bo v enem primeru trditev v nasprotju z besedilom, v drugem pa naj podatek manjka.
+- Pravilno možnost zapišimo s parafrazo. Pri podrobnostih naj napačne možnosti zamenjajo eno stvar, denimo rok, pogoj ali naslovnika. Pri namenu naj bodo vse možnosti iste vrste, denimo različni možni razlogi za objavo.
+- Razlaga naj v enem ali dveh kratkih stavkih pokaže, kateri odlomek odloči odgovor. Če podatek manjka, naj pove, katerega podatka besedilo ne navede.
+
+#### b) F5 — samopregled po zahtevah posamezne naloge
+
+- Predlagam ločen pogled in tri izhodišča s skupnim vadbenim ciljem 120–160 besed. V vmesniku ga označimo kot »Cilj vaje«. Števec naj da informacijo o dolžini in dovoli nadaljnje pisanje pri vsaki dolžini.
+- Zahteve iz izhodišča naj se ponovijo kot posamezne kljukice. Pri pritožbi na primer preverim, ali sem opisala težavo, navedla konkreten podatek in napisala, kako naj jo naslovnik reši.
+- Skupne kljukice naj preverijo jasnost namena, ton glede na naslovnika, razporeditev informacij po odstavkih in končni jezikovni pregled. Nagovor, pozdrav in podpis naj se prikažejo tam, kjer jih zahteva izbrana vrsta besedila.
+- Za prvo različico sta dovolj števec in ročni samopregled. Iskanje ustaljenih fraz bi spregledalo ustrezne različice in označilo frazo tudi na napačnem mestu v besedilu.
+
+#### c) H12 — en cilj na nalogo in predvidljivo ocenjevanje
+
+- Potrjujem razporeditev 8 + 4 + 4 + 3 + 3. Pri vsakem vnosu naj navodilo določi obliko in obseg odgovora, poved pa naj dovolj jasno določi pomen, spol in število.
+- Pri besedotvorju naj navodilo poda izhodiščno besedo, če preverjamo njeno tvorjenko. V prosti vrzeli lahko stavek dopušča drugo ustrezno besedo, čeprav je avtor predvidel samo eno.
+- Pri registru naj navodilo določi naslovnika, odnos in okoliščine. Možnosti naj izražajo isto stopnjo strinjanja, da izbiro odloči način izražanja. Pri stopnjevanju naj bo iz pridevnika in sobesedila jasno, katero stopnjo mora učeči se uporabiti.
+- Pri ženski sklanjatvi naj poved nedvoumno zahteva ciljno obliko. Pri oblikah na *-č* naj vprašanje preveri pomen v povedi, denimo ali *sodelujoči* pomeni ljudi, ki že sodelujejo, ali ljudi, ki so šele povabljeni.
+- Za vnose naj Vratnica 2 preskusi po eno veljavno različico zapisa in eno bližnjo napačno obliko tam, kjer je normalizacija pomembna. Če veljavnega odgovora z obstoječim preverjanjem ni mogoče zanesljivo sprejeti, preoblikujmo poved ali uporabimo izbiro.
+- V H12-FIX vključimo pet navedenih razlag z ločenim pregledom razlik. Narekovaje popravimo na znanih mestih in ohranimo prava vprašanja. Posnetke preverimo le pri novih nalogah, razen če se izkaže, da kateri od starih posnetkov bere popravljeno razlago.
+
+#### d) G1 — dokazila za sprejem pilota
+
+- Podpiram H11 → G1 → H12 → H13 → G2. Pred G1 naj avtomatski pregled potrdi veljaven JSON v UTF-8, natanko osem novih nalog s predvidenimi ID-ji, dolžino posameznega besedila brez vprašanja ter enolične možnosti z veljavnim ključem. Razlika naj pokaže nič novih posnetkov in nič posegov v `src/`.
+- Neodvisni pregledovalec Vratnice 2 naj vseh osem nalog najprej reši brez ključa. Za vsak ID naj zapiše izbiro in odlomek, ki jo utemelji, pri manjkajočem podatku pa naj poimenuje, kateri podatek bi moral biti naveden.
+- Nato naj primerja ključe in označi vsako drugo razumno razlago odgovora. Neskladje zahteva popravek in ponovni pregled prizadete naloge pred G1.
+- V seznamu in splošnem kvizu naj na telefonu preskusi najdaljšo nalogo. Preveri naj vrstni red odstavkov, dostop do vprašanja in vseh možnosti ter prikaz povratne informacije po oddaji.
 <!-- section:codex:k1:end -->
 
 ---
