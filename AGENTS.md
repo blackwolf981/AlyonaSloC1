@@ -49,7 +49,7 @@ Ta projekt deluje po centralnih pravilih v **`C:\AIProgs\multiagent-handoff`** (
 ## 3. TRIJE STANDARDNI TOKOVI DELA
 
 1. **Delfski posvet:** Krog 1 slepi (vsi 4 neodvisno, 1 commit) → Krog 2 sinteza Vodje (če ni spornega → KONEC v 5 klicih) → Krog 3 samo ob spornih točkah.
-2. **Nova funkcionalnost / nov tip ali kategorija:** `Vodja` → `Codex (2–3 vzorci)` → `Claude (koda + unit testi)` → `Codex (polni paket)` → `validacija + build` → `DeepSeek (3–5 vzorcev)` → `TTS (.mp3)` → `Antigravity (brskalniški QA)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
+2. **Nova funkcionalnost / nov tip ali kategorija:** `Vodja (brief + E2E scenariji)` → `Codex (2–3 vzorci)` → `Claude (koda + unit & Playwright E2E)` → `Codex (polni paket)` → `npm run preveri:vse` → `DeepSeek (3–5 vzorcev + diff)` → `TTS (.mp3)` → `Antigravity (vizualni QA posnetkov zaslona)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
 3. **Nove naloge obstoječega tipa:** `Vodja` → `Codex` → `validacija + build` → `DeepSeek (3–5 vzorcev)` → `TTS (.mp3)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
 
 ---

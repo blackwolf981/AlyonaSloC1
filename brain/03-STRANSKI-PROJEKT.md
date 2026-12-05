@@ -1,25 +1,25 @@
-# 🔗 Stranski projekt: Multi-Agent Development Playbook
+# 🔗 Stranski projekt: Multi-Agent Development Playbook (v3.1)
 
-* **Ime:** Multi-Agent Development Playbook (s Google Antigravity kot »second in command«)
-* **Mapa:** `c:\AIProgs\multiagent-handoff`
-* **Kaj je:** prenosljiv sistem (output-handoff) za vodenje razvoja s **4 AI sodelavci**, uporaben v kateremkoli novem projektu (ne glede na tehnologijo, jezik ali domeno). Nastal iz prakse te učilnice (AlyonaSloC1) in razširjen s četrtim sodelavcem.
+* **Ime:** Multi-Agent Development Playbook v3.1 (Centralni štab — Varianta B)
+* **Mapa:** `C:\AIProgs\multiagent-handoff` *(ostane na enem mestu; novi projekti se le sklicujejo nanjo, brez kopiranja)*
+* **Kaj je:** prenosljiv sistem za avtonomno vodenje razvoja s **4 nepodvojenimi vlogami AI sodelavcev**, delfskim posvetom (slepi 1. krog → sinteza Vodje → pogojni 3. krog), Playwright E2E + vizualnim QA posnetkov zaslona ter Obsidian `brain/` kot skupnim spominom.
 
-## Štiri vloge
+## Štiri nepodvojene vloge (Varianta B, v3.1)
 
-| # | Vloga | Orodje | Površina (lasti si) |
-|---|-------|--------|---------------------|
-| 1 | Orkestrator (vodja) | Cline (DeepSeek/Gemini) | `brain/`, `.ai-tasks/`, pravila, dnevnik |
-| 2 | Graditelj (koda/UI) | Claude Code | `src/` |
-| 3 | Specialist (vsebina/podatki) | Codex (ChatGPT) | podatkovne datoteke (npr. `naloge.json`) |
-| 4 | Verifikator (QA) | Google Antigravity | `brain/verifikacije/` |
+| # | Vloga | AI sodelavec | Površina (lasti si) |
+|---|---|---|---|
+| 1 | **Glavni vodja & Vizualni QA** | **Antigravity (Gemini)** | `brain/`, `.ai-tasks/`, pravila, lokalni commiti v avtonomnem načinu, vizualni pregled `tmp/qa-screenshots/`, `git push` (samo po »objavi«) |
+| 2 | **Graditelj** | **Claude Code** | `src/`, `scripts/`, konfiguracija, unit + Playwright E2E testi (`npm run preveri:vse`) |
+| 3 | **Specialist *(če projekt ima podatke)*** | **Codex (ChatGPT)** | podatkovne/vsebinske datoteke (npr. `data/*.json`, vzorci pred kodo) |
+| 4 | **Neodvisni revizor** | **DeepSeek** | vzorčni pregled vsebine, pregled diffa in pokritosti testov (ne spreminja izvorne kode/podatkov) |
 
-## Kje so navodila
+## Kje so navodila (`C:\AIProgs\multiagent-handoff`)
 
-* `README.md` — koncept, ekipa, zlata pravila.
-* `01-VLOGE-IN-PROTOKOL.md` — vloge, lastniška matrika, lock/predaja/commit.
-* `04-SANITY-GATES.md` — tri vratnice preverjanja (brez trojnega preverjanja).
-* `05-BOOTSTRAP.md` — podroben postopek postavitve v nov repo.
-* `starter-kit/00-START-HERE.md` — aktivacija v 6 korakih.
-* **`ZACNI-TUKAJ.md`** — preprosta navodila za človeka (začetnika).
-
-> Povezava: ta učilnica je bila izvor prakse (Cline + Claude Code + Codex + Obsidian brain + lock/sanity check), na kateri playbook temelji.
+* **`ZACNI-TUKAJ.html`** / **`ZACNI-TUKAJ.md`** — preprosta navodila za človeka + 1-klik kopiranje promptov za nov projekt.
+* `README.md` — koncept, ekipa, zlata pravila, 3 tokovi dela.
+* `01-VLOGE-IN-PROTOKOL.md` — vloge, lastniška matrika, delfski posvet, lock/commit pravila.
+* `03-ANTIGRAVITY.md` — vloga Glavnega vodje in vizualnega QA.
+* `04-SANITY-GATES.md` — tri vitke vratnice preverjanja (DeepSeek + Playwright E2E / vizualni QA + živa preverba).
+* `05-BOOTSTRAP.md` — zagon novega projekta brez kopiranja Playbooka.
+* `06-AVTONOMNI-AGENTNI-LOOP.md` — Prometnik v3.1 (delfski posvet: slepi 1. krog → sinteza Vodje → pogojni 3. krog).
+* `07-AVTONOMNA-IZVEDBA.md` — avtonomna izvedba faz prek CLI s 6 varovalkami in 3 zapornicami (G0/G1/G2).
