@@ -3,7 +3,7 @@
 **Namen:** Nadgraditi vadnico z daljšimi avtorskimi članki o Sloveniji in vsakdanjem življenju (**250–350 besed**, raven **B2**), kjer pod **istim člankom sledi sklop 5–6 povezanih vprašanj** — enako kot v učbenikih in na izpitu B2 iz bralnega razumevanja.
 
 **Življenjski cikel (Playbook v3.1, šele po zaključku Cikla 3):**
-1. **Delfski posvet (Prometnik, Režim A, `nacin_posveta: "delfski"` — `06-AVTONOMNI-AGENTNI-LOOP.md`):** slepi Krog 1 (vsi 4 AI na polni moči, 1 commit) → Krog 2 sinteza Vodje (`gemini-4-neon` MEDIUM) + DeepSeek veto (`deepseek-flash`; ob `blokirano` `deepseek-v4-pro`) → pogojni Krog 3 samo ob spornih točkah → **zapornica G0 (potrditev skupnega načrta)**.
+1. **Delfski posvet (Prometnik, Režim A, `nacin_posveta: "delfski"` — `06-AVTONOMNI-AGENTNI-LOOP.md`):** slepi Krog 1 (vsi 4 AI, `deepseek-flash`, 1 commit) → Krog 2 sinteza Vodje (`gemini-4-neon` MEDIUM) + DeepSeek veto (`deepseek-flash`) → pogojni Krog 3 samo ob spornih točkah → **zapornica G0 (potrditev skupnega načrta)**.
 2. **Avtonomna izvedba po fazah (`07-AVTONOMNA-IZVEDBA.md`, Tok 2):** Codex vzorci (pilotni članki pred kodo) → Claude UI + unit & Playwright E2E → `npm run preveri:vse` → **DeepSeek Vratnica 2 (slepo reševanje + diff)** + **Antigravity vizualni QA posnetkov zaslona** → **zapornica G1** → preostali članki → **zapornica G2 (`objavi`)** + živa preverba.
 
 **Nepreklicno pravilo:** Do opravljenega izpita B2 ostajamo izključno na **B2** (F2/C1 zamrznjena). Vsi članki in vprašanja morajo biti **100 % avtorski** (nič kopiranja iz učbenikov ali spletnih člankov). Odgovor na vsako vprašanje mora izhajati **izključno iz besedila članka**, ne iz splošnega predznanja o Sloveniji.

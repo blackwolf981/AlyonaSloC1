@@ -32,7 +32,7 @@ Ta projekt deluje po centralnih pravilih v **`C:\AIProgs\multiagent-handoff`** (
 
 - **Avtonomni način (privzeto — oznaka `[AVTONOMNO]` ali `[PROMETNIK]` v promptu):**
   - Izvajalci (`Claude Code`, `Codex`) **ne** ustvarjajo lock datotek in **ne** izvajajo `git commit`.
-  - Po 6 varovalkah (`C:\AIProgs\multiagent-handoff\07-AVTONOMNA-IZVEDBA.md`) commita **Glavni vodja (Antigravity / Gemini)**. Pri vsakem avtonomnem klicu CLI/API izven Prometnika Vodja obvezno eksplicitno poda model in effort po `07-AVTONOMNA-IZVEDBA.md` §2.1 (Claude: `claude-opus-5-5` HIGH/MEDIUM; Codex: `gpt-6-astra` HIGH za vzorce/nove tipe, `gpt-6.1-sol` HIGH za pakete/FIX; DeepSeek Vratnica 2: `deepseek-v4-pro`).
+  - Po 6 varovalkah (`C:\AIProgs\multiagent-handoff\07-AVTONOMNA-IZVEDBA.md`) commita **Glavni vodja (Antigravity / Gemini)**. Pri vsakem avtonomnem klicu CLI/API izven Prometnika Vodja obvezno eksplicitno poda model in effort po `07-AVTONOMNA-IZVEDBA.md` §2.1 (Claude: `claude-opus-5-5` HIGH/MEDIUM; Codex: `gpt-6-astra` HIGH za vzorce/nove tipe, `gpt-6.1-sol` HIGH za pakete/FIX; DeepSeek Vratnica 2: `deepseek-flash`).
 - **Ročni način (kadar uporabnik ročno požene posameznega agenta):**
   - Preveri `/.locks/` (in koren) glede aktivnih `*.lock` datotek; ustvari svoj lock (`claudegradim.lock` ali `codexprevajam.lock`), opravi delo, požene validacijo/build, izbriše lock in naredi lokalni `git commit` **samo svojih datotek**.
 - **Obvezni izhodni blok izvajalca (`[Feedback za vodjo]`):**
@@ -48,7 +48,7 @@ Ta projekt deluje po centralnih pravilih v **`C:\AIProgs\multiagent-handoff`** (
 
 ## 3. TRIJE STANDARDNI TOKOVI DELA
 
-1. **Delfski posvet:** Krog 1 slepi (`gemini-4-neon` HIGH, `deepseek-v4-pro`, `claude-opus-5-5` HIGH, `gpt-6-astra` HIGH; 1 commit) → Krog 2 sinteza Vodje (`gemini-4-neon` MEDIUM) + DeepSeek veto (`deepseek-flash`; če oba potrdita → KONEC v 6 klicih) → Krog 3 (`MEDIUM` / `deepseek-flash` / Codex `gpt-6.1-sol` HIGH) samo ob spornih točkah.
+1. **Delfski posvet:** Krog 1 slepi (`gemini-4-neon` HIGH, `deepseek-flash`, `claude-opus-5-5` HIGH, `gpt-6-astra` HIGH; 1 commit) → Krog 2 sinteza Vodje (`gemini-4-neon` MEDIUM) + DeepSeek veto (`deepseek-flash`; če oba potrdita → KONEC v 6 klicih) → Krog 3 (`MEDIUM` / `deepseek-flash` / Codex `gpt-6.1-sol` HIGH) samo ob spornih točkah.
 2. **Nova funkcionalnost / nov tip ali kategorija:** `Vodja (brief + E2E scenariji)` → `Codex (2–3 vzorci)` → `Claude (koda + unit & Playwright E2E)` → `Codex (polni paket)` → `npm run preveri:vse` → `DeepSeek (3–5 vzorcev + diff)` → `TTS (.mp3)` → `Antigravity (vizualni QA posnetkov zaslona)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
 3. **Nove naloge obstoječega tipa:** `Vodja` → `Codex` → `validacija + build` → `DeepSeek (3–5 vzorcev)` → `TTS (.mp3)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
 

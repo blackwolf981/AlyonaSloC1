@@ -2,7 +2,7 @@
 
 * **Ime:** Multi-Agent Development Playbook v3.1 (Centralni štab — Varianta B)
 * **Mapa:** `C:\AIProgs\multiagent-handoff` *(ostane na enem mestu; novi projekti se le sklicujejo nanjo, brez kopiranja)*
-* **Kaj je:** prenosljiv sistem za avtonomno vodenje razvoja s **4 nepodvojenimi vlogami AI sodelavcev**, delfskim posvetom (slepi K1 na `HIGH`/`deepseek-v4-pro` → K2 sinteza + DeepSeek veto na `MEDIUM`/`deepseek-flash` → pogojni K3), Playwright E2E + vizualnim QA posnetkov zaslona ter Obsidian `brain/` kot skupnim spominom.
+* **Kaj je:** prenosljiv sistem za avtonomno vodenje razvoja s **4 nepodvojenimi vlogami AI sodelavcev**, delfskim posvetom (slepi K1 na `HIGH`/`deepseek-flash` → K2 sinteza + DeepSeek veto na `MEDIUM`/`deepseek-flash` → pogojni K3), Playwright E2E + vizualnim QA posnetkov zaslona ter Obsidian `brain/` kot skupnim spominom.
 
 ## Štiri nepodvojene vloge (Varianta B, v3.1)
 
@@ -21,5 +21,5 @@
 * `03-ANTIGRAVITY.md` — vloga Glavnega vodje in vizualnega QA.
 * `04-SANITY-GATES.md` — tri vitke vratnice preverjanja (DeepSeek + Playwright E2E / vizualni QA + živa preverba).
 * `05-BOOTSTRAP.md` — zagon novega projekta brez kopiranja Playbooka.
-* `06-AVTONOMNI-AGENTNI-LOOP.md` — Prometnik v3.1 (delfski posvet: slepi K1 `HIGH`/`v4-pro` → K2 sinteza + DeepSeek veto `MEDIUM`/`flash` → pogojni K3 `MEDIUM`/`flash`).
+* `06-AVTONOMNI-AGENTNI-LOOP.md` — Prometnik v3.1 (delfski posvet: slepi K1 `HIGH`/`flash` → K2 sinteza + DeepSeek veto `MEDIUM`/`flash` → pogojni K3 `MEDIUM`/`flash`).
 * `07-AVTONOMNA-IZVEDBA.md` — avtonomna izvedba faz prek CLI s 6 varovalkami in 3 zapornicami (G0/G1/G2).

@@ -30,7 +30,7 @@ Za doseganje najvišje kakovosti projekt vodi ekipa treh specializiranih agentov
 
 ### 1. 👑 Gemini / DeepSeek — Glavni projektni vodja in slovnični urednik
 * **Odgovornost:** Arhitekturna usklajenost celote, vodenje `napredek.md`, določanje prioritet ter **brezkompromisna jezikovna avtentičnost in pravilnost**.
-* **Enakopravnost modelov:** DeepSeek ima v Cline popolnoma enako vlogo in pooblastila kot Gemini (privzeto `deepseek-v4-flash`, zahtevnejše odločitve `deepseek-v4-pro`); commit sporočila in dnevnik dela uporabljajo oznako `[Gemini]` ali `[DeepSeek]`.
+* **Enakopravnost modelov:** DeepSeek ima v Cline popolnoma enako vlogo in pooblastila kot Gemini (model `deepseek-flash` v vseh korakih); commit sporočila in dnevnik dela uporabljajo oznako `[Gemini]` ali `[DeepSeek]`.
 * **Nadzor kakovosti:** Po vsakem delu Claude Code ali Codexa izvede obvezni sanity check (git status/diff, shema `naloge.json`, lock datoteke, build) — glej `.clinerules`.
 * **Naloge:**
   - Pregleduje in potrjuje jezikovne vsebine (izloča kalkirane strukture, preverja skladnost s SP 2001, ePravopisom, SSKJ2 in sodobno normo).
