@@ -12,6 +12,7 @@ import { createServer } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { jePravilno } from '../src/preverjanje.ts';
 
 const KOREN = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MAPA_POSNETKOV = join(KOREN, 'tmp', 'qa-screenshots');
@@ -22,6 +23,12 @@ const VELIKOSTI = [
   { ime: 'telefon', width: 375, height: 812, posnetki: { seznam: '03-telefon-seznam.png', pisanje: '04-telefon-pisanje.png' } },
   { ime: 'ozki telefon', width: 320, height: 568, posnetki: null },
 ];
+
+/** Zanesljivo napačen zapis/odgovor (ni slovenska poved iz baze). */
+const NAPACEN_ZAPIS = 'Qwx zagotovo napačen zapis brez pomena';
+
+/** Seme za deterministični Math.random v brskalniku (vrstni red kviza in nareka je ob vsakem zagonu enak). */
+const SEME_NAKLJUCNOSTI = 0x5eed2026;
 
 const VZORCNO_BESEDILO =
   'Spoštovani, obračam se na vas zaradi težave z dostavo paketa, ki sem ga naročila prejšnji teden. ' +
@@ -146,6 +153,56 @@ async function odpriPogled(page, vrednost) {
   await page.locator('#kviz').waitFor({ state: 'visible' });
 }
 
+/** Odpre »Filtri seznama« (na ožjih zaslonih zloženi) in izbere tip naloge; vrne, ali je filtre odprl. */
+async function izberiTip(page, vrednost) {
+  const preklop = page.locator('.filtri-preklop');
+  let odprl = false;
+  if ((await preklop.isVisible()) && (await preklop.getAttribute('aria-expanded')) !== 'true') {
+    await preklop.click();
+    odprl = true;
+  }
+  await page.locator(`[data-akcija="tip"][data-vrednost="${vrednost}"]`).click();
+  await page.locator(`[data-akcija="tip"][data-vrednost="${vrednost}"][aria-pressed="true"]`).waitFor();
+  return odprl;
+}
+
+/** Naloge iz istega naloge.json, kot ga dobi aplikacija (lokalno ali BASE_URL). */
+async function naloziNaloge(baseUrl) {
+  const r = await fetch(new URL('naloge.json', baseUrl));
+  zahtevaj(r.ok, `naloge.json: HTTP ${r.status}`);
+  const { naloge } = await r.json();
+  return new Map(naloge.map((n) => [n.id, n]));
+}
+
+/** Trenutna naloga v kvizu: { id, naloga, kartica }. */
+async function trenutnaVKvizu(page, naloge) {
+  const kartica = page.locator('#kviz article.kartica').first();
+  await kartica.waitFor({ state: 'visible' });
+  const id = await kartica.getAttribute('data-id');
+  const naloga = naloge.get(id);
+  zahtevaj(naloga, `naloga ${id} iz kviza ni v naloge.json`);
+  return { id, naloga, kartica };
+}
+
+/** V kartici izbire klikne možnost, ki je (ne)pravilna po isti jePravilno() kot v aplikaciji, in »Preveri«. */
+async function oddajIzbiro(kartica, naloga, pravilno) {
+  const moznost = naloga.moznosti.find((m) => jePravilno(naloga, m) === pravilno);
+  zahtevaj(moznost !== undefined, `naloga ${naloga.id} nima ${pravilno ? 'pravilne' : 'napačne'} možnosti`);
+  // točno ujemanje vrednosti možnosti (data-vrednost), ne podniz besedila
+  let izbran = null;
+  for (const g of await kartica.locator('[data-akcija="izberi"]').all()) {
+    if ((await g.getAttribute('data-vrednost')) === moznost) izbran = g;
+  }
+  zahtevaj(izbran, `gumb za možnost »${moznost}« ni najden`);
+  await izbran.click();
+  await kartica.locator(`[data-akcija="izberi"][aria-pressed="true"]`).waitFor();
+  const preveri = kartica.locator('[data-akcija="preveri"]');
+  zahtevaj(await preveri.isEnabled(), 'gumb »Preveri« je po izbiri onemogočen');
+  await preveri.click();
+  await kartica.locator('.odziv').waitFor({ state: 'visible' });
+  return moznost;
+}
+
 async function izberiRaven(page, vrednost) {
   const gumb = page.locator(`#raven-preklop [data-akcija="raven"][data-vrednost="${vrednost}"]`);
   await gumb.click();
@@ -158,6 +215,16 @@ async function izberiRaven(page, vrednost) {
 async function testirajVelikost(browser, baseUrl, v) {
   console.log(`\n▶ ${v.ime} (${v.width}×${v.height})`);
   const context = await browser.newContext({ viewport: { width: v.width, height: v.height } });
+  // deterministični Math.random (mulberry32) ob vsakem nalaganju strani
+  await context.addInitScript((seme) => {
+    let a = seme >>> 0;
+    Math.random = () => {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }, SEME_NAKLJUCNOSTI);
   const page = await context.newPage();
   const napake = [];
   page.on('console', (m) => {
@@ -193,6 +260,51 @@ async function testirajVelikost(browser, baseUrl, v) {
       await nazajNaSeznam(page);
     });
 
+    await korak('Splošni kviz (Izbira): napačen odgovor → popravek, pravilen odgovor → »Pravilno!«', async () => {
+      const naloge = await naloziNaloge(baseUrl);
+      const odprlFiltre = await izberiTip(page, 'izbira');
+      await odpriPogled(page, 'kviz');
+
+      // 1. naloga: napačna možnost
+      const prva = await trenutnaVKvizu(page, naloge);
+      zahtevaj(prva.naloga.tip_naloge === 'izbira', `kviz s filtrom »Izbira« je ponudil ${prva.naloga.tip_naloge}`);
+      const napacna = await oddajIzbiro(prva.kartica, prva.naloga, false);
+      const odzivN = prva.kartica.locator('.odziv');
+      zahtevaj(await odzivN.evaluate((el) => el.classList.contains('odziv-napaka')), 'napačen odgovor ni označen kot napaka');
+      const besediloN = await odzivN.textContent();
+      zahtevaj(besediloN.includes('Ni povsem pravilno'), 'manjka povratna informacija »Ni povsem pravilno«');
+      zahtevaj(besediloN.includes('Pričakovana rešitev'), 'manjka popravek »Pričakovana rešitev«');
+      zahtevaj(
+        (await odzivN.locator('.resitev').first().textContent()).trim() === prva.naloga.pravilni_odgovor.trim(),
+        'prikazana rešitev ni pravilni_odgovor naloge',
+      );
+      await prva.kartica.locator('.znacka-napaka').waitFor({ state: 'visible' });
+      await prva.kartica.locator('.moznost-napacna').waitFor({ state: 'visible' });
+      await prva.kartica.locator('.moznost-pravilna').first().waitFor({ state: 'visible' });
+      zahtevaj(
+        (await prva.kartica.locator('.moznost-napacna').getAttribute('data-vrednost')) === napacna,
+        'napačno označena ni izbrana možnost',
+      );
+      await preveriBrezPrelivanja(page, 'kviz — napačen odgovor');
+      await prva.kartica.locator('[data-akcija="naprej"]').click();
+
+      // 2. naloga: pravilna možnost
+      const druga = await trenutnaVKvizu(page, naloge);
+      zahtevaj(druga.id !== prva.id, 'po »Naslednja naloga« je prikazana ista naloga');
+      await oddajIzbiro(druga.kartica, druga.naloga, true);
+      const odzivP = druga.kartica.locator('.odziv');
+      zahtevaj(await odzivP.evaluate((el) => el.classList.contains('odziv-ok')), 'pravilen odgovor ni označen kot uspeh');
+      zahtevaj((await odzivP.textContent()).includes('Pravilno!'), 'manjka potrditev »Pravilno!«');
+      await druga.kartica.locator('.znacka-ok').waitFor({ state: 'visible' });
+      zahtevaj((await druga.kartica.locator('.moznost-napacna').count()) === 0, 'pri pravilnem odgovoru je označena napačna možnost');
+      await druga.kartica.locator('[data-akcija="naprej"]').waitFor({ state: 'visible' });
+      await preveriBrezPrelivanja(page, 'kviz — pravilen odgovor');
+
+      await nazajNaSeznam(page);
+      await izberiTip(page, 'vse');
+      if (odprlFiltre) await page.locator('.filtri-preklop').click();
+    });
+
     await korak('Sestavi poved: ploščica doda besedo, »Počisti« jo počisti, vrnitev deluje', async () => {
       await odpriPogled(page, 'sestavljanke');
       const izbrane = page.locator('#kviz [data-akcija="sestavina-odstrani"]');
@@ -219,6 +331,61 @@ async function testirajVelikost(browser, baseUrl, v) {
       await hitrost.click();
       await page.locator('#narek-hitrost[aria-pressed="true"]').waitFor();
       await preveriBrezPrelivanja(page, 'narek');
+      await nazajNaSeznam(page);
+    });
+
+    // Narek ne prikaže ID-ja povedi, zato pravilno poved preberemo iz popravka po napačnem zapisu.
+    // Math.random je v brskalniku sejan (addInitScript), zato je po osvežitvi + odprtju nareka
+    // prva poved spet ista in jo lahko v naslednjem koraku zapišemo pravilno.
+    let narekPoved = '';
+    async function odpriSvezNarek() {
+      await page.reload({ waitUntil: 'networkidle' });
+      await naSeznamu(page);
+      await odpriPogled(page, 'narek');
+      await page.locator('#narek-kartica').waitFor({ state: 'visible' });
+    }
+    async function oddajNarek(zapis) {
+      const vnos = page.locator('#narek-vnos');
+      await vnos.fill(zapis);
+      const gumb = page.locator('#narek-kartica [data-akcija="narek-preveri"]');
+      zahtevaj(await gumb.isEnabled(), 'gumb »Preveri« ostaja onemogočen');
+      await gumb.click();
+      const odziv = page.locator('#narek-kartica .narek-odziv');
+      await odziv.waitFor({ state: 'visible' });
+      zahtevaj((await vnos.getAttribute('readonly')) !== null, 'polje za zapis po preverjanju ni zaklenjeno');
+      await page.locator('#narek-kartica [data-akcija="narek-naprej"]').waitFor({ state: 'visible' });
+      zahtevaj((await page.locator('#narek-kartica [data-akcija="narek-preveri"]').count()) === 0, 'gumb »Preveri« ostaja po preverjanju');
+      return odziv;
+    }
+
+    await korak('Narek: napačen zapis → »Preveri« prikaže primerjavo po besedah in pravilno poved', async () => {
+      await odpriSvezNarek();
+      const odziv = await oddajNarek(NAPACEN_ZAPIS);
+      zahtevaj(await odziv.evaluate((el) => el.classList.contains('odziv-napaka')), 'napačen zapis ni označen kot napaka');
+      zahtevaj((await odziv.textContent()).includes('Ni povsem pravilno'), 'manjka povratna informacija »Ni povsem pravilno«');
+      await odziv.locator('.narek-primerjava').waitFor({ state: 'visible' });
+      zahtevaj((await odziv.locator('.narek-primerjava s').count()) > 0, 'primerjava ne prečrta napačnih besed');
+      await page.locator('#narek-kartica .znacka-napaka').waitFor({ state: 'visible' });
+      narekPoved = ((await odziv.locator('.resitev').last().textContent()) ?? '').trim();
+      zahtevaj(narekPoved.length > 0, 'manjka »Pravilna poved«');
+      await preveriBrezPrelivanja(page, 'narek — napačen zapis');
+    });
+
+    await korak('Narek: pravilen zapis → »Preveri« prikaže »Pravilno!« in »Naslednja poved«', async () => {
+      await odpriSvezNarek();
+      const odziv = await oddajNarek(narekPoved);
+      zahtevaj(
+        await odziv.evaluate((el) => el.classList.contains('odziv-ok')),
+        `pravilen zapis ni sprejet (po osvežitvi ni ista poved? »${narekPoved}«)`,
+      );
+      zahtevaj((await odziv.textContent()).includes('Pravilno!'), 'manjka potrditev »Pravilno!«');
+      zahtevaj(((await odziv.locator('.resitev').textContent()) ?? '').trim() === narekPoved, 'prikazana poved se ne ujema');
+      await page.locator('#narek-kartica .znacka-ok').waitFor({ state: 'visible' });
+      zahtevaj(
+        ((await page.locator('#narek-kartica [data-akcija="narek-naprej"]').textContent()) ?? '').includes('Naslednja poved'),
+        'manjka gumb »Naslednja poved«',
+      );
+      await preveriBrezPrelivanja(page, 'narek — pravilen zapis');
       await nazajNaSeznam(page);
     });
 
