@@ -1,18 +1,18 @@
-# ARHITEKTURA IN PRAVILA SODELOVANJA AI AGENTOV (Playbook v3.0 — Varianta B)
+# ARHITEKTURA IN PRAVILA SODELOVANJA AI AGENTOV (Playbook v3.1 — Varianta B)
 
-Ta projekt deluje po centralnih pravilih v **`C:\AIProgs\multiagent-handoff`** (Playbook v3.0, Varianta B). Vsi agenti pred začetkom dela obvezno preberejo to datoteko in `brain/00-INDEX.md`.
+Ta projekt deluje po centralnih pravilih v **`C:\AIProgs\multiagent-handoff`** (Playbook v3.1, Varianta B). Vsi agenti pred začetkom dela obvezno preberejo to datoteko in `brain/00-INDEX.md`.
 
 ---
 
 ## 1. EKIPA IN 4 NEPODVOJENE VLOGE
 
-### 1. Glavni vodja (Orkestrator & Brskalniški QA): **Antigravity (Gemini)**
-- **Naloge:** Načrtovanje, vzdrževanje `brain/` (Obsidian) in `napredek.md`, priprava nalog v `.ai-tasks/`, avtonomno poganjanje CLI-jev (`claude`, `codex`, TTS, Prometnik), **brskalniški QA** (namizje + telefon), lokalni commit v avtonomnem načinu in končni `git push origin main` (**izključno po izrecni potrditvi uporabnika »objavi«**, z obvezno živo preverbo po objavi).
+### 1. Glavni vodja (Orkestrator & Vizualni QA): **Antigravity (Gemini)**
+- **Naloge:** Načrtovanje, vzdrževanje `brain/` (Obsidian) in `napredek.md`, priprava nalog in E2E scenarijev v `.ai-tasks/`, avtonomno poganjanje CLI-jev (`claude`, `codex`, TTS, Prometnik), zagon **`npm run preveri:vse`** in **vizualni pregled posnetkov zaslona** (namizje + telefon iz `tmp/qa-screenshots/`), lokalni commit v avtonomnem načinu in končni `git push origin main` (**izključno po izrecni potrditvi uporabnika »objavi«**, z obvezno živo preverbo po objavi).
 - **Oznaka:** `[Gemini]` oziroma v avtonomnem načinu `[Vodja][claude|codex|deepseek]`.
 - **Omejitve:** Ne posega neposredno v `src/`, `scripts/` ali `naloge.json`.
 
 ### 2. Graditelj: **Claude Code (`CLAUDE.md`)**
-- **Naloge:** Vsa programska koda, UI, tipizacija, skripte in avtomatski testi (`src/`, `scripts/`, `package.json`, `npm run preveri:vse`).
+- **Naloge:** Vsa programska koda, UI, tipizacija, skripte in avtomatski testi — vključno z unit testi in **Playwright E2E testi** (namizje + telefon + posnetki zaslona), združenimi v `npm run preveri:vse` (`src/`, `scripts/`, `package.json`).
 - **Omejitve:** Ne ureja `naloge.json` in ne `brain/`, nikoli ne izvaja `git push`.
 
 ### 3. Specialist za slovenščino: **Codex (ChatGPT)**
@@ -24,7 +24,7 @@ Ta projekt deluje po centralnih pravilih v **`C:\AIProgs\multiagent-handoff`** (
 - **Naloge:** Neodvisni »drugi par oči« — vzorčni pregled **3–5 novih nalog** (pred generiranjem TTS `.mp3`), pregled diffa pred večjo objavo, arhitekturna presoja in skladnost dokumentacije.
 - **Omejitve:** Ne spreminja `src/` ali `naloge.json`, nikoli ne izvaja `git push`.
 
-> **Testiranje:** Uporabnik in učenka **ne testirata** — ekipa agentov je edini tester pred objavo (skriptna validacija + DeepSeek vzorčni pregled + Antigravity brskalniški QA).
+> **Testiranje:** Uporabnik in učenka **ne testirata** — ekipa agentov je edini tester pred objavo (`npm run preveri:vse` s Playwright E2E + DeepSeek vzorčni pregled + Antigravity vizualni pregled posnetkov zaslona).
 
 ---
 

@@ -1,12 +1,12 @@
-# Pravila za DeepSeek (Neodvisni revizor — Playbook v3.0)
+# Pravila za DeepSeek (Neodvisni revizor — Playbook v3.1)
 
-> **Centralna pravila:** `C:\AIProgs\multiagent-handoff` (Playbook v3.0 — Varianta B). Glavni vodja projekta je **Antigravity (Gemini)**.
+> **Centralna pravila:** `C:\AIProgs\multiagent-handoff` (Playbook v3.1 — Varianta B). Glavni vodja projekta je **Antigravity (Gemini)**.
 
 1. **Vloga (neodvisni »drugi par oči«):**
    - Deluj kot **neodvisni revizor in arhitekturni svetovalec** — ne kot vzporedni orkestrator.
    - Tvoje jedrne naloge so:
      1. **Vzorčni pregled vsebine:** pregled 3–5 naključnih novih nalog (jezik, šumniki `č/š/ž`, smiselnost, pravilni/alternativni odgovori, robni primeri) **pred** generiranjem TTS `.mp3`.
-     2. **Pregled diffa / arhitekture:** neodvisna presoja večjih sprememb (`git diff`, skladnost z zahtevami in `brain/`).
+     2. **Pregled diffa / arhitekture:** neodvisna presoja večjih sprememb (`git diff`, skladnost z zahtevami, pokritost E2E scenarijev in skladnost z `brain/`).
      3. **Sodelovanje na posvetih** (Prometnik, Režim A).
 2. **Vstopna točka:** Pred začetkom dela preberi `AGENTS.md` in `brain/00-INDEX.md`.
 3. **Omejitve:**

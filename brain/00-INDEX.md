@@ -16,10 +16,10 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 
 ---
 
-## 🔗 Naš stranski projekt (Centralni štab — Playbook v3.0)
-* **Ime:** Multi-Agent Development Playbook v3.0 (Varianta B — Centralni štab)
+## 🔗 Naš stranski projekt (Centralni štab — Playbook v3.1)
+* **Ime:** Multi-Agent Development Playbook v3.1 (Varianta B — Centralni štab)
 * **Mapa:** `c:\AIProgs\multiagent-handoff` *(ostane na enem mestu; novi projekti se le sklicujejo nanjo, brez kopiranja)*
-* **Namen:** prenosljiv sistem s **4 nepodvojenimi vlogami**: **Antigravity (Gemini)** = Glavni vodja & Brskalniški QA, **Claude Code** = Graditelj (`src/`, `scripts/`), **Codex** = Specialist (`naloge.json`, vzorci pred kodo), **DeepSeek** = Neodvisni revizor + Obsidian `brain`.
+* **Namen:** prenosljiv sistem s **4 nepodvojenimi vlogami**: **Antigravity (Gemini)** = Glavni vodja & Vizualni QA (`npm run preveri:vse` + pregled posnetkov zaslona), **Claude Code** = Graditelj (`src/`, `scripts/`, unit + Playwright E2E), **Codex** = Specialist (`naloge.json`, vzorci pred kodo), **DeepSeek** = Neodvisni revizor.
 * **Podrobnosti:** [[03-STRANSKI-PROJEKT]] · 1-klik navodila za človeka: `ZACNI-TUKAJ.html` v centralni mapi.
 
 ---
@@ -35,6 +35,11 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📝 Dnevnik dela (Work Log)
+### [5. 12. 2026] — Antigravity / Gemini + Claude Code (Uvedba Playbook v3.1: Playwright E2E + `npm run preveri:vse` + vizualni QA)
+* **Playbook v3.1 (`C:\AIProgs\multiagent-handoff` + `AGENTS.md`, `CLAUDE.md`, `.clinerules`):** brskalniški QA ni več odvisen od Chrome `DevToolsActivePort` — Vodja določi E2E scenarije v `.ai-tasks/`, Claude vzdržuje deterministične Playwright E2E teste v `npm run preveri:vse`, Gemini pa požene `npm run preveri:vse` in vizualno pregleda posnetke zaslona iz `tmp/qa-screenshots/`.
+* **Claude Code (avtonomno):** dodana `scripts/test-e2e.mjs` (samodejni `vite preview` + `taskkill /T /F` v `finally`, opcijski `BASE_URL` za živo preverbo, 3 velikosti zaslona `1280×800`, `375×812`, `320×568`, 5 uporabniških scenarijev vključno z obnovitvijo `localStorage` pri Pisanju, 0 `console.error`/`pageerror`, `scrollWidth <= clientWidth`, 4 posnetki zaslona v `tmp/qa-screenshots/`) ter `test:e2e` in `preveri:vse` v `package.json`.
+* **Vodja QA:** `npm run preveri:vse` zelen v 20 s (`340/340` sestavljank, `18/18` unit testov, `vite build` 676 ms, **`21/21` Playwright E2E PASS**); vsi 4 posnetki zaslona (`01-namizje-seznam.png`, `02-namizje-pisanje.png`, `03-telefon-seznam.png`, `04-telefon-pisanje.png`) vizualno pregledani in potrjeni (brez prekrivanja ali prelivanja). Lokalni commit brez `git push`.
+
 ### [4. 12. 2026] — Antigravity / Gemini (Zaključek Cikla 3 po Playbook v3.0: H12 + H12-FIX + H13/F5 → 697 nalog, 661 mp3, čaka G2)
 * **H12 (`c7c030f`, Codex + DeepSeek + TTS):** +22 novih B2 nalog za preostale teme SBŽ 3a (`675 → 697`: besedotvorje 8, U14 register 4, stopnjevanje 4, ž. sklanjatev na soglasnik 3, deležnik na *-č* 3); stroga validacija (shema, brez BOM, 0 poškodovanih šumnikov, `340/340` sestavljank OK, `npm run build` zelen); DeepSeek neodvisni pregled 5 vzorcev **ODOBRENO**; +22 `.mp3` (`639 → 661`).
 * **H12-FIX (`4d04620`, Codex):** popravljenih 5 starih H5 razlag (`C1-VEZ-101/102/104`, `C1-SKL-116/117`: `?` → `»…«` in `zažetku` → `začetku`); validacija + build zelena.
