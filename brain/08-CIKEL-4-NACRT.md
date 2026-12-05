@@ -2,9 +2,9 @@
 
 **Namen:** Nadgraditi vadnico z daljšimi avtorskimi članki o Sloveniji in vsakdanjem življenju (**250–350 besed**, raven **B2**), kjer pod **istim člankom sledi sklop 5–6 povezanih vprašanj** — enako kot v učbenikih in na izpitu B2 iz bralnega razumevanja.
 
-**Življenjski cikel (Playbook v2.1, šele po zaključku Cikla 3):**
-1. **3-krožni avtonomni posvetni loop (Prometnik, Režim A — `06-AVTONOMNI-AGENTNI-LOOP.md`):** vsi 4 AI (`gemini`, `claude`, `deepseek`, `codex`) uskladijo odprte odločitve `a)–e)` → **zapornica G0 (potrditev skupnega načrta)**.
-2. **Avtonomna izvedba po fazah (`07-AVTONOMNA-IZVEDBA.md`):** ogrodje UI + pilotni članki → **zapornica G1 (neodvisna Vratnica 2 s slepim reševanjem)** → preostali članki → **zapornica G2 (`objavi`)**.
+**Življenjski cikel (Playbook v3.1, šele po zaključku Cikla 3):**
+1. **Delfski posvet (Prometnik, Režim A, `nacin_posveta: "delfski"` — `06-AVTONOMNI-AGENTNI-LOOP.md`):** slepi Krog 1 (vsi 4 AI na polni moči, 1 commit) → Krog 2 sinteza Vodje (`gemini-4-neon` MEDIUM) + DeepSeek veto (`deepseek-flash`; ob `blokirano` `deepseek-v4-pro`) → pogojni Krog 3 samo ob spornih točkah → **zapornica G0 (potrditev skupnega načrta)**.
+2. **Avtonomna izvedba po fazah (`07-AVTONOMNA-IZVEDBA.md`, Tok 2):** Codex vzorci (pilotni članki pred kodo) → Claude UI + unit & Playwright E2E → `npm run preveri:vse` → **DeepSeek Vratnica 2 (slepo reševanje + diff)** + **Antigravity vizualni QA posnetkov zaslona** → **zapornica G1** → preostali članki → **zapornica G2 (`objavi`)** + živa preverba.
 
 **Nepreklicno pravilo:** Do opravljenega izpita B2 ostajamo izključno na **B2** (F2/C1 zamrznjena). Vsi članki in vprašanja morajo biti **100 % avtorski** (nič kopiranja iz učbenikov ali spletnih člankov). Odgovor na vsako vprašanje mora izhajati **izključno iz besedila članka**, ne iz splošnega predznanja o Sloveniji.
 
@@ -26,7 +26,7 @@
 
 ---
 
-## 2. Odprte odločitve za 3-krožni posvetni loop (Režim A)
+## 2. Odprte odločitve za delfski posvet (Režim A)
 * **a) Podatkovna arhitektura:** ločena datoteka `public/clanki.json` (brez poseganja v atomarno shemo `naloge.json`) ali drug pristop? Natančna JSON shema članka in vprašanj ter validacijska skripta (UTF-8, število besed, enoličnost ID-jev in možnosti).
 * **b) UI/UX na telefonu (320–375 px):** samostojen pogled `'clanki'` (»📖 Bralni članki«) v stranski plošči po vzorcu `'narek'`/`'pisanje'`. Kako rešiti branje daljšega članka in odgovarjanje na 5–6 vprašanj na majhnem zaslonu (oštevilčeni odstavki, prikaz vprašanj eno po eno vs. vsa skupaj, hiter skok na besedilo ali zložljiv članek)?
 * **c) Obseg in izbor tem:** koliko člankov v Ciklu 4 (predlog: **6 člankov × 5 vprašanj = 30 vprašanj**; pilot = **2 članka** pred G1) in katere konkretne teme izbrati?
@@ -37,5 +37,5 @@
 
 ## 3. Predvideni hitri zagon (po zaključku in objavi Cikla 3)
 ```text
-CIKEL 4 za vadnico — preberi AGENTS.md, brain/00-INDEX.md in brain/08-CIKEL-4-NACRT.md. Najprej pripravi in zaženi 3-krožni avtonomni posvetni loop (Prometnik, Režim A po 06-AVTONOMNI-AGENTNI-LOOP.md) za uskladitev odprtih odločitev a)–e) do zapornice G0, nato pa po potrditvi nadaljujva z avtonomno izvedbo (07-AVTONOMNA-IZVEDBA.md).
+CIKEL 4 za vadnico — preberi AGENTS.md, brain/00-INDEX.md in brain/08-CIKEL-4-NACRT.md. Najprej pripravi in zaženi delfski posvet (Prometnik, Režim A, nacin_posveta: "delfski" po 06-AVTONOMNI-AGENTNI-LOOP.md) za uskladitev odprtih odločitev a)–e) do zapornice G0, nato pa po potrditvi nadaljujva z avtonomno izvedbo (07-AVTONOMNA-IZVEDBA.md).
 ```
