@@ -2,7 +2,7 @@
 
 * **Ime:** Multi-Agent Development Playbook v3.1 (Centralni štab — Varianta B)
 * **Mapa:** `C:\AIProgs\multiagent-handoff` *(ostane na enem mestu; novi projekti se le sklicujejo nanjo, brez kopiranja)*
-* **Kaj je:** prenosljiv sistem za avtonomno vodenje razvoja s **4 nepodvojenimi vlogami AI sodelavcev**, delfskim posvetom (slepi 1. krog → sinteza Vodje → pogojni 3. krog), Playwright E2E + vizualnim QA posnetkov zaslona ter Obsidian `brain/` kot skupnim spominom.
+* **Kaj je:** prenosljiv sistem za avtonomno vodenje razvoja s **4 nepodvojenimi vlogami AI sodelavcev**, delfskim posvetom (slepi 1. krog → sinteza Vodje + DeepSeek veto → pogojni 3. krog; privzeti modeli: `gemini-4-neon` HIGH, `deepseek-v4-pro`, `claude-opus-5-5` HIGH, `gpt-6.1-sol` HIGH), Playwright E2E + vizualnim QA posnetkov zaslona ter Obsidian `brain/` kot skupnim spominom.
 
 ## Štiri nepodvojene vloge (Varianta B, v3.1)
 
@@ -21,5 +21,5 @@
 * `03-ANTIGRAVITY.md` — vloga Glavnega vodje in vizualnega QA.
 * `04-SANITY-GATES.md` — tri vitke vratnice preverjanja (DeepSeek + Playwright E2E / vizualni QA + živa preverba).
 * `05-BOOTSTRAP.md` — zagon novega projekta brez kopiranja Playbooka.
-* `06-AVTONOMNI-AGENTNI-LOOP.md` — Prometnik v3.1 (delfski posvet: slepi 1. krog → sinteza Vodje → pogojni 3. krog).
+* `06-AVTONOMNI-AGENTNI-LOOP.md` — Prometnik v3.1 (delfski posvet: slepi 1. krog → sinteza Vodje + DeepSeek `deepseek-v4-pro` veto → pogojni 3. krog; 4 modeli z `HIGH` effortom).
 * `07-AVTONOMNA-IZVEDBA.md` — avtonomna izvedba faz prek CLI s 6 varovalkami in 3 zapornicami (G0/G1/G2).
