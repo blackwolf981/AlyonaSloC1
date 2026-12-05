@@ -48,7 +48,7 @@ Ta projekt deluje po centralnih pravilih v **`C:\AIProgs\multiagent-handoff`** (
 
 ## 3. TRIJE STANDARDNI TOKOVI DELA
 
-1. **Posvet:** `Antigravity/Gemini → Claude → DeepSeek → Codex` (največ 3 krogi; zaključi takoj ob soglasju).
+1. **Delfski posvet:** Krog 1 slepi (vsi 4 neodvisno, 1 commit) → Krog 2 sinteza Vodje (če ni spornega → KONEC v 5 klicih) → Krog 3 samo ob spornih točkah.
 2. **Nova funkcionalnost / nov tip ali kategorija:** `Vodja` → `Codex (2–3 vzorci)` → `Claude (koda + unit testi)` → `Codex (polni paket)` → `validacija + build` → `DeepSeek (3–5 vzorcev)` → `TTS (.mp3)` → `Antigravity (brskalniški QA)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
 3. **Nove naloge obstoječega tipa:** `Vodja` → `Codex` → `validacija + build` → `DeepSeek (3–5 vzorcev)` → `TTS (.mp3)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
 
