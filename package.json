@@ -8,11 +8,14 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "preveri:naloge": "node scripts/preveri-puzzle.cjs",
-    "test": "node --test scripts/test-pisanje.mjs"
+    "test": "node --test scripts/test-pisanje.mjs",
+    "test:e2e": "node scripts/test-e2e.mjs",
+    "preveri:vse": "npm run preveri:naloge && npm test && npm run build && npm run test:e2e"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
+    "playwright": "^1.65.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
