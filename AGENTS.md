@@ -32,7 +32,7 @@ Ta projekt deluje po centralnih pravilih v **`C:\AIProgs\multiagent-handoff`** (
 
 - **Avtonomni način (privzeto — oznaka `[AVTONOMNO]` ali `[PROMETNIK]` v promptu):**
   - Izvajalci (`Claude Code`, `Codex`) **ne** ustvarjajo lock datotek in **ne** izvajajo `git commit`.
-  - Po 6 varovalkah (`C:\AIProgs\multiagent-handoff\07-AVTONOMNA-IZVEDBA.md`) commita **Glavni vodja (Antigravity / Gemini)**.
+  - Po 6 varovalkah (`C:\AIProgs\multiagent-handoff\07-AVTONOMNA-IZVEDBA.md`) commita **Glavni vodja (Antigravity / Gemini)**. Pri vsakem avtonomnem klicu CLI/API izven Prometnika Vodja obvezno eksplicitno poda model in effort po `07-AVTONOMNA-IZVEDBA.md` §2.1 (Claude: `claude-opus-5-5` HIGH/MEDIUM; Codex: `gpt-6-astra` HIGH za vzorce/nove tipe, `gpt-6.1-sol` HIGH za pakete/FIX; DeepSeek Vratnica 2: `deepseek-v4-pro`).
 - **Ročni način (kadar uporabnik ročno požene posameznega agenta):**
   - Preveri `/.locks/` (in koren) glede aktivnih `*.lock` datotek; ustvari svoj lock (`claudegradim.lock` ali `codexprevajam.lock`), opravi delo, požene validacijo/build, izbriše lock in naredi lokalni `git commit` **samo svojih datotek**.
 - **Obvezni izhodni blok izvajalca (`[Feedback za vodjo]`):**
