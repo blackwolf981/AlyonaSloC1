@@ -48,7 +48,7 @@ Ta projekt deluje po centralnih pravilih v **`C:\AIProgs\multiagent-handoff`** (
 
 ## 3. TRIJE STANDARDNI TOKOVI DELA
 
-1. **Delfski posvet:** Krog 1 slepi (vsi 4 neodvisno: `gemini-4-neon` HIGH, `deepseek-v4-pro`, `claude-opus-5-5` HIGH, `gpt-6.1-sol` HIGH; 1 commit) → Krog 2 sinteza Vodje (`gemini-4-neon` HIGH) + DeepSeek veto (`deepseek-v4-pro`; če oba potrdita → KONEC v 6 klicih) → Krog 3 samo ob spornih točkah.
+1. **Delfski posvet:** Krog 1 slepi (`gemini-4-neon` HIGH, `deepseek-v4-pro`, `claude-opus-5-5` HIGH, `gpt-6.1-sol` HIGH; 1 commit) → Krog 2 sinteza Vodje (`gemini-4-neon` MEDIUM) + DeepSeek veto (`deepseek-flash`; če oba potrdita → KONEC v 6 klicih) → Krog 3 (`MEDIUM` / `deepseek-flash`) samo ob spornih točkah.
 2. **Nova funkcionalnost / nov tip ali kategorija:** `Vodja (brief + E2E scenariji)` → `Codex (2–3 vzorci)` → `Claude (koda + unit & Playwright E2E)` → `Codex (polni paket)` → `npm run preveri:vse` → `DeepSeek (3–5 vzorcev + diff)` → `TTS (.mp3)` → `Antigravity (vizualni QA posnetkov zaslona)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
 3. **Nove naloge obstoječega tipa:** `Vodja` → `Codex` → `validacija + build` → `DeepSeek (3–5 vzorcev)` → `TTS (.mp3)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
 
