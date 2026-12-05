@@ -2,7 +2,7 @@
 
 * **Ime:** Multi-Agent Development Playbook v3.1 (Centralni štab — Varianta B)
 * **Mapa:** `C:\AIProgs\multiagent-handoff` *(ostane na enem mestu; novi projekti se le sklicujejo nanjo, brez kopiranja)*
-* **Kaj je:** prenosljiv sistem za avtonomno vodenje razvoja s **4 nepodvojenimi vlogami AI sodelavcev**, delfskim posvetom (slepi K1 na `HIGH`/`deepseek-flash` → K2 sinteza + DeepSeek veto na `MEDIUM`/`deepseek-flash` → pogojni K3), Playwright E2E + vizualnim QA posnetkov zaslona ter Obsidian `brain/` kot skupnim spominom.
+* **Kaj je:** prenosljiv sistem za avtonomno vodenje razvoja s **4 nepodvojenimi vlogami AI sodelavcev**, delfskim posvetom (slepi K1 na `HIGH`/`deepseek-v4-flash` → K2 sinteza + DeepSeek veto na `MEDIUM`/`deepseek-v4-flash` → pogojni K3), Playwright E2E + vizualnim QA posnetkov zaslona ter Obsidian `brain/` kot skupnim spominom.
 
 ## Štiri nepodvojene vloge (Varianta B, v3.1)
 
