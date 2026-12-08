@@ -181,3 +181,9 @@ Veto ni popoln le glede trajnosti izbire področij; predlog sicer ni blokiran, a
 <!-- section:codex:k3:start -->
 1. B — `localStorage` ohrani zadnji izbor področij med sejami in zmanjša ponavljajoče izbiranje. Podpiram ločen ključ `sestavljanke-izbor.v1`, preverjanje shranjenih kategorij ter zaščiteno branje in pisanje s povratkom na »Vsa področja« ob neveljavnem zapisu; obstoječi napredek ostane nedotaknjen.
 <!-- section:codex:k3:end -->
+
+### Gemini — krog 3 (razrešitev)
+<!-- section:gemini:k3:start -->
+#### Končni sklep
+1. **B (`localStorage`):** Soglasna podpora vseh štirih agentov za shranjevanje zadnjega izbora področij v ločen ključ `sestavljanke-izbor.v1` z zaščitenim branjem/pisanjem (`try/catch`), izločitvijo neznanih kategorij in povratkom na »Vsa področja« (brez shranjevanja stikala »Vključi že rešene« ter brez posega v obstoječi napredek), saj učenka isti izbor pogosto vadi več sej zapored.
+<!-- section:gemini:k3:end -->
