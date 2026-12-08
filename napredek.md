@@ -2,7 +2,7 @@
 
 **Zadnja posodobitev:** 8. december 2026  
 **Ekipa (Playbook v3.1):** Antigravity/Gemini (glavni vodja & vizualni QA) · Claude Code (`src/`, `scripts/`, unit + Playwright E2E) · Codex (`naloge.json`) · DeepSeek (neodvisni revizor)  
-**Status projekta:** 🟢 **H16 objavljen in preverjen na živo** — **850 nalog** (826 B2 / 24 C1), **9 kategorij** (min **40**/kategorijo), **790 `.mp3`** (`sl-SI-PetraNeural`), 5 novih B2 bralno-kohezijskih oblik A–E + izbirnik slovničnih področij pri »🧩 Sestavi poved« + pogled »✍️ Pisanje (samopregled)« in avtomatska preverba **`npm run preveri:vse`** (**77/77 unit + 42/42 Playwright E2E**)
+**Status projekta:** 🟢 **STIL-F1 + STIL-F2 objavljena in preverjena na živo** — sodobno uredniško-knjižna prenova vmesnika (topel papir + topel temni način, indigo + žgano oranžna, lokalni `Source Serif 4` + `Inter`, 26 SVG ikon, enovrstični `Vse | B2 | C1`, **0 sprememb vsebine**), **850 nalog** (826 B2 / 24 C1), **9 kategorij** (min **40**/kategorijo), **790 `.mp3`** (`sl-SI-PetraNeural`) in avtomatska preverba **`npm run preveri:vse`** (**115/115 unit + 62/62 Playwright E2E**, preverjeno tudi na živo)
 
 ---
 
@@ -13,7 +13,7 @@
 | **Nalog v bazi B2–C1** | `850` (826 B2, 24 C1) | `≥ 110` ✅ |
 | **Zvočni posnetki (`.mp3`)** | `790` (`sl-SI-PetraNeural`, vse naloge razen 60 `prakticna_besedila`) | 100 % pokritost ✅ |
 | **Tematski moduli z nalogami** | `9 / 9` (vse kategorije ≥ 40 nalog ✅) | `9 / 9` ✅ |
-| **Spletni vmesnik & QA** | 🟢 Vadnica (vključno z oblikami A–E) + Splošni kviz + 🧩 Sestavi poved (340, izbirnik 7 področij) + 🎧 Narek + ✍️ Pisanje (samopregled) + Uredi dopis (`razvrsti_dele`) + filter B2/C1 + TTS `.mp3` + `npm run preveri:vse` (77/77 unit, 42/42 Playwright E2E) | Objavljeno na GitHub Pages ✅ |
+| **Spletni vmesnik & QA** | 🟢 Uredniško-knjižni dizajn (`Source Serif 4` + `Inter`, svetli + topli temni način, 26 SVG ikon, enovrstični `Vse \| B2 \| C1`) · Vadnica (oblike A–E) + Splošni kviz + Sestavi poved (340, izbirnik 7 področij) + Narek + Pisanje (samopregled) + Uredi dopis + TTS `.mp3` + `npm run preveri:vse` (115/115 unit, 62/62 Playwright E2E) | Objavljeno na GitHub Pages ✅ |
 
 ---
 
@@ -81,6 +81,11 @@ Razvrstitev je začetna uredniška ocena zahtevnosti posamezne naloge, ne uradna
 ---
 
 ## 📝 Dnevnik sprememb in aktivnosti (Changelog)
+### [8. 12. 2026, pozna noč] — STIL-F1 + STIL-F2: sodobno uredniško-knjižna stilska preobrazba (0 sprememb vsebine)
+* **Delfski posvet (`brain/12-POSVET-STILSKA-PREOBRAZBA.md`, 4/4 soglasje):** sodobno uredniško-knjižni slog (topel papir + topel temni način), barvni par indigo + žgano oranžna z nebarvnimi znaki ✓/!, lokalne pisave `Source Serif 4` + `Inter` (`@fontsource`, `latin` + `latin-ext`), enotne inline SVG ikone brez emojijev, prečiščene kartice in enovrstični izbirnik `Vse | B2 | C1`.
+* **Claude Code (`5878e13` STIL-F1 + `4ccc076` STIL-F2) + DeepSeek Vratnica 2 (`deepseek-v4-flash`, ODOBRENO):** `src/ikone.ts` (26 SVG ikon), `src/pisave.css`, preload v `vite.config.ts`, enotni `light-dark()` tokeni v `src/style.css`, poliranje vseh 5 pogledov (Seznam, Splošni kviz, Sestavi poved, Narek, Pisanje + dopisi), novi unit testi (`scripts/test-ikone.mjs`, `scripts/test-kontrast.mjs` za WCAG AA kontraste) ter razširjeni E2E testi (temni način, tipkovnica, 200 % povečava `640×400`, mobilna tipkovnica `375×360`).
+* **QA, objava in živa preverba:** `npm run preveri:vse` v celoti zelen (850 nalog, 790/790 `.mp3`, **115/115 unit**, **62/62 Playwright E2E PASS**, vizualni QA vseh 8 posnetkov zaslona OK); objavljeno na GitHub Pages (`index-C4REb9fC.css`, `index-DGBtFbpo.js`) in potrjeno s **62/62 živimi Playwright E2E testi** proti produkcijskemu URL-ju.
+
 ### [8. 12. 2026, pozni večer] — H16: 5 novih B2 oblik A–E + uravnoteženje do 850 nalog in 790 `.mp3`
 * **Načrt in pilot (`brain/11-NACRT-NOVE-OBLIKE-B2.md`):** 12 pilotnih vzorcev A–E (Codex `gpt-6-astra` HIGH) → DeepSeek slepo reševanje 5/5 (100 %) → Claude presoja prikaza.
 * **Claude Code (`25c8dfa`, `claude-opus-5-5` MEDIUM):** oznaka »Besedilo« pri večpovednih kontekstih + inline prelom `.vrzel-polna` na 320 px.
