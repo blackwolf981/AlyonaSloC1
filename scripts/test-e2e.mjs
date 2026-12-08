@@ -19,10 +19,27 @@ const MAPA_POSNETKOV = join(KOREN, 'tmp', 'qa-screenshots');
 const CAS_ZAGONA_MS = 30_000;
 
 const VELIKOSTI = [
-  { ime: 'namizje', width: 1280, height: 800, posnetki: { seznam: '01-namizje-seznam.png', pisanje: '02-namizje-pisanje.png' } },
-  { ime: 'telefon', width: 375, height: 812, posnetki: { seznam: '03-telefon-seznam.png', pisanje: '04-telefon-pisanje.png' } },
-  { ime: 'ozki telefon', width: 320, height: 568, posnetki: null },
+  {
+    ime: 'namizje',
+    width: 1280,
+    height: 800,
+    stolpciIzbirnika: 2,
+    posnetki: { seznam: '01-namizje-seznam.png', pisanje: '02-namizje-pisanje.png', izbirnik: '05-namizje-sestavljanke-izbirnik.png' },
+  },
+  {
+    ime: 'telefon',
+    width: 375,
+    height: 812,
+    stolpciIzbirnika: 1,
+    posnetki: { seznam: '03-telefon-seznam.png', pisanje: '04-telefon-pisanje.png', izbirnik: '06-telefon-sestavljanke-izbirnik.png' },
+  },
+  { ime: 'ozki telefon', width: 320, height: 568, stolpciIzbirnika: 1, posnetki: null },
 ];
+
+/* Izbirnik področij »Sestavi poved« (H15) */
+const KLJUC_IZBOR = 'sestavljanke-izbor.v1';
+const KLJUC_NAPREDEK = 'aljona-c1:napredek:v1';
+const IZBRANA_PODROCJA = ['dvojina', 'glagolski_vid'];
 
 /** Zanesljivo napačen zapis/odgovor (ni slovenska poved iz baze). */
 const NAPACEN_ZAPIS = 'Qwx zagotovo napačen zapis brez pomena';
@@ -203,6 +220,55 @@ async function oddajIzbiro(kartica, naloga, pravilno) {
   return moznost;
 }
 
+/** Stanje izbirnika področij, kot ga vidi učenka (in bralnik zaslona). */
+async function stanjeIzbirnika(page) {
+  await page.locator('#izbirnik').waitFor({ state: 'visible' });
+  return page.evaluate(() => {
+    const zacni = document.querySelector('#izbirnik-zacni');
+    return {
+      vsa: document.querySelector('[data-akcija="sest-vsa"]')?.getAttribute('aria-pressed'),
+      vsaZnak: document.querySelector('[data-akcija="sest-vsa"] .izbirnik-znak')?.textContent.trim(),
+      vsaOpis: document.querySelector('[data-akcija="sest-vsa"] .izbirnik-namig')?.textContent.trim(),
+      vrstice: [...document.querySelectorAll('[data-akcija="sest-podrocje"]')].map((e) => ({
+        k: e.dataset.vrednost,
+        izbrano: e.getAttribute('aria-pressed') === 'true',
+        znak: e.querySelector('.izbirnik-znak')?.textContent.trim(),
+        st: e.querySelector('.izbirnik-st')?.textContent.replace(/\s+/g, ' ').trim(),
+      })),
+      zacni: zacni?.textContent.replace(/\s+/g, ' ').trim(),
+      onemogocen: !!zacni?.disabled,
+      status: document.querySelector('#izbirnik-status')?.textContent.trim(),
+    };
+  });
+}
+
+/** Klik na kontrolnik izbirnika in čakanje na nov izris (gumb »Začni kviz« se vedno na novo izriše). */
+async function klikniVIzbirniku(page, selektor) {
+  const prej = await page.locator('#izbirnik-zacni').elementHandle();
+  await page.locator(selektor).click();
+  await page.waitForFunction((el) => !el.isConnected, prej);
+}
+
+/** Izbirnik: brez vodoravnega drsenja (stran in vsaka vrstica), vrstice ≥ 44 px, pričakovano število stolpcev. */
+async function preveriPostavitevIzbirnika(page, v) {
+  await preveriBrezPrelivanja(page, 'izbirnik');
+  const m = await page.evaluate(() => {
+    const vrstice = [...document.querySelectorAll('.izbirnik-vrstica')];
+    return {
+      prelivanja: vrstice
+        .filter((e) => e.scrollWidth > e.clientWidth)
+        .map((e) => `${e.dataset.vrednost ?? 'vsa'} ${e.scrollWidth}>${e.clientWidth}`),
+      nizke: vrstice.map((e) => e.getBoundingClientRect().height).filter((h) => h < 44),
+      izven: vrstice.filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5).length,
+      stolpci: getComputedStyle(document.querySelector('.izbirnik-seznam')).gridTemplateColumns.split(' ').length,
+    };
+  });
+  zahtevaj(m.prelivanja.length === 0, `vrstica izbirnika se preliva: ${m.prelivanja.join(', ')}`);
+  zahtevaj(m.nizke.length === 0, `vrstice izbirnika nižje od 44 px: ${m.nizke.join(', ')}`);
+  zahtevaj(m.izven === 0, `${m.izven} vrstic sega čez desni rob zaslona`);
+  zahtevaj(m.stolpci === v.stolpciIzbirnika, `izbirnik ima ${m.stolpci} stolpcev, pričakovano ${v.stolpciIzbirnika}`);
+}
+
 async function izberiRaven(page, vrednost) {
   const gumb = page.locator(`#raven-preklop [data-akcija="raven"][data-vrednost="${vrednost}"]`);
   await gumb.click();
@@ -305,8 +371,83 @@ async function testirajVelikost(browser, baseUrl, v) {
       if (odprlFiltre) await page.locator('.filtri-preklop').click();
     });
 
-    await korak('Sestavi poved: ploščica doda besedo, »Počisti« jo počisti, vrnitev deluje', async () => {
+    await korak('Sestavi poved: izbirnik področij z »Vsa področja« (polno / prazno / delno stanje)', async () => {
       await odpriPogled(page, 'sestavljanke');
+      const naslov = page.locator('#izbirnik-naslov');
+      await naslov.waitFor({ state: 'visible' });
+      zahtevaj((await naslov.textContent()).includes('izberi slovnična področja'), 'manjka naslov izbirnika');
+      zahtevaj((await page.locator('#kviz article.kartica').count()) === 0, 'kviz se je zagnal brez izbirnika');
+      await page.locator('#kviz [data-akcija="kviz-izhod"]', { hasText: 'Nazaj na vse naloge' }).waitFor({ state: 'visible' });
+
+      // privzeto (brez zapisa): vsa področja izbrana
+      let s = await stanjeIzbirnika(page);
+      zahtevaj(s.vrstice.length === 7, `pričakovanih 7 področij, dobljeno ${s.vrstice.length}`);
+      zahtevaj(s.vsa === 'true' && s.vsaZnak === '✓' && s.vsaOpis === 'vsa izbrana', `»Vsa področja« ni polno: ${JSON.stringify(s)}`);
+      zahtevaj(s.vrstice.every((r) => r.izbrano && r.znak === '✓'), 'niso izbrana vsa področja (z ✓)');
+      zahtevaj(s.vrstice.every((r) => /^nerešenih \d+ \/ od \d+$/.test(r.st)), `števec ni »nerešene / vse«: ${s.vrstice[0].st}`);
+      zahtevaj(s.zacni.includes('Začni kviz (10)') && !s.onemogocen, `gumb: ${s.zacni} (onemogočen: ${s.onemogocen})`);
+      for (const k of IZBRANA_PODROCJA) zahtevaj(s.vrstice.some((r) => r.k === k), `manjka področje ${k}`);
+      await preveriPostavitevIzbirnika(page, v);
+
+      // »Vsa področja« → nobeno: gumb onemogočen, jasno sporočilo
+      await klikniVIzbirniku(page, '[data-akcija="sest-vsa"]');
+      s = await stanjeIzbirnika(page);
+      zahtevaj(s.vsa === 'false' && s.vsaZnak === '' && s.vsaOpis === 'nobeno izbrano', `»Vsa področja« ni prazno: ${JSON.stringify(s)}`);
+      zahtevaj(s.vrstice.every((r) => !r.izbrano && r.znak === ''), 'po odznačitvi ostaja izbrano področje');
+      zahtevaj(s.onemogocen && s.zacni.includes('(0)'), `gumb pri 0 izbranih: ${s.zacni}`);
+      zahtevaj(s.status.includes('Izberi vsaj eno področje'), `sporočilo pri 0 izbranih: ${s.status}`);
+      zahtevaj(
+        await page.evaluate(() => document.activeElement?.getAttribute('data-akcija') === 'sest-vsa'),
+        'fokus po kliku ni ostal na »Vsa področja«',
+      );
+
+      // izbor dveh področij → delno stanje
+      for (const k of IZBRANA_PODROCJA) await klikniVIzbirniku(page, `[data-akcija="sest-podrocje"][data-vrednost="${k}"]`);
+      s = await stanjeIzbirnika(page);
+      zahtevaj(s.vsa === 'mixed' && s.vsaZnak === '–' && s.vsaOpis === `izbrana 2 / 7`, `»Vsa področja« ni delno: ${JSON.stringify(s)}`);
+      zahtevaj(
+        JSON.stringify(s.vrstice.filter((r) => r.izbrano).map((r) => r.k).sort()) === JSON.stringify([...IZBRANA_PODROCJA].sort()),
+        'izbrana niso pričakovana področja',
+      );
+      zahtevaj(s.zacni.includes('Začni kviz (10)') && !s.onemogocen, `gumb po izboru: ${s.zacni}`);
+      zahtevaj(s.status.includes('enakomerno iz izbranih področij'), `sporočilo po izboru: ${s.status}`);
+      const zapis = JSON.parse(await page.evaluate((k) => localStorage.getItem(k), KLJUC_IZBOR));
+      zahtevaj(
+        Array.isArray(zapis?.podrocja) && JSON.stringify([...zapis.podrocja].sort()) === JSON.stringify([...IZBRANA_PODROCJA].sort()),
+        `localStorage ${KLJUC_IZBOR}: ${JSON.stringify(zapis)}`,
+      );
+      await preveriPostavitevIzbirnika(page, v);
+
+      // »Začni kviz« je viden brez drsenja do dna (lepljiva noga)
+      await naslov.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+      const okvir = await page.locator('#izbirnik-zacni').boundingBox();
+      zahtevaj(okvir && okvir.y >= 0 && okvir.y + okvir.height <= v.height + 1, `»Začni kviz« ni v vidnem delu zaslona (${JSON.stringify(okvir)})`);
+      if (v.posnetki) await page.screenshot({ path: join(MAPA_POSNETKOV, v.posnetki.izbirnik) });
+    });
+
+    await korak('Sestavi poved: izbor se ohrani po osvežitvi, kviz vzame naloge le iz izbranih področij', async () => {
+      const naloge = await naloziNaloge(baseUrl);
+      await page.reload({ waitUntil: 'networkidle' });
+      await naSeznamu(page);
+      await odpriPogled(page, 'sestavljanke');
+      const s = await stanjeIzbirnika(page);
+      zahtevaj(s.vsa === 'mixed', `po osvežitvi »Vsa področja« ni delno (${s.vsa})`);
+      zahtevaj(
+        JSON.stringify(s.vrstice.filter((r) => r.izbrano).map((r) => r.k).sort()) === JSON.stringify([...IZBRANA_PODROCJA].sort()),
+        `izbor se po osvežitvi ni ohranil: ${s.vrstice.filter((r) => r.izbrano).map((r) => r.k).join(', ')}`,
+      );
+
+      await page.locator('#izbirnik-zacni').click();
+      const prva = await trenutnaVKvizu(page, naloge);
+      zahtevaj(prva.naloga.tip_naloge === 'stavcni_puzzle', `kviz je ponudil ${prva.naloga.tip_naloge}`);
+      zahtevaj(IZBRANA_PODROCJA.includes(prva.naloga.kategorija), `naloga ${prva.id} je iz neizbranega področja ${prva.naloga.kategorija}`);
+      const glava = await page.locator('#kviz-glava').textContent();
+      zahtevaj(glava.includes('/ 10'), `kviz nima 10 nalog: ${glava.replace(/\s+/g, ' ')}`);
+      zahtevaj(glava.includes('Dvojina') && glava.includes('Glagolski vid'), `glava ne navaja izbranih področij: ${glava.replace(/\s+/g, ' ')}`);
+      await preveriBrezPrelivanja(page, 'kviz sestavljank');
+    });
+
+    await korak('Sestavi poved: ploščica doda besedo, »Počisti« jo počisti, vrnitev na področja in na vse naloge', async () => {
       const izbrane = page.locator('#kviz [data-akcija="sestavina-odstrani"]');
       zahtevaj((await izbrane.count()) === 0, 'poved ni prazna ob odprtju');
       await page.locator('#kviz [data-akcija="sestavina"]:not([disabled])').first().click();
@@ -316,6 +457,82 @@ async function testirajVelikost(browser, baseUrl, v) {
       await page.locator('#kviz [data-akcija="pocisti-sestavo"]').click();
       await izbrane.first().waitFor({ state: 'detached' });
       zahtevaj((await izbrane.count()) === 0, 'po »Počisti« poved ni prazna');
+
+      // iz kviza nazaj na izbirnik (izbor ostane), nato na vse naloge
+      await page.locator('#kviz .kviz-vrh [data-akcija="sest-izbirnik"]').click();
+      const s = await stanjeIzbirnika(page);
+      zahtevaj(s.vsa === 'mixed' && s.vrstice.filter((r) => r.izbrano).length === IZBRANA_PODROCJA.length, 'po vrnitvi na področja izbor ni enak');
+      zahtevaj((await page.locator('#kviz article.kartica').count()) === 0, 'po vrnitvi na področja je kviz še prikazan');
+      await nazajNaSeznam(page);
+    });
+
+    await korak('Sestavi poved: izčrpano področje → »Začni kviz (0)« onemogočen + sporočilo; »Vključi že rešene« (ni shranjeno)', async () => {
+      const naloge = await naloziNaloge(baseUrl);
+      const ids = [...naloge.values()].filter((n) => n.tip_naloge === 'stavcni_puzzle' && n.kategorija === 'dvojina').map((n) => n.id);
+      const prej = await page.evaluate((k) => localStorage.getItem(k), KLJUC_NAPREDEK);
+      await page.evaluate(
+        ({ ids, prej, kN, kI }) => {
+          const napredek = prej ? JSON.parse(prej) : {};
+          for (const id of ids) napredek[id] = { odgovor: '', pravilno: true };
+          localStorage.setItem(kN, JSON.stringify(napredek));
+          localStorage.setItem(kI, JSON.stringify({ podrocja: ['dvojina'] }));
+        },
+        { ids, prej, kN: KLJUC_NAPREDEK, kI: KLJUC_IZBOR },
+      );
+      try {
+        await page.reload({ waitUntil: 'networkidle' });
+        await naSeznamu(page);
+        await odpriPogled(page, 'sestavljanke');
+        let s = await stanjeIzbirnika(page);
+        const dvojina = s.vrstice.find((r) => r.k === 'dvojina');
+        zahtevaj(dvojina?.izbrano && dvojina.st === `nerešenih 0 / od ${ids.length}`, `števec izčrpanega področja: ${dvojina?.st}`);
+        zahtevaj(s.onemogocen && s.zacni.includes('Začni kviz (0)'), `gumb pri N = 0: ${s.zacni} (onemogočen: ${s.onemogocen})`);
+        zahtevaj(s.status.includes('V izbranih področjih si rešila vse'), `manjka kontekstno sporočilo: ${s.status}`);
+        zahtevaj(!s.status.includes('naredila si vse'), 'zavajajoče sporočilo »naredila si vse«');
+        const stikalo = page.locator('[data-sest-resene]');
+        zahtevaj(!(await stikalo.isChecked()), '»Vključi že rešene« ni privzeto izklopljeno');
+        await preveriPostavitevIzbirnika(page, v);
+
+        const posnetekShrambe = () => page.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+        const shrambaPrej = await posnetekShrambe();
+        await klikniVIzbirniku(page, '[data-sest-resene]');
+        s = await stanjeIzbirnika(page);
+        zahtevaj(!s.onemogocen && s.zacni.includes('Začni kviz (10)'), `z »Vključi že rešene«: ${s.zacni}`);
+        zahtevaj(await page.locator('[data-sest-resene]').isChecked(), 'stikalo po kliku ni vklopljeno');
+        zahtevaj((await posnetekShrambe()) === shrambaPrej, 'stikalo »Vključi že rešene« je spremenilo localStorage');
+        await page.locator('#izbirnik-zacni').click();
+        const prva = await trenutnaVKvizu(page, naloge);
+        zahtevaj(prva.naloga.kategorija === 'dvojina', `kviz z rešenimi je ponudil ${prva.naloga.kategorija}`);
+        await nazajNaSeznam(page);
+
+        // po osvežitvi je stikalo spet izklopljeno (ni shranjeno), izbor področij pa ostane
+        await page.reload({ waitUntil: 'networkidle' });
+        await naSeznamu(page);
+        await odpriPogled(page, 'sestavljanke');
+        zahtevaj(!(await page.locator('[data-sest-resene]').isChecked()), 'stikalo se je ohranilo po osvežitvi');
+        await nazajNaSeznam(page);
+      } finally {
+        await page.evaluate(
+          ({ prej, kN, kI }) => {
+            if (prej === null) localStorage.removeItem(kN);
+            else localStorage.setItem(kN, prej);
+            localStorage.removeItem(kI);
+          },
+          { prej, kN: KLJUC_NAPREDEK, kI: KLJUC_IZBOR },
+        );
+        await page.reload({ waitUntil: 'networkidle' });
+        await naSeznamu(page);
+      }
+    });
+
+    await korak('Sestavi poved: poškodovan zapis izbora → privzeto »Vsa področja« brez napake', async () => {
+      await page.evaluate((k) => localStorage.setItem(k, '{poškodovan'), KLJUC_IZBOR);
+      await page.reload({ waitUntil: 'networkidle' });
+      await naSeznamu(page);
+      await odpriPogled(page, 'sestavljanke');
+      const s = await stanjeIzbirnika(page);
+      zahtevaj(s.vsa === 'true' && s.vrstice.every((r) => r.izbrano), `po poškodovanem zapisu ni »Vsa področja«: ${s.vsa}`);
+      await page.evaluate((k) => localStorage.removeItem(k), KLJUC_IZBOR);
       await nazajNaSeznam(page);
     });
 

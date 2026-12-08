@@ -24,6 +24,24 @@ import {
   type Shramba,
   type StanjePisanja,
 } from './pisanje';
+import {
+  imePodrocja,
+  namigPodrocja,
+  jeSestavljanka,
+  podrocjaSestavljank,
+  bazenSestavljank,
+  premesaj,
+  uravnotezenIzbor,
+  steviloZaKviz,
+  stanjeVsehPodrocij,
+  preklopiPodrocje,
+  preklopiVsa,
+  preberiIzbor,
+  shraniIzbor,
+  opisIzboraPodrocij,
+  oblikaPoStevilu,
+  type ShrambaIzbora,
+} from './sestavljanke';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
@@ -103,7 +121,8 @@ interface Kviz {
   izbor: string; // opis filtra, iz katerega so naloge
   koncan: boolean;
 }
-/** 'sestavljanke': kviz »Sestavi poved« iz še nerešenih sestavljank (brez filtrov).
+/** 'sestavljanke': kviz »Sestavi poved«. Brez zagnanega kviza (`kviz === null`) prikaže izbirnik
+    slovničnih področij; kviz vzame nerešene sestavljanke iz izbranih področij (neodvisno od filtrov seznama).
     'narek': »🎧 Narek« z lastnim stanjem (ne piše v napredek).
     'pisanje': »✍️ Pisanje (samopregled)« — osnutki v lastnem localStorage, ne piše v napredek. */
 type Pogled = 'seznam' | 'kviz' | 'sestavljanke' | 'narek' | 'pisanje';
@@ -114,6 +133,25 @@ const vKvizu = () => (pogled === 'kviz' || pogled === 'sestavljanke') && !!kviz 
 /** Bazen kviza »Sestavi poved«: vse sestavljanke, ki še niso rešene pravilno (ne glede na filtre in raven). */
 const nereseneSestavljanke = () => naloge.filter((n) => n.tip_naloge === 'stavcni_puzzle' && !napredek[n.id]?.pravilno);
 const KONEC_SESTAVLJANK = 'To je to, naredila si vse.';
+
+/* Izbirnik področij za »Sestavi poved« (H15): področja = kategorije sestavljank (napolni zagon()).
+   Izbor se hrani v `sestavljanke-izbor.v1`; »Vključi že rešene« velja le v tej seji. */
+let sestPodrocja: string[] = [];
+let sestIzbor: string[] = [];
+let sestVkljuciResene = false;
+const IZCRPAN_IZBOR = 'V izbranih področjih si rešila vse — dodaj področje ali vključi že rešene.';
+const shrambaIzbora = (): ShrambaIzbora | null => {
+  try {
+    return localStorage;
+  } catch {
+    return null;
+  }
+};
+const jeResenaPravilno = (n: Naloga) => !!napredek[n.id]?.pravilno;
+/** Bazen kviza za trenutni izbor področij (in stikalo »Vključi že rešene«). */
+const bazenIzbora = () => bazenSestavljank(naloge, sestIzbor, jeResenaPravilno, sestVkljuciResene);
+/** Nerešene sestavljanke v izbranih področjih (ne glede na stikalo). */
+const nereseneVIzboru = () => bazenSestavljank(naloge, sestIzbor, jeResenaPravilno, false);
 /** Rezultat, ki velja v trenutnem pogledu: v kvizu šteje le odgovor iz tega kviza. */
 const rezultatZa = (n: Naloga): Rezultat | undefined => (vKvizu() ? kviz!.rezultati.get(n.id) : napredek[n.id]);
 
@@ -794,15 +832,6 @@ function seznam(): string {
 
 /* ---------- izris: kviz (osredotočena vaja) ---------- */
 
-function premesaj<T>(a: T[]): T[] {
-  const b = [...a];
-  for (let i = b.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [b[i], b[j]] = [b[j], b[i]];
-  }
-  return b;
-}
-
 /** Do 10 naključnih nalog iz trenutnega filtra; naloge iz prejšnjega kviza pridejo na vrsto zadnje. */
 function zacniKviz() {
   const nabor = izbraneNaloge();
@@ -817,15 +846,22 @@ function zacniKviz() {
   kviz = { ids, indeks: 0, rezultati: new Map(), izbor: opisIzbora(), koncan: false };
 }
 
-/** Do 10 naključnih še nerešenih sestavljank; pravilno rešene (napredek) bazen zmanjšajo. */
+/** Do 10 sestavljank iz izbranih področij, uravnoteženo po področjih (krožno vzorčenje);
+    privzeto le nerešene — pravilno rešene (napredek) bazen zmanjšajo. */
 function zacniKvizSestavljanke() {
-  const ids = premesaj(nereseneSestavljanke()).slice(0, VELIKOST_KVIZA).map((n) => n.id);
+  const ids = uravnotezenIzbor(bazenIzbora(), VELIKOST_KVIZA).map((n) => n.id);
   for (const id of ids) {
     osnutki.delete(id);
     sestavljanja.delete(id);
     odprteRazlage.delete(id);
   }
-  kviz = { ids, indeks: 0, rezultati: new Map(), izbor: 'Sestavi poved — nerešene', koncan: false };
+  kviz = {
+    ids,
+    indeks: 0,
+    rezultati: new Map(),
+    izbor: opisIzboraPodrocij(sestIzbor, sestPodrocja, sestVkljuciResene),
+    koncan: false,
+  };
 }
 
 /** Po kvizu: osnutki in odprte razlage iz kviza ne smejo ostati v seznamu. */
@@ -868,7 +904,27 @@ function kvizGlavaVsebina(k: PotekVaje): string {
     ${trakKviza(k)}`;
 }
 
-const besediloBazena = () => `Še nerešenih sestavljank: ${nereseneSestavljanke().length}`;
+const besediloBazena = () => `Še nerešenih v izbranih področjih: ${nereseneVIzboru().length}`;
+
+/** Po kvizu ni več nalog v izboru, drugod pa še so: kontekstno sporočilo namesto »naredila si vse«. */
+function izcrpanIzborHtml(zNaslovom = true): string {
+  return `
+    <div class="povzetek-glava povzetek-izcrpan" role="status">
+      <h2 ${zNaslovom ? 'id="povzetek-naslov" tabindex="-1" ' : ''}class="povzetek-rezultat">
+        <span aria-hidden="true">✓</span> ${esc(IZCRPAN_IZBOR)}
+      </h2>
+      <p class="povzetek-sporocilo">Nerešenih sestavljank drugod: ${nereseneSestavljanke().length}.</p>
+    </div>`;
+}
+
+/** Sporočilo, ko je izbor izčrpan: »vse rešeno« samo, če res ni nobene nerešene sestavljanke. */
+const izcrpanoHtml = (zNaslovom = true) =>
+  nereseneSestavljanke().length ? izcrpanIzborHtml(zNaslovom) : konecSestavljankHtml(zNaslovom);
+
+const gumbSpremeniPodrocja = (glavni = false) => `
+  <button type="button" class="gumb ${glavni ? 'gumb-glavni' : 'gumb-tih'}${glavni ? '' : ' gumb-mali'}" data-akcija="sest-izbirnik">
+    <span aria-hidden="true">🧩</span> Spremeni področja
+  </button>`;
 
 /** Zaključno sporočilo, ko v bazenu ni več nobene nerešene sestavljanke. */
 function konecSestavljankHtml(zNaslovom = true): string {
@@ -927,10 +983,10 @@ function povzetekHtml(k: Kviz): string {
   const pravilne = k.ids.filter((id) => k.rezultati.get(id)?.pravilno).length;
   const odstotek = Math.round((pravilne / skupaj) * 100);
   const sestavljanke = pogled === 'sestavljanke';
-  const naslednji = Math.min(VELIKOST_KVIZA, sestavljanke ? nereseneSestavljanke().length : izbraneNaloge().length);
+  const naslednji = sestavljanke ? steviloZaKviz(bazenIzbora().length, VELIKOST_KVIZA) : Math.min(VELIKOST_KVIZA, izbraneNaloge().length);
   return `
     <section class="povzetek" aria-labelledby="povzetek-naslov">
-      ${sestavljanke && !naslednji ? konecSestavljankHtml(false) : ''}
+      ${sestavljanke && !naslednji ? izcrpanoHtml(false) : ''}
       <div class="povzetek-glava">
         <p class="kviz-oznaka">Kviz zaključen · ${esc(k.izbor)}</p>
         <h2 id="povzetek-naslov" class="povzetek-rezultat" tabindex="-1">
@@ -952,6 +1008,7 @@ function povzetekHtml(k: Kviz): string {
                </button>`
             : ''
         }
+        ${sestavljanke ? gumbSpremeniPodrocja(!naslednji) : ''}
         <button type="button" class="gumb gumb-tih" data-akcija="kviz-izhod">
           <span aria-hidden="true">✕</span> Nazaj na celotno vadnico
         </button>
@@ -959,23 +1016,135 @@ function povzetekHtml(k: Kviz): string {
     </section>`;
 }
 
+const gumbNazajNaVse = () => `
+  <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="kviz-izhod">
+    <span aria-hidden="true">←</span> Nazaj na vse naloge
+  </button>`;
+
 function kvizHtml(): string {
-  if (!kviz) return '';
+  if (!kviz) return pogled === 'sestavljanke' ? izbirnikHtml() : '';
   return `
     <div class="kviz-vrh">
-      <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="kviz-izhod">
-        <span aria-hidden="true">←</span> Nazaj na vse naloge
-      </button>
+      ${gumbNazajNaVse()}
+      ${pogled === 'sestavljanke' ? gumbSpremeniPodrocja() : ''}
     </div>
     ${kvizVsebina(kviz)}`;
+}
+
+/* ---------- izbirnik slovničnih področij (»🧩 Sestavi poved«) ---------- */
+
+function izbirnikHtml(): string {
+  return `
+    <div class="kviz-vrh">${gumbNazajNaVse()}</div>
+    <section id="izbirnik" class="izbirnik" aria-labelledby="izbirnik-naslov">${izbirnikVsebina()}</section>
+    <p id="izbirnik-oznani" class="sr-only" role="status" aria-live="polite"></p>`;
+}
+
+const SESTAVLJANKE_OBLIKE = ['sestavljanka', 'sestavljanki', 'sestavljanke', 'sestavljank'] as const;
+
+function izbirnikVsebina(): string {
+  if (!sestPodrocja.length) {
+    return `
+      <h2 id="izbirnik-naslov" class="izbirnik-naslov" tabindex="-1">Sestavi poved</h2>
+      <p>V bazi še ni sestavljank.</p>`;
+  }
+  const izbrana = new Set(sestIzbor);
+  const sestavljanke = naloge.filter(jeSestavljanka);
+  const stej = (k?: string) => {
+    const v = k ? sestavljanke.filter((n) => n.kategorija === k) : sestavljanke;
+    return { nereseno: v.filter((n) => !jeResenaPravilno(n)).length, vseh: v.length };
+  };
+  const stevec = ({ nereseno, vseh }: { nereseno: number; vseh: number }) =>
+    `<span class="izbirnik-st"><span class="sr-only">nerešenih </span>${nereseno}<span aria-hidden="true"> / </span><span class="sr-only"> od </span>${vseh}</span>`;
+
+  const stanje = stanjeVsehPodrocij(sestIzbor, sestPodrocja);
+  const stIzbranih = sestPodrocja.filter((p) => izbrana.has(p)).length;
+  const vsaZnak = stanje === 'vsa' ? '✓' : stanje === 'delno' ? '–' : '';
+  const vsaOpis =
+    stanje === 'vsa' ? 'vsa izbrana' : stanje === 'delno' ? `izbrana ${stIzbranih} / ${sestPodrocja.length}` : 'nobeno izbrano';
+
+  const vrstice = sestPodrocja
+    .map((k) => {
+      const izbrano = izbrana.has(k);
+      const namig = namigPodrocja(k);
+      return `
+        <li>
+          <button type="button" class="izbirnik-vrstica" data-akcija="sest-podrocje" data-vrednost="${esc(k)}" aria-pressed="${izbrano}">
+            <span class="izbirnik-znak" aria-hidden="true">${izbrano ? '✓' : ''}</span>
+            <span class="izbirnik-besedilo">
+              <span class="izbirnik-ime">${esc(imePodrocja(k))}</span>
+              ${namig ? `<span class="izbirnik-namig">${esc(namig)}</span>` : ''}
+            </span>
+            ${stevec(stej(k))}
+          </button>
+        </li>`;
+    })
+    .join('');
+
+  const razpolozljive = bazenIzbora().length;
+  const n = steviloZaKviz(razpolozljive, VELIKOST_KVIZA);
+  const status = !stIzbranih
+    ? 'Izberi vsaj eno področje.'
+    : !n
+      ? IZCRPAN_IZBOR
+      : `Na voljo: ${razpolozljive} ${oblikaPoStevilu(razpolozljive, SESTAVLJANKE_OBLIKE)}. ` +
+        `Kviz jih vzame ${n}${stIzbranih > 1 ? ', enakomerno iz izbranih področij' : ''}.`;
+
+  return `
+    <h2 id="izbirnik-naslov" class="izbirnik-naslov" tabindex="-1">Sestavi poved — izberi slovnična področja</h2>
+    <p class="izbirnik-uvod">Sestavljanka vadi besedni red v povedi. Izberi eno ali več področij;
+      števec pri vsakem področju pove <strong>nerešene / vse</strong> sestavljanke.</p>
+    <button type="button" class="izbirnik-vrstica izbirnik-vsa" data-akcija="sest-vsa"
+            aria-pressed="${stanje === 'vsa' ? 'true' : stanje === 'delno' ? 'mixed' : 'false'}" data-stanje="${stanje}">
+      <span class="izbirnik-znak" aria-hidden="true">${vsaZnak}</span>
+      <span class="izbirnik-besedilo">
+        <span class="izbirnik-ime">Vsa področja</span>
+        <span class="izbirnik-namig">${esc(vsaOpis)}</span>
+      </span>
+      ${stevec(stej())}
+    </button>
+    <ul class="izbirnik-seznam" aria-label="Slovnična področja">${vrstice}</ul>
+    <label class="izbirnik-stikalo">
+      <input type="checkbox" data-sest-resene ${sestVkljuciResene ? 'checked' : ''}>
+      <span>Vključi že rešene <span class="izbirnik-namig">(za ponavljanje)</span></span>
+    </label>
+    <div class="izbirnik-noga">
+      <p id="izbirnik-status" class="izbirnik-status${n ? '' : ' izbirnik-status-prazno'}">${
+        n ? '' : '<span aria-hidden="true">! </span>'
+      }${esc(status)}</p>
+      <button type="button" id="izbirnik-zacni" class="gumb gumb-glavni izbirnik-zacni" data-akcija="sest-zacni" ${n ? '' : 'disabled'}>
+        <span aria-hidden="true">▶</span> Začni kviz (${n})
+      </button>
+    </div>`;
+}
+
+/** Po spremembi izbora: ponovno izriše izbirnik, shrani izbor in vrne fokus na isti kontrolnik. */
+function osveziIzbirnik(fokus: string) {
+  const el = document.getElementById('izbirnik');
+  if (!el) return;
+  el.innerHTML = izbirnikVsebina();
+  el.querySelector<HTMLElement>(fokus)?.focus({ preventScroll: true });
+  // stalno živo območje (zunaj prerisanega dela), da bralnik zaslona prebere novo stanje
+  const oznani = document.getElementById('izbirnik-oznani');
+  const gumb = document.getElementById('izbirnik-zacni');
+  const status = document.getElementById('izbirnik-status');
+  const brezZnaka = (s: string | null | undefined) => (s ?? '').replace(/^[^\p{L}]+/u, '').trim();
+  if (oznani) oznani.textContent = `${brezZnaka(gumb?.textContent)}. ${brezZnaka(status?.textContent)}`;
+}
+
+function spremeniIzbor(nov: string[], fokus: string) {
+  sestIzbor = nov;
+  shraniIzbor(shrambaIzbora(), sestIzbor);
+  osveziIzbirnik(fokus);
 }
 
 function kvizVsebina(k: Kviz): string {
   if (!k.ids.length && pogled === 'sestavljanke') {
     return `
-      ${konecSestavljankHtml()}
+      ${izcrpanoHtml()}
       <div class="povzetek-gumbi mt-4">
-        <button type="button" class="gumb gumb-glavni" data-akcija="kviz-izhod"><span aria-hidden="true">✕</span> Nazaj na celotno vadnico</button>
+        ${gumbSpremeniPodrocja(true)}
+        <button type="button" class="gumb gumb-tih" data-akcija="kviz-izhod"><span aria-hidden="true">✕</span> Nazaj na celotno vadnico</button>
       </div>`;
   }
   if (!k.ids.length) {
@@ -1015,7 +1184,7 @@ function kvizGumbi(): string {
           <span aria-hidden="true">🎯</span> Splošni kviz (${VELIKOST_KVIZA} nalog)
         </button>
         <button type="button" class="gumb gumb-tih plosca-kviz-gumb" data-akcija="pogled" data-vrednost="sestavljanke"
-                title="Kviz iz sestavljank, ki še niso rešene pravilno">
+                title="Izberi slovnična področja in začni kviz iz sestavljank, ki še niso rešene pravilno">
           <span aria-hidden="true">🧩</span> <span>Sestavi poved (<span data-st-sestavljank>${st}</span>)</span>
         </button>
         <button type="button" class="gumb gumb-tih plosca-kviz-gumb" data-akcija="pogled" data-vrednost="narek"
@@ -1509,7 +1678,7 @@ function fokusNaVsebino() {
   const cilj =
     v.querySelector<HTMLElement>('#povzetek-naslov') ??
     (dotik ? null : v.querySelector<HTMLElement>('[data-akcija="narek-predvajaj"], [data-vnos]:not([readonly]), [data-akcija="izberi"]:not(:disabled), [data-akcija="sestavina"]:not(:disabled)')) ??
-    v.querySelector<HTMLElement>('#kviz-glava, #pisanje-glava');
+    v.querySelector<HTMLElement>('#kviz-glava, #pisanje-glava, #izbirnik-naslov');
   cilj?.focus({ preventScroll: true });
 }
 
@@ -1764,7 +1933,10 @@ app.addEventListener('click', (e) => {
       else if (pogled !== 'seznam') pospraviKviz(); // zapuščamo enega od kvizov
       pogled = nov;
       if (nov === 'kviz') zacniKviz();
-      else if (nov === 'sestavljanke') zacniKvizSestavljanke();
+      else if (nov === 'sestavljanke') {
+        kviz = null; // najprej izbirnik področij; kviz se zažene z »Začni kviz (N)«
+        sestVkljuciResene = false; // stikalo se ne shranjuje in je ob vsakem odprtju izklopljeno
+      }
       else if (nov === 'narek') zacniNarek();
       else if (nov === 'pisanje') pisanjeZadnjaOcena = undefined;
       izrisiPogled();
@@ -1778,6 +1950,28 @@ app.addEventListener('click', (e) => {
         izrisiPogled();
         fokusNaVsebino();
       }
+      break;
+    case 'sest-podrocje': {
+      const k = el.dataset.vrednost ?? '';
+      if (!sestPodrocja.includes(k)) break;
+      spremeniIzbor(preklopiPodrocje(sestIzbor, k, sestPodrocja), `[data-akcija="sest-podrocje"][data-vrednost="${CSS.escape(k)}"]`);
+      break;
+    }
+    case 'sest-vsa':
+      spremeniIzbor(preklopiVsa(sestIzbor, sestPodrocja), '[data-akcija="sest-vsa"]');
+      break;
+    case 'sest-zacni':
+      if (pogled !== 'sestavljanke' || !steviloZaKviz(bazenIzbora().length)) break;
+      zacniKvizSestavljanke();
+      izrisiPogled();
+      fokusNaVsebino();
+      break;
+    case 'sest-izbirnik':
+      if (pogled !== 'sestavljanke') break;
+      pospraviKviz();
+      kviz = null;
+      izrisiPogled();
+      fokusNaVsebino();
       break;
     case 'kviz-nov':
       pospraviKviz();
@@ -1895,8 +2089,14 @@ app.addEventListener('input', (e) => {
 });
 
 // »✍️ Pisanje«: kljukice samopregleda se shranijo takoj
+// »🧩 Sestavi poved«: stikalo »Vključi že rešene« (samo v tej seji, ne v localStorage)
 app.addEventListener('change', (e) => {
   const t = e.target;
+  if (t instanceof HTMLInputElement && t.matches('[data-sest-resene]')) {
+    sestVkljuciResene = t.checked;
+    osveziIzbirnik('[data-sest-resene]');
+    return;
+  }
   if (!(t instanceof HTMLInputElement) || !t.dataset.pisanjeKljukica) return;
   pisanjeStanje = preklopiKljukico(pisanjeIz, pisanjeStanje, t.dataset.pisanjeKljukica, t.checked);
   shraniPisanje();
@@ -1951,6 +2151,8 @@ async function zagon() {
     // pozabi rezultate nalog, ki jih v naloge.json ni več
     const ids = new Set(naloge.map((n) => n.id));
     for (const id of Object.keys(napredek)) if (!ids.has(id)) delete napredek[id];
+    sestPodrocja = podrocjaSestavljank(naloge);
+    sestIzbor = preberiIzbor(shrambaIzbora(), sestPodrocja);
 
     app.innerHTML = lupina(`
       <div id="vsebina" class="ovoj postavitev"></div>`);

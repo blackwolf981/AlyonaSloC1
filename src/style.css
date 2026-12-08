@@ -210,6 +210,7 @@ body {
     color: var(--accent-text);
   }
   .povzetek-rezultat { font-size: 1.25rem; font-weight: 600; outline: none; }
+  .povzetek-izcrpan { border-style: dashed; border-color: var(--ok); }
   .povzetek-st { display: block; font-size: 3rem; font-weight: 800; line-height: 1.1; color: var(--ok-text); }
   .povzetek-odstotek { font-size: 1.125rem; font-weight: 600; color: var(--muted); }
   .povzetek-sporocilo { font-size: 1.125rem; }
@@ -322,7 +323,90 @@ body {
   .plosca-kviz-gumb-siroki { grid-column: 1 / -1; }
 
   /* gumb »← Nazaj na vse naloge« na vrhu kviza */
-  .kviz-vrh { display: flex; }
+  .kviz-vrh { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  /* --- izbirnik slovničnih področij (»🧩 Sestavi poved«) ---
+     izbrano: poln moder rob + ✓ v polnem kvadratku; neizbrano: črtkan siv rob + prazen kvadratek;
+     »Vsa področja« delno: »–« v kvadratku in besedilo »izbrana 3 / 7« (ne samo barva). */
+  .izbirnik { display: grid; gap: 0.75rem; min-width: 0; }
+  .izbirnik-naslov { font-size: 1.25rem; font-weight: 700; line-height: 1.3; outline-offset: 4px; overflow-wrap: anywhere; }
+  .izbirnik-uvod { color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+  .izbirnik-seznam { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 600px) {
+    .izbirnik-seznam { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .izbirnik-seznam > li { display: flex; min-width: 0; }
+  .izbirnik-vrstica {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem; /* ≥44 px za prst */
+    padding: 0.5rem 0.75rem;
+    border: 2px dashed var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+  }
+  .izbirnik-vrstica:hover { border-color: var(--ok); }
+  .izbirnik-vrstica[aria-pressed="true"] { border-style: solid; border-color: var(--ok); background: var(--ok-tint); }
+  .izbirnik-vrstica[aria-pressed="mixed"] { border-style: solid; }
+  .izbirnik-vsa { font-weight: 700; }
+  .izbirnik-znak {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid var(--muted);
+    border-radius: 0.375rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .izbirnik-vrstica[aria-pressed="true"] .izbirnik-znak { border-color: var(--ok); background: var(--ok); color: var(--on-ok); }
+  .izbirnik-vrstica[aria-pressed="mixed"] .izbirnik-znak { border-color: var(--ok); color: var(--ok-text); }
+  .izbirnik-besedilo { display: grid; gap: 0.125rem; min-width: 0; }
+  .izbirnik-ime { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .izbirnik-namig { font-size: 0.8125rem; font-weight: 400; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+  .izbirnik-st { font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+  .izbirnik-vrstica[aria-pressed="true"] .izbirnik-st { color: var(--ok-text); }
+  .izbirnik-stikalo {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    min-height: 2.75rem; /* ≥44 px za prst */
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    line-height: 1.45;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .izbirnik-stikalo:hover { background: var(--surface); }
+  .izbirnik-stikalo input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.125rem; accent-color: var(--ok); cursor: pointer; }
+  /* gumb »Začni kviz (N)« je vedno viden: lepljiv na spodnji rob zaslona */
+  .izbirnik-noga {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    gap: 0.5rem;
+    margin-inline: -0.25rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    box-shadow: 0 -4px 12px rgb(0 0 0 / 0.08);
+  }
+  .izbirnik-status { font-size: 0.9375rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .izbirnik-status-prazno { padding: 0.5rem 0.75rem; border: 2px dashed var(--napaka); border-radius: 0.5rem; background: var(--napaka-tint); }
+  .izbirnik-zacni { justify-content: center; width: 100%; }
+  @media (min-width: 600px) {
+    .izbirnik-noga { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    .izbirnik-zacni { width: auto; }
+  }
 
   /* --- »🎧 Narek« --- */
   .narek-predvajanje { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }

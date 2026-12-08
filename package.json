@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "preveri:naloge": "node scripts/preveri-naloge.mjs",
     "preveri:zvok": "node scripts/preveri-naloge.mjs --strogo-zvok",
-    "test": "node --test scripts/test-pisanje.mjs scripts/test-preverjanje.mjs scripts/test-preveri-naloge.mjs",
+    "test": "node --test scripts/test-pisanje.mjs scripts/test-preverjanje.mjs scripts/test-preveri-naloge.mjs scripts/test-sestavljanke.mjs",
     "test:e2e": "node scripts/test-e2e.mjs",
     "preveri:vse": "npm run preveri:naloge && npm test && npm run build && npm run test:e2e"
   },
