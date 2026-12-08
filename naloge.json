@@ -19886,6 +19886,940 @@
         "avtorsko",
         "moski_par"
       ]
+    },
+    {
+      "id": "C1-DVO-072",
+      "kategorija": "dvojina",
+      "podkategorija": "mesani_spol_preteklik",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite glagolsko obliko za mešani par v pretekliku.",
+      "kontekst": "Čeprav sta imela različni izmeni, ___ brat in sestra včeraj skupaj na pogovor z upravnikom.",
+      "moznosti": [
+        "sta odšla",
+        "sta odšli",
+        "so odšli"
+      ],
+      "pravilni_odgovor": "sta odšla",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za brata in sestro uporabimo moško dvojino. Primer: »Brat in sestra sta prišla na obisk.«",
+      "tipicna_napaka": "Za mešani par ne uporabite ženske oblike »sta odšli« ali množine »so odšli«.",
+      "oznake": [
+        "MOD-05",
+        "mesani_spol_preteklik",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-DVO-073",
+      "kategorija": "dvojina",
+      "podkategorija": "zenska_dvojina_prihodnjik",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite glagolsko obliko za dve ženski v prihodnjiku.",
+      "kontekst": "Ko bo sedanja vodja odšla na dopust, ___ njeni namestnici začasno vodenje oddelka.",
+      "moznosti": [
+        "bodo prevzele",
+        "bosta prevzeli",
+        "bosta prevzela"
+      ],
+      "pravilni_odgovor": "bosta prevzeli",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za dve ženski v prihodnjiku uporabimo »bosta« in žensko obliko na -li. Primer: »Sodelavki bosta vodili sestanek.«",
+      "tipicna_napaka": "Oblika »bosta prevzela« je moška dvojina in ne ustreza dvema namestnicama.",
+      "oznake": [
+        "MOD-05",
+        "zenska_dvojina_prihodnjik",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-DVO-074",
+      "kategorija": "dvojina",
+      "podkategorija": "svojilni_zaimki_dvojina",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite svojilni zaimek; poročilo pripada govorki in Evi skupaj.",
+      "kontekst": "Z Evo sva zbrali podatke, jaz pa sem uredila preglednice. To je torej ___ skupno poročilo, čeprav ga bom predstavila sama.",
+      "moznosti": [
+        "njuno",
+        "vajino",
+        "najino"
+      ],
+      "pravilni_odgovor": "najino",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Najin« izraža pripadnost govorečemu in še eni osebi; obliko prilagodimo stvari. Primer: »To je najino stanovanje.«",
+      "tipicna_napaka": "Dejstvo, da bo poročilo predstavila ena oseba, ne spremeni skupnega lastništva obeh avtoric.",
+      "oznake": [
+        "MOD-05",
+        "svojilni_zaimki_dvojina",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-DVO-075",
+      "kategorija": "dvojina",
+      "podkategorija": "svojilni_zaimki_dvojina",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite svojilni zaimek; govorec nagovarja dva sodelavca.",
+      "kontekst": "Vidva bosta izbrala termin delavnice. ___ končna odločitev bo veljala za vso ekipo.",
+      "moznosti": [
+        "Vajina",
+        "Najina",
+        "Njuna"
+      ],
+      "pravilni_odgovor": "Vajina",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Vajin« uporabimo za nekaj, kar pripada dvema osebama, ki ju nagovarjamo. Primer: »Vajina zamisel mi je všeč.«",
+      "tipicna_napaka": "Kadar govorite dvema sogovorcema, ne uporabite »njun«, saj ta označuje drugi dve osebi.",
+      "oznake": [
+        "MOD-05",
+        "svojilni_zaimki_dvojina",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-DVO-076",
+      "kategorija": "dvojina",
+      "podkategorija": "svojilni_zaimki_dvojina",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite svojilni zaimek; predlog sta pripravila Nina in Bor.",
+      "kontekst": "Nina in Bor sta predlagala skupni prevoz na seminar. Odbor je ___ predlog sprejel, ker bi tako znižali stroške.",
+      "moznosti": [
+        "najin",
+        "njun",
+        "vajin"
+      ],
+      "pravilni_odgovor": "njun",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Njun« označuje pripadnost dvema osebama, o katerih govorimo. Primer: »Nina in Bor sta avtorja, mi pa bomo predstavili njun načrt.«",
+      "tipicna_napaka": "Mešani spol avtorjev ne zahteva množinskega zaimka; za dve osebi uporabimo »njun«.",
+      "oznake": [
+        "MOD-05",
+        "svojilni_zaimki_dvojina",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-DVO-077",
+      "kategorija": "dvojina",
+      "podkategorija": "rodilnik_dvojine",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Zvezo »oba potrjena načrta« postavite v pravilno obliko za vrzel. Vpišite samo to zvezo in ohranite vrstni red besed.",
+      "kontekst": "Brez ___ ne moremo naročiti materiala, saj električar potrebuje načrt napeljave in načrt razsvetljave.",
+      "moznosti": [],
+      "pravilni_odgovor": "obeh potrjenih načrtov",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za »brez« uporabimo rodilnik: »brez obeh potrjenih načrtov«. Primer: »Brez obeh ključev ne moremo odpreti omare.«",
+      "tipicna_napaka": "Za predlogom »brez« ne uporabite orodnika »obema potrjenima načrtoma«.",
+      "oznake": [
+        "MOD-05",
+        "rodilnik_dvojine",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-DVO-078",
+      "kategorija": "dvojina",
+      "podkategorija": "mestnik_dvojine",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Zvezo »dve dodatni možnosti« postavite v pravilno obliko za vrzel. Vpišite samo to zvezo in ohranite vrstni red besed.",
+      "kontekst": "Na sestanku smo se pogovarjali o ___ za večerni prevoz, vendar še nobene nismo izbrali.",
+      "moznosti": [],
+      "pravilni_odgovor": "dveh dodatnih možnostih",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za »pogovarjati se o« uporabimo mestnik: »o dveh dodatnih možnostih«. Primer: »Govorimo o dveh novih postajah.«",
+      "tipicna_napaka": "Po predlogu »o« ne uporabite dajalnika »dvema dodatnima možnostma«.",
+      "oznake": [
+        "MOD-05",
+        "mestnik_dvojine",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-DVO-079",
+      "kategorija": "dvojina",
+      "podkategorija": "moska_dvojina_casi",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Za dva moška v prvo vrzel vpišite glagol »končati« v pretekliku, v drugo pa »predstaviti« v prihodnjiku, obakrat s pomožnim glagolom. Odgovora ločite s podpičjem.",
+      "kontekst": "Pripravnika ___ pregled podatkov že včeraj, ugotovitve pa ___ jutri na sestanku.",
+      "moznosti": [],
+      "pravilni_odgovor": "sta končala; bosta predstavila",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pri dveh moških uporabimo »sta« za preteklik in »bosta« za prihodnjik. Primer: »Soseda sta pospravila garažo in bosta odpeljala odpadke.«",
+      "tipicna_napaka": "Ne izpustite pomožnih glagolov in ne uporabite množinskih oblik »so končali« ali »bodo predstavili«.",
+      "oznake": [
+        "MOD-05",
+        "moska_dvojina_casi",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-DVO-080",
+      "kategorija": "dvojina",
+      "podkategorija": "mesani_spol_ujemanje",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Prepišite celo poved in popravite samo obliki »odločili« in »obiskali«, da bosta ustrezali mešanemu paru. Drugih besed in njihovega vrstnega reda ne spreminjajte.",
+      "kontekst": "Brat in sestra sta se odločili, da bosta obiskali tečaj o urejanju družinskih financ.",
+      "moznosti": [],
+      "pravilni_odgovor": "Brat in sestra sta se odločila, da bosta obiskala tečaj o urejanju družinskih financ.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za moškega in žensko uporabimo moško dvojino v obeh delih povedi. Primer: »Oče in mama sta sklenila, da bosta ostala doma.«",
+      "tipicna_napaka": "Pomožna glagola »sta« in »bosta« sta že pravilna; popraviti je treba ženski obliki na -li.",
+      "oznake": [
+        "MOD-05",
+        "mesani_spol_ujemanje",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-FRA-077",
+      "kategorija": "frazeologija_in_pregovori",
+      "podkategorija": "iti_po_zlu",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kaj v tem kontekstu pomeni zveza »šlo po zlu«?",
+      "kontekst": "Ekipa je več tednov pripravljala predstavitev, nato pa se je dan pred nastopom pokvaril disk z edino kopijo gradiva. Vodja je dejal, da je vse njihovo delo šlo po zlu.",
+      "moznosti": [
+        "Delo je bilo po nesreči poslano drugemu naročniku.",
+        "Trud je bil zaman, ker njegovega rezultata niso mogli uporabiti.",
+        "Delo so uspešno dokončali kljub neprijetnim dogodkom."
+      ],
+      "pravilni_odgovor": "Trud je bil zaman, ker njegovega rezultata niso mogli uporabiti.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Če gre nekaj po zlu, propade ali izgubi vrednost. Primer: »Brez hlajenja je šla vsa zaloga hrane po zlu.«",
+      "tipicna_napaka": "Zveza ne pomeni uspeha v težkih razmerah, ampak izgubo ali neuspeh.",
+      "oznake": [
+        "MOD-03",
+        "iti_po_zlu",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-FRA-078",
+      "kategorija": "frazeologija_in_pregovori",
+      "podkategorija": "drzati_besedo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kaj pomeni, da je sodelavec »držal besedo«?",
+      "kontekst": "Sodelavec je obljubil, da bo ostal do konca inventure. Čeprav je trajala dlje od pričakovanj, je držal besedo in pomagal do večera.",
+      "moznosti": [
+        "Izpolnil je tisto, kar je obljubil.",
+        "Ves čas je govoril namesto drugih.",
+        "Svoje mnenje je ohranil zase."
+      ],
+      "pravilni_odgovor": "Izpolnil je tisto, kar je obljubil.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Držati besedo« pomeni izpolniti obljubo. Primer: »Obljubila je pomoč in držala besedo.«",
+      "tipicna_napaka": "Besede »držati« tu ne razumemo kot molčati ali dolgo govoriti.",
+      "oznake": [
+        "MOD-03",
+        "drzati_besedo",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-FRA-079",
+      "kategorija": "frazeologija_in_pregovori",
+      "podkategorija": "potegniti_kratko",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kaj v pogovoru pomeni zveza »potegnil kratko«?",
+      "kontekst": "Pri novi delitvi izmen je večina dobila proste sobote, Marku pa so ostali skoraj vsi sobotni termini. V pogovoru s prijateljem je rekel, da je pri dogovoru potegnil kratko.",
+      "moznosti": [
+        "Delal bo krajši delovni čas kot sodelavci.",
+        "Pogovor o izmenah je končal hitreje kot drugi.",
+        "Pri delitvi je bil na slabšem od drugih."
+      ],
+      "pravilni_odgovor": "Pri delitvi je bil na slabšem od drugih.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Potegniti kratko« pomeni dobiti slabši izid ali biti prikrajšan. Primer: »Pri delitvi stroškov sem potegnil kratko in plačal največ.«",
+      "tipicna_napaka": "Beseda »kratko« tu ne govori o trajanju dela ali pogovora.",
+      "oznake": [
+        "MOD-03",
+        "potegniti_kratko",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-FRA-080",
+      "kategorija": "frazeologija_in_pregovori",
+      "podkategorija": "dati_zeleno_luc",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kaj pomeni zveza »dala zeleno luč« v novici?",
+      "kontekst": "Občina je po preverjanju dokumentacije dala zeleno luč prenovi stare tržnice. Izvajalec lahko naslednji teden začne delati.",
+      "moznosti": [
+        "Zahtevala je, da izvajalec zamenja javno razsvetljavo.",
+        "Dovolila je začetek prenove.",
+        "Prenovo je preložila na naslednje leto."
+      ],
+      "pravilni_odgovor": "Dovolila je začetek prenove.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Dati zeleno luč« pomeni nekaj odobriti ali dovoliti začetek. Primer: »Vodja je dal zeleno luč nakupu nove opreme.«",
+      "tipicna_napaka": "Zveza v novici ne opisuje barve svetilk, temveč dovoljenje za izvedbo.",
+      "oznake": [
+        "MOD-03",
+        "dati_zeleno_luc",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-FRA-081",
+      "kategorija": "frazeologija_in_pregovori",
+      "podkategorija": "pasti_v_vodo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kaj pomeni, da je dogovor »padel v vodo«?",
+      "kontekst": "Društvi sta načrtovali skupni poletni festival, vendar je eno tik pred podpisom odstopilo. Dogovor je padel v vodo, zato bosta pripravili ločena dogodka.",
+      "moznosti": [
+        "Dogovor se ni uresničil.",
+        "Dogodek bodo izvedli ob reki.",
+        "Dogovor so prestavili na deževen dan."
+      ],
+      "pravilni_odgovor": "Dogovor se ni uresničil.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ko načrt ali dogovor »pade v vodo«, se ne uresniči. Primer: »Zaradi odpovedi prevoza je izlet padel v vodo.«",
+      "tipicna_napaka": "Zveza ne pove, kje ali ob kakšnem vremenu bo dogodek, ampak da je načrt propadel.",
+      "oznake": [
+        "MOD-03",
+        "pasti_v_vodo",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-FRA-082",
+      "kategorija": "frazeologija_in_pregovori",
+      "podkategorija": "imeti_zadnjo_besedo",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kaj pomeni zveza »ima zadnjo besedo«?",
+      "kontekst": "Člani komisije lahko predlagajo spremembe programa, vendar ima pri potrditvi stroškov zadnjo besedo direktorica. Brez njene odobritve nakupa ne morejo izvesti.",
+      "moznosti": [
+        "Direktorica mora dobesedno zadnja spregovoriti na vsaki seji.",
+        "Direktorica zapisuje zadnjo poved vsakega zapisnika.",
+        "Direktorica sprejme dokončno odločitev o stroških."
+      ],
+      "pravilni_odgovor": "Direktorica sprejme dokončno odločitev o stroških.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Kdor »ima zadnjo besedo«, dokončno odloča. Primer: »O barvi sten se pogovorimo, pri izbiri pa ima zadnjo besedo lastnica.«",
+      "tipicna_napaka": "Ne sklepajte, da gre zgolj za vrstni red govorcev; pomembna je pristojnost za odločanje.",
+      "oznake": [
+        "MOD-03",
+        "imeti_zadnjo_besedo",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-FRA-083",
+      "kategorija": "frazeologija_in_pregovori",
+      "podkategorija": "drzati_jezik_za_zobmi",
+      "raven": "B2",
+      "tip_naloge": "parafraza",
+      "navodilo": "Prepišite celo poved. Zvezo »je molčala« nadomestite s frazemom »držati jezik za zobmi« v istem času in spolu. Preostalih besed in njihovega vrstnega reda ne spreminjajte.",
+      "kontekst": "Čeprav so jo sodelavci spraševali o presenečenju, je molčala.",
+      "moznosti": [],
+      "pravilni_odgovor": "Čeprav so jo sodelavci spraševali o presenečenju, je držala jezik za zobmi.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Držati jezik za zobmi« pomeni molčati oziroma česa ne izdati. Primer: »Za darilo vem, a bom držal jezik za zobmi.«",
+      "tipicna_napaka": "Ohranite žensko obliko »je držala« in sestavino »za zobmi«, ne »med zobmi«.",
+      "oznake": [
+        "MOD-03",
+        "drzati_jezik_za_zobmi",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-FRA-084",
+      "kategorija": "frazeologija_in_pregovori",
+      "podkategorija": "vleci_za_nos",
+      "raven": "B2",
+      "tip_naloge": "parafraza",
+      "navodilo": "Prepišite celo poved. Besedo »zavajal« nadomestite s frazemom »vleči za nos« v istem času in spolu. Preostalih besed in njihovega vrstnega reda ne spreminjajte.",
+      "kontekst": "Ponudnik je kupce zavajal, ko je oglaševal neobstoječe popuste.",
+      "moznosti": [],
+      "pravilni_odgovor": "Ponudnik je kupce vlekel za nos, ko je oglaševal neobstoječe popuste.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Vleči koga za nos« pomeni zavajati ali varati ga. Primer: »Trgovec nas je vlekel za nos z lažnimi obljubami.«",
+      "tipicna_napaka": "Ohranite predmet »kupce«; frazem se glasi »vleči koga za nos«, ne »vleči komu nos«.",
+      "oznake": [
+        "MOD-03",
+        "vleci_za_nos",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-FRA-085",
+      "kategorija": "frazeologija_in_pregovori",
+      "podkategorija": "pomesti_pod_preprogo",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Prepišite celo poved in v frazemu zamenjajte samo besedo »zaveso« s pravilno besedo. Drugih besed in njihovega vrstnega reda ne spreminjajte.",
+      "kontekst": "Vodstvo je skušalo napako pri obračunu pomesti pod zaveso, vendar so zaposleni zahtevali pojasnilo.",
+      "moznosti": [],
+      "pravilni_odgovor": "Vodstvo je skušalo napako pri obračunu pomesti pod preprogo, vendar so zaposleni zahtevali pojasnilo.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Pomesti kaj pod preprogo« pomeni prikriti težavo, namesto da bi jo rešili. Primer: »Pritožbe ne smemo pomesti pod preprogo.«",
+      "tipicna_napaka": "V tem frazemu uporabimo »preprogo«, ne »zaveso«.",
+      "oznake": [
+        "MOD-03",
+        "pomesti_pod_preprogo",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-VID-081",
+      "kategorija": "glagolski_vid",
+      "podkategorija": "potek_in_dokoncanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite par oblik za vrzeli: prva naj izraža potek brez uspešnega izida, druga pa uspešen zaključek.",
+      "kontekst": "Serviser ___ računalnik ves dopoldan, a napake ni odpravil. Šele naslednji dan ga ___ in vrnil lastniku.",
+      "moznosti": [
+        "je popravil; je popravljal",
+        "je popravil; je popravil",
+        "je popravljal; je popravil"
+      ],
+      "pravilni_odgovor": "je popravljal; je popravil",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Popravljati« opisuje potek, »popraviti« pa dosežen rezultat. Primer: »Kolo sem popravljal eno uro, nato sem ga končno popravil.«",
+      "tipicna_napaka": "Dolgo delo še ne pomeni uspešnega zaključka; prvi stavek izrecno pove, da napaka ni bila odpravljena.",
+      "oznake": [
+        "MOD-04",
+        "potek_in_dokoncanje",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-VID-082",
+      "kategorija": "glagolski_vid",
+      "podkategorija": "zanikani_velelnik_ponavljanje",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite velelnik, s katerim eni osebi prepovemo ponavljajoče se preverjanje.",
+      "kontekst": "Med pogovorom s stranko ne ___ telefona vsakih nekaj minut, saj daješ vtis, da je ne poslušaš.",
+      "moznosti": [
+        "preverjaj",
+        "preveri",
+        "preveriti"
+      ],
+      "pravilni_odgovor": "preverjaj",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pri prepovedi ponavljajočega se dejanja uporabimo nedovršnik. Primer: »Med vožnjo ne preverjaj sporočil.«",
+      "tipicna_napaka": "Oblika »ne preveri« bi se nanašala na enkraten rezultat in ne ustreza prepovedi ponavljanja.",
+      "oznake": [
+        "MOD-04",
+        "zanikani_velelnik_ponavljanje",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-VID-083",
+      "kategorija": "glagolski_vid",
+      "podkategorija": "fazni_glagoli_zacetek_konec",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite nedoločnika, ki ustrezata glagoloma »začeti« in »nehati«, po vrsti za obe vrzeli.",
+      "kontekst": "Ko smo začeli ___ račune po datumih, smo našli manjkajoče potrdilo in nehali ___ njegovo kopijo.",
+      "moznosti": [
+        "razvrstiti; iskati",
+        "razvrščati; iskati",
+        "razvrščati; poiskati"
+      ],
+      "pravilni_odgovor": "razvrščati; iskati",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob »začeti« in »nehati« uporabimo nedovršnik, ker govorimo o začetku ali koncu poteka. Primer: »Začeli smo pospravljati in nehali klepetati.«",
+      "tipicna_napaka": "Ob faznih glagolih ne uporabite dovršnih nedoločnikov »razvrstiti« in »poiskati«.",
+      "oznake": [
+        "MOD-04",
+        "fazni_glagoli_zacetek_konec",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-VID-084",
+      "kategorija": "glagolski_vid",
+      "podkategorija": "fazni_glagoli_nadaljevanje",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite samo ustrezni nedoločnik iz para »urejati/urediti«.",
+      "kontekst": "Po kratkem odmoru nameravam nadaljevati ___ seznam prijavljenih, ki ga pred kosilom še nisem dokončala.",
+      "moznosti": [],
+      "pravilni_odgovor": "urejati",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Nadaljevati« se povezuje z nedovršnikom, saj delo še poteka. Primer: »Po odmoru nadaljujemo pregledovati prijave.«",
+      "tipicna_napaka": "Dovršnik »urediti« poudari zaključek in ne sodi za glagol »nadaljevati«.",
+      "oznake": [
+        "MOD-04",
+        "fazni_glagoli_nadaljevanje",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-VID-085",
+      "kategorija": "glagolski_vid",
+      "podkategorija": "ponavljanje_in_enkraten_izid",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "V prvo vrzel vpišite obliko glagola »odpirati« za navado v pretekliku, v drugo pa obliko glagola »odpreti« za enkratno dokončano dejanje. Govori ženska; pomožni glagol »sem« je že zapisan. Odgovora ločite s podpičjem.",
+      "kontekst": "Lani sem vsako jutro ___ trgovino in pripravljala izložbo. Danes sem jo zaradi dostave izjemoma ___ že ob šestih.",
+      "moznosti": [],
+      "pravilni_odgovor": "odpirala; odprla",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Nedovršnik poudari ponavljajoče se opravilo, dovršnik pa enkratno dejanje z rezultatom. Primer: »Navadno sem odpirala ob osmih, danes pa sem odprla prej.«",
+      "tipicna_napaka": "V drugo vrzel ne prenesite oblike »odpirala«, saj navodilo zahteva enkratno dokončano dejanje.",
+      "oznake": [
+        "MOD-04",
+        "ponavljanje_in_enkraten_izid",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-ROD-081",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "zanikanje_daljsi_predmet",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko celotnega predmeta ob zanikanem glagolu.",
+      "kontekst": "Čeprav smo jih naročili že prejšnji teden, še nismo prejeli ___ za novo opremo.",
+      "moznosti": [
+        "obljubljene rezervne dele",
+        "obljubljenih rezervnih delov",
+        "obljubljenim rezervnim delom"
+      ],
+      "pravilni_odgovor": "obljubljenih rezervnih delov",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob »nismo prejeli« uporabimo rodilnik in prilagodimo vse besede v zvezi. Primer: »Nismo prejeli naročenih žarnic.«",
+      "tipicna_napaka": "Ne pustite samostalnika in pridevnikov v tožilniku »obljubljene rezervne dele«.",
+      "oznake": [
+        "MOD-02",
+        "zanikanje_daljsi_predmet",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-ROD-082",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "brezosebni_preteklik",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko za poved brez osebka z zvezo »ni bilo«.",
+      "kontekst": "Med kratkim postankom ni bilo ___ za ogled razstave, zato smo si jo ogledali na spletu.",
+      "moznosti": [
+        "primerna priložnost",
+        "primerno priložnost",
+        "primerne priložnosti"
+      ],
+      "pravilni_odgovor": "primerne priložnosti",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V zvezi »ni bilo« je stvar, ki je manjkala, v rodilniku. Primer: »Za pogovor ni bilo primernega trenutka.«",
+      "tipicna_napaka": "Ob »ni bilo« ne uporabite imenovalnika »primerna priložnost« ali tožilnika »primerno priložnost«.",
+      "oznake": [
+        "MOD-02",
+        "brezosebni_preteklik",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-ROD-083",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "delni_rodilnik",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko za nedoločeno manjšo količino soka.",
+      "kontekst": "V vrč nalij malo ___, preostanek pa pusti v steklenici za poznejše goste.",
+      "moznosti": [
+        "jabolčnega soka",
+        "jabolčni sok",
+        "jabolčnemu soku"
+      ],
+      "pravilni_odgovor": "jabolčnega soka",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za »malo« uporabimo rodilnik, s katerim izrazimo del snovi. Primer: »Prilij malo vode, ostalo pa pusti v steklenici.«",
+      "tipicna_napaka": "Za »malo« ne uporabite tožilnika »jabolčni sok«, ampak rodilnik »jabolčnega soka«.",
+      "oznake": [
+        "MOD-02",
+        "delni_rodilnik",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-ROD-084",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "zanikanje_daljsi_predmet",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Zvezo »zadnja pisna ponudba izbranega izvajalca« postavite v pravilno obliko ob zanikanju. Vpišite samo celotno zvezo in ohranite vrstni red besed.",
+      "kontekst": "Zaradi nejasne končne cene odbor ni potrdil ___, temveč je zahteval nov izračun.",
+      "moznosti": [],
+      "pravilni_odgovor": "zadnje pisne ponudbe izbranega izvajalca",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob »ni potrdil« se ponudba spremeni v rodilnik, zveza »izbranega izvajalca« pa ostane enaka. Primer: »Nismo potrdili nove ponudbe našega dobavitelja.«",
+      "tipicna_napaka": "Ne spreminjajte samo samostalnika: tudi »zadnja pisna« mora postati »zadnje pisne«.",
+      "oznake": [
+        "MOD-02",
+        "zanikanje_daljsi_predmet",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-ROD-085",
+      "kategorija": "rodilnik_zanikanja",
+      "podkategorija": "brezosebni_preteklik",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Prepišite celo poved. Popravite samo zvezi »ni bil« in »noben prost termin«, da bo pravilna poved brez osebka z zvezo »ni bilo«. Drugih besed in njihovega vrstnega reda ne spreminjajte.",
+      "kontekst": "Prejšnji teden ni bil noben prost termin za menjavo pnevmatik.",
+      "moznosti": [],
+      "pravilni_odgovor": "Prejšnji teden ni bilo nobenega prostega termina za menjavo pnevmatik.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ko povemo, da nečesa ni bilo na voljo, uporabimo »ni bilo« in rodilnik. Primer: »V soboto ni bilo prostega mesta.«",
+      "tipicna_napaka": "Ne ohranite moške oblike »ni bil« ali imenovalnika »noben prost termin«.",
+      "oznake": [
+        "MOD-02",
+        "brezosebni_preteklik",
+        "paket_h16_b2",
+        "avtorsko"
+      ]
+    },
+    {
+      "id": "C1-SKL-184",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "vracanje_povedi",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Katera poved se najbolje povezuje z besedilom pred vrzeljo in za njo?",
+      "kontekst": "Muzej bo ob razstavi starih družinskih filmov pripravil pogovore z njihovimi lastniki. Obiskovalci si lahko mesto rezervirajo na spletu, vendar del rednih obiskovalcev ne uporablja interneta. Organizatorji želijo, da bi se lahko prijavili tudi oni. ___ Na njem bo receptor po telefonskem klicu označil izbrani termin in število oseb. Tako za rezervacijo ne bo nujna uporaba računalnika.",
+      "moznosti": [
+        "Zato bodo vse prijave sprejemali izključno prek spletnega obrazca.",
+        "Zato bodo pri recepciji vodili tudi papirni seznam rezervacij.",
+        "Zato bodo odpovedali pogovore, za katere so mesta že rezervirana."
+      ],
+      "pravilni_odgovor": "Zato bodo pri recepciji vodili tudi papirni seznam rezervacij.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Na njem« se nanaša na papirni seznam, ki omogoča prijavo po telefonu. Primer: »Pripravimo seznam in nanj zapišemo rezervacije.«",
+      "tipicna_napaka": "Spletni obrazec ne pomaga ljudem brez interneta in ne pojasni, na čem bo receptor označeval prijave.",
+      "oznake": [
+        "MOD-06",
+        "vracanje_povedi",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_a"
+      ]
+    },
+    {
+      "id": "C1-SKL-185",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "vracanje_povedi",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite poved, ki smiselno zapolni vrzel in pojasni predlagano ureditev.",
+      "kontekst": "Obnovljena sprehajalna pot ob potoku poteka mimo travnika, kjer gnezdijo ptice. Nekateri obiskovalci so prosili za klopi tik ob gnezdih, naravovarstveniki pa opozarjajo, da bi tam posedanje motilo ptice. ___ Od tam bodo sprehajalci še vedno videli travnik, do gnezd pa bo dovolj razdalje. Predlog omogoča počitek in hkrati varuje mir na občutljivem delu poti.",
+      "moznosti": [
+        "Zato bodo klopi postavili ob razgledni točki na nasprotnem bregu.",
+        "Zato bodo klopi namestili neposredno med gnezda.",
+        "Zato bodo s poti odstranili vsa mesta, kjer bi se bilo mogoče ustaviti."
+      ],
+      "pravilni_odgovor": "Zato bodo klopi postavili ob razgledni točki na nasprotnem bregu.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pravilna poved uvede kraj, na katerega se nanaša »od tam«, in upošteva mir ptic. Primer: »Sedemo na drugem bregu in od tam opazujemo travnik.«",
+      "tipicna_napaka": "Predlog mora omogočiti tako počitek kot dovolj veliko razdaljo do gnezd; odstranitev vseh počivališč ne izpolni obeh ciljev.",
+      "oznake": [
+        "MOD-06",
+        "vracanje_povedi",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_a"
+      ]
+    },
+    {
+      "id": "C1-SKL-186",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "vracanje_povedi",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite poved, ki ohrani smiselno zaporedje dogodkov in povezavo z naslednjo povedjo.",
+      "kontekst": "Krajevno društvo bo prvič organiziralo izmenjavo semen. Prostovoljci so pripravili navodila za označevanje vrečk, a niso prepričani, ali jih bodo vsi razumeli. Preden jih dokončno natisnejo, želijo preveriti njihovo jasnost. ___ Njihove pripombe bodo uporabili pri zadnjih popravkih, šele nato bodo navodila razdelili vsem sodelujočim. Tako bodo morebitne nejasnosti odpravili še pred dogodkom.",
+      "moznosti": [
+        "Vrečke bodo razdelili brez oznak, da bi se izognili vprašanjem.",
+        "Navodila bodo brez preverjanja natisnili v končni obliki.",
+        "Osnutek bodo zato dali v preizkus trem vrtičkarjem, ki pri pripravi niso sodelovali."
+      ],
+      "pravilni_odgovor": "Osnutek bodo zato dali v preizkus trem vrtičkarjem, ki pri pripravi niso sodelovali.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Njihove pripombe« se nanašajo na vrtičkarje, ki bodo preizkusili osnutek. Primer: »Prosim tri sosede za mnenje in upoštevam njihove pripombe.«",
+      "tipicna_napaka": "Končni tisk pred preizkusom bi obrnil navedeno zaporedje in ne bi pojasnil, čigave pripombe bodo upoštevali.",
+      "oznake": [
+        "MOD-06",
+        "vracanje_povedi",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_a"
+      ]
+    },
+    {
+      "id": "C1-SKL-187",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "nanasanje_izraza",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Na katero skrb se nanaša izraz »ta zadržek« v zadnji povedi?",
+      "kontekst": "Šola želi občasno odpreti telovadnico za brezplačno vadbo odraslih. Hišnik podpira večjo uporabo prostora, vendar opozarja, da po večerni vadbi ne bo nikogar, ki bi pospravil opremo. Predstavnica udeležencev je predlagala, naj za red vsakokrat poskrbi vnaprej določena dvojica. Ravnateljica meni, da bi s tem lahko odpravili »ta zadržek«.",
+      "moznosti": [
+        "Na skrb, da bi brezplačna vadba odraslim povzročila previsoke stroške.",
+        "Na skrb, da po vadbi nihče ne bo pospravil opreme.",
+        "Na skrb, da odrasli telovadnice ne želijo uporabljati."
+      ],
+      "pravilni_odgovor": "Na skrb, da po vadbi nihče ne bo pospravil opreme.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Ta zadržek« povzema hišnikovo opozorilo o pospravljanju. Primer: »Ne vemo, kdo bo pospravil; dogovor o dežurstvu odpravi to skrb.«",
+      "tipicna_napaka": "Izraz ne povzema hišnikovega nasprotovanja vadbi, saj jo podpira; skrbi ga le ureditev po njej.",
+      "oznake": [
+        "MOD-06",
+        "nanasanje_izraza",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_d"
+      ]
+    },
+    {
+      "id": "C1-SKL-188",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "nanasanje_izraza",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kaj v besedilu označuje izraz »oboje«?",
+      "kontekst": "Na sejmu rabljenih oblačil bodo organizatorji letos uvedli dve novosti: popravljalnico manjših poškodb in kotiček za nasvete o vzdrževanju tkanin. Za popravljalnico so že našli šiviljo, za nasvete pa prostovoljko z izkušnjami v pralnici. Obiskovalci bodo lahko »oboje« uporabljali brez doplačila; nakup oblačila ne bo pogoj za obisk.",
+      "moznosti": [
+        "Popravljanje manjših poškodb in svetovanje o vzdrževanju tkanin.",
+        "Nakup rabljenih oblačil in delo prostovoljke.",
+        "Šiviljo in prostovoljko kot dve obiskovalki sejma."
+      ],
+      "pravilni_odgovor": "Popravljanje manjših poškodb in svetovanje o vzdrževanju tkanin.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Oboje« se nanaša na dve uvedeni storitvi, ne na osebi, ki ju izvajata. Primer: »Ponujamo popravilo in nasvet; oboje je brezplačno.«",
+      "tipicna_napaka": "Ne izberite zgolj dveh bližnjih samostalnikov; glagol »uporabljati« in vsebina kažeta na storitvi.",
+      "oznake": [
+        "MOD-06",
+        "nanasanje_izraza",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_d"
+      ]
+    },
+    {
+      "id": "C1-SKL-189",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "nanasanje_izraza",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Na katero ravnanje se nanaša izraz »Takšna praksa«?",
+      "kontekst": "V pekarni so stranke pogosto naročale pecivo, nato pa ga niso prevzele. Zdaj zaposleni dan pred prevzemom pošljejo sporočilo in prosijo za potrditev. Če stranka naročilo pravočasno odpove, lahko načrtovano količino zmanjšajo, še preden začnejo peči. »Takšna praksa« zmanjšuje količino neprodanega peciva, ne da bi morali od vseh strank zahtevati predplačilo.",
+      "moznosti": [
+        "Na zahtevanje predplačila od vsake stranke.",
+        "Na peko enake količine peciva ne glede na potrjena naročila.",
+        "Na predhodno potrjevanje naročil, ki omogoča pravočasno prilagoditev količine."
+      ],
+      "pravilni_odgovor": "Na predhodno potrjevanje naročil, ki omogoča pravočasno prilagoditev količine.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Izraz povzema postopek preverjanja naročil in prilagajanja peke. Primer: »Naročilo potrdimo dan prej, zato spečemo le potrebno količino.«",
+      "tipicna_napaka": "Predplačilo je omenjeno kot druga možnost, ne kot postopek, ki ga pekarna zdaj uporablja.",
+      "oznake": [
+        "MOD-06",
+        "nanasanje_izraza",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_d"
+      ]
+    },
+    {
+      "id": "C1-SLO-102",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "primerjava_stalisc",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Katera primerjava pravilno povzame razliko med Petrino podporo in Davidovim pogojem?",
+      "kontekst": "Tržnica bi bila po novem ob petkih odprta do 19. ure.\n\nPetra: »Daljši čas podpiram, ker se iz službe vrnem šele ob petih. Tako bi lahko kupovala pri domačih pridelovalcih tudi med tednom.«\n\nDavid: »Za podaljšanje bi glasoval le, če stojnice zvečer ne bi bile dražje za najem. Manjši prodajalci si dodatnih stroškov težko privoščijo.«\n\nLara: »Podaljšanja ne podpiram niti ob enaki najemnini. Svojo stojnico vodim sama in večere potrebujem za počitek.«",
+      "moznosti": [
+        "Petra poudarja lažji obisk po službi, David pa podporo pogojuje z nespremenjeno najemnino za prodajalce.",
+        "Petra zahteva cenejše izdelke, David pa podaljšanje podpira brez dodatnih pogojev.",
+        "Petra in David oba zavračata podaljšanje, ker bi jima vzelo čas za počitek."
+      ],
+      "pravilni_odgovor": "Petra poudarja lažji obisk po službi, David pa podporo pogojuje z nespremenjeno najemnino za prodajalce.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Petra vidi korist za obiskovalce, David pa s »le, če« postavi pogoj za prodajalce. Primer: »Daljši urnik podpiram, če najem ostane enako drag.«",
+      "tipicna_napaka": "David govori o najemnini stojnic, ne o cenah izdelkov; Larinega razloga za zavrnitev ne pripišite njemu.",
+      "oznake": [
+        "MOD-07",
+        "primerjava_stalisc",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_c",
+        "urnik_trznice"
+      ]
+    },
+    {
+      "id": "C1-SLO-103",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "primerjava_stalisc",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kdo elektronske račune podpira pogojno in s katerim razlogom?",
+      "kontekst": "Trgovina želi tiskane račune nadomestiti z elektronskimi.\n\nNeža: »Zamisel podpiram. Račune tako ali tako shranjujem na telefonu, papirnate pa pogosto izgubim.«\n\nUroš: »Prehod bi podprl, če bi kupec še vedno lahko brez zapletov dobil papirni račun. Moja mama nima pametnega telefona in ga tudi ne namerava kupiti.«\n\nJasna: »Proti sem tudi ob možnosti papirnega računa. Za navaden nakup ne želim trgovini posredovati svojega elektronskega naslova.«",
+      "moznosti": [
+        "Jasna, ker bi ob natisnjenem računu z veseljem posredovala svoj naslov.",
+        "Uroš, ker želi ohraniti dostop do računa tudi za ljudi brez pametnega telefona.",
+        "Neža, ker zahteva, da vsi kupci dobijo samo papirni račun."
+      ],
+      "pravilni_odgovor": "Uroš, ker želi ohraniti dostop do računa tudi za ljudi brez pametnega telefona.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Uroš postavi pogoj, da možnost ostane dostopna tudi njegovi mami. Primer: »Elektronski račun sprejmem, če lahko drugi še vedno izberejo papirnega.«",
+      "tipicna_napaka": "Jasna uvedbi nasprotuje tudi ob papirni možnosti; to ni pogojna podpora.",
+      "oznake": [
+        "MOD-07",
+        "primerjava_stalisc",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_c",
+        "elektronski_racuni"
+      ]
+    },
+    {
+      "id": "C1-SLO-104",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "primerjava_stalisc",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Katera ugotovitev pravilno loči med Borisovim zadržkom in Vidinim nasprotovanjem?",
+      "kontekst": "Stanovalci razpravljajo o skupnem kompostniku na dvorišču.\n\nAnja: »Predlog podpiram. Organske odpadke bi uporabili na našem vrtu, namesto da jih odvažamo drugam.«\n\nBoris: »Kompostnik bi podprl šele, ko določimo, kdo bo skrbel zanj. Brez rednega vzdrževanja bi se lahko pojavile neprijetne vonjave.«\n\nVida: »Tudi ob dobrem vzdrževanju sem proti. Na majhnem dvorišču bi raje ohranila prostor za otroško igro.«",
+      "moznosti": [
+        "Boris in Vida oba podpirata kompostnik brez dodatnih dogovorov.",
+        "Boris želi več prostora za igro, Vida pa pred podporo zahteva razpored vzdrževanja.",
+        "Boris zahteva dogovor o skrbi za kompostnik, Vida pa daje prednost drugi rabi prostora."
+      ],
+      "pravilni_odgovor": "Boris zahteva dogovor o skrbi za kompostnik, Vida pa daje prednost drugi rabi prostora.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Borisov »šele, ko« izraža pogoj, Vida pa predlog zavrača tudi ob njegovi izpolnitvi. Primer: »Vzdrževanje me prepriča, pomanjkanja prostora pa ne reši.«",
+      "tipicna_napaka": "Dobrega vzdrževanja ne obravnavajte kot rešitev Vidinega pomisleka, saj govori o prostoru.",
+      "oznake": [
+        "MOD-07",
+        "primerjava_stalisc",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_c",
+        "skupni_kompostnik"
+      ]
+    },
+    {
+      "id": "C1-SLO-105",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "primerjava_stalisc",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Katera trditev pravilno pojasni Tanino podporo in Mihev pogoj?",
+      "kontekst": "Organizator predlaga, da bi obiskovalci med koncertom telefone pustili v zaklenjenih omaricah.\n\nTana: »Predlog podpiram. Ko pred mano nihče ne snema, lahko bolje vidim oder in se posvetim glasbi.«\n\nMiha: »To bi sprejel le, če bi lahko telefon kadarkoli prevzel pri vhodu. Doma imam majhnega otroka in moram med odmorom preveriti, ali je vse v redu.«\n\nEma: »Proti sem. Rada posnamem kratek del nastopa za osebni spomin, zato želim telefon obdržati pri sebi.«",
+      "moznosti": [
+        "Tana želi neoviran pogled na oder, Miha pa potrebuje možnost dostopa do telefona.",
+        "Tana podpira snemanje celotnega koncerta, Miha pa telefonu nasprotuje zaradi motenja glasbe.",
+        "Tana in Miha oba zavračata omarice, ker želita posnetek za spomin."
+      ],
+      "pravilni_odgovor": "Tana želi neoviran pogled na oder, Miha pa potrebuje možnost dostopa do telefona.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Tana navede korist brez dodatnega pogoja, Miha pa sprejem poveže z dostopom do telefona. Primer: »Telefon odložim, če ga lahko po potrebi vzamem nazaj.«",
+      "tipicna_napaka": "Miheve potrebe po stiku z domom ne zamenjajte z Emino željo po snemanju.",
+      "oznake": [
+        "MOD-07",
+        "primerjava_stalisc",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_c",
+        "telefoni_na_koncertu"
+      ]
+    },
+    {
+      "id": "C1-SLO-106",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "primerjava_stalisc",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Katera primerjava pravilno povzema stališči do simbolične vstopnine?",
+      "kontekst": "Društvo razmišlja o vstopnini dveh evrov za mesečno popravljalnico gospodinjskih predmetov.\n\nKatja: »Vstopnino podpiram. Z njo bi kupili lepilo, vijake in drug drobni material, ki ga prostovoljci zdaj plačujejo sami.«\n\nPeter: »Sprejel bi jo samo, če bi ljudem v finančni stiski omogočili brezplačen vstop. Dva evra nista za vsakogar zanemarljiv strošek.«\n\nSara: »Plačljivega vstopa ne podpiram niti ob izjemah. Raje bi postavila skrinjico za prostovoljne prispevke, da nikomur ne bi bilo treba pojasnjevati svojega položaja.«",
+      "moznosti": [
+        "Katja želi plačati prostovoljcem za vsako uro dela, Peter pa zavrača vsako obliko vstopnine.",
+        "Katja vidi vir za nakup materiala, Peter pa soglasje pogojuje z brezplačno možnostjo za ljudi v stiski.",
+        "Katja in Peter oba predlagata izključno prostovoljne prispevke brez vstopnine."
+      ],
+      "pravilni_odgovor": "Katja vidi vir za nakup materiala, Peter pa soglasje pogojuje z brezplačno možnostjo za ljudi v stiski.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Katja poudarja stroške materiala, Peter pa s »samo, če« varuje dostop ljudi v stiski. Primer: »Prispevek sprejmem, če zaradi njega nihče ne ostane zunaj.«",
+      "tipicna_napaka": "Petrove pogojne podpore ne enačite s Sarinim predlogom, ki vstopnino v celoti nadomesti s prostovoljnimi prispevki.",
+      "oznake": [
+        "MOD-07",
+        "primerjava_stalisc",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_c",
+        "financiranje_popravljalnice"
+      ]
+    },
+    {
+      "id": "C1-SLO-107",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "primerjava_stalisc",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Katera ugotovitev pravilno pojasni razliko med Majo in Alešem?",
+      "kontekst": "V službeni menzi predlagajo en dan v tednu izključno brezmesna kosila.\n\nMaja: »Predlog podpiram. Tako bi poskusila nove jedi, ki jih doma navadno ne pripravim.«\n\nAleš: »Brezmesni dan bi podprl le, če bi bilo na izbiro tudi kosilo brez mlečnih izdelkov. Zaradi svoje prehrane ne morem vsakokrat jesti sira ali smetane.«\n\nZoran: »Predlogu nasprotujem. Vsak dan bi rad izbiral med mesnim in brezmesnim obrokom, ne glede na to, katere sestavine bi uporabili.«",
+      "moznosti": [
+        "Maja predlog zavrača, ker ne mara novih jedi, Aleš pa zahteva mesni obrok vsak dan.",
+        "Maja in Aleš oba podpirata predlog brez dodatnih pogojev, saj mlečne jedi ustrezajo obema.",
+        "Maja želi spoznati nove jedi, Aleš pa podporo pogojuje z obrokom brez mlečnih izdelkov."
+      ],
+      "pravilni_odgovor": "Maja želi spoznati nove jedi, Aleš pa podporo pogojuje z obrokom brez mlečnih izdelkov.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Majo pritegne raznolikost jedi, Aleš pa zahteva možnost, ki ustreza njegovi prehrani. Primer: »Brezmesni dan podpiram, če lahko izberem tudi jed brez sira.«",
+      "tipicna_napaka": "Aleševega pogoja ne zamenjajte z Zoranovo zahtevo po mesni izbiri vsak dan.",
+      "oznake": [
+        "MOD-07",
+        "primerjava_stalisc",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_c",
+        "prehrana_v_menzi"
+      ]
     }
   ]
 }
