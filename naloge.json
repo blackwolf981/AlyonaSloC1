@@ -18165,6 +18165,680 @@
       "slovnicna_razlaga": "Za morem uporabimo nedoločnik strinjati, s povsem pa ublažimo nestrinjanje. Zgled: »Ne morem se povsem strinjati z oceno.«",
       "tipicna_napaka": "Za morem ne uporabimo osebne oblike strinjam; se je že v zahtevanem začetku in ga ne ponovimo.",
       "oznake": ["MOD-07", "vljudno_strinjanje_nestrinjanje", "paket_h14_b2"]
+    },
+    {
+      "id": "C1-SKL-174",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "vrni_manjkajoco_poved",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite poved, ki zapolni vrzel in se smiselno poveže s celotnim besedilom.",
+      "kontekst": "Na srečanju za popravilo oblačil so prostovoljci sprva sami šivali, obiskovalci pa so čakali na popravljene izdelke. Obiskovalci so povedali, da bi radi znali podobne poškodbe naslednjič odpraviti doma. ___ Od takrat šivanko držijo obiskovalci, prostovoljci pa jim le pokažejo postopek in svetujejo.",
+      "moznosti": [
+        "Zato so prostovoljci uvedli prevzem oblačil brez navzočnosti njihovih lastnikov.",
+        "Zato so srečanje preoblikovali tako, da se obiskovalci popravila naučijo z lastnim delom.",
+        "Zato so prostovoljci začeli popravljati več oblačil hkrati, da bi skrajšali čakanje."
+      ],
+      "pravilni_odgovor": "Zato so srečanje preoblikovali tako, da se obiskovalci popravila naučijo z lastnim delom.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Podatek, da šivanko zdaj držijo obiskovalci, pokaže spremembo iz storitve v učenje. Primer: »Gumb prišijem sama, mentor pa mi pomaga.«",
+      "tipicna_napaka": "Ne izberite rešitve za krajše čakanje: obiskovalci so želeli predvsem pridobiti znanje.",
+      "oznake": [
+        "MOD-06",
+        "manjkajoca_poved",
+        "paket_h16_b2",
+        "h16_pilot",
+        "oblika_a",
+        "avtorsko",
+        "kohezija",
+        "sprememba_nacrta"
+      ]
+    },
+    {
+      "id": "C1-SKL-175",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "vrni_manjkajoco_poved",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite poved, ki zapolni vrzel in pojasni odločitev v zadnji povedi.",
+      "kontekst": "Mali kino je ob torkih poskusno uvedel projekcije domačih filmov s podnapisi za gluhe in naglušne. Število prodanih vstopnic je ostalo enako kot pred uvedbo podnapisov. ___ Kino je zato takšne projekcije ohranil zaradi boljše dostopnosti, čeprav niso povečale obiska.",
+      "moznosti": [
+        "Odzivi so pokazali, da podnapisi gledalcem niso olajšali spremljanja filmov.",
+        "Po poskusnem obdobju se je vodstvo odločilo, da bo torkove projekcije ukinilo.",
+        "Več naglušnih gledalcev pa je sporočilo, da lahko zdaj brez težav sledijo pogovorom v filmu."
+      ],
+      "pravilni_odgovor": "Več naglušnih gledalcev pa je sporočilo, da lahko zdaj brez težav sledijo pogovorom v filmu.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Kino je projekcije ohranil zaradi lažjega spremljanja filmov, ne zaradi več prodanih vstopnic. Primer: »Obisk je enak, vendar gledalci bolje razumejo dialog.«",
+      "tipicna_napaka": "Enako število obiskovalcev še ne pomeni, da sprememba nikomur ni koristila.",
+      "oznake": [
+        "MOD-06",
+        "manjkajoca_poved",
+        "paket_h16_b2",
+        "h16_pilot",
+        "oblika_a",
+        "avtorsko",
+        "kohezija",
+        "nasprotje"
+      ]
+    },
+    {
+      "id": "C1-SKL-176",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "vrni_manjkajoco_poved",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite poved, ki zapolni vrzel in pojasni, zakaj so prispevek vrnili avtorju.",
+      "kontekst": "Uredništvo krajevnega radia je zbiralo kratke pripovedi o prvih zaposlitvah. Avtorji so smeli nastopiti anonimno, vendar so morali uredništvu zaupati svoje ime, da bi lahko preverilo izvor prispevka. ___ Prispevek so zato vrnili avtorju v dopolnitev in ga prosili samo za manjkajoče ime.",
+      "moznosti": [
+        "Eden od avtorjev je poslal pripoved in svoj elektronski naslov, svojega imena pa ni navedel.",
+        "Eden od avtorjev je uredništvu sporočil svoje ime, poslušalcem pa se ni želel predstaviti.",
+        "Eden od avtorjev je ob podpisani pripovedi prosil, naj njegovo ime preberejo tudi v oddaji."
+      ],
+      "pravilni_odgovor": "Eden od avtorjev je poslal pripoved in svoj elektronski naslov, svojega imena pa ni navedel.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Besedilo razlikuje med anonimnostjo v oddaji in obveznim imenom za uredništvo. Primer: »Urednica pozna moje ime, poslušalci pa ne.«",
+      "tipicna_napaka": "Dovoljenja za anonimni nastop ne razumite kot dovoljenje, da avtor tudi uredništvu zamolči ime.",
+      "oznake": [
+        "MOD-06",
+        "manjkajoca_poved",
+        "paket_h16_b2",
+        "h16_pilot",
+        "oblika_a",
+        "avtorsko",
+        "kohezija",
+        "vzrok_in_posledica"
+      ]
+    },
+    {
+      "id": "C1-SKL-177",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "vrni_manjkajoco_poved",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite poved, ki zapolni vrzel in pojasni spremembo pri zalivanju skupnega vrta.",
+      "kontekst": "Na skupnem vrtu so se stanovalci dogovorili, da bo vsak zalil grede, ko bo imel čas. Po prvem vročem tednu so ugotovili, da so bile nekatere grede večkrat zalite, druge pa so ostale suhe. ___ Zdaj vsak vnaprej ve, kateri dan je na vrsti, po zalivanju pa svoje delo označi na seznamu.",
+      "moznosti": [
+        "Zato so zalivanje še naprej prepustili naključnim obiskovalcem brez dogovorjenih obveznosti.",
+        "Zato so pripravili tedenski razpored in uvedli beleženje opravljenega zalivanja.",
+        "Zato so zalivanje vseh gred prepustili enemu stanovalcu, ki ga opravi po lastni presoji."
+      ],
+      "pravilni_odgovor": "Zato so pripravili tedenski razpored in uvedli beleženje opravljenega zalivanja.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Razpored in seznam odpravita težavo, ker delo ni več prepuščeno naključju. Primer: »V torek zalijem jaz in to označim na seznamu.«",
+      "tipicna_napaka": "Poved mora pojasniti tako določene dneve kot beleženje dela v nadaljevanju.",
+      "oznake": [
+        "MOD-06",
+        "manjkajoca_poved",
+        "paket_h16_b2",
+        "oblika_a",
+        "avtorsko",
+        "skupni_vrt"
+      ]
+    },
+    {
+      "id": "C1-SKL-178",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "vrni_manjkajoco_poved",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite poved, ki zapolni vrzel in pojasni, kako so vodnik prilagodili obiskovalcem.",
+      "kontekst": "Muzejski zvočni vodnik je obiskovalca vodil skozi vse razstavne prostore po določenem vrstnem redu. Starši z majhnimi otroki so pogosto odšli, še preden so prišli do predmetov, ki so jih najbolj zanimali. ___ Tako lahko družina izbere le tri predmete iz različnih sob in posluša njihove opise, ne da bi morala opraviti celotno pot.",
+      "moznosti": [
+        "Zato so dodali možnost, da obiskovalec sam izbere posamezne opise ne glede na vrstni red prostorov.",
+        "Zato so poslušanje vsakega naslednjega opisa omogočili šele po poslušanju vseh prejšnjih.",
+        "Zato so vse opise povezali v en posnetek, ki obiskovalca brez možnosti izbire vodi skozi razstavo."
+      ],
+      "pravilni_odgovor": "Zato so dodali možnost, da obiskovalec sam izbere posamezne opise ne glede na vrstni red prostorov.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Nadaljevanje zahteva prosto izbiro opisov iz različnih sob. Primer: »Poslušali bomo samo opis ladje, ure in kolesa.«",
+      "tipicna_napaka": "Obvezno poslušanje vseh opisov po vrsti družini ne bi omogočilo opisane izbire.",
+      "oznake": [
+        "MOD-06",
+        "manjkajoca_poved",
+        "paket_h16_b2",
+        "oblika_a",
+        "avtorsko",
+        "dostopnost_muzeja"
+      ]
+    },
+    {
+      "id": "C1-SKL-179",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "nanasanje_izraza",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Na koga se nanaša izraz »slednji« v besedilu?",
+      "kontekst": "Vodnica je skupino najprej odpeljala do stojnice z medom, nato pa do delujočega mlina. Ob koncu ogleda sta obiskovalce pozdravila čebelar in mlinar; »slednji« jim je pokazal še prostor, ki med rednim ogledom ni dostopen. Vodnica je medtem pri izhodu preverila, ali so se zbrali vsi člani skupine.",
+      "moznosti": [
+        "Na mlinarja, ki je omenjen za čebelarjem.",
+        "Na čebelarja, pri katerem se je skupina ustavila najprej.",
+        "Na vodnico, ki je skupino spremljala med ogledom."
+      ],
+      "pravilni_odgovor": "Na mlinarja, ki je omenjen za čebelarjem.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "»Slednji« se nanaša na drugega od pravkar naštetih, torej na mlinarja. Primer: »Prišla sta Luka in Peter; slednji je prinesel kruh.«",
+      "tipicna_napaka": "Upoštevajte vrstni red oseb v isti povedi, ne vrstnega reda postankov med ogledom.",
+      "oznake": [
+        "MOD-06",
+        "nanasanje_izraza",
+        "paket_h16_b2",
+        "h16_pilot",
+        "oblika_d",
+        "avtorsko",
+        "nanasanje",
+        "slednji"
+      ]
+    },
+    {
+      "id": "C1-SKL-180",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "nanasanje_izraza",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Na katero dejanje se nanaša izraz »pri tem« v besedilu?",
+      "kontekst": "Po zadnji predstavi so igralci odnesli kulise v skladišče. Kostumografinja je nato razvrščala oblačila po velikosti, pomočnica pa ji je »pri tem« pomagala tako, da je brala oznake na ovratnikih. Ko sta končali razvrščanje, sta skupaj sestavili seznam manjkajočih oblačil.",
+      "moznosti": [
+        "Na odnašanje kulis v skladišče po predstavi.",
+        "Na razvrščanje oblačil po velikosti.",
+        "Na sestavljanje seznama manjkajočih oblačil."
+      ],
+      "pravilni_odgovor": "Na razvrščanje oblačil po velikosti.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Branje oznak je pomoč pri pravkar omenjenem razvrščanju oblačil, seznam pa sestavita šele pozneje. Primer: »Urejam knjige, sestra pa mi pri tem pomaga.«",
+      "tipicna_napaka": "Izraza ne povežite s poznejšim sestavljanjem seznama ali s prejšnjim delom igralcev.",
+      "oznake": [
+        "MOD-06",
+        "nanasanje_izraza",
+        "paket_h16_b2",
+        "h16_pilot",
+        "oblika_d",
+        "avtorsko",
+        "nanasanje",
+        "pri_tem"
+      ]
+    },
+    {
+      "id": "C1-SKL-181",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "nanasanje_izraza",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Na katero okoliščino se nanaša izraz »zaradi tega« v zadnji povedi?",
+      "kontekst": "Organizatorji izmenjave knjig so pričakovali predvsem obisk odraslih. Tik pred začetkom so ugotovili, da je večina prijavljenih družin z otroki, mlajšimi od deset let. Prostovoljka je »zaradi tega« predlagala, naj poleg miz za izmenjavo uredijo še kotiček za branje slikanic.",
+      "moznosti": [
+        "Na prvotno pričakovanje, da bodo prišli predvsem odrasli.",
+        "Na odločitev, da bodo v bralnem kotičku izmenjevali samo slikanice.",
+        "Na ugotovitev, da bodo med obiskovalci prevladovale družine z mlajšimi otroki."
+      ],
+      "pravilni_odgovor": "Na ugotovitev, da bodo med obiskovalci prevladovale družine z mlajšimi otroki.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Predlog bralnega kotička je odziv na novo informacijo o obiskovalcih. Primer: »Prišli bodo tudi otroci, zato pripravimo slikanice.«",
+      "tipicna_napaka": "Ločite prvotno pričakovanje od poznejše ugotovitve, zaradi katere prostovoljka predlaga spremembo.",
+      "oznake": [
+        "MOD-06",
+        "nanasanje_izraza",
+        "paket_h16_b2",
+        "oblika_d",
+        "avtorsko",
+        "vzrocna_povezava"
+      ]
+    },
+    {
+      "id": "C1-SKL-182",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "nanasanje_izraza",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kaj označuje izraz »Takšna rešitev« v zadnji povedi?",
+      "kontekst": "Društvo bi rado omogočilo izposojo orodja tudi članom, ki delajo dopoldne, vendar nima denarja za več ur dela knjižničarja. Predsednica je predlagala, naj člani orodje naročijo po spletu in ga zvečer prevzamejo v omarici s kodo. Knjižničar bi naročila pripravil med rednim delovnim časom. »Takšna rešitev« bi razširila možnosti prevzema brez dodatnih ur njegovega dela.",
+      "moznosti": [
+        "Spletno naročanje z večernim prevzemom v omarici in pripravo naročil v rednem delovnem času.",
+        "Večerno osebno izposojo pri knjižničarju, ki bi zato delal dlje.",
+        "Omejitev izposoje na člane, ki lahko orodje prevzamejo dopoldne."
+      ],
+      "pravilni_odgovor": "Spletno naročanje z večernim prevzemom v omarici in pripravo naročil v rednem delovnem času.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Izraz povzema celoten predlog, ki združuje način naročanja, pripravo in prevzem. Primer: »Naročilo pripravim dopoldne, vi ga prevzamete zvečer.«",
+      "tipicna_napaka": "Izraz ne označuje dodatnega večernega dela knjižničarja, saj ga predlog prav s prevzemno omarico odpravi.",
+      "oznake": [
+        "MOD-06",
+        "nanasanje_izraza",
+        "paket_h16_b2",
+        "oblika_d",
+        "avtorsko",
+        "povzemanje_predloga"
+      ]
+    },
+    {
+      "id": "C1-SKL-183",
+      "kategorija": "skladnja_in_slog",
+      "podkategorija": "nanasanje_izraza",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Na katero spremembo se nanaša izraz »s tem« v zadnji povedi?",
+      "kontekst": "V krajevnem glasilu so prej objavljali le končne sklepe sej. Urednica je predlagala, da bi ob vsakem sklepu dodali kratko pojasnilo, katere druge možnosti so obravnavali in zakaj jih niso izbrali. Člani odbora so predlog sprejeli, ker bi »s tem« bralci lažje razumeli razloge za odločitve.",
+      "moznosti": [
+        "Na objavljanje končnih sklepov brez dodatnih podatkov o razpravi.",
+        "Na dodajanje pojasnil o obravnavanih možnostih in razlogih za njihovo zavrnitev.",
+        "Na vnaprejšnje obveščanje bralcev o času in kraju prihodnjih sej."
+      ],
+      "pravilni_odgovor": "Na dodajanje pojasnil o obravnavanih možnostih in razlogih za njihovo zavrnitev.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Bralcem bi razloge za odločitve približala nova pojasnila ob sklepih. Primer: »Dodamo razloge in s tem odločitev bolje pojasnimo.«",
+      "tipicna_napaka": "Izraza ne povežite samo s starim načinom objavljanja, saj se nanaša na predlagano dopolnitev.",
+      "oznake": [
+        "MOD-06",
+        "nanasanje_izraza",
+        "paket_h16_b2",
+        "oblika_d",
+        "avtorsko",
+        "povezovanje_povedi"
+      ]
+    },
+    {
+      "id": "C1-PRA-037",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "popravi_napacen_povzetek",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Povzetek vsebuje eno vsebinsko napako. Izberite popravek, ki je skladen z izvirnim obvestilom.",
+      "kontekst": "Izvirno obvestilo:\nVečerni obisk observatorija bo v petek ob 20. uri. Ob jasnem nebu bomo opazovali zvezde skozi teleskop. Ob oblačnem vremenu bo namesto opazovanja predstavitev v dvorani, obisk pa bomo odpovedali le ob napovedanem neurju. O morebitni odpovedi bomo prijavljene obvestili do petka opoldne.\n\nPovzetek:\nObisk observatorija je predviden za petek ob 20. uri. Odpovedali ga bodo že ob oblačnem vremenu, prijavljene pa bodo o odpovedi obvestili do petka opoldne.",
+      "moznosti": [
+        "Začetek obiska bo v petek opoldne, ne ob 20. uri.",
+        "Oblačnost spremeni program; razlog za odpoved je napovedano neurje.",
+        "Prijavljene bodo o odpovedi obvestili šele po predvidenem začetku obiska."
+      ],
+      "pravilni_odgovor": "Oblačnost spremeni program; razlog za odpoved je napovedano neurje.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Odloča del »obisk pa bomo odpovedali le ob napovedanem neurju«. Primer: »Če je oblačno, gremo v dvorano; ob napovedanem neurju obiska ni.«",
+      "tipicna_napaka": "Zamenjave dejavnosti ne enačite z odpovedjo celotnega obiska.",
+      "oznake": [
+        "MOD-08",
+        "napacen_povzetek",
+        "paket_h16_b2",
+        "h16_pilot",
+        "oblika_b",
+        "avtorsko",
+        "povzetek",
+        "pogoj"
+      ]
+    },
+    {
+      "id": "C1-PRA-038",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "popravi_napacen_povzetek",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Povzetek vsebuje eno vsebinsko napako. Izberite pravilno ugotovitev o dovoljeni izposoji.",
+      "kontekst": "Izvirno obvestilo:\nV društveni garderobi si lahko za pust izposodite največ dva kostuma na gospodinjstvo, ne glede na število njegovih članov. Izposoja je brezplačna, vse izposojene kostume pa vrnite do srede. Rezervacije sprejemamo po telefonu.\n\nPovzetek:\nVsak član gospodinjstva si lahko brezplačno izposodi največ dva kostuma. Kostume je treba vrniti do srede, rezervirati pa jih je mogoče po telefonu.",
+      "moznosti": [
+        "Za izposojo vsakega kostuma je treba plačati, rezervacija pa je brezplačna.",
+        "Kostume je treba do srede rezervirati, vrniti pa jih je mogoče pozneje.",
+        "Omejitev dveh kostumov velja za celotno gospodinjstvo, ne za vsakega člana posebej."
+      ],
+      "pravilni_odgovor": "Omejitev dveh kostumov velja za celotno gospodinjstvo, ne za vsakega člana posebej.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Odloča podatek »največ dva kostuma na gospodinjstvo, ne glede na število njegovih članov«. Primer: »Tudi štiričlanska družina si lahko izposodi le dva kostuma.«",
+      "tipicna_napaka": "Dovoljenega števila kostumov ne množite s številom družinskih članov.",
+      "oznake": [
+        "MOD-08",
+        "napacen_povzetek",
+        "paket_h16_b2",
+        "h16_pilot",
+        "oblika_b",
+        "avtorsko",
+        "povzetek",
+        "kolicina"
+      ]
+    },
+    {
+      "id": "C1-PRA-039",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "popravi_napacen_povzetek",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Povzetek vsebuje eno vsebinsko napako. Izberite popravek glede obveznega uvajanja.",
+      "kontekst": "Izvirno sporočilo:\nV zavetišču bo uvajanje prostovoljcev za sprehajanje psov v soboto ob 9. uri. Udeležba je obvezna za nove prostovoljce. Tistim, ki so naše uvajanje že opravili, ga ni treba ponavljati. Vsi, ki želite ta konec tedna sprehajati pse, se vpišite na seznam do četrtka.\n\nPovzetek:\nVsi prostovoljci se morajo v soboto ob 9. uri udeležiti uvajanja. Kdor želi ta konec tedna sprehajati pse, se mora do četrtka vpisati na seznam.",
+      "moznosti": [
+        "Uvajanja ni treba ponavljati prostovoljcem, ki so ga v tem zavetišču že opravili.",
+        "Na seznam za sprehajanje se morajo vpisati samo novi prostovoljci.",
+        "Novi prostovoljci se lahko sami odločijo, ali bodo prišli na uvajanje."
+      ],
+      "pravilni_odgovor": "Uvajanja ni treba ponavljati prostovoljcem, ki so ga v tem zavetišču že opravili.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Izjemo določa poved »Tistim, ki so naše uvajanje že opravili, ga ni treba ponavljati.« Primer: »Uvajanje že poznam, na seznam za sprehajanje pa se vseeno vpišem.«",
+      "tipicna_napaka": "Ločite obvezno uvajanje za nove prostovoljce od vpisa na seznam, ki velja za vse sprehajalce.",
+      "oznake": [
+        "MOD-08",
+        "napacen_povzetek",
+        "paket_h16_b2",
+        "h16_pilot",
+        "oblika_b",
+        "avtorsko",
+        "povzetek",
+        "obveznost_in_izjema"
+      ]
+    },
+    {
+      "id": "C1-PRA-040",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "popravi_napacen_povzetek",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Povzetek vsebuje eno vsebinsko napako. Izberite popravek glede plačila izposoje.",
+      "kontekst": "Izvirno obvestilo:\nNa sejmu si lahko za prevoz večjih nakupov izposodite ročni voziček. Ob prevzemu pustite 20 evrov varščine, ki jo ob pravočasni vrnitvi nepoškodovanega vozička v celoti dobite nazaj. Izposoja je sicer brezplačna. Voziček vrnite isti dan do 18. ure.\n\nPovzetek:\nZa izposojo vozička je treba plačati 20 evrov, ki jih po vrnitvi ne dobite nazaj. Voziček morate vrniti isti dan do 18. ure.",
+      "moznosti": [
+        "Voziček lahko brez doplačila obdržite do naslednjega dne.",
+        "Varščino dobite nazaj tudi, če vrnete poškodovan voziček.",
+        "Znesek 20 evrov je vračljiva varščina; sama izposoja je brezplačna."
+      ],
+      "pravilni_odgovor": "Znesek 20 evrov je vračljiva varščina; sama izposoja je brezplačna.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Varščina se ob izpolnjenih pogojih vrne in zato ni cena izposoje. Primer: »Voziček vrnem pravočasno in nepoškodovan, zato dobim 20 evrov nazaj.«",
+      "tipicna_napaka": "Začasno oddanega zneska ne zamenjajte z dokončnim plačilom storitve.",
+      "oznake": [
+        "MOD-08",
+        "napacen_povzetek",
+        "paket_h16_b2",
+        "oblika_b",
+        "avtorsko",
+        "varscina_in_placilo"
+      ]
+    },
+    {
+      "id": "C1-PRA-041",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "popravi_napacen_povzetek",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Povzetek vsebuje eno vsebinsko napako. Izberite popravek glede potrditve udeležbe.",
+      "kontekst": "Izvirno sporočilo:\nPo oddaji prijavnice za tečaj računalništva boste samodejno prejeli potrdilo, da smo prijavo prejeli. To še ne zagotavlja prostega mesta. Udeležbo bomo dokončno potrdili z ločenim sporočilom po preverjanju števila prijav. Tečaj se začne v ponedeljek ob 17. uri.\n\nPovzetek:\nSamodejno potrdilo o prejemu prijave že zagotavlja mesto na tečaju. Tečaj se začne v ponedeljek ob 17. uri.",
+      "moznosti": [
+        "Mesto je zagotovljeno šele z ločenim sporočilom o dokončni potrditvi udeležbe.",
+        "Tečaj se začne takoj po oddaji prijavnice, ne v ponedeljek.",
+        "Samodejno potrdilo pomeni, da organizator prijave ni prejel."
+      ],
+      "pravilni_odgovor": "Mesto je zagotovljeno šele z ločenim sporočilom o dokončni potrditvi udeležbe.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Prvo sporočilo potrjuje le prejem prijave, drugo pa udeležbo. Primer: »Prijavo so prejeli, na potrditev mesta pa še čakam.«",
+      "tipicna_napaka": "Potrdila o prejemu prijave ne razumite kot dokončne potrditve prostega mesta.",
+      "oznake": [
+        "MOD-08",
+        "napacen_povzetek",
+        "paket_h16_b2",
+        "oblika_b",
+        "avtorsko",
+        "prijava_in_potrditev"
+      ]
+    },
+    {
+      "id": "C1-PRA-042",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "oseba_in_ponudba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite ponudbo, ki izpolnjuje vse tri Nikine pogoje za digitalizacijo posnetkov.",
+      "kontekst": "Nika želi digitalizirati družinske posnetke. Ima tri pogoje: ponudnik mora sprejemati kasete VHS, skupna cena za njene štiri kasete ne sme preseči 60 evrov, kasete pa mora biti mogoče poslati po pošti.\n\nPonudba A – Spomin: Sprejemamo kasete VHS. Skupna cena za štiri kasete z vsemi stroški je 56 evrov. Kasete sprejemamo in vračamo po pošti.\n\nPonudba B – Domači arhiv: Sprejemamo kasete VHS. Skupna cena za štiri kasete z vsemi stroški je 56 evrov. Kasete sprejemamo izključno osebno v poslovalnici.\n\nPonudba C – Novi zapis: Sprejemamo kasete VHS. Skupna cena za štiri kasete z vsemi stroški je 72 evrov. Kasete sprejemamo in vračamo po pošti.",
+      "moznosti": [
+        "Ponudba A – Spomin.",
+        "Ponudba B – Domači arhiv.",
+        "Ponudba C – Novi zapis."
+      ],
+      "pravilni_odgovor": "Ponudba A – Spomin.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ponudba A sprejema VHS, stane 56 evrov in omogoča pošiljanje; B odpade zaradi osebne oddaje, C pa zaradi cene. Primer: »Ustreza mi le storitev, ki izpolni vse tri pogoje.«",
+      "tipicna_napaka": "Ne izberite ponudbe samo zaradi cene ali pošiljanja; preveriti morate vse tri pogoje hkrati.",
+      "oznake": [
+        "MOD-08",
+        "oseba_in_ponudba",
+        "paket_h16_b2",
+        "h16_pilot",
+        "oblika_e",
+        "avtorsko",
+        "ujemanje_pogojev",
+        "digitalizacija"
+      ]
+    },
+    {
+      "id": "C1-PRA-043",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "oseba_in_ponudba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite lončarsko delavnico, ki izpolnjuje vse tri Denisove pogoje.",
+      "kontekst": "Denis želi obiskati lončarsko delavnico. Ima tri pogoje: delavnica mora biti primerna za popolne začetnike, potekati mora v soboto v celoti med 9. in 13. uro, skupna cena z materialom pa ne sme preseči 45 evrov.\n\nPonudba A – Vrč: Sobota od 10. do 12. ure. Cena z vsem materialom je 40 evrov. Delavnica je namenjena udeležencem, ki že samostojno oblikujejo glino; začetnikov ne sprejemamo.\n\nPonudba B – Skleda: Sobota od 14. do 16. ure. Cena z vsem materialom je 40 evrov. Predznanje ni potrebno.\n\nPonudba C – Skodelica: Sobota od 10. do 12. ure. Cena z vsem materialom je 45 evrov. Delavnica je namenjena popolnim začetnikom.",
+      "moznosti": [
+        "Ponudba A – Vrč.",
+        "Ponudba B – Skleda.",
+        "Ponudba C – Skodelica."
+      ],
+      "pravilni_odgovor": "Ponudba C – Skodelica.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ponudba C ustreza predznanju, urniku in ceni; A zahteva izkušnje, B pa poteka prepozno. Primer: »Največ 45 evrov pomeni, da je tudi cena 45 evrov sprejemljiva.«",
+      "tipicna_napaka": "Cene 45 evrov ne izločite: Denisov pogoj prepoveduje le višjo ceno.",
+      "oznake": [
+        "MOD-08",
+        "oseba_in_ponudba",
+        "paket_h16_b2",
+        "h16_pilot",
+        "oblika_e",
+        "avtorsko",
+        "ujemanje_pogojev",
+        "prosti_cas"
+      ]
+    },
+    {
+      "id": "C1-PRA-044",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "oseba_in_ponudba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite prevoz, ki izpolnjuje vse tri Sarine pogoje za pot na izlet.",
+      "kontekst": "Sara potuje z otroškim vozičkom, ki ga ne more zložiti. Ima tri pogoje: prevoz mora sprejemati nezložene otroške vozičke, na cilj mora prispeti najpozneje ob 10. uri, povratna vozovnica pa ne sme stati več kot 18 evrov.\n\nPonudba A – Hitra pot: Nezloženi otroški vozički so dovoljeni. Prihod na cilj je ob 10.15. Povratna vozovnica stane 16 evrov.\n\nPonudba B – Jutranja povezava: Nezloženi otroški vozički so dovoljeni. Prihod na cilj je ob 9.50. Povratna vozovnica stane 18 evrov.\n\nPonudba C – Mali prevoz: Prihod na cilj je ob 9.40. Povratna vozovnica stane 16 evrov. Otroške vozičke sprejemamo le zložene.",
+      "moznosti": [
+        "Ponudba A – Hitra pot.",
+        "Ponudba B – Jutranja povezava.",
+        "Ponudba C – Mali prevoz."
+      ],
+      "pravilni_odgovor": "Ponudba B – Jutranja povezava.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "B ustreza vozičku, času prihoda in ceni; A prispe prepozno, C pa zahteva zložen voziček. Primer: »Cena največ 18 evrov vključuje tudi vozovnico za 18 evrov.«",
+      "tipicna_napaka": "Preverite čas prihoda, ne le cene, in upoštevajte, da Sara vozička ne more zložiti.",
+      "oznake": [
+        "MOD-08",
+        "oseba_in_ponudba",
+        "paket_h16_b2",
+        "oblika_e",
+        "avtorsko",
+        "prevoz"
+      ]
+    },
+    {
+      "id": "C1-PRA-045",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "oseba_in_ponudba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite prostor, ki izpolnjuje vse tri Petrove pogoje za vajo.",
+      "kontekst": "Peter išče prostor za vajo z glasbeno skupino. Ima tri pogoje: prostor mora biti na voljo v sredo ves čas od 18. do 20. ure, dovoljevati mora uporabo bobnov, skupna cena za dve uri pa ne sme preseči 30 evrov.\n\nPonudba A – Ritem: Sreda od 18. do 20. ure. Bobni so dovoljeni. Skupna cena za dve uri je 40 evrov.\n\nPonudba B – Tiha soba: Sreda od 18. do 20. ure. Skupna cena za dve uri je 25 evrov. Bobni niso dovoljeni.\n\nPonudba C – Oder: Sreda od 17. do 21. ure. Bobni so dovoljeni. Skupna cena za izbrani dve uri je 30 evrov.",
+      "moznosti": [
+        "Ponudba A – Ritem.",
+        "Ponudba B – Tiha soba.",
+        "Ponudba C – Oder."
+      ],
+      "pravilni_odgovor": "Ponudba C – Oder.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "C omogoča obe zahtevani uri in bobne za 30 evrov; A je predraga, B pa bobnov ne dovoljuje. Primer: »Prostor je prost od 17. do 21. ure, zato lahko vadimo od 18. do 20. ure.«",
+      "tipicna_napaka": "Širši čas razpoložljivosti ne pomeni, da mora Peter najeti prostor za vse štiri ure.",
+      "oznake": [
+        "MOD-08",
+        "oseba_in_ponudba",
+        "paket_h16_b2",
+        "oblika_e",
+        "avtorsko",
+        "najem_prostora"
+      ]
+    },
+    {
+      "id": "C1-PRA-046",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "oseba_in_ponudba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite storitev, ki izpolnjuje vse tri Majine pogoje za prevzem paketa.",
+      "kontekst": "Maja želi prevzeti paket po službi. Ima tri pogoje: prevzem mora biti mogoč v petek ob 19. uri, na prevzemnem mestu mora biti mogoče plačati z gotovino, hramba do petka pa mora biti brezplačna.\n\nPonudba A – Večerna točka: Petek od 16. do 20. ure. Plačilo je mogoče z gotovino ali kartico. Hramba do petka je brezplačna.\n\nPonudba B – Paketna omarica: Dostop je mogoč vsak dan ob katerikoli uri. Plačilo je mogoče samo s kartico. Hramba do petka je brezplačna.\n\nPonudba C – Soseska: Petek od 16. do 18. ure. Plačilo je mogoče z gotovino ali kartico. Hramba do petka je brezplačna.",
+      "moznosti": [
+        "Ponudba A – Večerna točka.",
+        "Ponudba B – Paketna omarica.",
+        "Ponudba C – Soseska."
+      ],
+      "pravilni_odgovor": "Ponudba A – Večerna točka.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "A izpolnjuje vse tri pogoje; B ne sprejema gotovine, C pa se zapre pred 19. uro. Primer: »Po službi pridem ob sedmih in plačam z bankovci.«",
+      "tipicna_napaka": "Dostopnost ob katerikoli uri sama ne zadostuje, če plačilo z gotovino ni mogoče.",
+      "oznake": [
+        "MOD-08",
+        "oseba_in_ponudba",
+        "paket_h16_b2",
+        "oblika_e",
+        "avtorsko",
+        "prevzem_paketa"
+      ]
+    },
+    {
+      "id": "C1-SLO-097",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "primerjava_stalisc",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kdo skupno sušilnico podpira le pod določenim pogojem in zakaj postavlja ta pogoj?",
+      "kontekst": "Stanovalci razmišljajo, da bi prazno kletno sobo uredili kot skupno sušilnico perila.\n\nIrena: »Predlog podpiram. V stanovanjih je malo prostora, kletna soba pa je že primerno prezračevana.«\n\nBojan: »Sušilnica bi bila koristna, vendar bi zanjo glasoval le, če uvedemo razpored uporabe. Nočem, da bi nekaj ljudi ves teden zasedalo vsa stojala.«\n\nKlara: »Proti sem, tudi če bi imeli razpored. To sobo bi raje namenila shranjevanju otroških vozičkov.«",
+      "moznosti": [
+        "Klara, ker bi podprla sušilnico, če bi stanovalci uvedli razpored uporabe.",
+        "Bojan, ker želi z razporedom preprečiti, da bi posamezniki zasedli vsa stojala.",
+        "Irena, ker bi podprla sušilnico šele po dodatni ureditvi prezračevanja."
+      ],
+      "pravilni_odgovor": "Bojan, ker želi z razporedom preprečiti, da bi posamezniki zasedli vsa stojala.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Bojanov »le, če uvedemo razpored« izraža pogoj za podporo in skrb za dostop vseh. Primer: »Strinjam se, če bomo vsi prišli na vrsto.«",
+      "tipicna_napaka": "Bojanovega pogoja ne zamenjajte s Klarinim nasprotovanjem tudi ob izpolnjenem pogoju.",
+      "oznake": [
+        "MOD-07",
+        "razlicni_stalisci",
+        "paket_h16_b2",
+        "h16_pilot",
+        "oblika_c",
+        "avtorsko",
+        "pogojno_soglasje",
+        "bivanje"
+      ]
+    },
+    {
+      "id": "C1-SLO-098",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "primerjava_stalisc",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Katera primerjava pravilno povzame stališči do manjših porcij in razloga zanju?",
+      "kontekst": "Restavracija želi poleg običajnih kosil ponuditi manjše porcije.\n\nTanja: »To podpiram, ker pogosto pustim del kosila na krožniku. Manjša porcija bi mi bolj ustrezala in zavrgli bi manj hrane.«\n\nMatic: »Manjši porciji ne nasprotujem, vendar bi jo naročil samo, če bi bila tudi cenejša. Za manj hrane ne želim plačati toliko kot za običajno kosilo.«",
+      "moznosti": [
+        "Tanja podpira predlog, ker pričakuje nižjo ceno, Matic pa bi manjšo porcijo naročil ne glede na ceno.",
+        "Tanja predlog zavrača zaradi ostankov hrane, Matic pa zato, ker vedno potrebuje veliko porcijo.",
+        "Tanja podpira predlog zaradi manj zavržene hrane, Matic pa svoj nakup pogojuje z nižjo ceno."
+      ],
+      "pravilni_odgovor": "Tanja podpira predlog zaradi manj zavržene hrane, Matic pa svoj nakup pogojuje z nižjo ceno.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Tanja poudari manj ostankov, Matic pa s »samo, če bi bila tudi cenejša« postavi cenovni pogoj. Primer: »Manjšo porcijo bi izbral, če bi zanjo plačal manj.«",
+      "tipicna_napaka": "Matic ne zavrača manjših porcij; zavrača enako ceno za manj hrane.",
+      "oznake": [
+        "MOD-07",
+        "razlicni_stalisci",
+        "paket_h16_b2",
+        "h16_pilot",
+        "oblika_c",
+        "avtorsko",
+        "pogojno_soglasje",
+        "prehrana"
+      ]
+    },
+    {
+      "id": "C1-SLO-099",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "primerjava_stalisc",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Katera primerjava pravilno pojasni razliko med Nejčevo podporo in Vesninim zadržkom?",
+      "kontekst": "Podjetje razmišlja o tem, da bi zaposlenim omogočilo dva dneva dela od doma na teden.\n\nNejc: »Predlog podpiram. Zaradi daljše poti bi prihranil veliko časa, s sodelavci pa lahko ostanem v stiku po videoklicu.«\n\nVesna: »Takšni možnosti ne nasprotujem, vendar pred uvedbo potrebujemo dogovor, kdaj moramo biti vsi dosegljivi. Sicer bom za vsak odgovor čakala do naslednjega dne.«\n\nGregor: »Dela od doma ne podpiram niti ob takšnem dogovoru. Pri svojem delu potrebujem neposreden stik s sodelavci.«",
+      "moznosti": [
+        "Nejc poudarja prihranek časa, Vesna pa podporo uvedbi pogojuje z dogovorom o skupni dosegljivosti.",
+        "Nejc uvedbo pogojuje z obveznimi videoklici, Vesna pa jo podpira brez dodatnega dogovora.",
+        "Nejc predlog zavrača zaradi dolge poti, Vesna pa mu nasprotuje tudi ob dogovoru o dosegljivosti."
+      ],
+      "pravilni_odgovor": "Nejc poudarja prihranek časa, Vesna pa podporo uvedbi pogojuje z dogovorom o skupni dosegljivosti.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Nejc vidi korist v krajši porabi časa, Vesna pa pred uvedbo zahteva jasen dogovor. Primer: »Delo od doma podpiram, če vemo, kdaj smo vsi dosegljivi.«",
+      "tipicna_napaka": "Vesninega pogoja ne zamenjajte z Gregorjevim nasprotovanjem ne glede na dogovor.",
+      "oznake": [
+        "MOD-07",
+        "razlicni_stalisci",
+        "paket_h16_b2",
+        "oblika_c",
+        "avtorsko",
+        "delo_od_doma"
+      ]
+    },
+    {
+      "id": "C1-SLO-100",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "primerjava_stalisc",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Kdo podpira uvedbo izposoje namesto dokončne razdelitve in s katerim razlogom?",
+      "kontekst": "Krajevno društvo je prejelo deset rabljenih tablic in razpravlja, kako jih ponuditi članom.\n\nAlenka: »Dala bi jih za stalno tistim, ki jih najbolj potrebujejo. Tako bi jim res pomagali pri vsakdanjih opravilih.«\n\nRok: »Raje bi uvedel izposojo za en mesec. Po vrnitvi bi tablico dobil naslednji član, zato bi od donacije imelo korist več ljudi.«\n\nMira: »Izposojo bi podprla samo, če bi društvo zagotovilo tudi pomoč pri uporabi. Brez nje nekateri tablice ne bi znali uporabljati.«",
+      "moznosti": [
+        "Alenka, ker želi z rednim vračanjem omogočiti uporabo več članom.",
+        "Rok, ker bi lahko iste tablice zaporedoma uporabljali različni člani.",
+        "Mira, ker meni, da pomoč pri uporabi ni potrebna."
+      ],
+      "pravilni_odgovor": "Rok, ker bi lahko iste tablice zaporedoma uporabljali različni člani.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Rok poveže izposojo z menjavanjem uporabnikov, Mira pa zahteva dodatno pomoč. Primer: »Ta mesec tablico uporabljam jaz, naslednji mesec jo dobi nekdo drug.«",
+      "tipicna_napaka": "Rokovega razloga ne pripišite Alenki, ki predlaga trajno razdelitev, ali Miri, ki postavlja pogoj.",
+      "oznake": [
+        "MOD-07",
+        "razlicni_stalisci",
+        "paket_h16_b2",
+        "oblika_c",
+        "avtorsko",
+        "skupna_raba_opreme"
+      ]
+    },
+    {
+      "id": "C1-SLO-101",
+      "kategorija": "slog_in_sopomenke",
+      "podkategorija": "primerjava_stalisc",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Katera ugotovitev pravilno razlikuje med Lukovim pogojem in Evino podporo predlogu?",
+      "kontekst": "Občina predlaga, da bi en parkirni prostor pred zdravstvenim domom namenila stojalom za kolesa.\n\nLuka: »Predlog bi podprl, če bi bližnje parkirno mesto označili za kratko ustavljanje pri prevozu bolnikov. Očeta težko spremljam daleč od vhoda.«\n\nEva: »Predlog podpiram že zdaj. S kolesom se vozim vsak dan in ga trenutno nimam kam varno prikleniti.«\n\nSamir: »Nisem še odločen. Najprej bi rad videl podatke o tem, koliko ljudi prihaja s kolesom in koliko jih pripeljejo svojci.«",
+      "moznosti": [
+        "Luka in Eva oba čakata na podatke o načinu prihoda, preden se odločita.",
+        "Luka bi predlog podprl brez dodatne ureditve, Eva pa le ob prostoru za prevoz bolnikov.",
+        "Luka podporo pogojuje z možnostjo kratkega ustavljanja blizu vhoda, Eva pa predlog podpira zaradi varnega parkiranja koles."
+      ],
+      "pravilni_odgovor": "Luka podporo pogojuje z možnostjo kratkega ustavljanja blizu vhoda, Eva pa predlog podpira zaradi varnega parkiranja koles.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Luka zahteva dodatno ureditev za prevoz bolnikov, Eva pa dodatnega pogoja ne postavi. Primer: »Stojala podpiram, če ohranimo možnost kratkega ustavljanja.«",
+      "tipicna_napaka": "Samirjeve neodločenosti in želje po podatkih ne pripišite Luku ali Evi.",
+      "oznake": [
+        "MOD-07",
+        "razlicni_stalisci",
+        "paket_h16_b2",
+        "oblika_c",
+        "avtorsko",
+        "urejanje_javnega_prostora"
+      ]
     }
   ]
 }
