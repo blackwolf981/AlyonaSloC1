@@ -2,7 +2,7 @@
 
 **Zadnja posodobitev:** 8. december 2026  
 **Ekipa (Playbook v3.1):** Antigravity/Gemini (glavni vodja & vizualni QA) · Claude Code (`src/`, `scripts/`, unit + Playwright E2E) · Codex (`naloge.json`) · DeepSeek (neodvisni revizor)  
-**Status projekta:** 🟢 **H14 objavljen in preverjen na živo** — **743 nalog** (719 B2 / 24 C1), **9 kategorij** (min 19/kategorijo), **707 `.mp3`** (`sl-SI-PetraNeural`), pogled **»✍️ Pisanje (samopregled)«** in avtomatska preverba **`npm run preveri:vse`** (54/54 unit + 30/30 Playwright E2E)
+**Status projekta:** 🟢 **H15 objavljen in preverjen na živo** — **743 nalog** (719 B2 / 24 C1), **9 kategorij** (min 19/kategorijo), **707 `.mp3`** (`sl-SI-PetraNeural`), nov **izbirnik slovničnih področij pri »🧩 Sestavi poved«** + pogled **»✍️ Pisanje (samopregled)«** in avtomatska preverba **`npm run preveri:vse`** (**77/77 unit + 42/42 Playwright E2E**)
 
 ---
 
@@ -13,7 +13,7 @@
 | **Nalog v bazi B2–C1** | `743` (719 B2, 24 C1) | `≥ 110` ✅ |
 | **Zvočni posnetki (`.mp3`)** | `707` (`sl-SI-PetraNeural`, vse naloge razen 36 `prakticna_besedila`) | 100 % pokritost ✅ |
 | **Tematski moduli z nalogami** | `9 / 9` (vse kategorije ≥ 19 nalog ✅) | `9 / 9` ✅ |
-| **Spletni vmesnik & QA** | 🟢 Vadnica + Splošni kviz + 🧩 Sestavi poved (340) + 🎧 Narek + ✍️ Pisanje (samopregled) + Uredi dopis (`razvrsti_dele`) + filter B2/C1 + TTS `.mp3` + `npm run preveri:vse` (54/54 unit, 30/30 Playwright E2E) | Objavljeno na GitHub Pages ✅ |
+| **Spletni vmesnik & QA** | 🟢 Vadnica + Splošni kviz + 🧩 Sestavi poved (340, izbirnik 7 področij) + 🎧 Narek + ✍️ Pisanje (samopregled) + Uredi dopis (`razvrsti_dele`) + filter B2/C1 + TTS `.mp3` + `npm run preveri:vse` (77/77 unit, 42/42 Playwright E2E) | Objavljeno na GitHub Pages ✅ |
 
 ---
 
@@ -81,6 +81,11 @@ Razvrstitev je začetna uredniška ocena zahtevnosti posamezne naloge, ne uradna
 ---
 
 ## 📝 Dnevnik sprememb in aktivnosti (Changelog)
+### [8. 12. 2026, večer] — H15: Izbirnik slovničnih področij pri »🧩 Sestavi poved«
+* **Delfski posvet (`brain/10-POSVET-SESTAVLJANKE-PODTIPI.md`):** 4/4 soglasje za 7 slovničnih področij iz obstoječe `kategorija`, krožno (enakomerno) vzorčenje in shranjevanje zadnjega izbora v `sestavljanke-izbor.v1`.
+* **Claude Code (`a936fd8`, `claude-opus-5-5` HIGH) + DeepSeek (`deepseek-v4-flash`, ODOBRENO):** nov modul `src/sestavljanke.ts`, inline izbirnik v `src/main.ts` / `src/style.css`, +23 unit testov (`scripts/test-sestavljanke.mjs`) in razširjeni Playwright E2E testi + posnetka zaslona `05`/`06`.
+* **QA in objava:** `npm run preveri:vse` zelen (77/77 unit, 42/42 Playwright E2E, vizualni QA OK); objavljeno na GitHub Pages in preverjeno na živo.
+
 ### [8. 12. 2026] — Paket H14 (+46 avtorskih B2 nalog + 46 TTS `.mp3`): 697 → 743 nalog, 707 `.mp3`
 * **Delfski posvet (`brain/09-POSVET-B2-VADNICA-HTML.md`):** neodvisni pregled `ucbeniki/Slovenščina B2 – vadnica.html` (4/4 soglasje za paket manjkajočih B2 tem pred Ciklom 4, brez kartic/ujemanja in brez C1 deležij).
 * **Codex (`d6606d7`, `gpt-6.1-sol` HIGH) + DeepSeek (`deepseek-v4-flash`, ODOBRENO) + TTS (`8b30a43`):** +46 avtorskih B2 nalog (`ki/kar` + `kdor/kar` 10, deležnik `-n/-t` 8, preteklik brez osebka 6, velelnik 6, prebivalci/vrstni pridevniki + velika/mala začetnica 8, branje datumov/ur/letnic 4, uradno strinjanje/nestrinjanje 4) + 46 novih `.mp3` (`sl-SI-PetraNeural`).

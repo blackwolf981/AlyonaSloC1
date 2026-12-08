@@ -14,6 +14,7 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 * [[07-POSVET-CIKEL-3]] — 3-krožni avtonomni posvet (Prometnik, 4/4 soglasje) za Cikel 3.
 * [[08-CIKEL-4-NACRT]] — Osnutek načrta za **Cikel 4** (📖 Bralni članki B2: daljši avtorski članki o slovenskem turizmu, jedeh, običajih in vsakdanjem življenju s 5–6 vprašanji na članek) — za 3-krožni posvet po zaključku Cikla 3.
 * [[09-POSVET-B2-VADNICA-HTML]] — Delfski posvet (Playbook v3.1) nad `ucbeniki/Slovenščina B2 – vadnica.html` za izbor paketa H14 (+46 manjkajočih B2 nalog).
+* [[10-POSVET-SESTAVLJANKE-PODTIPI]] — Delfski posvet (Playbook v3.1, 4/4 soglasje) za H15: izbirnik slovničnih področij pri kvizu »🧩 Sestavi poved«.
 
 ---
 
@@ -26,7 +27,7 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 **H14 objavljen in preverjen na živo** (8. 12. 2026: **743 nalog** — 719 B2 / 24 C1, **9 kategorij**, min 19/kategorijo; **707** `.mp3` posnetkov `sl-SI-PetraNeural`; `npm run preveri:vse` zelen: 54/54 unit + 30/30 Playwright E2E; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
+* **Status:** 🟢 **H15 objavljen in preverjen na živo** (8. 12. 2026: **743 nalog** — 719 B2 / 24 C1, **9 kategorij**, min 19/kategorijo; **707** `.mp3` posnetkov `sl-SI-PetraNeural`; nov **izbirnik slovničnih področij pri »🧩 Sestavi poved«** z enakomernim vzorčenjem; `npm run preveri:vse` zelen: **77/77 unit + 42/42 Playwright E2E**; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
 * **Obseg nalog:** 743 nalog: 719 B2 in 24 C1; vseh 9 kategorij ima najmanj **19** nalog (`pravopis`: 19, `prakticna_besedila`: 36, ostalih 7 kategorij: 64–173); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
 * **Tematski moduli:** MOD-01 do MOD-09 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **19** nalog.
 * **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **340 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 707 nalog brez dopisov/bralnih besedil), kviz »Sestavi poved« (samo nerešene).
@@ -36,6 +37,11 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📝 Dnevnik dela (Work Log)
+### [8. 12. 2026, večer] — Antigravity / Gemini + Claude Code + DeepSeek (Delfski posvet + H15: izbirnik slovničnih področij pri »🧩 Sestavi poved«)
+* **Delfski posvet (`0f28883`..`d8b4450`, `[[10-POSVET-SESTAVLJANKE-PODTIPI]]`):** prvi celoten delfski posvet z `gemini-4-neon` (`HIGH`/`MEDIUM`) na naročnini Google AI Pro (`agy.exe`, 0 USD) + DeepSeek veto (`max_tokens: 16000`) → 4/4 soglasje za 7 slovničnih področij iz obstoječe `kategorija`, enakomerno (krožno) vzorčenje, ločen `localStorage` ključ `sestavljanke-izbor.v1` in stikalo »Vključi že rešene« brez shranjevanja.
+* **H15 (`a936fd8`, Claude Code `claude-opus-5-5` HIGH + DeepSeek `deepseek-v4-flash`):** nov modul `src/sestavljanke.ts`, inline izbirnik v `src/main.ts` in `src/style.css` (0 sprememb `naloge.json`), +23 novih unit testov (`scripts/test-sestavljanke.mjs`) in razširjeni Playwright E2E testi + posnetka `05`/`06`. DeepSeek Vratnica 2 **ODOBRENO**.
+* **QA in objava:** `npm run preveri:vse` zelen (`743` nalog, `707/707` `.mp3`, **77/77** unit testov, `vite build` 752 ms, **42/42** Playwright E2E PASS); vizualni QA (`05-namizje-sestavljanke-izbirnik.png`, `06-telefon-sestavljanke-izbirnik.png`) potrjen. Objavljeno na `origin/main` in preverjeno na živo. Naslednji korak: **Cikel 4** (`[[08-CIKEL-4-NACRT]]`).
+
 ### [8. 12. 2026] — Antigravity / Gemini + Codex + DeepSeek (Delfski posvet B2 HTML + paket H14: 697 → 743 nalog, 707 `.mp3`)
 * **Delfski posvet (`06e4373`, `bb7968a`, `338a7b5`, `[[09-POSVET-B2-VADNICA-HTML]]`):** slepi Krog 1 vseh 4 agentov nad `ucbeniki/Slovenščina B2 – vadnica.html` + neposredni pregled Vodje → soglasje za en strnjen paket manjkajočih B2 tem pred Ciklom 4 (brez kartic/match in brez C1 deležij). Hkrati je bil Prometnikov `gemini.mjs` v centralnem štabu (`a88bdf6`) preklopljen na `agy.exe` (naročnina Google AI Pro, 24/24 + 21/21 PASS).
 * **H14 (`d6606d7`, Codex `gpt-6.1-sol` HIGH + DeepSeek `deepseek-v4-flash` + TTS `8b30a43`):** +46 novih avtorskih B2 nalog (`697 → 743`, prvih 697 nedotaknjenih, 0 posegov v `src/`): `ki/kar` + sklanjanje `kdor/kar` (10), deležnik `-n/-t` (8), preteklik brez osebka (6), velelnik z vikanjem/zanikanjem (6), prebivalci vs. vrstni pridevniki + velika/mala začetnica (8), branje datumov/ur/letnic/odstotkov (4) in uradno strinjanje/nestrinjanje (4). DeepSeek Vratnica 2 **ODOBRENO** (5/5 OK); +46 `.mp3` (`661 → 707`).
