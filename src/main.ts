@@ -1,5 +1,7 @@
+import './pisave.css';
 import './style.css';
 import { naloziNaloge } from './data';
+import { ikona } from './ikone';
 import type { Naloga, Raven, TipNaloge } from './types';
 import { jePravilno, normaliziraj, sprejemljiviOdgovori } from './preverjanje';
 import { preberiNapredek, shraniNapredek, pobrisiNapredek, type Napredek, type Rezultat } from './napredek';
@@ -105,13 +107,16 @@ const vRavni = (n: Naloga) => ravenFilter === 'vse' || n.raven === ravenFilter;
 const naRavni = () => naloge.filter(vRavni);
 
 /* UI besedila za izbiro ravni: nadomestna, za jezikovni pregled (Codex). */
+/* Izbirnik je enovrstični segmentni preklopnik »Vse | B2 | C1« (posvet 12, K3); polni nazivi so v
+   aria-label in title, pomen »Vse« (= B2 + C1) pa pove vidna oznaka izbirnika. */
 const BESEDILA_RAVEN = {
-  skupina: 'Izberi raven nalog',
-  b2: 'Samo B2',
-  c1: 'Samo C1',
-  vse: 'Vse ravni (B2 in C1)',
+  skupina: 'Raven nalog',
+  skupinaPojasnilo: 'Vse = B2 + C1',
+  kratko: { vse: 'Vse', B2: 'B2', C1: 'C1' } as Record<RavenFilter, string>,
+  polno: { vse: 'Vse ravni: B2 + C1', B2: 'Samo B2', C1: 'Samo C1' } as Record<RavenFilter, string>,
   nadnaslov: { vse: 'Ravni B2 in C1', B2: 'Raven B2', C1: 'Raven C1' } as Record<RavenFilter, string>,
 };
+const NALOGE_OBLIKE = ['naloga', 'nalogi', 'naloge', 'nalog'] as const;
 
 /** Način »Osredotočena vaja«: ena naloga naenkrat, lastni rezultati (ločeni od seznama). */
 interface Kviz {
@@ -245,14 +250,24 @@ function gumbTema(): string {
   return `
     <button type="button" id="gumb-tema" class="gumb gumb-tih gumb-mali" data-akcija="tema"
             aria-label="${opis}" title="${opis}">
-      <span aria-hidden="true">${temna ? '☀️' : '🌙'}</span>
+      ${ikona(temna ? 'sonce' : 'luna')}
       <span class="hidden sm:inline">${temna ? 'Svetlo' : 'Temno'}</span>
     </button>`;
+}
+
+/** Barva papirja za brskalnikovo vrstico (enako kot --bg v style.css in v index.html). */
+const BARVA_PAPIRJA: Record<Tema, string> = { light: '#F7F4EE', dark: '#161412' };
+
+/** Ročno izbrana tema velja tudi za meta color-scheme in theme-color (sicer bi sledila sistemu). */
+function uveljaviMetaTeme(tema: Tema) {
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', tema);
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', BARVA_PAPIRJA[tema]));
 }
 
 function preklopiTemo() {
   const nova: Tema = trenutnaTema() === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = nova;
+  uveljaviMetaTeme(nova);
   try {
     localStorage.setItem(KLJUC_TEMA, nova);
   } catch {
@@ -298,7 +313,7 @@ function gumbPonastaviIzbor(): string {
   return `
     <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="ponastavi-izbor"
             title="${esc(opis)}" aria-label="${esc(dostopno)}" ${st ? '' : 'disabled'}>
-      <span aria-hidden="true">↻</span> Ponastavi rezultate (${st})
+      ${ikona('znova')} Ponastavi rezultate (${st})
     </button>`;
 }
 
@@ -315,7 +330,7 @@ function plosca(): string {
   const kategorije = [...new Set(naloge.map((n) => n.kategorija))];
   const cip = (akcija: string, vrednost: string, oznaka: string, st: number, aktiven: boolean) => `
     <button type="button" class="cip" data-akcija="${akcija}" data-vrednost="${esc(vrednost)}" aria-pressed="${aktiven}">
-      ${aktiven ? '<span aria-hidden="true">✓</span>' : ''}${esc(oznaka)} <span class="cip-st">${st}</span>
+      ${aktiven ? ikona('kljukica') : ''}${esc(oznaka)} <span class="cip-st">${st}</span>
     </button>`;
   // Števci: kategorije so osnovni nivo (vse naloge), tipi štejejo znotraj izbrane kategorije,
   // stikalo za odprte pa znotraj kategorije in tipa, torej toliko, kolikor se bo prikazalo.
@@ -327,12 +342,12 @@ function plosca(): string {
     <h2 class="plosca-naslov">Napredek</h2>
     <div class="statistika">
       <p class="stat-besedilo" aria-live="polite">
-        <strong>Rešeno:</strong> ${resene.length} / ${naloge.length}
-        <span class="stat-locilo" aria-hidden="true">·</span>
-        <strong>Uspešnost:</strong> ${uspesnost}
-        <span class="stat-locilo" aria-hidden="true">·</span>
-        <span class="stat-st"><span aria-hidden="true">✓</span><span class="sr-only">pravilno:</span> ${pravilne}</span>
-        <span class="stat-st"><span aria-hidden="true">!</span><span class="sr-only">napačno:</span> ${resene.length - pravilne}</span>
+        <span class="stat-del"><strong>Rešeno:</strong> ${resene.length} / ${naloge.length}</span>
+        <span class="stat-del"><strong>Uspešnost:</strong> ${uspesnost}</span>
+        <span class="stat-del">
+          <span class="stat-st stat-ok">${ikona('kljukica', 'ikona-znak')}<span class="sr-only">pravilno:</span> ${pravilne}</span>
+          <span class="stat-st stat-napaka">${ikona('klicaj', 'ikona-znak')}<span class="sr-only">napačno:</span> ${resene.length - pravilne}</span>
+        </span>
       </p>
       <div class="napredek-trak" role="progressbar" aria-label="Delež rešenih nalog"
            aria-valuemin="0" aria-valuemax="${naloge.length}" aria-valuenow="${resene.length}">
@@ -344,7 +359,7 @@ function plosca(): string {
     <button type="button" class="filtri-preklop" data-akcija="filtri" aria-expanded="${filtriOdprti}" aria-controls="filtri">
       <span class="font-semibold">Filtri seznama</span>
       <span class="filtri-povzetek">${esc(opisIzbora())} (${izbraneNaloge().length})</span>
-      <span aria-hidden="true">${filtriOdprti ? '▴' : '▾'}</span>
+      ${ikona('puscicaDol', 'filtri-puscica')}
     </button>
     <div id="filtri" class="filtri" data-odprto="${filtriOdprti}">
         <h2 class="plosca-naslov plosca-naslov-filtri">Filtri seznama</h2>
@@ -368,7 +383,7 @@ function plosca(): string {
           <span class="vrsta-oznaka">Stanje</span>
           <div class="vrsta-cipi">
             <button type="button" class="cip cip-stanje" data-akcija="samo-odprte" aria-pressed="${samoOdprte}">
-              <span aria-hidden="true">${samoOdprte ? '✓' : '○'}</span>Samo nerešene / napačne
+              ${ikona(samoOdprte ? 'kljukica' : 'krog')}Samo nerešene / napačne
               <span class="cip-st">${vKat.filter((n) => vTipu(n) && jeOdprta(n)).length}</span>
             </button>
           </div>
@@ -377,6 +392,10 @@ function plosca(): string {
 }
 
 /* ---------- izris: kartica naloge ---------- */
+
+/** Znaka stanja v obarvanem krogcu (poleg barve vedno tudi oblika: ✓ oziroma !). */
+const ZNAK_OK = ikona('kljukica', 'ikona-znak');
+const ZNAK_NAPAKA = ikona('klicaj', 'ikona-znak');
 
 function vrzel(i: number, besedilo: string, napacno = false): string {
   return besedilo
@@ -547,7 +566,7 @@ function urediDopisHtml(n: Naloga, odgovor: string, rez: Rezultat | undefined): 
           }
           const ok = rez!.pravilno || (pricakovano.length > 0 && besediloDela(n, pricakovano[poz] ?? -1) === besediloDela(n, idx));
           return `<li class="del-dopisa del-zaklenjen ${ok ? 'del-ok' : 'del-napaka'}">
-                    <span class="del-glava"><span class="del-znak" aria-hidden="true">${ok ? '✓' : '!'}</span>${oznakaDelaHtml(n, idx)}<span class="sr-only">${ok ? ' (na pravem mestu)' : ' (ni na pravem mestu)'}</span></span>
+                    <span class="del-glava"><span class="del-znak">${ikona(ok ? 'kljukica' : 'klicaj', 'ikona-znak')}</span>${oznakaDelaHtml(n, idx)}<span class="sr-only">${ok ? ' (na pravem mestu)' : ' (ni na pravem mestu)'}</span></span>
                     <span class="del-besedilo">${b}</span>
                   </li>`;
         })
@@ -578,7 +597,7 @@ function urediDopisHtml(n: Naloga, odgovor: string, rez: Rezultat | undefined): 
                ${
                  izbor.length
                    ? `<button type="button" class="gumb gumb-tih gumb-mali" data-akcija="pocisti-sestavo">
-                        <span aria-hidden="true">✕</span> Počisti
+                        ${ikona('krizec')} Počisti
                       </button>`
                    : ''
                }
@@ -600,11 +619,11 @@ function odzivUrediDopis(n: Naloga): string {
   const drugih = (n.alternativni_odgovori ?? []).length;
   return `
     <div class="odziv odziv-napaka" role="status">
-      <span class="odziv-znak" aria-hidden="true">!</span>
+      <span class="odziv-znak">${ZNAK_NAPAKA}</span>
       <div class="min-w-0 flex-1 space-y-2">
         <p><strong>Ni povsem pravilno.</strong> Deli z znakom ! niso na pričakovanem mestu.</p>
         <details class="primer-ureditve">
-          <summary><span aria-hidden="true">📄</span> Pokaži primer ureditve</summary>
+          <summary>${ikona('dokument')} Pokaži primer ureditve</summary>
           ${primer}
           ${drugih ? `<p class="text-sm text-[var(--muted)]">Sprejemljivih je še ${drugih} drugih ureditev.</p>` : ''}
         </details>
@@ -657,7 +676,7 @@ function odgovorHtml(n: Naloga, odgovor: string, rez: Rezultat | undefined): str
                  ${
                    izbor.length
                      ? `<button type="button" class="gumb gumb-tih gumb-mali" data-akcija="pocisti-sestavo">
-                          <span aria-hidden="true">✕</span> Počisti
+                          ${ikona('krizec')} Počisti
                         </button>`
                      : ''
                  }
@@ -676,11 +695,11 @@ function odgovorHtml(n: Naloga, odgovor: string, rez: Rezultat | undefined): str
         if (rez) {
           if (jePravilno(n, m)) {
             razred = 'moznost-pravilna';
-            znak = '✓';
+            znak = ZNAK_OK;
             opis = '<span class="sr-only"> (pravilna možnost)</span>';
           } else if (izbrana) {
             razred = 'moznost-napacna';
-            znak = '!';
+            znak = ZNAK_NAPAKA;
             opis = '<span class="sr-only"> (vaša izbira, napačna)</span>';
           } else {
             razred = 'moznost-zatemnjena';
@@ -718,7 +737,7 @@ function odgovorHtml(n: Naloga, odgovor: string, rez: Rezultat | undefined): str
         : `<div class="mt-2 flex flex-wrap items-center justify-between gap-2">
              <p class="namig !mt-0">Ctrl + Enter preveri odgovor.</p>
              <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="vstavi">
-               <span aria-hidden="true">⎘</span> Vstavi izhodiščno poved
+               ${ikona('kopiraj')} Vstavi izhodiščno poved
              </button>
            </div>`
     }`;
@@ -729,15 +748,15 @@ function odzivHtml(n: Naloga, rez: Rezultat | undefined): string {
   if (rez.pravilno) {
     return `
       <div class="odziv odziv-ok" role="status">
-        <span class="odziv-znak" aria-hidden="true">✓</span>
-        <div><strong>Pravilno! 🎉</strong></div>
+        <span class="odziv-znak">${ZNAK_OK}</span>
+        <div><strong>Pravilno!</strong></div>
       </div>`;
   }
   if (jeRazvrsti(n)) return odzivUrediDopis(n);
   const [glavni, ...drugi] = sprejemljiviOdgovori(n);
   return `
     <div class="odziv odziv-napaka" role="status">
-      <span class="odziv-znak" aria-hidden="true">!</span>
+      <span class="odziv-znak">${ZNAK_NAPAKA}</span>
       <div class="min-w-0 space-y-2">
         <p><strong>Ni povsem pravilno.</strong></p>
         <p class="text-sm text-[var(--muted)]">Vaš odgovor: <s class="vas-odgovor">${esc(prikazOdgovora(n, rez.odgovor))}</s></p>
@@ -765,11 +784,11 @@ function razlagaSekcija(n: Naloga): string {
   return `
     <section class="razlaga" aria-label="Razlaga naloge ${esc(n.id)}">
       <div class="razlaga-blok">
-        <h3><span aria-hidden="true">💡</span> Slovnična razlaga</h3>
+        <h3>${ikona('zarnica')} Slovnična razlaga</h3>
         <p>${esc(n.slovnicna_razlaga)}</p>
       </div>
       <div class="razlaga-blok razlaga-pozor">
-        <h3><span aria-hidden="true">⚠️</span> Pozor: tipična napaka</h3>
+        <h3>${ikona('opozorilo')} Pozor: tipična napaka</h3>
         <p>${esc(n.tipicna_napaka)}</p>
       </div>
     </section>`;
@@ -781,8 +800,8 @@ function kartica(n: Naloga): string {
   const razred = rez ? (rez.pravilno ? 'kartica-ok' : 'kartica-napaka') : '';
   const stanje = rez
     ? rez.pravilno
-      ? '<span class="znacka znacka-ok"><span aria-hidden="true">✓</span> Pravilno</span>'
-      : '<span class="znacka znacka-napaka"><span aria-hidden="true">!</span> Napačno</span>'
+      ? `<span class="znacka znacka-ok">${ikona('kljukica', 'ikona-znak')} Pravilno</span>`
+      : `<span class="znacka znacka-napaka">${ikona('klicaj', 'ikona-znak')} Napačno</span>`
     : '';
   const razlagaOdprta = odprteRazlage.has(n.id);
   // branje bi izdalo rešitev, zato je gumb pri vseh tipih viden šele po pravilnem odgovoru
@@ -792,39 +811,38 @@ function kartica(n: Naloga): string {
   const zadnjaVKvizu = vKvizu() && kviz!.indeks === kviz!.ids.length - 1;
   const gumbi = rez && vKvizu()
     ? `<button type="button" class="gumb gumb-glavni" data-akcija="naprej">
-         ${zadnjaVKvizu ? 'Zaključi kviz <span aria-hidden="true">🏁</span>' : 'Naslednja naloga <span aria-hidden="true">➔</span>'}
+         ${zadnjaVKvizu ? `Zaključi kviz ${ikona('zastavica')}` : `Naslednja naloga ${ikona('puscicaDesno')}`}
        </button>`
     : rez
     ? `<button type="button" class="gumb ${rez.pravilno ? 'gumb-tih' : 'gumb-glavni'}" data-akcija="znova">
-         <span aria-hidden="true">↻</span> ${rez.pravilno ? 'Reši znova' : 'Poskusi znova'}
+         ${ikona('znova')} ${rez.pravilno ? 'Reši znova' : 'Poskusi znova'}
        </button>`
     : `<button type="button" class="gumb gumb-glavni" data-akcija="preveri" ${odgovor.trim() ? '' : 'disabled'}>
-         <span aria-hidden="true">✓</span> Preveri
+         ${ikona('kljukica')} Preveri
        </button>`;
 
   return `
     <article class="kartica ${razred}" id="naloga-${esc(n.id)}" data-id="${esc(n.id)}">
-      <header class="flex flex-wrap items-center gap-2 text-xs">
-        <span class="font-mono font-semibold text-[var(--muted)]">${esc(n.id)}</span>
-        <span class="znacka znacka-raven" title="Raven">${esc(n.raven)}</span>
-        <span class="znacka znacka-kat">${esc(oznakaKategorije(n.kategorija))}</span>
-        <span class="znacka znacka-tip">${esc(TIPI[n.tip_naloge] ?? n.tip_naloge)}</span>
-        ${stanje ? `<span class="ml-auto">${stanje}</span>` : ''}
+      <header class="kartica-meta">
+        <p class="meta-vrstica">
+          <span class="meta-kat">${esc(oznakaKategorije(n.kategorija))}</span><span class="meta-locilo" aria-hidden="true">·</span><span class="meta-tip">${esc(TIPI[n.tip_naloge] ?? n.tip_naloge)}</span><span class="meta-locilo" aria-hidden="true">·</span><span class="meta-raven"><span class="sr-only">Raven </span>${esc(n.raven)}</span>
+        </p>
+        <span class="meta-desno">${stanje}<span class="meta-id" title="Oznaka naloge">${esc(n.id)}</span></span>
       </header>
-      <p class="navodilo"><span class="navodilo-oznaka">Navodilo</span>${esc(n.navodilo)}</p>
+      <p class="navodilo"><span class="sr-only">Navodilo: </span>${esc(n.navodilo)}</p>
       ${kontekstHtml(n, odgovor, rez ? !rez.pravilno : false)}
       <div class="mt-4">${odgovorHtml(n, odgovor, rez)}</div>
       ${odzivHtml(n, rez)}
       <div class="mt-4 flex flex-wrap gap-2">
         ${gumbi}
-        ${prikaziIzgovori ? `<button type="button" class="gumb gumb-tih gumb-mali" data-akcija="izgovori" aria-label="Izgovori poved"><span aria-hidden="true">🔊</span> Izgovori</button>` : ''}
+        ${prikaziIzgovori ? `<button type="button" class="gumb gumb-tih gumb-mali" data-akcija="izgovori" aria-label="Izgovori poved">${ikona('zvocnik')} Izgovori</button>` : ''}
         <button type="button" class="gumb gumb-tih" data-akcija="razlaga" aria-expanded="${razlagaOdprta}">
-          <span aria-hidden="true">💡</span> ${razlagaOdprta ? 'Skrij razlago' : 'Prikaži razlago'}
+          ${ikona('zarnica')} ${razlagaOdprta ? 'Skrij razlago' : 'Prikaži razlago'}
         </button>
         <button type="button" class="gumb gumb-tih gumb-mali ml-auto self-center" data-akcija="ponastavi-nalogo"
                 title="Izbriše odgovor in rezultat ter zapre razlago te naloge." aria-label="Ponastavi nalogo ${esc(n.id)}"
                 ${imaStanje(n) ? '' : 'hidden'}>
-          <span aria-hidden="true">↺</span> Ponastavi nalogo
+          ${ikona('ponastavi')} Ponastavi nalogo
         </button>
       </div>
       ${razlagaHtml(n)}
@@ -836,8 +854,8 @@ function seznam(): string {
   const vidne = samoOdprte ? izbor.filter(jeOdprta) : izbor;
   if (vidne.length) return vidne.map(kartica).join('');
   return samoOdprte && izbor.length
-    ? '<p class="text-[var(--muted)]"><span aria-hidden="true">✓</span> Vse naloge v tem izboru so rešene pravilno. 🎉</p>'
-    : '<p class="text-[var(--muted)]">Za izbrano kombinacijo kategorije in tipa še ni nalog.</p>';
+    ? `<p class="prazen-seznam">${ikona('kljukica')} Vse naloge v tem izboru so rešene pravilno.</p>`
+    : '<p class="prazen-seznam">Za izbrano kombinacijo kategorije in tipa še ni nalog.</p>';
 }
 
 /* ---------- izris: kviz (osredotočena vaja) ---------- */
@@ -899,7 +917,7 @@ function trakKviza(k: PotekVaje): string {
       const trenutni = !k.koncan && i === k.indeks && !r;
       const razred = r ? (r.pravilno ? 'segment-ok' : 'segment-napaka') : trenutni ? 'segment-trenutni' : '';
       const opis = `Naloga ${i + 1}: ${r ? (r.pravilno ? 'pravilno' : 'napačno') : trenutni ? 'trenutna' : 'še ni rešena'}`;
-      return `<li class="segment ${razred}" title="${opis}"><span class="sr-only">${opis}</span><span aria-hidden="true">${r ? (r.pravilno ? '✓' : '!') : ''}</span></li>`;
+      return `<li class="segment ${razred}" title="${opis}"><span class="sr-only">${opis}</span>${r ? ikona(r.pravilno ? 'kljukica' : 'klicaj', 'ikona-znak') : ''}</li>`;
     })
     .join('');
   return `<ol class="kviz-trak" aria-label="Potek kviza">${segmenti}</ol>`;
@@ -921,7 +939,7 @@ function izcrpanIzborHtml(zNaslovom = true): string {
   return `
     <div class="povzetek-glava povzetek-izcrpan" role="status">
       <h2 ${zNaslovom ? 'id="povzetek-naslov" tabindex="-1" ' : ''}class="povzetek-rezultat">
-        <span aria-hidden="true">✓</span> ${esc(IZCRPAN_IZBOR)}
+        ${ikona('kljukica')} ${esc(IZCRPAN_IZBOR)}
       </h2>
       <p class="povzetek-sporocilo">Nerešenih sestavljank drugod: ${nereseneSestavljanke().length}.</p>
     </div>`;
@@ -933,7 +951,7 @@ const izcrpanoHtml = (zNaslovom = true) =>
 
 const gumbSpremeniPodrocja = (glavni = false) => `
   <button type="button" class="gumb ${glavni ? 'gumb-glavni' : 'gumb-tih'}${glavni ? '' : ' gumb-mali'}" data-akcija="sest-izbirnik">
-    <span aria-hidden="true">🧩</span> Spremeni področja
+    ${ikona('sestavi')} Spremeni področja
   </button>`;
 
 /** Zaključno sporočilo, ko v bazenu ni več nobene nerešene sestavljanke. */
@@ -942,18 +960,18 @@ function konecSestavljankHtml(zNaslovom = true): string {
   return `
     <div class="povzetek-glava" role="status">
       <h2 ${zNaslovom ? 'id="povzetek-naslov" tabindex="-1" ' : ''}class="povzetek-rezultat">
-        <span aria-hidden="true">🎉🏆</span> ${esc(KONEC_SESTAVLJANK)}
+        ${ikona('pokal')} ${esc(KONEC_SESTAVLJANK)}
       </h2>
       <p class="povzetek-sporocilo">Vse sestavljanke (${vseh}) so rešene pravilno.</p>
     </div>`;
 }
 
 function sporociloZaUspeh(odstotek: number): string {
-  if (odstotek === 100) return 'Popolno! Mojstrsko obvladaš raven C1. 🏆';
-  if (odstotek >= 80) return 'Odlično znanje C1! 🎉';
-  if (odstotek >= 60) return 'Dobro! Še malo vaje pri napakah spodaj. 💪';
-  if (odstotek >= 40) return 'Na pravi poti si. Preberi razlage in poskusi znova. 📚';
-  return 'Ne obupaj, vsaka napaka je korak naprej. Razlage so spodaj. 🌱';
+  if (odstotek === 100) return 'Popolno! Mojstrsko obvladaš raven C1.';
+  if (odstotek >= 80) return 'Odlično znanje C1!';
+  if (odstotek >= 60) return 'Dobro! Še malo vaje pri napakah spodaj.';
+  if (odstotek >= 40) return 'Na pravi poti si. Preberi razlage in poskusi znova.';
+  return 'Ne obupaj, vsaka napaka je korak naprej. Razlage so spodaj.';
 }
 
 function vrsticaPovzetka(n: Naloga, r: Rezultat | undefined, i: number): string {
@@ -965,7 +983,7 @@ function vrsticaPovzetka(n: Naloga, r: Rezultat | undefined, i: number): string 
   const kratko = izhodisce.length > 160 ? `${izhodisce.slice(0, 160).trimEnd()} …` : izhodisce;
   return `
     <li class="povzetek-vrstica ${ok ? 'povzetek-ok' : 'povzetek-napaka'}">
-      <span class="odziv-znak" aria-hidden="true">${ok ? '✓' : '!'}</span>
+      <span class="odziv-znak">${ok ? ZNAK_OK : ZNAK_NAPAKA}</span>
       <div class="min-w-0 flex-1">
         <p class="flex flex-wrap items-center gap-2 text-xs">
           <span class="font-semibold">${i + 1}.</span>
@@ -980,7 +998,7 @@ function vrsticaPovzetka(n: Naloga, r: Rezultat | undefined, i: number): string 
             : `<p class="text-sm text-[var(--muted)]">Vaš odgovor: <s class="vas-odgovor">${esc(r ? prikazOdgovora(n, r.odgovor) : '–')}</s></p>
                <p class="text-sm">Pravilno: <span class="resitev">${esc(n.pravilni_odgovor)}</span></p>
                <details class="povzetek-razlaga">
-                 <summary><span aria-hidden="true">💡</span> Prikaži razlago</summary>
+                 <summary>${ikona('zarnica')} Prikaži razlago</summary>
                  ${razlagaSekcija(n)}
                </details>`
         }
@@ -1003,7 +1021,7 @@ function povzetekHtml(k: Kviz): string {
           <span class="povzetek-st">${pravilne} / ${skupaj}</span> pravilno
         </h2>
         <p class="povzetek-odstotek">${odstotek} % uspešnost</p>
-        <p class="povzetek-sporocilo">${sporociloZaUspeh(odstotek)}</p>
+        <p class="povzetek-sporocilo">${odstotek >= 80 ? ikona(odstotek === 100 ? 'pokal' : 'iskrice') : ''}${sporociloZaUspeh(odstotek)}</p>
         ${sestavljanke && naslednji ? `<p class="text-sm text-[var(--muted)]">${esc(besediloBazena())}</p>` : ''}
         ${trakKviza(k)}
       </div>
@@ -1014,13 +1032,13 @@ function povzetekHtml(k: Kviz): string {
         ${
           naslednji
             ? `<button type="button" class="gumb gumb-glavni" data-akcija="kviz-nov">
-                 <span aria-hidden="true">↻</span> Nov kviz (${naslednji} ${naslednji === 1 ? 'naloga' : naslednji === 2 ? 'nalogi' : naslednji < 5 ? 'naloge' : 'novih nalog'})
+                 ${ikona('znova')} Nov kviz (${naslednji} ${naslednji === 1 ? 'naloga' : naslednji === 2 ? 'nalogi' : naslednji < 5 ? 'naloge' : 'novih nalog'})
                </button>`
             : ''
         }
         ${sestavljanke ? gumbSpremeniPodrocja(!naslednji) : ''}
         <button type="button" class="gumb gumb-tih" data-akcija="kviz-izhod">
-          <span aria-hidden="true">✕</span> Nazaj na celotno vadnico
+          ${ikona('krizec')} Nazaj na celotno vadnico
         </button>
       </div>
     </section>`;
@@ -1028,7 +1046,7 @@ function povzetekHtml(k: Kviz): string {
 
 const gumbNazajNaVse = () => `
   <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="kviz-izhod">
-    <span aria-hidden="true">←</span> Nazaj na vse naloge
+    ${ikona('puscicaLevo')} Nazaj na vse naloge
   </button>`;
 
 function kvizHtml(): string {
@@ -1123,7 +1141,7 @@ function izbirnikVsebina(): string {
         n ? '' : '<span aria-hidden="true">! </span>'
       }${esc(status)}</p>
       <button type="button" id="izbirnik-zacni" class="gumb gumb-glavni izbirnik-zacni" data-akcija="sest-zacni" ${n ? '' : 'disabled'}>
-        <span aria-hidden="true">▶</span> Začni kviz (${n})
+        ${ikona('predvajaj')} Začni kviz (${n})
       </button>
     </div>`;
 }
@@ -1154,7 +1172,7 @@ function kvizVsebina(k: Kviz): string {
       ${izcrpanoHtml()}
       <div class="povzetek-gumbi mt-4">
         ${gumbSpremeniPodrocja(true)}
-        <button type="button" class="gumb gumb-tih" data-akcija="kviz-izhod"><span aria-hidden="true">✕</span> Nazaj na celotno vadnico</button>
+        <button type="button" class="gumb gumb-tih" data-akcija="kviz-izhod">${ikona('krizec')} Nazaj na celotno vadnico</button>
       </div>`;
   }
   if (!k.ids.length) {
@@ -1162,7 +1180,7 @@ function kvizVsebina(k: Kviz): string {
       <div class="povzetek-glava">
         <p>V izboru »${esc(k.izbor)}« ni nalog za kviz. Spremenite filtre v pogledu »Vse naloge«.</p>
         <div class="povzetek-gumbi">
-          <button type="button" class="gumb gumb-glavni" data-akcija="kviz-izhod"><span aria-hidden="true">✕</span> Nazaj na vadnico</button>
+          <button type="button" class="gumb gumb-glavni" data-akcija="kviz-izhod">${ikona('krizec')} Nazaj na vadnico</button>
         </div>
       </div>`;
   }
@@ -1178,7 +1196,7 @@ function kvizOrodja(): string {
   return `
     ${pogled === 'sestavljanke' ? '' : gumbPonastaviIzbor()}
     <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="kviz-izhod">
-      <span aria-hidden="true">✕</span> Prekini kviz
+      ${ikona('krizec')} Prekini kviz
     </button>`;
 }
 
@@ -1187,23 +1205,23 @@ function kvizGumbi(): string {
   const st = nereseneSestavljanke().length;
   return `
     <section class="plosca-kviz" aria-labelledby="plosca-kviz-naslov">
-      <h2 id="plosca-kviz-naslov" class="plosca-naslov">Kviz (ena naloga naenkrat)</h2>
+      <h2 id="plosca-kviz-naslov" class="plosca-naslov">Načini vadbe</h2>
       <div class="plosca-kviz-gumbi">
         <button type="button" class="gumb gumb-tih plosca-kviz-gumb" data-akcija="pogled" data-vrednost="kviz"
                 title="Do ${VELIKOST_KVIZA} naključnih nalog iz trenutnega izbora filtrov">
-          <span aria-hidden="true">🎯</span> Splošni kviz (${VELIKOST_KVIZA} nalog)
+          ${ikona('tarca')} <span>Splošni kviz (${VELIKOST_KVIZA} nalog)</span>
         </button>
         <button type="button" class="gumb gumb-tih plosca-kviz-gumb" data-akcija="pogled" data-vrednost="sestavljanke"
                 title="Izberi slovnična področja in začni kviz iz sestavljank, ki še niso rešene pravilno">
-          <span aria-hidden="true">🧩</span> <span>Sestavi poved (<span data-st-sestavljank>${st}</span>)</span>
+          ${ikona('sestavi')} <span>Sestavi poved (<span data-st-sestavljank>${st}</span>)</span>
         </button>
         <button type="button" class="gumb gumb-tih plosca-kviz-gumb" data-akcija="pogled" data-vrednost="narek"
                 title="Poslušajte kratko poved in jo zapišite; rezultati nareka se štejejo ločeno">
-          <span aria-hidden="true">🎧</span> Narek (${VELIKOST_KVIZA} nalog)
+          ${ikona('slusalke')} <span>Narek (${VELIKOST_KVIZA} nalog)</span>
         </button>
         <button type="button" class="gumb gumb-tih plosca-kviz-gumb" data-akcija="pogled" data-vrednost="pisanje"
                 title="Napišite uradno besedilo (120–160 besed) in ga sami preverite s kontrolnim seznamom">
-          <span aria-hidden="true">✍️</span> Pisanje (samopregled)
+          ${ikona('pero')} <span>Pisanje (samopregled)</span>
         </button>
       </div>
     </section>`;
@@ -1248,24 +1266,24 @@ function gumbHitrost(): string {
   return `
     <button type="button" id="narek-hitrost" class="gumb gumb-tih narek-hitrost" data-akcija="narek-hitrost"
             aria-pressed="${narekPocasi}" title="Predvajanje s hitrostjo ${NAREK_HITROST}× (počasneje)">
-      <span aria-hidden="true">${narekPocasi ? '✓' : '🐢'}</span> Počasneje (${NAREK_HITROST}×)
+      ${ikona(narekPocasi ? 'kljukica' : 'merilnik')} Počasneje (${NAREK_HITROST}×)
     </button>`;
 }
 
 /** Primerjava besedo za besedo: vsaka napaka ima znak »!« in prečrtan zapis + krepko pravilno besedo (ne le barvo). */
 function primerjavaHtml(deli: DelPrimerjave[]): string {
-  const znak = (z: string) => `<span class="nb-znak" aria-hidden="true">${z}</span>`;
+  const znak = (z: 'kljukica' | 'klicaj') => `<span class="nb-znak">${ikona(z, 'ikona-znak')}</span>`;
   return deli
     .map((d) => {
       switch (d.vrsta) {
         case 'ok':
-          return `<span class="nb nb-ok">${znak('✓')}${esc(d.beseda)}</span>`;
+          return `<span class="nb nb-ok">${znak('kljukica')}${esc(d.beseda)}</span>`;
         case 'zamenjava':
-          return `<span class="nb nb-napaka">${znak('!')}<s class="nb-vpis"><span class="sr-only">napisano </span>${esc(d.vpisano)}</s><span aria-hidden="true">→</span><strong class="nb-prav"><span class="sr-only">, pravilno </span>${esc(d.beseda)}</strong>${d.sumnik ? '<span class="nb-opis">(č, š, ž)</span>' : ''}</span>`;
+          return `<span class="nb nb-napaka">${znak('klicaj')}<s class="nb-vpis"><span class="sr-only">napisano </span>${esc(d.vpisano)}</s><span aria-hidden="true">→</span><strong class="nb-prav"><span class="sr-only">, pravilno </span>${esc(d.beseda)}</strong>${d.sumnik ? '<span class="nb-opis">(č, š, ž)</span>' : ''}</span>`;
         case 'manjka':
-          return `<span class="nb nb-napaka">${znak('!')}<span class="nb-opis">manjka</span><strong class="nb-prav nb-manjka">${esc(d.beseda)}</strong></span>`;
+          return `<span class="nb nb-napaka">${znak('klicaj')}<span class="nb-opis">manjka</span><strong class="nb-prav nb-manjka">${esc(d.beseda)}</strong></span>`;
         case 'odvec':
-          return `<span class="nb nb-napaka">${znak('!')}<s class="nb-vpis">${esc(d.vpisano)}</s><span class="nb-opis">(odveč)</span></span>`;
+          return `<span class="nb nb-napaka">${znak('klicaj')}<s class="nb-vpis">${esc(d.vpisano)}</s><span class="nb-opis">(odveč)</span></span>`;
       }
     })
     .join(' ');
@@ -1275,7 +1293,7 @@ function opombeLocilHtml(opombe: string[]): string {
   if (!opombe.length) return '';
   return `
     <div class="narek-opomba">
-      <span class="narek-opomba-znak" aria-hidden="true">!</span>
+      <span class="narek-opomba-znak">${ikona('klicaj', 'ikona-znak')}</span>
       <div class="min-w-0">
         <p><strong>Besede so pravilne — preveri še ločila:</strong></p>
         <ul class="narek-opombe-seznam">${opombe.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
@@ -1289,9 +1307,9 @@ function narekOdzivHtml(n: Naloga, rez: NarekRezultat): string {
   if (rez.pravilno) {
     return `
       <div class="odziv odziv-ok narek-odziv" role="status">
-        <span class="odziv-znak" aria-hidden="true">✓</span>
+        <span class="odziv-znak">${ZNAK_OK}</span>
         <div class="min-w-0 flex-1 space-y-2">
-          <p><strong>Pravilno! 🎉</strong>${rez.opombeLocil.length ? '' : ' Tudi ločila so pravilna.'}</p>
+          <p><strong>Pravilno!</strong>${rez.opombeLocil.length ? '' : ' Tudi ločila so pravilna.'}</p>
           <p class="text-sm">Poved: <span class="resitev">${esc(poved)}</span></p>
           ${opombeLocilHtml(rez.opombeLocil)}
         </div>
@@ -1299,11 +1317,11 @@ function narekOdzivHtml(n: Naloga, rez: NarekRezultat): string {
   }
   return `
     <div class="odziv odziv-napaka narek-odziv" role="status">
-      <span class="odziv-znak" aria-hidden="true">!</span>
+      <span class="odziv-znak">${ZNAK_NAPAKA}</span>
       <div class="min-w-0 flex-1 space-y-2">
         <p><strong>Ni povsem pravilno.</strong> Primerjava po besedah:</p>
         <p class="narek-primerjava">${primerjavaHtml(rez.deli)}</p>
-        <p class="narek-legenda"><span aria-hidden="true">✓</span> pravilna beseda · <span aria-hidden="true">!</span> napaka: <s>prečrtano</s> je vaš zapis, <strong>krepko</strong> pravilna beseda</p>
+        <p class="narek-legenda">${ikona('kljukica', 'ikona-znak')} pravilna beseda · ${ikona('klicaj', 'ikona-znak')} napaka: <s>prečrtano</s> je vaš zapis, <strong>krepko</strong> pravilna beseda</p>
         <div>
           <p class="text-sm font-semibold">Pravilna poved:</p>
           <p class="resitev">${esc(poved)}</p>
@@ -1318,28 +1336,29 @@ function narekKartica(n: Naloga, k: Narek): string {
   const razred = rez ? (rez.pravilno ? 'kartica-ok' : 'kartica-napaka') : '';
   const stanje = rez
     ? rez.pravilno
-      ? '<span class="znacka znacka-ok"><span aria-hidden="true">✓</span> Pravilno</span>'
-      : '<span class="znacka znacka-napaka"><span aria-hidden="true">!</span> Napačno</span>'
+      ? `<span class="znacka znacka-ok">${ikona('kljukica', 'ikona-znak')} Pravilno</span>`
+      : `<span class="znacka znacka-napaka">${ikona('klicaj', 'ikona-znak')} Napačno</span>`
     : '';
   const zadnja = k.indeks === k.ids.length - 1;
   const gumb = rez
     ? `<button type="button" class="gumb gumb-glavni" data-akcija="narek-naprej">
-         ${zadnja ? 'Zaključi narek <span aria-hidden="true">🏁</span>' : 'Naslednja poved <span aria-hidden="true">➔</span>'}
+         ${zadnja ? `Zaključi narek ${ikona('zastavica')}` : `Naslednja poved ${ikona('puscicaDesno')}`}
        </button>`
     : `<button type="button" class="gumb gumb-glavni" data-akcija="narek-preveri" ${odgovor.trim() ? '' : 'disabled'}>
-         <span aria-hidden="true">✓</span> Preveri
+         ${ikona('kljukica')} Preveri
        </button>`;
   return `
     <article class="kartica narek-kartica ${razred}" id="narek-kartica">
-      <header class="flex flex-wrap items-center gap-2 text-xs">
-        <span class="znacka znacka-tip"><span aria-hidden="true">🎧</span> Narek</span>
-        <span class="znacka znacka-raven" title="Raven">${esc(n.raven)}</span>
-        ${stanje ? `<span class="ml-auto">${stanje}</span>` : ''}
+      <header class="kartica-meta">
+        <p class="meta-vrstica">
+          <span class="meta-kat meta-z-ikono">${ikona('slusalke')} Narek</span><span class="meta-locilo" aria-hidden="true">·</span><span class="meta-raven"><span class="sr-only">Raven </span>${esc(n.raven)}</span>
+        </p>
+        ${stanje ? `<span class="meta-desno">${stanje}</span>` : ''}
       </header>
-      <p class="navodilo"><span class="navodilo-oznaka">Navodilo</span>Poslušajte poved in jo zapišite. Posnetek lahko predvajate, kolikokrat želite.</p>
+      <p class="navodilo"><span class="sr-only">Navodilo: </span>Poslušajte poved in jo zapišite. Posnetek lahko predvajate, kolikokrat želite.</p>
       <div class="narek-predvajanje" role="group" aria-label="Predvajanje posnetka">
         <button type="button" class="gumb gumb-glavni" data-akcija="narek-predvajaj">
-          <span aria-hidden="true">🔊</span> Predvajaj
+          ${ikona('zvocnik')} Predvajaj
         </button>
         ${gumbHitrost()}
       </div>
@@ -1356,13 +1375,13 @@ function vrsticaNareka(n: Naloga, r: NarekRezultat | undefined, i: number): stri
   const ok = !!r?.pravilno;
   return `
     <li class="povzetek-vrstica ${ok ? 'povzetek-ok' : 'povzetek-napaka'}">
-      <span class="odziv-znak" aria-hidden="true">${ok ? '✓' : '!'}</span>
+      <span class="odziv-znak">${ok ? ZNAK_OK : ZNAK_NAPAKA}</span>
       <div class="min-w-0 flex-1 space-y-1">
         <p class="flex flex-wrap items-center gap-2 text-xs">
           <span class="font-semibold">${i + 1}.</span>
           <span class="font-mono text-[var(--muted)]">${esc(n.id)}</span>
           <span class="sr-only">${ok ? 'pravilno' : 'napačno'}</span>
-          ${ok && r!.opombeLocil.length ? '<span class="znacka narek-znacka-locila"><span aria-hidden="true">!</span> ločila</span>' : ''}
+          ${ok && r!.opombeLocil.length ? `<span class="znacka narek-znacka-locila">${ikona('klicaj', 'ikona-znak')} ločila</span>` : ''}
         </p>
         <p class="text-sm">Poved: <span class="resitev">${esc(besediloZaBranje(n))}</span></p>
         ${
@@ -1394,7 +1413,7 @@ function povzetekNarekaHtml(k: Narek): string {
           <span class="povzetek-st">${pravilne} / ${skupaj}</span> pravilno
         </h2>
         <p class="povzetek-odstotek">${odstotek} % uspešnost</p>
-        ${zLocili ? `<p class="text-sm"><span aria-hidden="true">!</span> Od tega z opombo o ločilih: ${zLocili}</p>` : ''}
+        ${zLocili ? `<p class="text-sm">${ikona('klicaj', 'ikona-znak')} Od tega z opombo o ločilih: ${zLocili}</p>` : ''}
         <p class="text-sm text-[var(--muted)]">Rezultati nareka se štejejo ločeno in ne vplivajo na napredek nalog.</p>
         ${trakKviza(k)}
       </div>
@@ -1403,10 +1422,10 @@ function povzetekNarekaHtml(k: Narek): string {
       </ol>
       <div class="povzetek-gumbi">
         <button type="button" class="gumb gumb-glavni" data-akcija="narek-nov">
-          <span aria-hidden="true">↻</span> Nov narek
+          ${ikona('znova')} Nov narek
         </button>
         <button type="button" class="gumb gumb-tih" data-akcija="kviz-izhod">
-          <span aria-hidden="true">✕</span> Nazaj na celotno vadnico
+          ${ikona('krizec')} Nazaj na celotno vadnico
         </button>
       </div>
     </section>`;
@@ -1418,7 +1437,7 @@ function narekHtml(): string {
   const vrh = `
     <div class="kviz-vrh">
       <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="kviz-izhod">
-        <span aria-hidden="true">←</span> Nazaj na vse naloge
+        ${ikona('puscicaLevo')} Nazaj na vse naloge
       </button>
     </div>`;
   if (!k.ids.length) {
@@ -1433,7 +1452,7 @@ function narekHtml(): string {
     ${narekKartica(poId(k.ids[k.indeks])!, k)}
     <div class="flex flex-wrap justify-center gap-2">
       <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="kviz-izhod">
-        <span aria-hidden="true">✕</span> Prekini narek
+        ${ikona('krizec')} Prekini narek
       </button>
     </div>`;
 }
@@ -1521,17 +1540,17 @@ function pisanjeHtml(): string {
   const zavihki = IZHODISCA.map(
     (i) => `
       <button type="button" class="preklop-gumb" data-akcija="pisanje-izhodisce" data-vrednost="${esc(i.id)}" aria-pressed="${i.id === iz.id}">
-        ${i.id === iz.id ? '<span aria-hidden="true">✓</span>' : ''}${esc(i.naslov)}
+        ${i.id === iz.id ? ikona('kljukica') : ''}${esc(i.naslov)}
       </button>`,
   ).join('');
   return `
     <div class="kviz-vrh">
       <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="kviz-izhod">
-        <span aria-hidden="true">←</span> Nazaj na vse naloge
+        ${ikona('puscicaLevo')} Nazaj na vse naloge
       </button>
     </div>
     <div id="pisanje-glava" class="kviz-glava" tabindex="-1">
-      <p class="kviz-oznaka"><span aria-hidden="true">✍️</span> Pisanje (samopregled) · raven B2</p>
+      <p class="kviz-oznaka">${ikona('pero')} Pisanje (samopregled) · raven B2</p>
       <p class="text-sm text-[var(--muted)]">Izberite izhodišče, napišite besedilo in ga nato sami preverite s kontrolnim seznamom. Besedila se ne ocenjuje samodejno.</p>
       <div class="preklopnik preklopnik-3" role="group" aria-label="Izhodišče za pisanje">${zavihki}</div>
     </div>
@@ -1569,7 +1588,7 @@ function pisanjeHtml(): string {
 
     <div class="flex flex-wrap justify-center gap-2">
       <button type="button" class="gumb gumb-tih gumb-mali" data-akcija="pisanje-nov">
-        <span aria-hidden="true">↻</span> Nov osnutek
+        ${ikona('znova')} Nov osnutek
       </button>
     </div>`;
 }
@@ -1626,16 +1645,21 @@ function osveziStevecSestavljank() {
   if (bazen) bazen.textContent = besediloBazena();
 }
 
-/** Izpostavljen izbirnik ravni (B2 / vse) v glavi; velja za seznam in kviz. */
+/** Izpostavljen izbirnik ravni v glavi (velja za seznam in kviz): enovrstični »Vse | B2 | C1«. */
 function ravenPreklop(): string {
-  const st = (r: Raven) => naloge.filter((n) => n.raven === r).length;
-  const gumb = (v: RavenFilter, oznaka: string, st: number) => `
-    <button type="button" class="preklop-gumb" data-akcija="raven" data-vrednost="${v}" aria-pressed="${ravenFilter === v}">
-      ${ravenFilter === v ? '<span aria-hidden="true">✓</span>' : ''}${esc(oznaka)} <span class="cip-st">${st}</span>
+  const st = (r: RavenFilter) => (r === 'vse' ? naloge.length : naloge.filter((n) => n.raven === r).length);
+  const gumb = (v: RavenFilter) => {
+    const n = st(v);
+    const polno = `${BESEDILA_RAVEN.polno[v]} (${n} ${oblikaPoStevilu(n, NALOGE_OBLIKE)})`;
+    return `
+    <button type="button" class="preklop-gumb raven-gumb" data-akcija="raven" data-vrednost="${v}" aria-pressed="${ravenFilter === v}"
+            aria-label="${esc(polno)}" title="${esc(polno)}">
+      ${ravenFilter === v ? ikona('kljukica') : ''}<span class="raven-ime">${esc(BESEDILA_RAVEN.kratko[v])}</span><span class="cip-st">${n}</span>
     </button>`;
+  };
   return `
-    <div id="raven-preklop" class="preklopnik preklopnik-3" role="group" aria-labelledby="raven-oznaka">
-      ${gumb('B2', BESEDILA_RAVEN.b2, st('B2'))}${gumb('C1', BESEDILA_RAVEN.c1, st('C1'))}${gumb('vse', BESEDILA_RAVEN.vse, naloge.length)}
+    <div id="raven-preklop" class="preklopnik raven-preklopnik" role="group" aria-labelledby="raven-oznaka">
+      ${gumb('vse')}${gumb('B2')}${gumb('C1')}
     </div>`;
 }
 
@@ -1643,7 +1667,7 @@ function ravenPreklop(): string {
 function ravenIzbira(): string {
   return `
     <div class="raven-izbira">
-      <span id="raven-oznaka" class="raven-oznaka">${esc(BESEDILA_RAVEN.skupina)}</span>
+      <span id="raven-oznaka" class="raven-oznaka">${esc(BESEDILA_RAVEN.skupina)} <span class="raven-pojasnilo">(${esc(BESEDILA_RAVEN.skupinaPojasnilo)})</span></span>
       ${ravenPreklop()}
     </div>`;
 }
@@ -2144,9 +2168,9 @@ function lupina(vsebina: string): string {
   return `
     <header class="ovoj glava">
       <div class="glava-naslov min-w-0">
-        <p id="nadnaslov" class="text-sm font-semibold uppercase tracking-wide text-[var(--accent-text)]">${esc(BESEDILA_RAVEN.nadnaslov[ravenFilter])}</p>
-        <h1 class="text-2xl font-bold sm:text-3xl lg:text-4xl">Aljonina spletna vadnica slovenščine</h1>
-        <p class="mt-1 text-[var(--muted)]">Vezljivost, frazeologija, glagolski vid, dvojina in slog za napredne.</p>
+        <p id="nadnaslov" class="glava-nadnaslov">${esc(BESEDILA_RAVEN.nadnaslov[ravenFilter])}</p>
+        <h1 class="glava-h1">Aljonina spletna vadnica slovenščine</h1>
+        <p class="glava-podnaslov">Vezljivost, frazeologija, glagolski vid, dvojina in slog za napredne.</p>
       </div>
       <div class="glava-tema">${gumbTema()}</div>
       ${naloge.length ? `<div class="glava-preklop">${ravenIzbira()}</div>` : ''}
@@ -2172,7 +2196,7 @@ async function zagon() {
     app.innerHTML = lupina(`
       <div role="alert" class="ovoj">
         <div class="odziv odziv-napaka">
-          <span class="odziv-znak" aria-hidden="true">!</span>
+          <span class="odziv-znak">${ZNAK_NAPAKA}</span>
           <div><strong>Napaka:</strong> ${esc(sporocilo)}</div>
         </div>
       </div>`);

@@ -3,14 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Aljonina spletna vadnica slovenščine za raven C1" />
+    <meta name="description" content="Aljonina spletna vadnica slovenščine za ravni B2 in C1" />
+    <!-- barva papirja: topel slonokoščeni (svetlo) / topel oglje (temno) — enako kot --bg v src/style.css -->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <title>Vadnica slovenščine C1</title>
+    <title>Aljonina spletna vadnica slovenščine</title>
     <script>
       // Shranjeno temo uveljavi pred izrisom (brez utripanja svetle teme).
       try {
         var t = localStorage.getItem('aljona-c1:tema');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.dataset.theme = t;
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', t);
+          var barva = t === 'dark' ? '#161412' : '#F7F4EE';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.setAttribute('content', barva);
+          });
+        }
       } catch (e) {}
     </script>
     <script type="module" src="./src/main.ts"></script>

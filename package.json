@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "preveri:naloge": "node scripts/preveri-naloge.mjs",
     "preveri:zvok": "node scripts/preveri-naloge.mjs --strogo-zvok",
-    "test": "node --test scripts/test-pisanje.mjs scripts/test-preverjanje.mjs scripts/test-preveri-naloge.mjs scripts/test-sestavljanke.mjs",
+    "test": "node --test scripts/test-ikone.mjs scripts/test-pisanje.mjs scripts/test-preverjanje.mjs scripts/test-preveri-naloge.mjs scripts/test-sestavljanke.mjs",
     "test:e2e": "node scripts/test-e2e.mjs",
     "preveri:vse": "npm run preveri:naloge && npm test && npm run build && npm run test:e2e"
   },
@@ -20,5 +20,9 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2"
   }
 }

@@ -24,14 +24,25 @@ const VELIKOSTI = [
     width: 1280,
     height: 800,
     stolpciIzbirnika: 2,
-    posnetki: { seznam: '01-namizje-seznam.png', pisanje: '02-namizje-pisanje.png', izbirnik: '05-namizje-sestavljanke-izbirnik.png' },
+    posnetki: {
+      seznam: '01-namizje-seznam.png',
+      pisanje: '02-namizje-pisanje.png',
+      izbirnik: '05-namizje-sestavljanke-izbirnik.png',
+      temno: '07-namizje-seznam-temno.png',
+    },
   },
   {
     ime: 'telefon',
     width: 375,
     height: 812,
     stolpciIzbirnika: 1,
-    posnetki: { seznam: '03-telefon-seznam.png', pisanje: '04-telefon-pisanje.png', izbirnik: '06-telefon-sestavljanke-izbirnik.png' },
+    prvaKarticaNaPrvemZaslonu: true,
+    posnetki: {
+      seznam: '03-telefon-seznam.png',
+      pisanje: '04-telefon-pisanje.png',
+      izbirnik: '06-telefon-sestavljanke-izbirnik.png',
+      temno: '08-telefon-seznam-temno.png',
+    },
   },
   { ime: 'ozki telefon', width: 320, height: 568, stolpciIzbirnika: 1, posnetki: null },
 ];
@@ -276,6 +287,68 @@ async function izberiRaven(page, vrednost) {
   return kartice(page).count();
 }
 
+/** Izbirnik ravni (STIL-F1): enovrstični »Vse | B2 | C1«, segmenti ≥ 44 px, brez prelivanja, polna imena. */
+async function preveriIzbirnikRavni(page) {
+  const m = await page.evaluate(() => {
+    const skupina = document.querySelector('#raven-preklop');
+    const gumbi = [...document.querySelectorAll('#raven-preklop [data-akcija="raven"]')];
+    return {
+      oznaka: document.querySelector('#raven-oznaka')?.textContent.replace(/\s+/g, ' ').trim(),
+      skupinaPreliv: skupina ? skupina.scrollWidth > skupina.clientWidth : true,
+      gumbi: gumbi.map((g) => {
+        const r = g.getBoundingClientRect();
+        return {
+          v: g.dataset.vrednost,
+          besedilo: g.querySelector('.raven-ime')?.textContent.trim(),
+          aria: g.getAttribute('aria-label'),
+          title: g.getAttribute('title'),
+          top: Math.round(r.top),
+          visina: r.height,
+          desno: r.right,
+          preliv: g.scrollWidth > g.clientWidth,
+        };
+      }),
+      sirina: document.documentElement.clientWidth,
+    };
+  });
+  const vrstni = m.gumbi.map((g) => g.v).join('|');
+  zahtevaj(vrstni === 'vse|B2|C1', `vrstni red izbirnika ravni: ${vrstni}`);
+  zahtevaj(new Set(m.gumbi.map((g) => g.top)).size === 1, `izbirnik ravni ni v eni vrstici: ${m.gumbi.map((g) => g.top).join(', ')}`);
+  zahtevaj(m.gumbi.every((g) => g.visina >= 44), `segment nižji od 44 px: ${m.gumbi.map((g) => g.visina).join(', ')}`);
+  zahtevaj(!m.skupinaPreliv && m.gumbi.every((g) => !g.preliv), 'izbirnik ravni se preliva');
+  zahtevaj(m.gumbi.every((g) => g.desno <= m.sirina + 0.5), 'izbirnik ravni sega čez desni rob');
+  const [vse, b2, c1] = m.gumbi;
+  zahtevaj(/^Vse\b/.test(vse.besedilo) && /^B2\b/.test(b2.besedilo) && /^C1\b/.test(c1.besedilo), `napisi: ${m.gumbi.map((g) => g.besedilo).join(' | ')}`);
+  zahtevaj(/^Vse ravni: B2 \+ C1 \(\d+ nalog\)$/.test(vse.aria ?? ''), `aria-label »Vse«: ${vse.aria}`);
+  zahtevaj(/^Samo B2 \(\d+ nalog[aie]?\)$/.test(b2.aria ?? ''), `aria-label »B2«: ${b2.aria}`);
+  zahtevaj(/^Samo C1 \(\d+ nalog[aie]?\)$/.test(c1.aria ?? ''), `aria-label »C1«: ${c1.aria}`);
+  zahtevaj(m.gumbi.every((g) => g.title === g.aria), 'title in aria-label se ne ujemata');
+  zahtevaj((m.oznaka ?? '').includes('B2 + C1'), `oznaka izbirnika ne pojasni »Vse = B2 + C1«: ${m.oznaka}`);
+}
+
+/** Lokalni pisavi (latin + latin-ext za č š ž) sta naloženi; vse zahteve gredo na isti izvor (brez CDN). */
+async function preveriPisave(page) {
+  const pisave = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts]
+      .filter((f) => f.status === 'loaded')
+      .map((f) => ({ druzina: f.family.replace(/["']/g, ''), razpon: f.unicodeRange }));
+  });
+  for (const druzina of ['Inter', 'Source Serif 4']) {
+    const nalozene = pisave.filter((p) => p.druzina === druzina);
+    zahtevaj(nalozene.some((p) => /U\+0?100-/i.test(p.razpon)), `${druzina}: podmnožica latin-ext (č š ž) ni naložena`);
+    zahtevaj(nalozene.some((p) => /U\+0+-0*FF\b/i.test(p.razpon)), `${druzina}: podmnožica latin ni naložena`);
+  }
+}
+
+/** Sistemski emojiji v vidnem besedilu vmesnika (dovoljeni so le besedilni znaki ✓ – ! in SVG ikone). */
+async function emojijiVBesedilu(page, selektor) {
+  return page.evaluate(
+    (sel) => [...(document.querySelector(sel)?.textContent ?? '').matchAll(/\p{Emoji_Presentation}|️/gu)].map((x) => x[0]),
+    selektor,
+  );
+}
+
 /* ---------- scenariji za eno velikost zaslona ---------- */
 
 async function testirajVelikost(browser, baseUrl, v) {
@@ -297,6 +370,8 @@ async function testirajVelikost(browser, baseUrl, v) {
     if (m.type() === 'error') napake.push(`console.error: ${m.text()}`);
   });
   page.on('pageerror', (e) => napake.push(`pageerror: ${e.message}`));
+  const zahteve = [];
+  page.on('request', (r) => zahteve.push(r.url()));
 
   try {
     await korak('nalaganje aplikacije in kartice nalog', async () => {
@@ -305,6 +380,35 @@ async function testirajVelikost(browser, baseUrl, v) {
       await kartice(page).first().waitFor({ state: 'visible' });
       zahtevaj((await kartice(page).count()) > 0, 'ni prikazanih kartic nalog');
       await preveriBrezPrelivanja(page, 'seznam');
+    });
+
+    await korak('glava: izbirnik ravni »Vse | B2 | C1« v eni vrstici (≥ 44 px, polna imena v aria-label)', async () => {
+      await preveriIzbirnikRavni(page);
+      if (v.prvaKarticaNaPrvemZaslonu) {
+        const okvir = await kartice(page).first().boundingBox();
+        zahtevaj(okvir && okvir.y < v.height, `prva kartica ni na prvem zaslonu (y = ${okvir?.y}, višina ${v.height})`);
+      }
+    });
+
+    await korak('pisave in ikone: lokalni Source Serif 4 + Inter (latin + latin-ext), brez CDN in brez emojijev', async () => {
+      await preveriPisave(page);
+      const tuje = zahteve.filter((u) => !u.startsWith(new URL(baseUrl).origin) && !u.startsWith('data:'));
+      zahtevaj(tuje.length === 0, `zahteve na tuje izvore: ${tuje.join(', ')}`);
+      const emojiji = await emojijiVBesedilu(page, '#app');
+      zahtevaj(emojiji.length === 0, `emojiji v vmesniku: ${emojiji.join(' ')}`);
+      const kartica = kartice(page).first();
+      zahtevaj((await kartica.locator('.navodilo-oznaka').count()) === 0, 'kartica ima še značko »NAVODILO«');
+      const meta = await kartica.locator('.kartica-meta .meta-vrstica').evaluate((el) => ({
+        kat: el.querySelector('.meta-kat')?.textContent.trim(),
+        tip: el.querySelector('.meta-tip')?.textContent.trim(),
+        raven: el.querySelector('.meta-raven')?.textContent.trim(),
+        locil: el.querySelectorAll('.meta-locilo').length,
+      }));
+      zahtevaj(meta.kat && meta.tip && /(B2|C1)$/.test(meta.raven ?? '') && meta.locil === 2, `metavrstica ni »Kategorija · Tip · Raven«: ${JSON.stringify(meta)}`);
+      zahtevaj(
+        ((await kartica.locator('.meta-id').textContent()) ?? '').trim() === (await kartica.getAttribute('data-id')),
+        'ID naloge ni v metavrstici',
+      );
     });
 
     await korak('filtri ravni (Samo B2 / Samo C1 / Vse ravni) spremenijo število nalog', async () => {
@@ -644,6 +748,33 @@ async function testirajVelikost(browser, baseUrl, v) {
         await page.screenshot({ path: join(MAPA_POSNETKOV, v.posnetki.pisanje) });
       }
       await nazajNaSeznam(page);
+    });
+
+    await korak('temni način: sistemski temni → topel oglje; ročna izbira »svetlo« ga prepiše (en sistem tokenov)', async () => {
+      const ozadje = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      await page.emulateMedia({ colorScheme: 'dark' });
+      try {
+        await page.evaluate((k) => localStorage.removeItem(k), 'aljona-c1:tema');
+        await page.reload({ waitUntil: 'networkidle' });
+        await naSeznamu(page);
+        zahtevaj((await ozadje()) === 'rgb(22, 20, 18)', `temno ozadje po sistemu: ${await ozadje()}`);
+        const gumb = page.locator('#gumb-tema');
+        zahtevaj((await gumb.getAttribute('aria-label')) === 'Preklopi na svetli način', 'gumb teme ne ponuja svetlega načina');
+        await preveriBrezPrelivanja(page, 'temni način');
+        if (v.posnetki) await page.screenshot({ path: join(MAPA_POSNETKOV, v.posnetki.temno) });
+        await gumb.click();
+        await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+        zahtevaj((await ozadje()) === 'rgb(247, 244, 238)', `ročno svetlo ozadje: ${await ozadje()}`);
+        zahtevaj(
+          (await page.locator('meta[name="theme-color"]').first().getAttribute('content')) === '#F7F4EE',
+          'theme-color ne sledi ročni izbiri teme',
+        );
+      } finally {
+        await page.evaluate((k) => localStorage.removeItem(k), 'aljona-c1:tema');
+        await page.emulateMedia({ colorScheme: 'light' });
+        await page.reload({ waitUntil: 'networkidle' });
+        await naSeznamu(page);
+      }
     });
 
     await korak('0 napak console.error in 0 neujetih izjem (pageerror)', async () => {
