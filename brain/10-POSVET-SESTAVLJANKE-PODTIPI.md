@@ -38,3 +38,81 @@ Vsak agent naj **neodvisno** odgovori po obvezni strukturi (*Predlog*, *Največj
    - Ali naj podoben izbirnik velja samo za sestavljanke ali tudi za Splošni kviz?
 3. **Vrednost glede na trud in zaporedje (Cikel 4 — Bralni članki B2):**
    - Kako majhen in čist je ta poseg v `src/` (brez tveganja za obstoječi napredek v `localStorage`) in ali ga je smiselno izvesti kot **majhen samostojen UX korak** (pred Ciklom 4 ali skupaj z UI fazo Cikla 4)?
+
+### Gemini — krog 1 (slepi)
+<!-- section:gemini:k1:start -->
+#### Predlog
+- **Podatkovna zasnova (0 sprememb v `naloge.json`):** Podtipi sestavljank naj se dinamično izpeljejo iz obstoječih **7 slovničnih kategorij (`kategorija`)**, ki imajo ≥1 `stavcni_puzzle` (46–51 nalog na kategorijo — uravnoteženo, 100 % skladno s Seznamom in brez tveganja za `localStorage`). Mehanika ostane enotna (`stavcni_puzzle`).
+- **Mobilni in namizni UX (320–375 px):** Klik na »🧩 Sestavi poved« odpre kompakten inline izbirnik (ne modal) s privzeto možnostjo **»Vse sestavljanke«**, večizbirnimi čipi (`min-height: 44px`, `flex-wrap`) za 7 kategorij s števcem nerešenih/vseh (npr. `Dvojina · 14/49`) in bližnjico »Vse / Počisti«.
+- **Jasna logika zagona:** Gumb **»Začni kviz (N)«** naj bo na 320–375 px viden brez drsenja (zgoraj ali lepljivo dno) in sproti prilagaja `N = min(10, nerešene_v_izboru)`; pri `N = 0` naj ponudi zagon ponavljanja že rešenih izbranih podtipov.
+- **Splošni kviz:** Ostane enoklikovni zagon brez vmesnega izbirnika, da vsakodnevna vadba nima dodatnega trenja.
+- **Zaporedje glede na Cikel 4:** Izvedimo kot **majhen samostojen UX korak pred Ciklom 4** (le `src/` + Playwright E2E namizje/375 px) — takojšnja vrednost na 340 nalogah brez mešanja z novo shemo bralnih člankov.
+
+#### Največje tveganje / slepa pega
+- **Robni primer `<10` ali `0` nerešenih nalog:** Pri ozki izbiri (1–2 podtipa) lahko zmanjka nerešenih nalog; brez jasnega prikaza dejanskega `N` in preklopa na ponavljanje deluje kviz pokvarjeno ali nepričakovano vključi neizbrane kategorije.
+- **Mešanje ortogonalnih dimenzij:** Če v isti seznam čipov damo 7 kategorij in še »Vprašalne povedi (71)«, se števci ne seštejejo v 340, logika (IN vs. ALI) pa postane nejasna za učenko.
+- **Prevelika višina na 320–375 px:** Seznam 7+ čipov z daljšimi opisi hitro potisne CTA »Začni kviz« pod prepogib; kratke oznake in viden zgornji/lepljiv CTA so nujni.
+
+#### Česa NE bi delali
+- **Ne spreminjajmo `naloge.json` in ne prikazujmo 30 `podkategorija` čipov:** Prinaša ročno vzdrževanje in nepregleden zaslon na telefonu, ko že imamo 7 čistih, enako velikih kategorij.
+- **Ne vključujmo `razvrsti_dele` ali novih mehanik (npr. ločene naslonske sestavljanke) v ta poseg:** To so drugačni tipi nalog z lastno shemo in UI, ki sodijo v ločen razvojni cikel.
+- **Ne dodajajmo obveznega izbirnika pred »Splošni kviz«:** Dnevni hitri zagon mora ostati na en klik.
+<!-- section:gemini:k1:end -->
+
+### Claude Code — krog 1 (slepi)
+<!-- section:claude:k1:start -->
+#### Predlog
+- **Podtipi = obstoječih 7 `kategorija`**, brez sprememb `naloge.json`. Glede na zdajšnjo kodo je to najmanjši poseg: `nereseneSestavljanke()` (`src/main.ts:115`) dobi parameter `izbrane: Set<Kategorija>`, `zacniKvizSestavljanke()` pa ga posreduje naprej. Napredek je shranjen po `id`, zato filter `localStorage` sploh ne spreminja. Po želji v `src/` dodamo še čip **»Vprašanja (71)«** kot dodatni filter (končni `?`), ne kot osmo kategorijo.
+- **Mehanika ostane ena.** Sestavljanje celih povedi pokriva vseh 340 nalog. »Uredi dopis« (`razvrsti_dele`) je že ločen tip in naj ostane ločen gumb. Podtipi so samo slovnični, ne mehanski.
+- **Izbirnik (desktop + 320–375 px):** po kliku »🧩 Sestavi poved« se odpre plošča s čipi v eni stolpčni mreži (na ≥600 px v dveh stolpcih). Na vrhu je čip »Vse (N nerešenih)«, pod njim po en čip za vsako kategorijo s kratko oznako in števcem, npr. `Dvojina · 12/49`. Izbran čip ima **✓ in polno obrobo, ne samo barve**, ter `aria-pressed`. Spodaj je lepljiv gumb »Začni (do 10)«, ki je onemogočen, kadar je bazen prazen. Zadnji izbor shranimo pod **nov, ločen ključ** (npr. `sestavljanke-izbor`), ne v napredek.
+- **Zaporedje:** to naj bo **majhen samostojen korak pred Ciklom 4** (ocena: ~1 komponenta, 1 funkcija in 2–3 E2E scenariji, vključno z viewportom 320 px). Splošni kviz naj večizbirni filter dobi šele v ločenem koraku, če se izbirnik obnese.
+
+#### Največje tveganje / slepa pega
+- **Prekrivajoči se filtri:** če je čip »Vprašanja« navaden enakovreden čip, se števci ne seštejejo v »Vse«, kar zmede. Zato naj bo ločeno stikalo (AND), ne osmi čip.
+- **Izčrpan podbazen:** besedilo `KONEC_SESTAVLJANK` (»naredila si vse«) bo zavajajoče, ko bodo rešene le izbrane kategorije. Potrebujemo sporočilo »V izbranih skupinah si rešila vse — dodaj skupino ali izberi Vse«.
+- Didaktične skupine iz 30 `podkategorija` so mamljive, a zahtevajo ročno preslikavo v kodi, ki se pri vsakem novem paketu (npr. H14) tiho pokvari. Nova podkategorija se v tem primeru ne pojavi nikjer.
+
+#### Česa NE bi delali
+- **Ne bi dodajali novega polja v `naloge.json`** zgolj zaradi UI-ja. To je vsebinski poseg čez 340 nalog in povzroči usklajevanje med agenti. Kategorije že zdaj zadoščajo.
+- **Ne bi uvajali mehansko novih podtipov** (npr. »samo naslonke«, »sestavi vprašanje« z drugačnim UI-jem) v istem koraku. To je nov tip naloge z novo vsebino in testi, ne filter.
+- **Ne bi združevali s Ciklom 4:** bralni članki prinašajo nov pogled in vsebino. Mešanje obeh bi otežilo pregled in morebitno vrnitev sprememb.
+<!-- section:claude:k1:end -->
+
+### DeepSeek — krog 1 (slepi)
+<!-- section:deepseek:k1:start -->
+#### Predlog
+- **Podtipi = obstoječih 7 `kategorija`**, brez pisanja v `naloge.json`. V kodi le lookup tabela `id → naslov` (npr. `skladnja_in_slog` → »Besedni red in slog«). Takoj deluje na vseh 340 nalogah, ni migracije, ni novega polja.
+- **Mehanika ostane ena** (`stavcni_puzzle` = sestavi poved); podtipi so vsebinski, ne mehanski. `razvrsti_dele` naj ostane ločen tip naloge, ne podtip sestavljanke.
+- **Izbirnik**: modal/bottom-sheet z vertikalnim seznamom kljukic (ne čipi — pri 320 px se lomijo), vsaka vrstica »naslov + (n nerešenih)«; prva vrstica »Vse sestavljanke (340)« kot toggle-all; sticky footer z gumbom »Začni kviz (10)« čez celo širino, tap target ≥ 44 px.
+- **Izbira se shrani** v `localStorage` pod novo ključico (`puzzleFilter.v1`), branje z `try/catch` in fallback na »vse«. Obstoječih ključev napredka se ne dotaknemo.
+- **Zaporedje**: samostojen UX korak *pred* Ciklom 4 (en commit, ~120–180 vrstic v eni datoteki + test), da je regresijo mogoče bisektirati ločeno od Bralnih člankov B2.
+
+#### Največje tveganje / slepa pega
+- **Majhne skupine (46–51 nalog)** se pri kvizu po 10 hitro izpraznejo; brez eksplicitnega pravila »kaj, ko zmanjka nerešenih« bo uporabnica to doživela kot napako, ne kot lastnost.
+- `kategorija` je **pedagoška, ne mehanska taksonomija** — uporabnica ne loči `slog_in_sopomenke` od `frazeologija_in_pregovori`; brez kratkih opisov v izbirniku bo izbirala naključno.
+- **Dva vira resnice**: filter v pogledu Seznam in izbira v kvizu se lahko razhajata; potrebno je pravilo, kateri zmaga (predlagam: izbirnik kviza je avtoritativen, seznamski filter je le pogled).
+
+#### Česa NE bi delali
+- **Ne dodajajmo novega polja `podtip`** v `naloge.json` in ne migrirajmo 340 zapisov v tem koraku — dodana vrednost je nič, tveganje pa realno.
+- **Ne delajmo večdimenzionalnega izbirnika** (kategorija × podkategorija × vrsta povedi) v v1 — kombinatorika, neobvladljiva na 320–375 px in netestljiva.
+- **Ne posegajmo v Splošni kviz** v tem koraku; izbirnik najprej dokažimo na sestavljanki, šele nato ga razširimo.
+<!-- section:deepseek:k1:end -->
+
+### Codex — krog 1 (slepi)
+<!-- section:codex:k1:start -->
+#### Predlog
+- Ohranimo globalni tip `stavcni_puzzle`; prvi izbirnik naj uporablja obstoječih 7 vrednosti `kategorija`, prikazanih kot »Slovnična področja«. `podkategorija` ostane podrobnejša oznaka; novega polja v `naloge.json` ne potrebujemo.
+- Ohranimo enotno mehaniko sestavljanja povedi. Naslonke in vprašanja so učni poudarki, ne samodejno nove mehanike; `razvrsti_dele` naj ostane ločen tip zaradi urejanja večjih besedilnih enot.
+- Gumb »Sestavi poved« odpre izbirnik: na telefonu 320–375 px en stolpec kljukic s celotno klikljivo vrstico, prelomom dolgih imen in številom nerešenih. »Vsa področja« označi vseh sedem; delni izbor ima jasno vmesno stanje. Brez vodoravnega drsenja.
+- Izbor področij pomeni unijo; nato filtriramo nerešene po obstoječem pravilu napredka in izberemo največ 10 različnih nalog. Gumb kaže dejansko število; pri nič je onemogočen. Že rešene ponudimo le z izrecno možnostjo »Vključi že rešene«. Splošni kviz dobi podoben izbirnik pozneje, z ločenima filtroma področja in tipa.
+- Pred Ciklom 4 izvedimo omejen UX korak samo za sestavljanke, če ne zahteva prenove kviza; sicer ga vključimo v UI fazo Cikla 4. Ohranimo ID-je nalog in zapis napredka; izbor naj bo sprva le stanje v pomnilniku. Claude preveri ohranitev napredka, prazne/majhne izbore in prikaz pri 320 ter 375 px. Obsega posega brez pregleda kode ni mogoče zanesljivo oceniti.
+
+#### Največje tveganje / slepa pega
+- Slovnično področje ni isto kot preverjana spretnost: sestavljanje že pregibanih besed pogosto preverja predvsem besedni red, ne samostojne tvorbe dvojine ali izbire sklona. Poimenovanja naj ne obljubljajo več, kot naloga preverja.
+- Slovenščina dopušča več ustreznih besednih redov. Pred širjenjem preverimo sprejemanje veljavnih rešitev; končni vprašaj sam ne določa didaktičnega podtipa.
+- Pri več področjih lahko naključni izbor iz skupnega nabora izpusti posamezno izbrano področje. Če želimo zagotovljeno zastopanost, mora biti uravnoteženo vzorčenje izrecno pravilo, ne skrita predpostavka.
+
+#### Česa NE bi delali
+- Ne bi takoj uvajali 5–6 prekrivajočih se skupin ali novega polja: »vprašalne povedi« prečijo slovnična področja, zato bi takšna delitev zahtevala dodatno označevanje in jasna pravila prekrivanja.
+- Ne bi hkrati prenavljali Splošnega kviza, migrirali napredka ali razglasili novih mehanskih podtipov. Če jih pozneje potrebujemo, Codex najprej pripravi 2–3 vzorce; šele nato sledi UI.
+<!-- section:codex:k1:end -->
