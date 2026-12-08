@@ -172,3 +172,16 @@ Sinteza v Sklepu (točka 3) zapiše »segmentni preklopnik `Vse | B2 | C1`« kot
 #### Blokade
 Noben agent K1 ni vrnil `blokirano`; sinteza ne pušča nerazrešene blokade. Edina odprta točka poleg Vodjeve barvne je mobilni izbirnik ravni.
 <!-- section:deepseek:k2-veto:end -->
+
+### Claude Code — krog 3 (razrešitev)
+<!-- section:claude:k3:start -->
+#### Opredelitev
+
+1. **B (indigo + žgano oranžna, z obveznimi nebarvnimi znaki)** — ker sta pri rdeče-zeleni barvni slepoti (devteranopija/protanopija) smaragd in bordo po odtenku in svetlosti skoraj enaka. Nebarvni znaki so nujni, niso pa dovolj, ker sta ravno ta dva barvna para najpogostejša signala v vmesniku. Modra ↔ oranžna (os Okabe-Ito) ostane ločljiva in hkrati izpolnjuje potrjeno usmeritev uporabnika (»prefinjen smaragd **ali indigo**«).
+   - Obvezno ostane vse, o čemer smo se že dogovorili: ✓/✗ v SVG, polna oziroma črtkana leva črta, besedilo »Pravilno!« / »Ni povsem pravilno« in unit test za kontrast AA.
+   - Smaragd lahko ostane le kot okrasna barva brez pomena stanja (npr. logotip), nikoli pa ne označuje »pravilno«.
+
+2. **A (segmentni preklopnik `Vse | B2 | C1`), dopolnjen s Codexovo zahtevo** — ker so pri treh možnostih vse vidne naenkrat in jih izbereš z enim dotikom, native select (B) pa izbrano raven skrije za dodatni korak.
+   - Codexova dopolnitev: na 320–375 px se preklopnik raztegne čez vso širino, vsak segment je visok vsaj 44 px, polni naziv ravni pa je v `aria-label` in `title`.
+   - Nov pogoj E2E na `320×568`: preklopnik je v eni vrstici in ne preliva (`scrollWidth <= clientWidth`).
+<!-- section:claude:k3:end -->
