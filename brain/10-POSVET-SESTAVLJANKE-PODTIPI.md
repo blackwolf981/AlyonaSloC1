@@ -170,3 +170,9 @@ Veto ni popoln le glede trajnosti izbire področij; predlog sicer ni blokiran, a
 #### Opredelitev
 1. **B (localStorage)** — Učenka običajno vadi isti izbor več dni zapored. Če se izbor ob vsakem osvežitvi ali novi seji ponastavi, bo morala področja ponovno izbirati, kar ji po nepotrebnem oteži delo. Shranjevanje izbora ne tvega izgube napredka, ker gre v ločen ključ `sestavljanke-izbor.v1`. Branje je zaščiteno s `try/catch`, ob napaki pa se izbor vrne na »Vsa področja«. Ob nalaganju izločimo neznane kategorije. Če ne ostane nobena, izbirnik pokaže »Vsa področja«. Stikala »Vključi že rešene« ne shranjujemo, da ponavljanje ne ostane vklopljeno po pomoti.
 <!-- section:claude:k3:end -->
+
+### DeepSeek — krog 3 (razrešitev)
+<!-- section:deepseek:k3:start -->
+#### Opredelitev
+1. **B (localStorage)** — ker učenka isti izbor področij običajno uporablja več sej in bi ponovno izbiranje vsakič ustvarilo nepotrebno trenje. Shranjevanje v ločen ključ `sestavljanke-izbor.v1` z `try/catch`, filtriranjem neznanih kategorij in fallbackom na »Vsa področja« ne ogrozi obstoječega napredka.
+<!-- section:deepseek:k3:end -->
