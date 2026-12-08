@@ -13,6 +13,7 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 * [[06-CIKEL-3-NACRT]] — Načrt za avtonomno izvedbo **Cikla 3** (H11 bralno razumevanje B2 + H12 preostale B2 teme SBŽ 3a + H13/F5 samopregled prostega pisanja B2).
 * [[07-POSVET-CIKEL-3]] — 3-krožni avtonomni posvet (Prometnik, 4/4 soglasje) za Cikel 3.
 * [[08-CIKEL-4-NACRT]] — Osnutek načrta za **Cikel 4** (📖 Bralni članki B2: daljši avtorski članki o slovenskem turizmu, jedeh, običajih in vsakdanjem življenju s 5–6 vprašanji na članek) — za 3-krožni posvet po zaključku Cikla 3.
+* [[09-POSVET-B2-VADNICA-HTML]] — Delfski posvet (Playbook v3.1) nad `ucbeniki/Slovenščina B2 – vadnica.html` za izbor paketa H14 (+46 manjkajočih B2 nalog).
 
 ---
 
@@ -25,16 +26,21 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 **Cikel 3 objavljen in preverjen na živo** (5. 12. 2026: **697 nalog** — 673 B2 / 24 C1, **9 kategorij**, min 15/kategorijo; **661** `.mp3` posnetkov `sl-SI-PetraNeural`; nov pogled **»✍️ Pisanje (samopregled)«** + 18/18 unit testov; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
-* **Obseg nalog:** 697 nalog: 673 B2 in 24 C1; vseh 9 kategorij ima najmanj **15** nalog (`pravopis`: 15, `prakticna_besedila`: 36, ostalih 7 kategorij: 64–149); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
-* **Tematski moduli:** MOD-01 do MOD-09 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **15** nalog.
-* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **340 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 661 nalog brez dopisov/bralnih besedil), kviz »Sestavi poved« (samo nerešene).
+* **Status:** 🟢 **H14 objavljen in preverjen na živo** (8. 12. 2026: **743 nalog** — 719 B2 / 24 C1, **9 kategorij**, min 19/kategorijo; **707** `.mp3` posnetkov `sl-SI-PetraNeural`; `npm run preveri:vse` zelen: 54/54 unit + 30/30 Playwright E2E; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
+* **Obseg nalog:** 743 nalog: 719 B2 in 24 C1; vseh 9 kategorij ima najmanj **19** nalog (`pravopis`: 19, `prakticna_besedila`: 36, ostalih 7 kategorij: 64–173); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
+* **Tematski moduli:** MOD-01 do MOD-09 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **19** nalog.
+* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **340 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 707 nalog brez dopisov/bralnih besedil), kviz »Sestavi poved« (samo nerešene).
 * **Spletni vmesnik (Claude Code):** Izbirnik »Izberi raven nalog« (»Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«) na vrhu glave; v stranski plošči razdelki Napredek / Kviz (»Splošni kviz«, »Sestavi poved (N)«, **»🎧 Narek (10 nalog)«** in **»✍️ Pisanje (samopregled)«**) / Filtri seznama; v kvizu gumb »← Nazaj na vse naloge«; gumb »🔊 Izgovori« šele po pravilni rešitvi (predvaja `audio/<id>.mp3`, sicer `speechSynthesis`).
 * **Lock datoteke:** Ni aktivnih lock datotek.
 
 ---
 
 ## 📝 Dnevnik dela (Work Log)
+### [8. 12. 2026] — Antigravity / Gemini + Codex + DeepSeek (Delfski posvet B2 HTML + paket H14: 697 → 743 nalog, 707 `.mp3`)
+* **Delfski posvet (`06e4373`, `bb7968a`, `338a7b5`, `[[09-POSVET-B2-VADNICA-HTML]]`):** slepi Krog 1 vseh 4 agentov nad `ucbeniki/Slovenščina B2 – vadnica.html` + neposredni pregled Vodje → soglasje za en strnjen paket manjkajočih B2 tem pred Ciklom 4 (brez kartic/match in brez C1 deležij). Hkrati je bil Prometnikov `gemini.mjs` v centralnem štabu (`a88bdf6`) preklopljen na `agy.exe` (naročnina Google AI Pro, 24/24 + 21/21 PASS).
+* **H14 (`d6606d7`, Codex `gpt-6.1-sol` HIGH + DeepSeek `deepseek-v4-flash` + TTS `8b30a43`):** +46 novih avtorskih B2 nalog (`697 → 743`, prvih 697 nedotaknjenih, 0 posegov v `src/`): `ki/kar` + sklanjanje `kdor/kar` (10), deležnik `-n/-t` (8), preteklik brez osebka (6), velelnik z vikanjem/zanikanjem (6), prebivalci vs. vrstni pridevniki + velika/mala začetnica (8), branje datumov/ur/letnic/odstotkov (4) in uradno strinjanje/nestrinjanje (4). DeepSeek Vratnica 2 **ODOBRENO** (5/5 OK); +46 `.mp3` (`661 → 707`).
+* **QA in objava:** `npm run preveri:vse` v celoti zelen (`743` nalog, `707/707` `.mp3`, `340/340` sestavljank, `54/54` unit testov, `vite build` 723 ms, `30/30` Playwright E2E PASS); vizualni pregled posnetkov zaslona (namizje + telefon) potrjen. Objavljeno na `origin/main` in preverjeno na živo. Naslednji korak: **Cikel 4** (`[[08-CIKEL-4-NACRT]]`).
+
 ### [5. 12. 2026] — Antigravity / Gemini + Claude Code (Uvedba Playbook v3.1: Playwright E2E + `npm run preveri:vse` + vizualni QA)
 * **Playbook v3.1 (`C:\AIProgs\multiagent-handoff` + `AGENTS.md`, `CLAUDE.md`, `.clinerules`):** brskalniški QA ni več odvisen od Chrome `DevToolsActivePort` — Vodja določi E2E scenarije v `.ai-tasks/`, Claude vzdržuje deterministične Playwright E2E teste v `npm run preveri:vse`, Gemini pa požene `npm run preveri:vse` in vizualno pregleda posnetke zaslona iz `tmp/qa-screenshots/`.
 * **Claude Code (avtonomno):** dodana `scripts/test-e2e.mjs` (samodejni `vite preview` + `taskkill /T /F` v `finally`, opcijski `BASE_URL` za živo preverbo, 3 velikosti zaslona `1280×800`, `375×812`, `320×568`, 5 uporabniških scenarijev vključno z obnovitvijo `localStorage` pri Pisanju, 0 `console.error`/`pageerror`, `scrollWidth <= clientWidth`, 4 posnetki zaslona v `tmp/qa-screenshots/`) ter `test:e2e` in `preveri:vse` v `package.json`.

@@ -2,7 +2,7 @@
 
 **Zadnja posodobitev:** 8. december 2026  
 **Ekipa (Playbook v3.1):** Antigravity/Gemini (glavni vodja & vizualni QA) · Claude Code (`src/`, `scripts/`, unit + Playwright E2E) · Codex (`naloge.json`) · DeepSeek (neodvisni revizor)  
-**Status projekta:** 🟢 **Cikel 3 objavljen in preverjen na živo + Playbook v3.1 (QA)** — **697 nalog** (673 B2 / 24 C1), **9 kategorij**, **661 `.mp3`** (`sl-SI-PetraNeural`), pogled **»✍️ Pisanje (samopregled)«** in avtomatska preverba **`npm run preveri:vse`** (strogi validator + unit testi + Playwright E2E)
+**Status projekta:** 🟢 **H14 objavljen in preverjen na živo** — **743 nalog** (719 B2 / 24 C1), **9 kategorij** (min 19/kategorijo), **707 `.mp3`** (`sl-SI-PetraNeural`), pogled **»✍️ Pisanje (samopregled)«** in avtomatska preverba **`npm run preveri:vse`** (54/54 unit + 30/30 Playwright E2E)
 
 ---
 
@@ -10,10 +10,10 @@
 
 | Metrika | Vrednost | Cilj |
 | :--- | :--- | :--- |
-| **Nalog v bazi B2–C1** | `697` (673 B2, 24 C1) | `≥ 110` ✅ |
-| **Zvočni posnetki (`.mp3`)** | `661` (`sl-SI-PetraNeural`, vse naloge razen 36 `prakticna_besedila`) | 100 % pokritost ✅ |
-| **Tematski moduli z nalogami** | `9 / 9` (vse kategorije ≥ 15 nalog ✅) | `9 / 9` ✅ |
-| **Spletni vmesnik & QA** | 🟢 Vadnica + Splošni kviz + 🧩 Sestavi poved (340) + 🎧 Narek + ✍️ Pisanje (samopregled) + Uredi dopis (`razvrsti_dele`) + filter B2/C1 + TTS `.mp3` + `npm run preveri:vse` (Playwright E2E) | Objavljeno na GitHub Pages ✅ |
+| **Nalog v bazi B2–C1** | `743` (719 B2, 24 C1) | `≥ 110` ✅ |
+| **Zvočni posnetki (`.mp3`)** | `707` (`sl-SI-PetraNeural`, vse naloge razen 36 `prakticna_besedila`) | 100 % pokritost ✅ |
+| **Tematski moduli z nalogami** | `9 / 9` (vse kategorije ≥ 19 nalog ✅) | `9 / 9` ✅ |
+| **Spletni vmesnik & QA** | 🟢 Vadnica + Splošni kviz + 🧩 Sestavi poved (340) + 🎧 Narek + ✍️ Pisanje (samopregled) + Uredi dopis (`razvrsti_dele`) + filter B2/C1 + TTS `.mp3` + `npm run preveri:vse` (54/54 unit, 30/30 Playwright E2E) | Objavljeno na GitHub Pages ✅ |
 
 ---
 
@@ -68,19 +68,24 @@ Razvrstitev je začetna uredniška ocena zahtevnosti posamezne naloge, ne uradna
 | Šifra | Tematski modul (kategorija) | B2 | C1 | Skupaj | Cilj |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | **MOD-01** | Vezljivost in predlogi (`vezljivost_in_predlogi`) | 113 | 6 | 119 | 15 |
-| **MOD-02** | Rodilnik ob zanikanju (`rodilnik_zanikanja`) | 63 | 13 | 76 | 15 |
+| **MOD-02** | Rodilnik ob zanikanju (`rodilnik_zanikanja`) | 67 | 13 | 80 | 15 |
 | **MOD-03** | Frazeologija in pregovori (`frazeologija_in_pregovori`) | 74 | 2 | 76 | 20 |
-| **MOD-04** | Glagolski vid (`glagolski_vid`) | 73 | 1 | 74 | 15 |
+| **MOD-04** | Glagolski vid (`glagolski_vid`) | 79 | 1 | 80 | 15 |
 | **MOD-05** | Dvojina in ujemanje (`dvojina`) | 63 | 1 | 64 | 15 |
-| **MOD-06** | Skladnja in deležniki (`skladnja_in_slog`) | 148 | 1 | 149 | 15 |
-| **MOD-07** | Slog in sopomenke (`slog_in_sopomenke`) | 88 | 0 | 88 | 15 |
+| **MOD-06** | Skladnja in deležniki (`skladnja_in_slog`) | 172 | 1 | 173 | 15 |
+| **MOD-07** | Slog in sopomenke (`slog_in_sopomenke`) | 96 | 0 | 96 | 15 |
 | **MOD-08** | Praktična besedila (`prakticna_besedila`) | 36 | 0 | 36 | 15 |
-| **MOD-09** | Pravopis (`pravopis`) | 15 | 0 | 15 | 15 |
-| **SKUPAJ** | | **673** | **24** | **697** | **135+** |
+| **MOD-09** | Pravopis (`pravopis`) | 19 | 0 | 19 | 15 |
+| **SKUPAJ** | | **719** | **24** | **743** | **135+** |
 
 ---
 
 ## 📝 Dnevnik sprememb in aktivnosti (Changelog)
+### [8. 12. 2026] — Paket H14 (+46 avtorskih B2 nalog + 46 TTS `.mp3`): 697 → 743 nalog, 707 `.mp3`
+* **Delfski posvet (`brain/09-POSVET-B2-VADNICA-HTML.md`):** neodvisni pregled `ucbeniki/Slovenščina B2 – vadnica.html` (4/4 soglasje za paket manjkajočih B2 tem pred Ciklom 4, brez kartic/ujemanja in brez C1 deležij).
+* **Codex (`d6606d7`, `gpt-6.1-sol` HIGH) + DeepSeek (`deepseek-v4-flash`, ODOBRENO) + TTS (`8b30a43`):** +46 avtorskih B2 nalog (`ki/kar` + `kdor/kar` 10, deležnik `-n/-t` 8, preteklik brez osebka 6, velelnik 6, prebivalci/vrstni pridevniki + velika/mala začetnica 8, branje datumov/ur/letnic 4, uradno strinjanje/nestrinjanje 4) + 46 novih `.mp3` (`sl-SI-PetraNeural`).
+* **QA in objava:** `npm run preveri:vse` v celoti zelen (743 nalog, 707/707 `.mp3`, 54/54 unit, 30/30 Playwright E2E, vizualni QA posnetkov zaslona OK); objavljeno na GitHub Pages in preverjeno na živo.
+
 ### [5.–8. 12. 2026] — Objava Cikla 3 + Playbook v3.1 (Playwright E2E & H13-QA)
 * **Objava Cikla 3 (`f93c6db`, živo preverjeno):** `naloge.json` na GitHub Pages = **697 nalog** (673 B2 / 24 C1, 9 kategorij), pogled **»✍️ Pisanje (samopregled)«** aktiven, zadnji TTS `audio/C1-SKL-149.mp3` HTTP 200.
 * **Playbook v3.1 & H13-QA (`42bbf73`, Claude Code + Gemini):** dodani `scripts/test-e2e.mjs` (3 velikosti zaslona + posnetki zaslona v `tmp/qa-screenshots/`), strogi validator nalog/zvoka, unit testi za `preverjanje.ts` in `pisanje.ts` ter združen ukaz **`npm run preveri:vse`**; vizualni QA opravljen, vse objavljeno na `origin/main`.
