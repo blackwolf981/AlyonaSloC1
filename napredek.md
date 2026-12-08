@@ -2,7 +2,7 @@
 
 **Zadnja posodobitev:** 8. december 2026  
 **Ekipa (Playbook v3.1):** Antigravity/Gemini (glavni vodja & vizualni QA) · Claude Code (`src/`, `scripts/`, unit + Playwright E2E) · Codex (`naloge.json`) · DeepSeek (neodvisni revizor)  
-**Status projekta:** 🟢 **H15 objavljen in preverjen na živo** — **743 nalog** (719 B2 / 24 C1), **9 kategorij** (min 19/kategorijo), **707 `.mp3`** (`sl-SI-PetraNeural`), nov **izbirnik slovničnih področij pri »🧩 Sestavi poved«** + pogled **»✍️ Pisanje (samopregled)«** in avtomatska preverba **`npm run preveri:vse`** (**77/77 unit + 42/42 Playwright E2E**)
+**Status projekta:** 🟢 **H16 objavljen in preverjen na živo** — **850 nalog** (826 B2 / 24 C1), **9 kategorij** (min **40**/kategorijo), **790 `.mp3`** (`sl-SI-PetraNeural`), 5 novih B2 bralno-kohezijskih oblik A–E + izbirnik slovničnih področij pri »🧩 Sestavi poved« + pogled »✍️ Pisanje (samopregled)« in avtomatska preverba **`npm run preveri:vse`** (**77/77 unit + 42/42 Playwright E2E**)
 
 ---
 
@@ -10,10 +10,10 @@
 
 | Metrika | Vrednost | Cilj |
 | :--- | :--- | :--- |
-| **Nalog v bazi B2–C1** | `743` (719 B2, 24 C1) | `≥ 110` ✅ |
-| **Zvočni posnetki (`.mp3`)** | `707` (`sl-SI-PetraNeural`, vse naloge razen 36 `prakticna_besedila`) | 100 % pokritost ✅ |
-| **Tematski moduli z nalogami** | `9 / 9` (vse kategorije ≥ 19 nalog ✅) | `9 / 9` ✅ |
-| **Spletni vmesnik & QA** | 🟢 Vadnica + Splošni kviz + 🧩 Sestavi poved (340, izbirnik 7 področij) + 🎧 Narek + ✍️ Pisanje (samopregled) + Uredi dopis (`razvrsti_dele`) + filter B2/C1 + TTS `.mp3` + `npm run preveri:vse` (77/77 unit, 42/42 Playwright E2E) | Objavljeno na GitHub Pages ✅ |
+| **Nalog v bazi B2–C1** | `850` (826 B2, 24 C1) | `≥ 110` ✅ |
+| **Zvočni posnetki (`.mp3`)** | `790` (`sl-SI-PetraNeural`, vse naloge razen 60 `prakticna_besedila`) | 100 % pokritost ✅ |
+| **Tematski moduli z nalogami** | `9 / 9` (vse kategorije ≥ 40 nalog ✅) | `9 / 9` ✅ |
+| **Spletni vmesnik & QA** | 🟢 Vadnica (vključno z oblikami A–E) + Splošni kviz + 🧩 Sestavi poved (340, izbirnik 7 področij) + 🎧 Narek + ✍️ Pisanje (samopregled) + Uredi dopis (`razvrsti_dele`) + filter B2/C1 + TTS `.mp3` + `npm run preveri:vse` (77/77 unit, 42/42 Playwright E2E) | Objavljeno na GitHub Pages ✅ |
 
 ---
 
@@ -68,19 +68,25 @@ Razvrstitev je začetna uredniška ocena zahtevnosti posamezne naloge, ne uradna
 | Šifra | Tematski modul (kategorija) | B2 | C1 | Skupaj | Cilj |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | **MOD-01** | Vezljivost in predlogi (`vezljivost_in_predlogi`) | 113 | 6 | 119 | 15 |
-| **MOD-02** | Rodilnik ob zanikanju (`rodilnik_zanikanja`) | 67 | 13 | 80 | 15 |
-| **MOD-03** | Frazeologija in pregovori (`frazeologija_in_pregovori`) | 74 | 2 | 76 | 20 |
-| **MOD-04** | Glagolski vid (`glagolski_vid`) | 79 | 1 | 80 | 15 |
-| **MOD-05** | Dvojina in ujemanje (`dvojina`) | 63 | 1 | 64 | 15 |
-| **MOD-06** | Skladnja in deležniki (`skladnja_in_slog`) | 172 | 1 | 173 | 15 |
-| **MOD-07** | Slog in sopomenke (`slog_in_sopomenke`) | 96 | 0 | 96 | 15 |
-| **MOD-08** | Praktična besedila (`prakticna_besedila`) | 36 | 0 | 36 | 15 |
-| **MOD-09** | Pravopis (`pravopis`) | 19 | 0 | 19 | 15 |
-| **SKUPAJ** | | **719** | **24** | **743** | **135+** |
+| **MOD-02** | Rodilnik ob zanikanju (`rodilnik_zanikanja`) | 72 | 13 | 85 | 15 |
+| **MOD-03** | Frazeologija in pregovori (`frazeologija_in_pregovori`) | 83 | 2 | 85 | 20 |
+| **MOD-04** | Glagolski vid (`glagolski_vid`) | 84 | 1 | 85 | 15 |
+| **MOD-05** | Dvojina in ujemanje (`dvojina`) | 79 | 1 | 80 | 15 |
+| **MOD-06** | Skladnja in deležniki (`skladnja_in_slog`) | 188 | 1 | 189 | 15 |
+| **MOD-07** | Slog in sopomenke (`slog_in_sopomenke`) | 107 | 0 | 107 | 15 |
+| **MOD-08** | Praktična besedila (`prakticna_besedila`) | 60 | 0 | 60 | 15 |
+| **MOD-09** | Pravopis (`pravopis`) | 40 | 0 | 40 | 15 |
+| **SKUPAJ** | | **826** | **24** | **850** | **135+** |
 
 ---
 
 ## 📝 Dnevnik sprememb in aktivnosti (Changelog)
+### [8. 12. 2026, pozni večer] — H16: 5 novih B2 oblik A–E + uravnoteženje do 850 nalog in 790 `.mp3`
+* **Načrt in pilot (`brain/11-NACRT-NOVE-OBLIKE-B2.md`):** 12 pilotnih vzorcev A–E (Codex `gpt-6-astra` HIGH) → DeepSeek slepo reševanje 5/5 (100 %) → Claude presoja prikaza.
+* **Claude Code (`25c8dfa`, `claude-opus-5-5` MEDIUM):** oznaka »Besedilo« pri večpovednih kontekstih + inline prelom `.vrzel-polna` na 320 px.
+* **Codex (`184b4b5`, `300b90e`, `7c9381c`, `gpt-6.1-sol` HIGH) + DeepSeek (`deepseek-v4-flash`, 5/5 ODOBRENO) + TTS (`ec76f98`):** +107 novih avtorskih B2 nalog (`743 → 850`, min **40**/kategorijo: 8× A, 12× B, 11× C, 8× D, 12× E + uravnoteženje `pravopis → 40`, `prakticna_besedila → 60`, `dvojina → 80`, `frazeologija/glagolski_vid/rodilnik → 85`) + 83 novih `.mp3` (`707 → 790`).
+* **QA in objava:** `npm run preveri:vse` v celoti zelen (850 nalog, 790/790 `.mp3`, 77/77 unit, 42/42 Playwright E2E, vizualni QA OK); objavljeno na GitHub Pages in preverjeno na živo.
+
 ### [8. 12. 2026, večer] — H15: Izbirnik slovničnih področij pri »🧩 Sestavi poved«
 * **Delfski posvet (`brain/10-POSVET-SESTAVLJANKE-PODTIPI.md`):** 4/4 soglasje za 7 slovničnih področij iz obstoječe `kategorija`, krožno (enakomerno) vzorčenje in shranjevanje zadnjega izbora v `sestavljanke-izbor.v1`.
 * **Claude Code (`a936fd8`, `claude-opus-5-5` HIGH) + DeepSeek (`deepseek-v4-flash`, ODOBRENO):** nov modul `src/sestavljanke.ts`, inline izbirnik v `src/main.ts` / `src/style.css`, +23 unit testov (`scripts/test-sestavljanke.mjs`) in razširjeni Playwright E2E testi + posnetka zaslona `05`/`06`.

@@ -28,16 +28,22 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 ---
 
 ## 📊 Trenutno stanje projekta
-* **Status:** 🟢 **H15 objavljen in preverjen na živo** (8. 12. 2026: **743 nalog** — 719 B2 / 24 C1, **9 kategorij**, min 19/kategorijo; **707** `.mp3` posnetkov `sl-SI-PetraNeural`; nov **izbirnik slovničnih področij pri »🧩 Sestavi poved«** z enakomernim vzorčenjem; `npm run preveri:vse` zelen: **77/77 unit + 42/42 Playwright E2E**; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
-* **Obseg nalog:** 743 nalog: 719 B2 in 24 C1; vseh 9 kategorij ima najmanj **19** nalog (`pravopis`: 19, `prakticna_besedila`: 36, ostalih 7 kategorij: 64–173); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
-* **Tematski moduli:** MOD-01 do MOD-09 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **19** nalog.
-* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **340 nalog v bazi**, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 707 nalog brez dopisov/bralnih besedil), kviz »Sestavi poved« (samo nerešene).
+* **Status:** 🟢 **H16 objavljen in preverjen na živo** (8. 12. 2026: **850 nalog** — 826 B2 / 24 C1, **9 kategorij**, min **40**/kategorijo; **790** `.mp3` posnetkov `sl-SI-PetraNeural`; 5 novih B2 bralno-kohezijskih oblik A–E + H16-UI popravka; `npm run preveri:vse` zelen: **77/77 unit + 42/42 Playwright E2E**; **⚠️ samo B2 do izpita**, F2/C1 zamrznjena)
+* **Obseg nalog:** 850 nalog: 826 B2 in 24 C1; vseh 9 kategorij ima najmanj **40** nalog (`pravopis`: 40, `prakticna_besedila`: 60, ostalih 7 kategorij: 80–189); vse B2 razlage so poenostavljene in vsebujejo praktični zgled.
+* **Tematski moduli:** MOD-01 do MOD-09 aktivni z B2/C1 filtri; vse kategorije imajo vsaj **40** nalog.
+* **Nov tip naloge `stavcni_puzzle` (v UI »Sestavi poved«, raven B2):** učenka sestavi poved iz premešanih besed in ločil. **340 nalog v bazi**, izbirnik 7 slovničnih področij, končno ločilo, TTS `sl-SI-PetraNeural` (`.mp3` za vseh 790 nalog brez dopisov/bralnih besedil), kviz »Sestavi poved« (samo nerešene ali z »Vključi že rešene«).
 * **Spletni vmesnik (Claude Code):** Izbirnik »Izberi raven nalog« (»Samo B2« / »Samo C1« / »Vse ravni (B2 in C1)«) na vrhu glave; v stranski plošči razdelki Napredek / Kviz (»Splošni kviz«, »Sestavi poved (N)«, **»🎧 Narek (10 nalog)«** in **»✍️ Pisanje (samopregled)«**) / Filtri seznama; v kvizu gumb »← Nazaj na vse naloge«; gumb »🔊 Izgovori« šele po pravilni rešitvi (predvaja `audio/<id>.mp3`, sicer `speechSynthesis`).
 * **Lock datoteke:** Ni aktivnih lock datotek.
 
 ---
 
 ## 📝 Dnevnik dela (Work Log)
+### [8. 12. 2026, pozni večer] — Antigravity / Gemini + Claude Code + Codex + DeepSeek (H16: 5 novih B2 oblik A–E + uravnoteženje do 850 nalog in 790 `.mp3`)
+* **Načrt in pilot (`d48ac35`, `[[11-NACRT-NOVE-OBLIKE-B2]]`):** pripravljen fazni načrt za 7 novih B2 oblik (H16 A–E, H17 slušni dialogi, H18 večstopenjski pogovori) v povezavi s Ciklom 4; Codex (`gpt-6-astra` HIGH) pripravil 12 pilotnih vzorcev A–E → DeepSeek slepo reševanje **5/5 (100 %)** → Claude presoja prikaza.
+* **H16-UI (`25c8dfa`, Claude Code `claude-opus-5-5` MEDIUM):** oznaka »Besedilo« pri večpovednih kontekstih (oblika D) + `.vrzel-polna` inline prelom za dolge vstavljene povedi na 320 px (oblika A).
+* **H16-1..3 (`184b4b5`, `300b90e`, `7c9381c`, Codex `gpt-6.1-sol` HIGH + DeepSeek `deepseek-v4-flash` + TTS `ec76f98`):** +107 novih avtorskih B2 nalog (`743 → 850`: 8× A, 12× B, 11× C, 8× D, 12× E ter uravnoteženje `pravopis → 40`, `prakticna_besedila → 60`, `dvojina → 80`, `frazeologija/glagolski_vid/rodilnik → 85`); DeepSeek slepo reševanje še **5/5 (100 %)** (**ODOBRENO**); +83 `.mp3` (`707 → 790`, `sl-SI-PetraNeural`).
+* **QA in objava:** `npm run preveri:vse` v celoti zelen (`850` nalog, `790/790` `.mp3`, `340/340` sestavljank, `77/77` unit testov, `vite build` 793 ms, `42/42` Playwright E2E PASS); vizualni QA potrjen. Objavljeno na `origin/main` in preverjeno na živo. Naslednji korak po izbiri: **Cikel 4** (`[[08-CIKEL-4-NACRT]]`) ali **H17 slušni dialogi** (`[[11-NACRT-NOVE-OBLIKE-B2]]`).
+
 ### [8. 12. 2026, večer] — Antigravity / Gemini + Claude Code + DeepSeek (Delfski posvet + H15: izbirnik slovničnih področij pri »🧩 Sestavi poved«)
 * **Delfski posvet (`0f28883`..`d8b4450`, `[[10-POSVET-SESTAVLJANKE-PODTIPI]]`):** prvi celoten delfski posvet z `gemini-4-neon` (`HIGH`/`MEDIUM`) na naročnini Google AI Pro (`agy.exe`, 0 USD) + DeepSeek veto (`max_tokens: 16000`) → 4/4 soglasje za 7 slovničnih področij iz obstoječe `kategorija`, enakomerno (krožno) vzorčenje, ločen `localStorage` ključ `sestavljanke-izbor.v1` in stikalo »Vključi že rešene« brez shranjevanja.
 * **H15 (`a936fd8`, Claude Code `claude-opus-5-5` HIGH + DeepSeek `deepseek-v4-flash`):** nov modul `src/sestavljanke.ts`, inline izbirnik v `src/main.ts` in `src/style.css` (0 sprememb `naloge.json`), +23 novih unit testov (`scripts/test-sestavljanke.mjs`) in razširjeni Playwright E2E testi + posnetka `05`/`06`. DeepSeek Vratnica 2 **ODOBRENO**.
