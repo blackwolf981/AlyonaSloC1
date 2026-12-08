@@ -1,8 +1,8 @@
 # 📊 NAPREDEK PROJEKTA: Aljonina spletna vadnica slovenščine (B2–C1)
 
-**Zadnja posodobitev:** 4. december 2026  
-**Ekipa (Playbook v3.0):** Antigravity/Gemini (vodja & brskalniški QA) · Claude Code (`src/`, `scripts/`) · Codex (`naloge.json`) · DeepSeek (neodvisni revizor)  
-**Status projekta:** 🟢 **Cikel 3 zaključen (čaka G2 `objavi`)** — **697 nalog** (673 B2 / 24 C1), **9 kategorij**, **661 `.mp3`** (`sl-SI-PetraNeural`), nov pogled **»✍️ Pisanje (samopregled)«** + 18/18 unit testov
+**Zadnja posodobitev:** 8. december 2026  
+**Ekipa (Playbook v3.1):** Antigravity/Gemini (glavni vodja & vizualni QA) · Claude Code (`src/`, `scripts/`, unit + Playwright E2E) · Codex (`naloge.json`) · DeepSeek (neodvisni revizor)  
+**Status projekta:** 🟢 **Cikel 3 objavljen in preverjen na živo + Playbook v3.1 (QA)** — **697 nalog** (673 B2 / 24 C1), **9 kategorij**, **661 `.mp3`** (`sl-SI-PetraNeural`), pogled **»✍️ Pisanje (samopregled)«** in avtomatska preverba **`npm run preveri:vse`** (strogi validator + unit testi + Playwright E2E)
 
 ---
 
@@ -13,7 +13,7 @@
 | **Nalog v bazi B2–C1** | `697` (673 B2, 24 C1) | `≥ 110` ✅ |
 | **Zvočni posnetki (`.mp3`)** | `661` (`sl-SI-PetraNeural`, vse naloge razen 36 `prakticna_besedila`) | 100 % pokritost ✅ |
 | **Tematski moduli z nalogami** | `9 / 9` (vse kategorije ≥ 15 nalog ✅) | `9 / 9` ✅ |
-| **Spletni vmesnik (Frontend)** | 🟢 Interaktivna vadnica + Splošni kviz + 🧩 Sestavi poved (340) + 🎧 Narek + ✍️ Pisanje (samopregled) + Uredi dopis (`razvrsti_dele`) + filter B2/C1 + TTS `.mp3` | Delujoča aplikacija ✅ |
+| **Spletni vmesnik & QA** | 🟢 Vadnica + Splošni kviz + 🧩 Sestavi poved (340) + 🎧 Narek + ✍️ Pisanje (samopregled) + Uredi dopis (`razvrsti_dele`) + filter B2/C1 + TTS `.mp3` + `npm run preveri:vse` (Playwright E2E) | Objavljeno na GitHub Pages ✅ |
 
 ---
 
@@ -81,6 +81,25 @@ Razvrstitev je začetna uredniška ocena zahtevnosti posamezne naloge, ne uradna
 ---
 
 ## 📝 Dnevnik sprememb in aktivnosti (Changelog)
+### [5.–8. 12. 2026] — Objava Cikla 3 + Playbook v3.1 (Playwright E2E & H13-QA)
+* **Objava Cikla 3 (`f93c6db`, živo preverjeno):** `naloge.json` na GitHub Pages = **697 nalog** (673 B2 / 24 C1, 9 kategorij), pogled **»✍️ Pisanje (samopregled)«** aktiven, zadnji TTS `audio/C1-SKL-149.mp3` HTTP 200.
+* **Playbook v3.1 & H13-QA (`42bbf73`, Claude Code + Gemini):** dodani `scripts/test-e2e.mjs` (3 velikosti zaslona + posnetki zaslona v `tmp/qa-screenshots/`), strogi validator nalog/zvoka, unit testi za `preverjanje.ts` in `pisanje.ts` ter združen ukaz **`npm run preveri:vse`**; vizualni QA opravljen, vse objavljeno na `origin/main`.
+* **Uskladitev procesa (`b5e7c20`):** dokumentacija in načrt za Cikel 4 (`brain/08-CIKEL-4-NACRT.md`) posodobljena na delfski posvet, izrecne modele/effort in `deepseek-v4-flash`; dodano pravilo za sprotno posodabljanje `napredek.md` ob vsaki objavi na GitHub.
+
+### [4. 12. 2026] — Cikel 2 (H6–H10) in Cikel 3 (H11–H13/F5): 596 → 697 nalog, 661 `.mp3`
+* **Cikel 2 SBŽ 3a (`6ad834b`, objavljeno):** H6–H10 + H5-FIX (Codex + TTS `sl-SI-PetraNeural`) → **667 nalog** (643 B2 / 24 C1), **639 `.mp3`**, 0 poškodovanih šumnikov.
+* **Cikel 3 (`c7c030f`, `4d04620`, `55d90b8`):** H11 bralno razumevanje (+8), H12 preostale B2 teme SBŽ 3a (+22 + 22 `.mp3` → **697 nalog / 661 `.mp3`**), H12-FIX (5 starih razlag) ter **H13/F5** — nov pogled **»✍️ Pisanje (samopregled)«** (3 B2 izhodišča, kontrolni seznam, `localStorage`, 18/18 unit testov; DeepSeek pregled ODOBRENO).
+
+### [3. 12. 2026] — Cikel 1 SBŽ 3a (H-UI + H1–H5): 504 → 596 nalog, 9 kategorij
+* **Claude Code (`e3bf13c`, `a3cba3f`, `73af8d7`):** nov način **»🎧 Narek«** (`0.8×`, šumniki, ločila kot opozorilo) in 9. kategorija **MOD-09 `pravopis`** (vključno s popravkom velikih začetnic v `src/preverjanje.ts`).
+* **Codex + TTS:** H1–H5 (+92 B2 nalog + 92 `.mp3` → **596 nalog / 568 `.mp3`**; `340/340` sestavljank OK).
+
+### [1. 12. 2026] — Dopolnitev B2 po učbenikih (F0 → F4b): 450 → 504 nalog
+* **Codex + Claude Code + TTS (objavljeno):** F0–F4b — 8. kategorija **MOD-08 `prakticna_besedila`** (36 nalog, zložljiva glava `.kontekst-dopis`), nov tip **`razvrsti_dele`** (»Uredi dopis«) in +26 B2 nalog z `.mp3`. Sklep uporabnika: do opravljenega izpita B2 ostajamo izključno na **B2** (F2/C1 zamrznjena).
+
+### [30. 11. 2026] — TTS `.mp3` za vseh 450 nalog + preureditev UI
+* **TTS (`sl-SI-PetraNeural`, 0 €):** zgeneriranih prvih **450** `.mp3` posnetkov v `public/audio/`; Claude Code dodal gumb `🔊 Izgovori` po pravilni rešitvi, izbirnik ravni na vrhu glave in ločena gumba za kviz; objavljeno na GitHub Pages.
+
 ### [28. 11. 2026, zvečer]
 * **Claude Code (kviz »Sestavi poved«, `54b1796`):** tretji pogled `'sestavljanke'` — gumb »🧩 Sestavi poved (N)«; kviz do 10 naključnih **nerešenih** sestavljank, pravilna rešitev zmanjša bazen, ob praznem bazenu »To je to, naredila si vse.«; navadni kviz nespremenjen. Samo `src/main.ts` (+69/−11).
 * **Codex (300 sestavljank, `a1d0c95`):** v `naloge.json` dodanih 300 sestavljank `stavcni_puzzle` (B2) po razporeditvi (VEZ/ROD +43, FRA/VID/DVO/SKL +43, SLO +42). Baza **450 nalog** (426 B2 / 24 C1), **338 sestavljank**, kategorije 64–65. Samo `naloge.json` (+9140, 0 izbrisov); prvih 150 nalog JSON-identičnih.
@@ -170,23 +189,11 @@ Razvrstitev je začetna uredniška ocena zahtevnosti posamezne naloge, ne uradna
 ---
 
 ## 🔜 Naslednji delovni sklop
-0. **28. 11. 2026 — opravljeno in objavljeno:** TTS gumb (`0a264ac`), prikaz končnega ločila (`0a264ac`), 8 novih sestavljank z mešanimi vrstami povedi (`f972a7f`) → **150 nalog / 38 sestavljank**; `git push` (`361986a..f972a7f`), živo preverjeno (150/38/min 21).
-1. **Codex — opravljeno 27. 11. 2026 (`9c4f23c`):**
-   - 25 novih sestavljank `stavcni_puzzle` (B2) vnesenih: VEZ +2, ROD +3, FRA/VID/DVO/SKL/SLO po +4 → baza **142 nalog** (118 B2 / 24 C1), **30 sestavljank**, vse kategorije 20–21 nalog.
-   - Sanity check DeepSeek uspešen: prvih 117 nalog nespremenjenih, 30/30 sestavljank po `tmp/preveri-puzzle.cjs`, UTF-8 brez BOM, brez lock datotek, `npm run build` OK.
-2. **Claude Code (mikro popravek — opravljeno 27. 11. 2026):**
-   - Dostopnost pri »Sestavi poved«: `.sestavljeno` ni več `role="status"` (vsebuje gumbe); edino živo območje je `p.sr-only[role="status"]`, izrisano vedno (`19d5e4c`). Odprto le, če bralnik zaslona ob kliku ne prebere ničesar → trajno območje zunaj kartice.
-3. **Objava (opravljeno 27. 11. 2026):**
-   - `git push origin main` z commiti `063a834`, `aeeb8de`, `b5f2087`, `dc7494d`, `49a4301`, `19d5e4c`, `4fc049c` (117 nalog + dostopnost). Objavljen paket `index-C-COV7AK.js`, živo preverjen.
-4. **Preizkus v brskalniku (Aljona / uporabnik):**
-   - Izbirnik ravni, oba gumba za ponastavitev in potrditveno sporočilo (tudi v kvizu) na namizju in telefonu; lokalni predogled objave z `npm run preview`.
-5. **Claude Code (Pika na i):**
-   - Gumb za zvočno izgovorjavo povedi (TTS, `window.speechSynthesis` s `sl-SI`).
-6. **Aljonin preizkus v živo:**
-   - Preizkus ponastavitve posamezne naloge in izbora na telefonu: [https://blackwolf981.github.io/AlyonaSloC1/](https://blackwolf981.github.io/AlyonaSloC1/) (117 nalog v bazi, vključno s 5 sestavljankami »Sestavi poved«).
-   - Objava na GitHub Pages izvedena 25. 11. 2026 (`git push` → GitHub Actions; na živo preverjen nov paket `index-DhED8cZy.js`); **nova objava (117 nalog + dostopnostni popravek) izvedena 27. 11. 2026** — paket `index-C-COV7AK.js`.
-7. **Objava paketa s 142 nalogami — opravljeno 27. 11. 2026 zvečer:** `git push origin main` po izrecni potrditvi (`4fc049c..3a320a0`); v živo preverjeno 142 nalog / 30 sestavljank.
-8. **Naslednja seja (28. 11. 2026) — vse odprte točke:** glej `brain/00-INDEX.md` → razdelek »Za naslednjo sejo« (5 prednostnih točk s kriteriji + 5 dodatnih). Jutrišnji vrstni red: Aljonin preizkus → dostopnost (če bralnik ne bere) → prikaz končnega ločila → paket 6–8 sestavljank z mešanimi vrstami povedi → TTS gumb.
+1. **Cikel 4 — 📖 Bralni članki B2 (`brain/08-CIKEL-4-NACRT.md`):**
+   - **Korak 1 (G0):** delfski posvet v Prometniku (Režim A, `nacin_posveta: "delfski"`) za uskladitev podatkovne sheme (`public/clanki.json`), mobilnega UX (`320–375 px`), nabora 6–8 avtorskih tem in meril Vratnice 2.
+   - **Korak 2 (G1):** pilot 2 članka (Codex) → UI + unit & Playwright E2E (Claude Code) → `npm run preveri:vse` + DeepSeek Vratnica 2 + Antigravity vizualni QA.
+   - **Korak 3 (G2):** preostali članki → `npm run preveri:vse` → uporabnik (`objavi`) → `git push` + živa preverba + sprotna posodobitev `brain/00-INDEX.md` in `napredek.md`.
+2. **Zamrznjeno do opravljenega izpita B2:** F2 (C1 nadgradnja) ostaja na čakanju.
 
 ### [22. 11. 2026]
 * **Gemini (Vodja projekta in urednik):** 

@@ -7,7 +7,7 @@ Ta projekt deluje po centralnih pravilih v **`C:\AIProgs\multiagent-handoff`** (
 ## 1. EKIPA IN 4 NEPODVOJENE VLOGE
 
 ### 1. Glavni vodja (Orkestrator & Vizualni QA): **Antigravity (Gemini)**
-- **Naloge:** Načrtovanje, vzdrževanje `brain/` (Obsidian) in `napredek.md`, priprava nalog in E2E scenarijev v `.ai-tasks/`, avtonomno poganjanje CLI-jev (`claude`, `codex`, TTS, Prometnik), zagon **`npm run preveri:vse`** in **vizualni pregled posnetkov zaslona** (namizje + telefon iz `tmp/qa-screenshots/`), lokalni commit v avtonomnem načinu in končni `git push origin main` (**izključno po izrecni potrditvi uporabnika »objavi«**, z obvezno živo preverbo po objavi).
+- **Naloge:** Načrtovanje, vzdrževanje `brain/` (Obsidian) in `napredek.md`, priprava nalog in E2E scenarijev v `.ai-tasks/`, avtonomno poganjanje CLI-jev (`claude`, `codex`, TTS, Prometnik), zagon **`npm run preveri:vse`** in **vizualni pregled posnetkov zaslona** (namizje + telefon iz `tmp/qa-screenshots/`), lokalni commit v avtonomnem načinu in končni `git push origin main` (**izključno po izrecni potrditvi uporabnika »objavi«**, z obvezno živo preverbo po objavi ter sprotnim usklajevanjem `brain/00-INDEX.md` in `napredek.md`).
 - **Oznaka:** `[Gemini]` oziroma v avtonomnem načinu `[Vodja][claude|codex|deepseek]`.
 - **Omejitve:** Ne posega neposredno v `src/`, `scripts/` ali `naloge.json`.
 
@@ -49,8 +49,10 @@ Ta projekt deluje po centralnih pravilih v **`C:\AIProgs\multiagent-handoff`** (
 ## 3. TRIJE STANDARDNI TOKOVI DELA
 
 1. **Delfski posvet:** Krog 1 slepi (`gemini-4-neon` HIGH, `deepseek-v4-flash`, `claude-opus-5-5` HIGH, `gpt-6-astra` HIGH; 1 commit) → Krog 2 sinteza Vodje (`gemini-4-neon` MEDIUM) + DeepSeek veto (`deepseek-v4-flash`; če oba potrdita → KONEC v 6 klicih) → Krog 3 (`MEDIUM` / `deepseek-v4-flash` / Codex `gpt-6.1-sol` HIGH) samo ob spornih točkah.
-2. **Nova funkcionalnost / nov tip ali kategorija:** `Vodja (brief + E2E scenariji)` → `Codex (2–3 vzorci)` → `Claude (koda + unit & Playwright E2E)` → `Codex (polni paket)` → `npm run preveri:vse` → `DeepSeek (3–5 vzorcev + diff)` → `TTS (.mp3)` → `Antigravity (vizualni QA posnetkov zaslona)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
-3. **Nove naloge obstoječega tipa:** `Vodja` → `Codex` → `validacija + build` → `DeepSeek (3–5 vzorcev)` → `TTS (.mp3)` → `uporabnik ("objavi")` → `git push` → `živa preverba`.
+2. **Nova funkcionalnost / nov tip ali kategorija:** `Vodja (brief + E2E scenariji)` → `Codex (2–3 vzorci)` → `Claude (koda + unit & Playwright E2E)` → `Codex (polni paket)` → `npm run preveri:vse` → `DeepSeek (3–5 vzorcev + diff)` → `TTS (.mp3)` → `Antigravity (vizualni QA posnetkov zaslona)` → `uporabnik ("objavi")` → `git push` → `živa preverba` → `uskladitev brain/00-INDEX.md + napredek.md`.
+3. **Nove naloge obstoječega tipa:** `Vodja` → `Codex` → `validacija + build` → `DeepSeek (3–5 vzorcev)` → `TTS (.mp3)` → `uporabnik ("objavi")` → `git push` → `živa preverba` → `uskladitev brain/00-INDEX.md + napredek.md`.
+
+> **Obvezno pravilo ob objavi na GitHub:** Ob vsakem `git push origin main` (takoj po potrditvi objave in živi preverbi) Glavni vodja v istem delovnem koraku posodobi **`napredek.md`** (datum, status, dashboard/tabela, kratek vnos v dnevnik sprememb in naslednji delovni sklop) skupaj z **`brain/00-INDEX.md`**, da `napredek.md` nikoli ne zaostaja za objavljenim stanjem.
 
 ---
 
