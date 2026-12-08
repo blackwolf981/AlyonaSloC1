@@ -164,3 +164,9 @@ Vodja je večino razlik pravilno razrešil: 7 kategorij (Gemini K1, Claude K1, D
 #### Zaključek
 Veto ni popoln le glede trajnosti izbire področij; predlog sicer ni blokiran, a zahteva odgovor v Krogu 3.
 <!-- section:deepseek:k2-veto:end -->
+
+### Claude Code — krog 3 (razrešitev)
+<!-- section:claude:k3:start -->
+#### Opredelitev
+1. **B (localStorage)** — Učenka običajno vadi isti izbor več dni zapored. Če se izbor ob vsakem osvežitvi ali novi seji ponastavi, bo morala področja ponovno izbirati, kar ji po nepotrebnem oteži delo. Shranjevanje izbora ne tvega izgube napredka, ker gre v ločen ključ `sestavljanke-izbor.v1`. Branje je zaščiteno s `try/catch`, ob napaki pa se izbor vrne na »Vsa področja«. Ob nalaganju izločimo neznane kategorije. Če ne ostane nobena, izbirnik pokaže »Vsa področja«. Stikala »Vključi že rešene« ne shranjujemo, da ponavljanje ne ostane vklopljeno po pomoti.
+<!-- section:claude:k3:end -->
