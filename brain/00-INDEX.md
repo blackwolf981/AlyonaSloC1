@@ -15,6 +15,7 @@ Vstopna točka v projektno dokumentacijo in bazo znanja. Vsi agenti (DeepSeek/Ge
 * [[08-CIKEL-4-NACRT]] — Osnutek načrta za **Cikel 4** (📖 Bralni članki B2: daljši avtorski članki o slovenskem turizmu, jedeh, običajih in vsakdanjem življenju s 5–6 vprašanji na članek) — za 3-krožni posvet po zaključku Cikla 3.
 * [[09-POSVET-B2-VADNICA-HTML]] — Delfski posvet (Playbook v3.1) nad `ucbeniki/Slovenščina B2 – vadnica.html` za izbor paketa H14 (+46 manjkajočih B2 nalog).
 * [[10-POSVET-SESTAVLJANKE-PODTIPI]] — Delfski posvet (Playbook v3.1, 4/4 soglasje) za H15: izbirnik slovničnih področij pri kvizu »🧩 Sestavi poved«.
+* [[11-NACRT-NOVE-OBLIKE-B2]] — Fazni načrt za 7 novih B2 oblik (A–E pilot H16, slušno razumevanje H17, večstopenjski pogovori H18) in povezava s Ciklom 4.
 
 ---
 
