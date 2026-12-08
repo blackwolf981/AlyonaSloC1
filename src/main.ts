@@ -486,13 +486,23 @@ function dopisHtml(n: Naloga, odgovor: string, napacno: boolean): string {
   return `<div class="kontekst kontekst-dopis">${oznaka}${glavaHtml}<div class="dopis-telo">${telo}</div></div>`;
 }
 
+/** Ali ima besedilo več kot eno poved (več kot eno končno ločilo . ! ? …, ki mu sledi presledek ali konec). */
+function jeVecPovedi(s: string): boolean {
+  return (s.trim().match(/[.!?…]+[»"”')]*(?=\s|$)/g) ?? []).length > 1;
+}
+
 function kontekstHtml(n: Naloga, odgovor: string, napacno = false): string {
   // kontekst je prazen; sestavine so v odgovorHtml
   if (n.tip_naloge === 'stavcni_puzzle' || jeRazvrsti(n)) return '';
   if (jeDopis(n)) return dopisHtml(n, odgovor, napacno);
   const deli = n.kontekst.split(VRZEL);
   if (deli.length === 1) {
-    const oznaka = n.tip_naloge === 'popravek_napake' ? 'Poved z napako' : 'Izhodiščna poved';
+    const oznaka =
+      n.tip_naloge === 'popravek_napake'
+        ? 'Poved z napako'
+        : jeVecPovedi(n.kontekst)
+          ? 'Besedilo'
+          : 'Izhodiščna poved';
     return `
       <blockquote class="kontekst kontekst-izhodisce">
         <span class="kontekst-oznaka">${oznaka}</span>${esc(n.kontekst)}

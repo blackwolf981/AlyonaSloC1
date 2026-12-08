@@ -705,6 +705,11 @@ body {
     color: var(--ok-text);
   }
   .vrzel-polna {
+    /* dolg vstavek (npr. cela poved pri obliki A) se prelomi v vrstico besedila; ozadje in
+       podčrtaj se ponovita na vsakem kosu, tudi na ozkem zaslonu (320 px) */
+    display: inline;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     min-width: 0;
     border-bottom-style: solid;
     border-color: var(--ok);
