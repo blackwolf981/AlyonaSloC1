@@ -148,3 +148,27 @@ Vsak agent naj **neodvisno** odgovori po obvezni strukturi (*Predlog*, *Največj
   4. **Izvedba in varovalke:** Faza 1 (enotni CSS tokeni za svetli + topli temni način brez podvajanja, pisave, `src/ikone.ts`, kartice, glava/mobilni vrh) → Faza 2 (poliranje vseh 5 pogledov, unit test za WCAG AA kontraste parov barv, E2E posnetki temnega načina za vizualni QA brez pixel-diffa) → ena usklajena objava po zelenem `npm run preveri:vse` in potrditvi nedotaknjenosti `naloge.json`/`.mp3`/`localStorage`.
 - **Odprto do Kroga 3 (edina resnična vsebinska razlika):** izbira barvnega para za glavni poudarek ter stanji *pravilno / napačno* — večina (Gemini, DeepSeek, Codex) predlaga **smaragd + bordo rdečo** z nebarvnimi znaki, medtem ko **Claude Code** izrecno odsvetuje smaragd zaradi rdeče-zelene barvne slepote in predlaga **indigo + žgano oranžno**. V Krogu 3 uskladimo ta barvni par pred začetkom Faze 1.
 <!-- section:gemini:k2:end -->
+
+### DeepSeek — krog 2 (veto revizorja)
+<!-- section:deepseek:k2-veto:start -->
+#### Presoja
+Da. Sinteza Vodje je zgladila eno resnično razliko iz Kroga 1: rešitev mobilnega izbirnika ravni. Drugih blokad ni; noben agent K1 ni vrnil `blokirano`, barvni par pa je Vodja že pravilno odprl.
+
+#### Zglajena razlika: mobilni izbirnik ravni
+- Gemini (K1): ›kratek 3-delni preklopnik (`Vse | B2 | C1`, brez 4-vrstičnega preloma)‹.
+- Claude Code (K1): ›izbirnik ravni kot segmentni gumb `B2 | C1 | Vse` (polno ime v `aria-label`)‹.
+- DeepSeek (K1): ›raven v native select s kratkim napisom »B2 + C1«‹.
+- Codex (K1): ›polnoširinski izbirnik ravni‹ in ›pri 320 px preverimo celoten naziv izbrane ravni brez rezanja‹.
+Sinteza v Sklepu (točka 3) zapiše »segmentni preklopnik `Vse | B2 | C1`« kot soglasje, ne omeni DeepSeekovega native selecta niti Codexove zahteve po polnem nazivu izbrane ravni. To ni le slog: gre za različen UX in robustnost pri 320 px. Zato gre v odprta_vprasanja.
+
+#### Točke, ki niso zglajene (z razlogi)
+- **Barvni par:** Gemini (K1) ›smaragd + bordo rdeča z ✓/✗‹; Claude Code (K1) ›Smaragda ne bi uporabili ... Indigo in oranžna sta varen par‹. Vodja je to že uvrstil med odprto do Kroga 3; ne ponavljam.
+- **UI-tipografija:** Codex (K1) ›Source Sans 3 za UI‹ se razlikuje od Inter, a je slogovna podrobnost; Vodja jo je upravičeno poenotil z izbiro Inter (Gemini, Claude Code, DeepSeek). Ni sporna točka.
+- **NAVODILO:** DeepSeek (K1) ›`NAVODILO` preseliti v kontekst/razlago‹; sinteza izbere ›mirna uvodna vrstica nad povedjo‹ (Gemini/Claude Code). Razlika je uredniška podrobnost; izbrana rešitev ohranja navodilo vidno, zato je ne odpiziram kot blokado.
+- **Temni način:** DeepSeek (K1) ga je dal v Fazo 2, Codex (K1) pa ›temnega načina ne bi odložili‹. Sinteza pravi ›temni način ni odložen‹ in Fazo 1 začne s tokeni obeh načinov; razlika je razrešena, ne zglajena.
+- **Tipkovnica:** Codex (K1) ›preverimo tipkovnico in 200-% povečavo‹; sinteza omeni 200 % in mobilno tipkovnico, ne pa eksplicitno tipkovničke navigacije. To je testna podrobnost, ne novo vsebinsko vprašanje; priporočam dopolnitev Faze 2.
+- **Tveganja, ki so v sintezi ohranjena:** Gemini (K1) ›halacija serif pisav ...‹ in ›trdo kodirane barve v robnih pogledih‹; Claude Code (K1) ›podvojeni tokeni ...‹ in ›šumniki v latin-ext‹; DeepSeek (K1) ›self-hostani fonti CLS‹; Codex (K1) ›zeleni testi brez prelivanja še ne dokazujejo uporabnosti‹. Vsebinsko so v razdelku Ključna tveganja, zato jih ne odpiram.
+
+#### Blokade
+Noben agent K1 ni vrnil `blokirano`; sinteza ne pušča nerazrešene blokade. Edina odprta točka poleg Vodjeve barvne je mobilni izbirnik ravni.
+<!-- section:deepseek:k2-veto:end -->
