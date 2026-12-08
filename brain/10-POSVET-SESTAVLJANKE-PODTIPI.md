@@ -116,3 +116,29 @@ Vsak agent naj **neodvisno** odgovori po obvezni strukturi (*Predlog*, *Največj
 - Ne bi takoj uvajali 5–6 prekrivajočih se skupin ali novega polja: »vprašalne povedi« prečijo slovnična področja, zato bi takšna delitev zahtevala dodatno označevanje in jasna pravila prekrivanja.
 - Ne bi hkrati prenavljali Splošnega kviza, migrirali napredka ali razglasili novih mehanskih podtipov. Če jih pozneje potrebujemo, Codex najprej pripravi 2–3 vzorce; šele nato sledi UI.
 <!-- section:codex:k1:end -->
+
+### Gemini — krog 2 (sinteza Vodje)
+<!-- section:gemini:k2:start -->
+#### Soglasne točke
+- **Podatkovna zasnova (0 sprememb v `naloge.json`):** Vsi štirje agenti (Gemini, Claude Code, DeepSeek, Codex) podpirajo izpeljavo podtipov iz obstoječih **7 vrednosti `kategorija`** (46–51 nalog na področje), brez novega polja v `naloge.json`, brez migracije in brez prikazovanja 30 `podkategorija` ali ročno vzdrževanih prekrivajočih se skupin.
+- **Enotna mehanika (`stavcni_puzzle`):** Podtipi so vsebinski (slovnična področja), ne mehanski. `razvrsti_dele` ostane ločen tip; mehansko novih podtipov v tem koraku ne uvajamo (če jih kdaj potrebujemo, najprej 2–3 vzorci Codexa).
+- **Vmesni izbirnik samo za sestavljanke:** Klik na »🧩 Sestavi poved« odpre izbirnik z možnostjo **»Vsa področja«** (toggle-all), večizbirnim izborom področij (unija) in števcem nerešenih pri vsakem področju. **»Splošni kviz«** v v1 ostane enoklikoven brez izbirnika.
+- **Mobilna uporabnost (320–375 px) in varnost napredka:** Brez vodoravnega drsenja, klikljive vrstice višine ≥ 44 px, viden/lepljiv gumb »Začni kviz (N)« z dejanskim `N = min(10, razpoložljive)`, obstoječi napredek v `localStorage` ostane nedotaknjen.
+- **Zaporedje glede na Cikel 4:** Vsi podpirajo **majhen samostojen UX korak pred Ciklom 4** (Claude Code je potrdil minimalen poseg v `src/main.ts` brez prenove kviza, kar izpolnjuje tudi Codexov pogoj).
+
+#### Ključna tveganja
+- **Izčrpan podbazen (`< 10` ali `0` nerešenih):** Ob izbiri 1–2 področij zmanjka nerešenih nalog; globalno sporočilo `KONEC_SESTAVLJANK` bi bilo zavajajoče (Gemini, Claude Code, DeepSeek).
+- **Jasnost poimenovanj vs. preverjana spretnost:** Učenka morda ne loči `slog_in_sopomenke` od `frazeologija_in_pregovori` brez kratkega podnaslova (DeepSeek); hkrati sestavljanka preverja predvsem besedni red, ne tvorbe oblik, zato oznake ne smejo obljubljati preveč (Codex).
+- **Prekrivanje dimenzij in dva vira resnice:** Dodajanje ortogonalnih filtrov (npr. »Vprašanja«) lomi seštevek števcev in zapleta UI na 320 px (Gemini, DeepSeek, Codex); prav tako mora biti jasno razmerje med filtrom v pogledu Seznam in izbirnikom kviza (DeepSeek).
+- **Zastopanost pri več izbranih področjih in besedni red:** Čisto naključno vzorčenje iz unije lahko izpusti posamezno izbrano področje (Codex); pri širjenju vsebine ostaja znano tveganje več veljavnih slovenskih besednih redov (Codex).
+
+#### Sklep
+Poseg izvedemo kot **samostojen, omejen UX korak pred Ciklom 4** (le `src/` + unit in Playwright E2E testi za namizje, 375 px in 320 px; brez sprememb `naloge.json` in brez posega v »Splošni kviz«):
+
+1. **Podatki in vzorčenje:** Dinamično prikažemo 7 obstoječih `kategorija` pod naslovom *»Slovnična področja«* s kratkimi, jasnimi oznakami (in kratkim podnaslovom/primerom, kjer se področji navidezno stikata). V v1 **ne** dodajamo filtra »Vprašanja« (ostanemo 1-dimenzionalni). Pri izbiri več področij uporabimo **uravnoteženo (krožno) vzorčenje**, da je v kvizu do 10 nalog zastopano vsako izbrano področje, ki ima naloge na voljo.
+2. **UI izbirnika (320–375 px in namizje):** Inline izbirnik v delovnem prostoru kot **enostolpčni seznam celotno klikljivih vrstic s kljukico (✓), `aria-pressed` in števcem nerešenih** (≥ 44 px, prelom dolgih imen brez vodoravnega drsenja; na ≥ 600 px dva stolpca), z zgornjo vrstico »Vsa področja« (jasno delno stanje) in lepljivim gumbom **»Začni kviz (N)«**.
+3. **Robni primer `N = 0` in ponavljanje:** Privzeto kviz jemlje le nerešene naloge. Ko je v izboru `N = 0`, je gumb onemogočen s kontekstnim sporočilom (*»V izbranih področjih si rešila vse — dodaj področje ali vključi že rešene«*), izrecno stikalo **»Vključi že rešene«** pa omogoči ponavljanje.
+4. **Stanje in ločitev od Seznama:** Izbirnik kviza je neodvisen od filtra v pogledu Seznam (en vir resnice za kviz). Zadnji izbor shranimo v ločen `localStorage` ključ (npr. `sestavljanke-izbor.v1`) z `try/catch` in fallbackom na »vsa področja«; obstoječega zapisa napredka ne spreminjamo.
+
+*Spornih točk za Krog 3 ni — naslednji korak po potrditvi veto revizorja je priprava kratkega briefa + E2E scenarijev za Claude Code.*
+<!-- section:gemini:k2:end -->
