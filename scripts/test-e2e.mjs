@@ -1,4 +1,5 @@
-// Playwright E2E testi (namizje + telefon + ozki telefon) s posnetki zaslona za vizualni QA.
+// Playwright E2E testi (namizje + telefon + ozki telefon + 200 % povečava / odprta tipkovnica)
+// s posnetki zaslona za vizualni QA.
 //
 // Uporaba:
 //   npm run test:e2e                       → zažene `vite preview` nad dist/ in testira lokalno
@@ -347,6 +348,41 @@ async function emojijiVBesedilu(page, selektor) {
     (sel) => [...(document.querySelector(sel)?.textContent ?? '').matchAll(/\p{Emoji_Presentation}|️/gu)].map((x) => x[0]),
     selektor,
   );
+}
+
+/** Fokusirani element, kot ga vidi uporabnica tipkovnice: akcija, vrednost, stanje in viden okvir. */
+async function stanjeFokusa(page) {
+  return page.evaluate(() => {
+    const el = document.activeElement;
+    if (!el || el === document.body) return null;
+    const cs = getComputedStyle(el);
+    return {
+      akcija: el.getAttribute('data-akcija'),
+      vrednost: el.getAttribute('data-vrednost'),
+      pressed: el.getAttribute('aria-pressed'),
+      focusVisible: el.matches(':focus-visible'),
+      okvir: cs.outlineStyle !== 'none' ? parseFloat(cs.outlineWidth) : 0,
+    };
+  });
+}
+
+function zahtevajVidenFokus(f, kje) {
+  zahtevaj(f, `${kje}: fokus ni na nobenem kontrolniku`);
+  zahtevaj(f.focusVisible, `${kje}: fokusiran element nima :focus-visible`);
+  zahtevaj(f.okvir >= 2, `${kje}: okvir fokusa ni viden (outline ${f.okvir}px)`);
+}
+
+/** Lepljivi števec v »Pisanju« ne sme prekriti vidnega dela urejevalnika (tudi pri nizkem zaslonu). */
+async function prekrivanjeStevca(page) {
+  return page.evaluate(() => {
+    const vnos = document.querySelector('#pisanje-vnos').getBoundingClientRect();
+    const st = document.querySelector('#pisanje-stevec').getBoundingClientRect();
+    const vh = document.documentElement.clientHeight;
+    const vidnoOd = Math.max(vnos.top, 0);
+    const vidnoDo = Math.min(vnos.bottom, vh);
+    const prekrito = Math.max(0, Math.min(vidnoDo, st.bottom) - Math.max(vidnoOd, st.top));
+    return { prekrito: Math.round(prekrito), vnos: [Math.round(vnos.top), Math.round(vnos.bottom)], stevec: [Math.round(st.top), Math.round(st.bottom)], vh };
+  });
 }
 
 /* ---------- scenariji za eno velikost zaslona ---------- */
@@ -777,11 +813,119 @@ async function testirajVelikost(browser, baseUrl, v) {
       }
     });
 
+    await korak('tipkovnica: Tab po izbirniku ravni in možnostih A–D, viden :focus-visible okvir, Enter / Space izbere', async () => {
+      // izbirnik ravni: Tab → »B2«, Enter izbere; Shift+Tab → »Vse«, Space izbere
+      await page.locator('#raven-preklop [data-akcija="raven"][data-vrednost="vse"]').focus();
+      await page.keyboard.press('Tab');
+      let f = await stanjeFokusa(page);
+      zahtevaj(f?.akcija === 'raven' && f.vrednost === 'B2', `Tab iz »Vse« ni na »B2«: ${JSON.stringify(f)}`);
+      zahtevajVidenFokus(f, 'izbirnik ravni');
+      const vse = await kartice(page).count();
+      await page.keyboard.press('Enter');
+      await page.locator('#raven-preklop [data-vrednost="B2"][aria-pressed="true"]').waitFor();
+      zahtevaj((await kartice(page).count()) < vse, 'Enter na »B2« ni filtriral nalog');
+      f = await stanjeFokusa(page);
+      zahtevaj(f?.vrednost === 'B2', `fokus po Enter ni ostal na »B2«: ${JSON.stringify(f)}`);
+      zahtevajVidenFokus(f, 'izbirnik ravni po Enter');
+      await page.keyboard.press('Shift+Tab');
+      f = await stanjeFokusa(page);
+      zahtevaj(f?.vrednost === 'vse', `Shift+Tab ni na »Vse«: ${JSON.stringify(f)}`);
+      await page.keyboard.press('Space');
+      await page.locator('#raven-preklop [data-vrednost="vse"][aria-pressed="true"]').waitFor();
+      zahtevaj((await kartice(page).count()) === vse, 'Space na »Vse« ni vrnil vseh nalog');
+
+      // možnosti A–D: Tab na naslednjo možnost, Space jo izbere, fokus ostane na izbrani
+      const odprlFiltre = await izberiTip(page, 'izbira');
+      const kartica = kartice(page).first();
+      const moznosti = kartica.locator('[data-akcija="izberi"]');
+      zahtevaj((await moznosti.count()) >= 2, 'kartica izbire nima vsaj dveh možnosti');
+      const druga = await moznosti.nth(1).getAttribute('data-vrednost');
+      await moznosti.first().focus();
+      await page.keyboard.press('Tab');
+      f = await stanjeFokusa(page);
+      zahtevaj(f?.akcija === 'izberi' && f.vrednost === druga, `Tab ni na naslednji možnosti: ${JSON.stringify(f)}`);
+      zahtevajVidenFokus(f, 'možnost A–D');
+      await page.keyboard.press('Space');
+      await kartice(page).first().locator(`[data-akcija="izberi"][aria-pressed="true"]`).waitFor();
+      f = await stanjeFokusa(page);
+      zahtevaj(f?.akcija === 'izberi' && f.vrednost === druga && f.pressed === 'true', `Space ni izbral možnosti ali fokus ni na njej: ${JSON.stringify(f)}`);
+      zahtevajVidenFokus(f, 'izbrana možnost');
+      zahtevaj(await kartice(page).first().locator('[data-akcija="preveri"]').isEnabled(), '»Preveri« po izbiri s tipkovnico ni omogočen');
+
+      await izberiTip(page, 'vse');
+      if (odprlFiltre) await page.locator('.filtri-preklop').click();
+      await page.reload({ waitUntil: 'networkidle' });
+      await naSeznamu(page);
+    });
+
     await korak('0 napak console.error in 0 neujetih izjem (pageerror)', async () => {
       zahtevaj(napake.length === 0, `${napake.length} napak: ${napake.join(' | ')}`);
     });
   } catch {
     // napaka je že izpisana v korak(); napake konzole izpišemo za lažje razhroščevanje
+    if (napake.length) console.log(`        konzola: ${napake.join(' | ')}`);
+  } finally {
+    await context.close();
+  }
+}
+
+/* ---------- 200 % povečava in nizek zaslon (odprta mobilna tipkovnica) ---------- */
+
+const NIZKI_ZASLONI = [
+  { ime: '200 % povečava namizja (1280×800 → 640×400)', width: 640, height: 400 },
+  { ime: 'telefon z odprto tipkovnico', width: 375, height: 360 },
+];
+
+async function testirajNizekZaslon(browser, baseUrl, v) {
+  console.log(`\n▶ ${v.ime} (${v.width}×${v.height})`);
+  const context = await browser.newContext({ viewport: { width: v.width, height: v.height } });
+  const page = await context.newPage();
+  const napake = [];
+  page.on('console', (m) => {
+    if (m.type() === 'error') napake.push(`console.error: ${m.text()}`);
+  });
+  page.on('pageerror', (e) => napake.push(`pageerror: ${e.message}`));
+  try {
+    await korak('seznam in glava: brez vodoravnega prelivanja, izbirnik ravni v eni vrstici', async () => {
+      await page.goto(baseUrl, { waitUntil: 'networkidle' });
+      await naSeznamu(page);
+      await kartice(page).first().waitFor({ state: 'visible' });
+      await preveriBrezPrelivanja(page, 'seznam');
+      await preveriIzbirnikRavni(page);
+    });
+
+    await korak('Splošni kviz, Sestavi poved in Narek: brez vodoravnega prelivanja', async () => {
+      for (const pogled of ['kviz', 'sestavljanke', 'narek']) {
+        await odpriPogled(page, pogled);
+        await preveriBrezPrelivanja(page, pogled);
+        await nazajNaSeznam(page);
+      }
+    });
+
+    await korak('Pisanje: brez prelivanja, lepljivi števec ne prekrije urejevalnika (vrh, dno, med pisanjem)', async () => {
+      await odpriPogled(page, 'pisanje');
+      const vnos = page.locator('#pisanje-vnos');
+      await vnos.fill(Array(8).fill(VZORCNO_BESEDILO).join('\n\n'));
+      await vnos.focus();
+      await vnos.press('Control+End'); // kazalec na konec, kot med pisanjem
+      await preveriBrezPrelivanja(page, 'pisanje');
+      for (const blok of ['start', 'center', 'end']) {
+        await vnos.evaluate((el, b) => el.scrollIntoView({ block: b }), blok);
+        const m = await prekrivanjeStevca(page);
+        zahtevaj(m.prekrito <= 1, `števec prekrije urejevalnik (${blok}): ${JSON.stringify(m)}`);
+      }
+      // števec je dosegljiv takoj pod poljem
+      await page.locator('#pisanje-stevec').scrollIntoViewIfNeeded();
+      const st = await page.locator('#pisanje-stevec').boundingBox();
+      zahtevaj(st && st.y >= 0 && st.y + st.height <= v.height + 1, `števec ni viden: ${JSON.stringify(st)}`);
+      await page.evaluate(() => localStorage.clear());
+      await nazajNaSeznam(page);
+    });
+
+    await korak('0 napak console.error in 0 neujetih izjem (pageerror)', async () => {
+      zahtevaj(napake.length === 0, `${napake.length} napak: ${napake.join(' | ')}`);
+    });
+  } catch {
     if (napake.length) console.log(`        konzola: ${napake.join(' | ')}`);
   } finally {
     await context.close();
@@ -805,6 +949,7 @@ async function main() {
     }
     browser = await chromium.launch();
     for (const v of VELIKOSTI) await testirajVelikost(browser, baseUrl, v);
+    for (const v of NIZKI_ZASLONI) await testirajNizekZaslon(browser, baseUrl, v);
   } catch (e) {
     stFail++;
     console.log(`  FAIL  priprava okolja\n        → ${e instanceof Error ? e.message : String(e)}`);

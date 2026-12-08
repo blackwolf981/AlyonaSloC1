@@ -43,6 +43,8 @@
   --senca-barva: light-dark(rgb(41 32 20 / 0.07), rgb(0 0 0 / 0.42));
   --senca: 0 1px 2px var(--senca-barva), 0 6px 20px -8px var(--senca-barva);
   --senca-mala: 0 1px 2px var(--senca-barva);
+  --sij: light-dark(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.06)); /* tanek odsev na polnih gumbih */
+  --papir-rob: color-mix(in srgb, var(--accent) 38%, var(--border)); /* nežen knjižni levi rob dopisov */
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -236,7 +238,8 @@ body {
     );
     color: var(--on-napaka);
   }
-  .segment-trenutni { background: transparent; box-shadow: inset 0 0 0 2px var(--ok); }
+  .segment-trenutni { background: var(--surface); box-shadow: inset 0 0 0 2px var(--ok); }
+  .segment-ok, .segment-napaka { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--text) 12%, transparent); }
 
   /* --- povzetek kviza --- */
   .povzetek { display: grid; gap: 1.25rem; }
@@ -246,6 +249,7 @@ body {
     padding: 1.75rem 1.25rem;
     border: 1px solid var(--border);
     border-radius: 1.25rem;
+    border-top: 3px solid var(--papir-rob);
     background: var(--surface);
     box-shadow: var(--senca);
     text-align: center;
@@ -263,7 +267,7 @@ body {
   }
   .kviz-glava > .kviz-oznaka { justify-content: flex-start; }
   .povzetek-rezultat { font-size: 1.25rem; font-weight: 600; outline: none; }
-  .povzetek-izcrpan { border-style: dashed; border-color: var(--ok); }
+  .povzetek-izcrpan { border-style: dashed; border-color: var(--ok); border-top-width: 1px; }
   .povzetek-st {
     display: block;
     font-family: var(--font-serif);
@@ -274,7 +278,7 @@ body {
     color: var(--ok-text);
   }
   .povzetek-odstotek { font-size: 1.0625rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .povzetek-sporocilo { font-family: var(--font-serif); font-size: 1.125rem; }
+  .povzetek-sporocilo { font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.5; text-wrap: balance; }
   .povzetek-sporocilo .ikona { margin-right: 0.375rem; color: var(--accent); }
   .povzetek-glava .kviz-trak { margin-top: 0.5rem; }
   .povzetek-seznam { display: grid; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
@@ -525,42 +529,82 @@ body {
     .izbirnik-zacni { width: auto; }
   }
 
-  /* --- »Narek« --- */
-  .narek-predvajanje { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-  .narek-hitrost[aria-pressed="true"] { border-color: var(--ok); background: var(--ok-tint); color: var(--ok-text); }
-  .narek-oznaka { display: block; margin-top: 1rem; }
+  /* --- »Narek« ---
+     predvajalnik: polni »Predvajaj« + tiho stikalo hitrosti (vklopljeno = indigo rob + tint + ✓);
+     primerjava besedo za besedo: pravilno = indigo + ✓, napaka = žgano oranžna + ! + prečrtan zapis,
+     manjkajoča beseda = valovita podčrta (nikoli samo barva). */
+  .narek-predvajanje {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--surface-2);
+  }
+  .narek-predvajanje .gumb { flex: 0 1 auto; }
+  .narek-hitrost { font-variant-numeric: tabular-nums; }
+  .narek-predvajanje .narek-hitrost:not([aria-pressed="true"]) { background: var(--surface); }
+  .narek-hitrost[aria-pressed="true"] {
+    border-color: var(--ok);
+    background: var(--ok-tint);
+    color: var(--ok-text);
+    box-shadow: inset 0 0 0 1px var(--ok);
+  }
+  .narek-hitrost[aria-pressed="true"] .ikona { color: var(--ok-text); }
+  .narek-oznaka { display: block; margin-top: 1.125rem; }
+  .narek-kartica .vnos-dolg { font-size: 1.125rem; line-height: 1.65; }
   .narek-odziv { align-items: flex-start; }
   .narek-primerjava {
     display: flex;
     flex-wrap: wrap;
     gap: 0.375rem 0.5rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.625rem;
+    background: var(--surface);
     font-family: var(--font-serif);
     font-size: 1.0625rem;
-    line-height: 1.55;
+    line-height: 1.6;
     overflow-wrap: anywhere;
   }
   .nb { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem; min-width: 0; }
   .nb-znak { display: inline-flex; align-self: center; }
   .nb-znak .ikona { width: 0.8rem; height: 0.8rem; }
+  .nb-ok { color: var(--text); }
   .nb-ok .nb-znak { color: var(--ok-text); }
   .nb-napaka {
     padding: 0 0.35rem;
-    border: 2px dashed var(--napaka);
+    border: 1.5px dashed var(--napaka);
     border-radius: 0.4rem;
     background: var(--napaka-tint);
+    color: var(--text);
   }
   .nb-napaka .nb-znak { color: var(--napaka-text); }
-  .nb-vpis { color: var(--muted); text-decoration-thickness: 2px; }
+  .nb-vpis {
+    color: var(--napaka-text);
+    text-decoration-line: line-through;
+    text-decoration-color: var(--napaka);
+    text-decoration-thickness: 2px;
+  }
   .nb-prav { color: var(--ok-text); font-weight: 700; }
-  .nb-manjka { text-decoration: underline dashed; text-underline-offset: 3px; }
+  .nb-manjka {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--napaka);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
   .nb-opis { font-family: var(--font-sans); font-size: 0.75rem; color: var(--muted); }
-  .narek-legenda { font-size: 0.75rem; color: var(--muted); }
+  .narek-legenda { font-size: 0.75rem; line-height: 1.5; color: var(--muted); }
   .narek-legenda .ikona { width: 0.85rem; height: 0.85rem; }
+  .narek-legenda s { text-decoration-color: var(--napaka); text-decoration-thickness: 2px; }
   .narek-opomba {
     display: flex;
     gap: 0.5rem;
     padding: 0.625rem 0.75rem;
-    border: 2px dashed var(--napaka);
+    border: 1.5px dashed var(--napaka);
     border-radius: 0.625rem;
     background: var(--napaka-tint);
     font-size: 0.9rem;
@@ -790,9 +834,12 @@ body {
   @media (min-width: 640px) {
     .kontekst { font-size: 1.375rem; }
   }
+  /* večpovedni kontekst (»Besedilo«): knjižni citat z nežnim levim robom in toplim tintom */
   .kontekst-izhodisce {
-    border-left: 3px solid color-mix(in srgb, var(--ok) 40%, var(--border));
-    padding: 0.125rem 0 0.125rem 1rem;
+    border-left: 3px solid var(--papir-rob);
+    border-radius: 0 0.5rem 0.5rem 0;
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+    background: color-mix(in srgb, var(--surface-2) 70%, transparent);
   }
   .kontekst-oznaka {
     display: block;
@@ -808,8 +855,10 @@ body {
   .kontekst-dopis {
     padding: 1rem 1.125rem;
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
+    border-left: 3px solid var(--papir-rob);
+    border-radius: 0.375rem 0.75rem 0.75rem 0.375rem;
     background: var(--surface-2);
+    box-shadow: inset 0 1px 2px var(--senca-barva);
     font-size: 1.0625rem;
     line-height: 1.7;
     text-align: left;
@@ -819,7 +868,7 @@ body {
   @media (min-width: 640px) {
     .kontekst-dopis { padding: 1.5rem 1.75rem; font-size: 1.125rem; }
   }
-  .dopis-telo { white-space: pre-line; }
+  .dopis-telo { white-space: pre-line; max-width: 68ch; }
   .dopis-zadeva { font-family: var(--font-serif); font-weight: 700; }
   /* blaga Stopnja B: zložljiva glava pošiljatelja in naslovnika */
   .dopis-glava-detajl { margin-bottom: 1rem; }
@@ -928,7 +977,9 @@ body {
   /* --- sestavljanje povedi (stavcni_puzzle): papirnati žetoni --- */
   .sestavljanje { margin-top: 0; }
   .sestavljanje-oznaka { margin-bottom: 0.375rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
-  .sestavljeno { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; min-height: 3.25rem; padding: 0.5rem 0.75rem; border: 2px dashed var(--border); border-radius: 0.875rem; background: var(--surface-2); }
+  .sestavljeno { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; min-height: 3.25rem; padding: 0.5rem 0.75rem; border: 1.5px dashed var(--border-strong); border-radius: 0.875rem; background: var(--surface-2); }
+  /* ko poved ni več prazna, okvir postane miren poln rob (črtkan ostane le prazen »prostor za poved«) */
+  .sestavljeno:has(.sestavina) { border-style: solid; border-color: var(--border); }
   .sestavljeno-prazno { font-size: 0.9375rem; color: var(--muted); }
   .sestavljeno-locilo { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.2; margin-left: -0.25rem; }
   .sestavine { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
@@ -936,7 +987,8 @@ body {
     min-height: 2.75rem;
     padding: 0.5rem 0.875rem;
     border: 1px solid var(--border);
-    border-radius: 0.625rem;
+    border-bottom: 2px solid color-mix(in srgb, var(--border-strong) 55%, var(--border));
+    border-radius: 0.5rem;
     background: var(--surface);
     box-shadow: var(--senca-mala);
     color: var(--text);
@@ -944,12 +996,13 @@ body {
     font-size: 1.0625rem;
     line-height: 1.2;
     cursor: pointer;
-    transition: border-color 0.15s, background-color 0.15s, opacity 0.15s;
+    transition: border-color 0.15s, background-color 0.15s, opacity 0.15s, transform 0.15s, box-shadow 0.15s;
   }
-  .sestavina:hover:not(:disabled) { border-color: var(--border-strong); }
+  .sestavina:hover:not(:disabled) { border-color: var(--border-strong); transform: translateY(-1px); box-shadow: var(--senca); }
+  .sestavina:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
   .sestavina:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
   .sestavina:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
-  .sestavljeno .sestavina { border-color: var(--ok); background: var(--ok-tint); }
+  .sestavljeno .sestavina { border-color: var(--ok); border-bottom-color: var(--ok); background: var(--ok-tint); }
   /* .sestavljeno .sestavina-zaklenjena: mora premagati .sestavljeno .sestavina (preverjena poved) */
   .sestavljeno .sestavina-zaklenjena { display: inline-flex; align-items: center; opacity: 1; border-color: var(--border); background: var(--surface); cursor: default; }
 
@@ -1032,7 +1085,7 @@ body {
   .gumb-glavni {
     background: var(--ok);
     color: var(--on-ok);
-    box-shadow: var(--senca-mala), inset 0 1px 0 rgb(255 255 255 / 0.12);
+    box-shadow: var(--senca-mala), inset 0 1px 0 var(--sij);
   }
   .gumb-glavni:hover:not(:disabled) { background: var(--ok-hover); }
   .gumb-tih { background: var(--surface); border-color: var(--border); color: var(--text); }
@@ -1096,21 +1149,31 @@ body {
 
   /* --- »Pisanje (samopregled)« --- */
   .pisanje-kartica, .pisanje-samopregled { display: grid; gap: 0.75rem; min-width: 0; }
-  .pisanje-naslov { font-family: var(--font-serif); font-size: 1.375rem; font-weight: 600; line-height: 1.25; }
-  .pisanje-situacija { line-height: 1.6; overflow-wrap: anywhere; }
+  .pisanje-naslov { font-family: var(--font-serif); font-size: 1.375rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+  .pisanje-situacija { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.65; overflow-wrap: anywhere; text-wrap: pretty; }
   .pisanje-alineje { display: grid; gap: 0.375rem; padding-left: 1.25rem; list-style: disc; line-height: 1.5; overflow-wrap: anywhere; }
+  .pisanje-alineje li::marker { color: var(--accent); }
   .pisanje-cilj-vaje { color: var(--ok-text); }
-  .pisanje-polje { display: grid; gap: 0; min-width: 0; }
+  .pisanje-polje { display: grid; gap: 0; min-width: 0; margin-top: 0.25rem; }
   .pisanje-oznaka { display: block; margin-bottom: 0.375rem; font-weight: 600; }
-  .pisanje-vnos {
+  /* urejevalnik: papirnati list v serifu; nežen topel rob (meja ≥ 3 : 1, a tanka), brez trde sive kletke */
+  .vnos.pisanje-vnos {
     min-height: 16rem;
+    padding: 1rem 1.125rem;
     resize: vertical;
+    border-width: 1px;
+    border-bottom-width: 0;
+    border-radius: 0.875rem 0.875rem 0 0;
+    background: var(--surface);
+    box-shadow: inset 0 1px 3px var(--senca-barva);
     font-family: var(--font-serif);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
+    font-size: 1.125rem;
+    line-height: 1.7;
   }
+  .vnos.pisanje-vnos:focus { box-shadow: inset 0 1px 3px var(--senca-barva); }
+  /* fokus: indigo rob celotnega lista (polje + števec); obroč nariše skupni :focus-visible */
+  .pisanje-polje:focus-within .pisanje-vnos,
+  .pisanje-polje:focus-within .pisanje-stevec { border-color: var(--ok); }
   /* števec besed: vedno viden pod poljem (lepljiv na spodnji rob zaslona, dokler je polje v pogledu) */
   .pisanje-stevec {
     position: sticky;
@@ -1121,14 +1184,15 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 0.25rem 0.75rem;
-    padding: 0.5rem 0.75rem;
-    border: 1.5px solid var(--border-strong);
-    border-top-width: 1px;
-    border-radius: 0 0 0.75rem 0.75rem;
-    background: var(--surface);
+    padding: 0.5rem 0.75rem 0.5rem 1.125rem;
+    border: 1px solid var(--border-strong);
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 0.875rem 0.875rem;
+    background: var(--surface-2);
     font-weight: 600;
+    transition: border-color 0.15s;
   }
-  .pisanje-stevec-st { font-variant-numeric: tabular-nums; }
+  .pisanje-stevec-st { font-family: var(--font-serif); font-size: 1.0625rem; font-variant-numeric: tabular-nums lining-nums; }
   .pisanje-cilj {
     display: inline-flex;
     align-items: center;
@@ -1139,15 +1203,42 @@ body {
     font-size: 0.875rem;
     white-space: nowrap;
   }
+  .pisanje-cilj > [aria-hidden="true"] { font-weight: 800; }
   /* premalo: črtkan rob + »–«; v cilju: indigo poln rob + »✓«; nad ciljem: oranžen črtkan rob + »!« */
-  .pisanje-cilj-premalo { border-style: dashed; border-color: var(--border-strong); color: var(--muted); }
+  .pisanje-cilj-premalo { border-style: dashed; border-color: var(--border-strong); background: var(--surface); color: var(--muted); }
   .pisanje-cilj-v_cilju { border-color: var(--ok); background: var(--ok-tint); color: var(--ok-text); }
   .pisanje-cilj-nad_ciljem { border-color: var(--napaka); border-style: dashed; background: var(--napaka-tint); color: var(--napaka-text); }
+  /* nizek zaslon (odprta mobilna tipkovnica, 200 % povečava): števec ni lepljiv, zato nikoli ne
+     prekrije vrstic, ki jih učenka ravno piše; polje je nižje, da števec ostane blizu */
+  @media (max-height: 500px) {
+    .pisanje-stevec { position: static; }
+    .vnos.pisanje-vnos { min-height: min(16rem, 55vh); }
+  }
 
-  .pisanje-samopregled-glava { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+  .pisanje-samopregled-glava {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--border);
+  }
   .pisanje-oznacenih { font-weight: 600; color: var(--ok-text); font-variant-numeric: tabular-nums; }
+  /* skupini kontrolnega seznama: drobni razmaknjeni naslov + tanka ločilna črta med skupinama */
   .pisanje-skupina { min-width: 0; margin: 0; padding: 0; border: 0; }
-  .pisanje-skupina legend { margin-bottom: 0.375rem; font-weight: 700; }
+  .pisanje-skupina + .pisanje-skupina { margin-top: 0.5rem; padding-top: 1rem; border-top: 1px dashed var(--border); }
+  .pisanje-skupina legend {
+    float: left; /* legend v toku (border-top fieldseta ostane nad njim) */
+    width: 100%;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .pisanje-skupina legend + * { clear: both; }
   .pisanje-kljukice { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
   .pisanje-kljukica {
     display: flex;
@@ -1159,6 +1250,7 @@ body {
     line-height: 1.45;
     cursor: pointer;
     overflow-wrap: anywhere;
+    transition: background-color 0.15s;
   }
   .pisanje-kljukica:hover { background: var(--surface-2); }
   .pisanje-kljukica input {
@@ -1169,5 +1261,22 @@ body {
     accent-color: var(--ok);
     cursor: pointer;
   }
+  .pisanje-kljukica:has(input:checked) { background: color-mix(in srgb, var(--ok-tint) 60%, transparent); }
   .pisanje-kljukica:has(input:checked) span { color: var(--ok-text); }
+  .pisanje-kljukica:has(input:focus-visible) { outline: 3px solid var(--ok); outline-offset: 1px; }
+
+}
+
+/* lepljivi števec v »Pisanju«: fokus in drsenje do polja pustita prostor nad števcem */
+:root:has(.pisanje-stevec) { scroll-padding-bottom: 3.5rem; }
+
+/* uporabniki z zmanjšanim gibanjem: brez prehodov in dvigov */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .sestavina:hover:not(:disabled) { transform: none; }
 }
