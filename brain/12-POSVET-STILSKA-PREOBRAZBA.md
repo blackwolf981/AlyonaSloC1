@@ -44,3 +44,82 @@ Vsak agent naj **neodvisno** odgovori po obvezni strukturi (*Predlog*, *Največj
 4. **Faznost, obseg in varovalke (0 sprememb vsebine):**
    - Izvedba v **enem čistem vizualnem valu** ali v **dveh fazah** (npr. Faza 1: sistem tokenov, tipografija, ikone, kartice in glava/mobilni vrh; Faza 2: fino poliranje Narka, Pisanja, Kviza in temnega načina)?
    - Kako poskrbimo, da `npm run preveri:vse` in obstoječi Playwright E2E testi ostanejo zeleni (ter ali dodamo še E2E posnetek zaslona v temnem načinu)?
+
+### Gemini — krog 1 (slepi)
+<!-- section:gemini:k1:start -->
+#### Predlog
+- **Barvna paleta (topel papir + gozdni smaragd, WCAG AA):** svetli način `#F7F4EE` (ozadje), `#FFFDF9` (kartice z mehko senco namesto 1px robov), črnilo `#1C1917`, sekundarno `#57534E`, poudarek `#115E59`; topli temni način `#171513` / `#211E1B`, črnilo `#EDE8DF`, poudarek `#34D399`. Za barvno slepoto: pravilno (`#166534` / `#4ADE80`) + SVG kljukica + polna obroba, napačno (`#9F2B2B` / `#F87171`) + SVG križec + črtkana/dvojna leva črta.
+- **Tipografija s šumniki (`čšžČŠŽ`):** *Source Serif 4* (ali *Newsreader*) za naslove, povedi, dopise in narek (`line-height: 1.65`) + *Inter* (ali *Plus Jakarta Sans*) za UI in `tabular-nums` števce. Lokalni WOFF2 (`@fontsource`, samo `latin` + `latin-ext`, `font-display: swap`) za hitro, predvidljivo delovanje na GitHub Pages brez zunanjih odvisnosti.
+- **Prečiščene kartice, SVG ikone in mobilni vrh:** vrh kartice strnemo iz 5 značk v eno mirno nadnaslovno vrstico (`VEZLJIVOST · B2` levo, tih ID + gumb za zvok desno), značko `NAVODILO` nadomesti umirjena vrstica nad povedjo; robove kartic zamenjajo kontrast površin in nežne sence. Vse emojije zamenja enoten `src/ikone.ts` (inline SVG, `stroke-width="1.65"`, `currentColor`). Na 320–375 px uvedemo kratek 3-delni preklopnik (`Vse | B2 | C1`, brez 4-vrstičnega preloma), kompaktno 2×2 mrežo načinov in zložljiv predal filtrov, da je prva naloga takoj vidna.
+- **Mikro-detajli v vseh 5 pogledih:** možnosti A–D s črkovnimi krožci in levo smaragdno črto ob izbiri (brez premika postavitve), podčrtana vrzel v povedi, »papirnati« žetoni v *Sestavi poved*, tanek 4px trak napredka v kvizu/pisanju ter knjižno ločen blok razlage in diff-a v *Narku*.
+- **Faznost v 2 varnih valovih (0 sprememb vsebine):** *Faza 1*: CSS tokeni (svetli + topli temni način), lokalni fonti, `src/ikone.ts`, kartice in mobilni vrh/stranska letev. *Faza 2*: poliranje Kviza, Sestavi poved, Narka in Pisanja ter razširitev Playwright E2E s posnetki temnega načina (`1280×800` in `375×812`); `npm run preveri:vse` ostaja zelen na vsakem koraku.
+
+#### Največje tveganje / slepa pega
+- **Regresije Playwright selektorjev in a11y:** skrajšanje besedil (npr. »Vse ravni (B2 in C1)« → »Vse«) in zamenjava emojijev z `<svg>` lahko zlomita obstoječe E2E lokatorje ali opise za bralnike zaslona — potrebni so stabilni `aria-label` in uskladitev selektorjev.
+- **Halacija serif pisav in velikost paketov fontov:** pretanek serif v temnem načinu slabi berljivost (potrebna rahla kompenzacija debeline/kontrasta), polni nabori pisav pa po nepotrebnem povečajo `dist/` (obvezno omejiti na `latin` + `latin-ext`).
+- **Trdo kodirane barve v robnih pogledih:** diff poudarki v *Narku*, `.kontekst-dopis` in lepljivi števec v *Pisanju* zlahka ostanejo na starih modro-roza vrednostih in pokvarijo enoten videz, če vsi stili ne preidejo na CSS tokene.
+
+#### Česa NE bi delali
+- **Brez zunanjega nalaganja Google Fonts** — povzroča omrežno odvisnost, CLS zamik in nestabilne offline Playwright posnetke.
+- **Brez težkih UI/ikonskih knjižnic in dekorativnega balasta** (glassmorphism, močne animacije), ki zmanjšujejo čitljivost daljših slovenskih povedi.
+- **Brez posegov v `naloge.json`, `.mp3`, `localStorage` ali logiko preverjanja** — prenova mora ostati strogo vizualno-strukturna brez tveganja izgube napredka učenke.
+<!-- section:gemini:k1:end -->
+
+### Claude Code — krog 1 (slepi)
+<!-- section:claude:k1:start -->
+#### Predlog
+- **Barve (samo zamenjava obstoječih spremenljivk `--bg/--surface/--text/--ok/--napaka/--accent`, imena ostanejo):** svetli način: papir `#F8F5EE`, površina `#FFFDF9`, črnilo `#1D1B17`, sivo besedilo `#5A5449`, tanek rob `#E4DCCD`; glavni poudarek **indigo `#3B47A0`** (»pravilno« = indigo + ✓ + polna leva črta); »napaka« = žgano oranžna `#A8500C` na `#FBEBDC` + ✗ + črtkana/valovita podčrta; tretja barva slivova `#7A3E73`. Topli temni način: `#191713` / `#24211C` / `#ECE5D6` / `#A79E8E`, indigo `#AEB6F2`, oranžna `#F0A55E`. Vse pare besedila in ozadja preveri unit test, ki izračuna razmerje kontrasta (≥ 4.5 za besedilo, ≥ 3 za robove in ikone).
+- **Tipografija:** Source Serif 4 Variable (os `opsz`, za povedi in naslove) + Inter Variable (za uporabniški vmesnik), samostojno gostovani prek `@fontsource-variable/*` v obliki WOFF2, `font-display: swap`, `preload` samo za serif. Uredniški ritem: povedi 1.125–1.25 rem, `line-height` 1.6, največ ~68 znakov v vrstici, naslovi v serifu, metapodatki v drobnih velikih črkah (`font-variant-caps`).
+- **Kartice in ikone:** vrh kartice = **ena tiha vrstica metapodatkov** (`Vezljivost · Izbira · B2`, v sivem besedilu); ID (`C1-VEZ-001`) se premakne v nogo kartice; `NAVODILO` postane ležeča uvodna vrstica brez značke. Namesto »juhe iz okvirčkov«: površina na papirju, en tanek rob in senca `0 1px 2px rgb(29 27 23/.06)`, zaobljenost 12 px. `src/ikone.ts`: funkcija `ikona(ime)` vrne SVG kot niz (`viewBox 24`, `stroke="currentColor"`, debelina 1.75, `aria-hidden`, `focusable="false"`), približno 12 ikon (vključno s ✓ in ✗), narisanih po vzoru Lucide (licenca ISC), brez dodatne odvisnosti med izvajanjem.
+- **Mobilni vrh (320–375 px):** izbirnik ravni kot segmentni gumb `B2 | C1 | Vse` (polno ime v `aria-label`); 4 načini kot mreža 2×2 kompaktnih ploščic z ikono; napredek kot tanka vrstica z besedilom; filtri zloženi v `<details>` »Filtri (n)«. Nov E2E pogoj: prva `.kartica` se začne nad spodnjim robom zaslona na `375×812`.
+- **Faznost: dve fazi.** Faza 1 = barvne spremenljivke, pisave, ikone, kartice, glava in mobilni vrh (vseh 5 pogledov podeduje spremenljivke). Faza 2 = podrobnosti: možnosti A–D (črka v krogcu, izbrana = obroč 2 px), vrzel v povedi kot serifna podčrta, žetoni kot »papirnati listki«, trak kviza z oznako `7 / 20`, razlaga kot opomba ob robu z levo črto, `:focus-visible`, `prefers-reduced-motion`. Dodaj E2E posnetke temnega načina (`emulateMedia({colorScheme:'dark'})`) v `tmp/qa-screenshots` brez primerjave po pikslih.
+
+#### Največje tveganje / slepa pega
+- **Šumniki niso v podmnožici `latin`**: `č š ž` so v `latin-ext` (ločen `unicode-range`), zato se lahko naložijo pozneje in sredi besede za trenutek zamenjajo pisavo. Uvozi obe podmnožici in prednaloži tudi `latin-ext`.
+- E2E se zanaša na razrede in `data-akcija` (`.resitev`, `.izbirnik-znak`, `#kviz-glava`) ter na besedila »Pravilno!«, »Ni povsem pravilno«, »Nazaj na vse naloge« in »0.8×«. Pri prenovi oznak HTML jih je lahko nehote preimenovati.
+- Barvne spremenljivke so v `style.css` podvojene (`@media prefers-color-scheme` in ročni temni razred). Če popraviš samo eno mesto, se ročni in samodejni temni način razideta.
+
+#### Česa NE bi delali
+- **Smaragda ne bi uporabili kot glavne barve ali barve za »pravilno«**: ob oranžni »napaki« je za rdeče-zeleno barvno slepoto nerazločljiv. Indigo in oranžna sta varen par.
+- Ne bi nalagali Google Fonts s CDN-ja (dodatna povezava na tretjo domeno, vprašanje GDPR, počasnejši prvi prikaz na GitHub Pages).
+- Brez prehoda na ogrodje ali knjižnico komponent, brez steklenega učinka (glassmorphism) in prelivov ter brez strogih primerjav posnetkov po pikslih (krhke zaradi razlik v izrisovanju pisav).
+<!-- section:claude:k1:end -->
+
+### DeepSeek — krog 1 (slepi)
+<!-- section:deepseek:k1:start -->
+#### Predlog
+- **Paleta:** svetli način naj temelji na toplem papirju `#F7F2E8`, površinah `#FFFDF8`, črnilu `#1B1815` in mehkem besedilu `#5E574E`; primarni poudarek naj bo globok smaragd `#0E5A48`, sekundarni indigo `#263B66` samo za izbrano/povezave. Temni način naj bo topel, ne hladen: ozadje `#17130F`, površina `#211C16`, besedilo `#F4EBDD`, poudarek `#8FD3BE`. Pravilno `#1E6B43` + ✓, napačno `#A12828` + ×/!, fokus 2 px obroba/podčrtaj; cilj WCAG AA (besedilo ≥ 4,5:1, UI ≥ 3:1) in nikoli samo barva.
+- **Tipografija:** Literata 400/600 za naslove in slovenske povedi, Inter 400/500/600 za UI; oba self-hostano prek `@fontsource` v `latin-ext` (brezhibni `č š ž Č Š Ž`), `font-display: swap`, preload samo Literata 400 in Inter 500. Google Fonts runtime in icon font odpadeta; fallback Georgia/system-ui ostane.
+- **Kartice:** pet tekmujočih značk zamenjati z eno mirno metavrstico (koda + raven kot besedilo), največ eno statusno oznako; `NAVODILO` preseliti v kontekst/razlago. Namesto povsod enakega 1 px okvirja uporabiti papirnate površine, mehko senco, tipografske poudarke in levo poudarno črto samo za stanje.
+- **Ikone:** majhen `src/ikone.ts` z inline SVG, `viewBox="0 0 24 24"`, `stroke="currentColor"`, debelina 1,5–1,75 px, `aria-hidden="true"`; gumbi obdržijo besedilo/`aria-label`. Emojije zamenjati naenkrat, ne postopoma mešati.
+- **Mobilni vrh:** največ dve vrstici glave; raven v native select s kratkim napisom »B2 + C1«, napredek inline, filtri v `<details>` »Filtri«; tarče ≥ 44 px, brez preloma v 4 vrstice in brez horizontalnega drsenja pri 320–375 px. Prva naloga naj bo vidna čim prej.
+- **Faznost:** Faza 1 = tokeni, tipografija, ikone, kartice, glava/mobilni vrh; Faza 2 = Narek, Pisanje, Kviz in temni način. Po vsaki fazi `npm run preveri:vse`; dodati smoke E2E za temni način in prelivanje, ne pixel-perfect posnetkov.
+
+#### Največje tveganje / slepa pega
+- Največje tveganje je, da temni način postane samo invert svetlega: disabled, hover, fokus, izbrana možnost A–D in povratne informacije morajo imeti ločeno preverjene kontraste ter nebarvne znake tudi pri barvni slepoti.
+- Self-hostani fonti lahko povzročijo CLS/počasen prvi izris na GitHub Pages, zamenjava emojijev pa lahko podre E2E selektorje, vezane na besedilo gumbov. Ohraniti je treba obstoječe `aria-label`/testne hooke ali teste namerno posodobiti.
+- Pri 320 px se lahko zgornja plošča še vedno prelije; preveriti je treba 200 % zoom, 44 px tarče in da filtri ne odprejo prekritja čez prvo nalogo.
+
+#### Česa NE bi delali
+- Ne bi spreminjali besedil, vrstnega reda nalog, `naloge.json`, `.mp3`, slovnične logike ali ključev `localStorage`; to ni del stilne prenove.
+- Ne bi uvajali novega frameworka/UI knjižnice ali na veliko prepisovali `src/main.ts`; najprej CSS-tokeni in minimalni ikonski posegi.
+- Ne bi uporabljali Google Fonts runtime, icon fonta, trajnega mešanja emojijev s SVG ali pixel-perfect screenshot testov kot edine varovalke.
+<!-- section:deepseek:k1:end -->
+
+### Codex — krog 1 (slepi)
+<!-- section:codex:k1:start -->
+#### Predlog
+- **Paleta:** svetlo ozadje `#F7F3EA`, kartica `#FFFCF6`, črnilo `#252923`, sekundarno besedilo `#596057`, smaragd `#17624B`, napaka `#A12F35`; temno ozadje `#1C201D`, kartica `#252B26`, črnilo `#EEEADF`, sekundarno besedilo `#B8BDB3`, smaragd `#8FD2AF`, napaka `#FFABA6`. Pravilnost označimo tudi s kljukico/križcem in besedilom; izbor z obrobo in izbirnim znakom. Pred potrditvijo izmerimo dejanske pare: besedilo ≥ 4,5 : 1, veliki napisi ≥ 3 : 1, potrebne meje kontrol in indikatorji ≥ 3 : 1. Na polnem svetlem smaragdnem gumbu uporabimo svetlo, na temnem načinu s svetlim smaragdom pa temno besedilo.
+- **Tipografija:** Source Serif 4 za povedi in naslove, Source Sans 3 za UI; lokalni WOFF2 prek `@fontsource`, z vključeno latinico in razširjeno latinico, `font-display: swap`, le uporabljene teže. Fallback Georgia oziroma system-ui. Povedi 18–20 px, medvrstični razmik 1,55–1,65, dolžina približno 60–68 znakov; polja za odgovore naj sledijo pisavi povedi. Preverimo `č š ž Č Š Ž`, narekovaje in krepki rez tudi med nalaganjem.
+- **Hierarhija in mobilni vrh:** kategorija naj bo miren naslov, raven in tip navadno sekundarno besedilo, ID diskreten; obstoječe navodilo ostane jasno berljivo. Ena površina kartice, več praznega prostora, brez okvirja okoli vsakega odstavka. Na telefonu: kratka glava, polnoširinski izbirnik ravni, tanek napredek ter zložljiva plošča filtrov in dejanj; vse funkcije ostanejo dosegljive, stanje ohranjeno. Pri 320 px preverimo celoten naziv izbrane ravni brez rezanja. Enoten nabor inline SVG v `src/ikone.ts`: `currentColor`, poteza 1,75, dekorativne ikone `aria-hidden`, gumbi z dostopnim imenom in približno 44 × 44 px veliko tarčo.
+- **Pet pogledov, ista stanja:** skupni videz hover/focus/pressed/disabled; možnost A–D dobi jasno obrobo in izbirni znak, vrzel stabilno širino, žetoni jasno ločena izbrano/neizbrano stanje. Kviz naj ob traku pokaže številčni napredek; razlaga naj bo ločena z razmikom in mirno črto. Narek potrebuje vidno stanje predvajanja in hitrosti ter nebarvno razlikovanje napak; Pisanje števec, ki ne prekriva urejevalnika ob mobilni tipkovnici.
+- **Dve izvedbeni fazi, ena usklajena objava:** najprej tokeni obeh načinov, pisave, SVG, skupne kontrole, kartice in mobilna glava v vseh pogledih; nato poliranje posebnosti Narka, Pisanja, Kviza in sestavljanja. Po vsaki fazi `npm run preveri:vse`; dodamo temne posnetke vseh petih pogledov na obstoječih treh velikostih, preverimo tipkovnico in 200-% povečavo. Z diffom oziroma kontrolnimi vsotami potrdimo nedotaknjenost `naloge.json` in MP3; pregled kode potrdi ohranjene ključe `localStorage`, logiko in funkcionalnost.
+
+#### Največje tveganje / slepa pega
+- Nežen knjižni videz hitro oslabi sekundarno besedilo, obrobe vnosov in fokus; kontrast preverjamo tudi na obarvanih površinah ter pri izbranih in napačnih odgovorih, ne samo na ozadju strani.
+- Zeleni testi brez prelivanja še ne dokazujejo uporabnosti: potrebujemo vizualni pregled dolgih slovenskih navodil, dopisov, nadomestne pisave in odprte mobilne tipkovnice. Manj značk ne sme pomeniti manj razumljivih navodil.
+
+#### Česa NE bi delali
+- Ne bi spreminjali besedil nalog, razlag, zvočnih posnetkov ali vedenja zaradi lepšega preloma; temnega načina tudi ne bi odložili v poznejšo objavo.
+- Ne bi uporabljali svetlih pastelov za besedilo, barve kot edinega znaka, ikon brez imen, zunanjega nalaganja Google Fonts ali lepljive mobilne glave z vsemi kontrolami.
+<!-- section:codex:k1:end -->
