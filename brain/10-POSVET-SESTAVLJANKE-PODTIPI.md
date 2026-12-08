@@ -176,3 +176,8 @@ Veto ni popoln le glede trajnosti izbire področij; predlog sicer ni blokiran, a
 #### Opredelitev
 1. **B (localStorage)** — ker učenka isti izbor področij običajno uporablja več sej in bi ponovno izbiranje vsakič ustvarilo nepotrebno trenje. Shranjevanje v ločen ključ `sestavljanke-izbor.v1` z `try/catch`, filtriranjem neznanih kategorij in fallbackom na »Vsa področja« ne ogrozi obstoječega napredka.
 <!-- section:deepseek:k3:end -->
+
+### Codex — krog 3 (razrešitev)
+<!-- section:codex:k3:start -->
+1. B — `localStorage` ohrani zadnji izbor področij med sejami in zmanjša ponavljajoče izbiranje. Podpiram ločen ključ `sestavljanke-izbor.v1`, preverjanje shranjenih kategorij ter zaščiteno branje in pisanje s povratkom na »Vsa področja« ob neveljavnem zapisu; obstoječi napredek ostane nedotaknjen.
+<!-- section:codex:k3:end -->
