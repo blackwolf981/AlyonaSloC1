@@ -70,3 +70,77 @@ Vsak agent naj **neodvisno** odgovori po obvezni strukturi (*Predlog*, *Največj
 1. **Dodatne B2 naloge (vsebina v `naloge.json`):** Katere konkretne manjkajoče/šibke teme iz gornjega popisa (`u1b`, `u1d`, `u2d`, `u2e`, `u2g`, `u3d`, `u4a/u4b`, `u4e`, `u5d/u5e`, `u5f` …) prinesejo **največjo izpitno vrednost za B2** in v kolikšnem priporočenem obsegu (npr. en strnjen paket 35–50 avtorskih nalog)?
 2. **Dodatne funkcionalnosti (UI/UX):** Ali je katera funkcionalnost iz HTML vadnice (npr. **Kartice/besedišče**, **Ujemanje parov**, **Izpitni preizkus 20 nalog z %**, **Govor + uporabne fraze v obstoječem pogledu Pisanje**, **kratki slovnični opomniki**) res vredna uvedbe za Aljono — ali je bolje ostati pri čistem vmesniku in vsebino preliti v obstoječe tipe nalog?
 3. **Razmerje do Cikla 4 (`brain/08-CIKEL-4-NACRT.md`):** Ali naj ta paket teče **pred Ciklom 4** (hiter vsebinski paket brez ali z minimalnimi posegi v `src/`), **vzporedno/skupaj s Ciklom 4**, ali **po njem**?
+
+### Gemini — krog 1 (slepi)
+<!-- section:gemini:k1:start -->
+#### Predlog
+- Paket 40-50 novih avtorskih nalog za B2 z najvišjo izpitno vrednostjo: izbira u4b (ki ali kar?), u2e (tvorba deležnika na -n/-t), u4e (branje številk/letnic) in u5f (formalno/polformalno strinjanje in debata).
+- Dodatek dveh lahkih UI funkcionalnosti: izpitni način v Splošnem kvizu (20 naključnih nalog z oceno B2 praga) in kratki slovnični opomniki nad vajami.
+- Izvedba paketa kot hiter vsebinski sklop neposredno pred Ciklom 4 ali v tesni povezavi z njim, saj ne zahteva večjih arhitekturnih posegov v kodo.
+
+#### Največje tveganje / slepa pega
+- Nevarnost preobremenitve vmesnika z novimi modulom flashcardov, kar bi razvodenelo naš osredotočen fokus na bazo nalog in obstoječe tipe.
+- Ignoriranje pasivnih slovničnih struktur, ki se na izpitu B2 redno ponavljajo (npr. deležniki in glagolski vid).
+
+#### Česa NE bi delali
+- Ne bi prenašali celotnega sistema besedišča in kartic za obračanje, ker naša baza že pokriva 697 nalog in ima urejene preglede.
+- Ne bi kopirali kratkih besedil za branje iz HTML vadnice, saj Cikel 4 že načrtuje lastne obsežnejše članke z vprašanji.
+<!-- section:gemini:k1:end -->
+
+### Claude Code — krog 1 (slepi)
+<!-- section:claude:k1:start -->
+#### Predlog
+- **En strnjen vsebinski paket ~45 avtorskih B2 nalog**, razvrščen po izpitni vrednosti: `u4b`+`u4a` *ki/kar, kdor/kar* (12), `u2e` tvorba deležnika na *-n/-t* (8), `u1d` velelnik po skupinah (6), `u1b` preteklik brez osebka (6), `u4e` branje letnic/datumov/odstotkov (5), `u2g` prebivalci (4), `u5f` strinjanje/nestrinjanje (4). `u2d` vrstni pridevniki le, če ostane prostor (≤4).
+- **Brez novih kategorij in tipov:** vse vstavimo v obstoječih 9 kategorij (npr. `skladnja_in_slog`, `slog_in_sopomenke`, `prakticna_besedila`) in tipe `izbira` / `vnos` / `popravek_napake`. Sestavljank (`stavcni_puzzle`) je že 340, zato v tem paketu največ ~5.
+- **Edina UI novost: »Izpitni preizkus (20)«.** Gre za parameter obstoječega Splošnega kviza (n = 20, mešanje kategorij, končni % in oznaka praga »✓ dosežen / ! še ne«, z besedilom, ne le z barvo). Ostalo je majhen poseg v `src/` z unit in E2E testom.
+- **Zaporedje:** vsebinski paket naredimo **pred Ciklom 4** (brez posegov v `src/`, z MP3 in Vratnico 2 v dveh serijah po ~22). Izpitni preizkus 20 pripnemo **UI fazi Cikla 4** (`H14`), da sta E2E in vizualni QA en sam prehod.
+
+#### Največje tveganje / slepa pega
+- **Pri nalogah `vnos` je pravilnih več oblik:** velelnik (*pojdi/pojdite/pojdita*), deležnik (*prebran/prebrana*), števila z besedo (*tisoč devetsto …*, različni zapisi). Brez seznama sprejemljivih odgovorov bo Aljona dobivala napačne »✗«. Pri `u4e` zato raje `izbira` kot `vnos`.
+- **Pri *ki/kar* je normativna past:** *kar* se nanaša na ves stavek (*…, kar me je presenetilo*), *ki* pa na samostalnik. Razlaga mora to pravilo izrecno navesti, sicer naloga uči pomnjenje namesto pravila.
+- **Nevarnost prikritega prepisa iz HTML:** pri kratkih stavkih iz vaj (`fill`/`mc`) je ta nevarnost največja. Vratnica 2 naj zato primerja tudi podobnost z izvorom, ne samo pravilnost.
+
+#### Česa NE bi delali
+- **Kartice in ujemanje parov (90 besed):** tega ne bi delali. Gre za nov način učenja z lastnim napredkom in UI, izpitna vrednost na B2 pa je nizka, ker je besedišče že v kolokacijah in frazemih.
+- **Govor s časovnikom:** tega ne bi delali, ker ni povratne informacije. Prav tako ne bi prenašali bralnih besedil *Res je / Ni res*, ker jih Cikel 4 pokrije bolje.
+- **`u5e` deležja (*rekoč, stoje, molče*):** tega ne bi delali, ker je to obrobno in bliže C1, kar je v nasprotju z zamrznitvijo F2.
+<!-- section:claude:k1:end -->
+
+### DeepSeek — krog 1 (slepi)
+<!-- section:deepseek:k1:start -->
+#### Predlog
+- Predlagam en strnjen avtorski paket **45 B2 nalog** pred Ciklom 4, samo v `naloge.json`, brez novih tipov: 10× *ki/kar* + *kdor/kar*, 8× tvorba deležnika *-n/-t* + trpnik, 8× velelnik po skupinah, 6× vrstni pridevniki, 5× prebivalci mest/držav, 4× preteklik brez osebka, 4× branje letnic/datumov/odstotkov.
+- Prioriteta glede na izpitno vrednost: *ki/kar* in *kdor/kar* → deležnik *-n/-t*/trpnik → velelnik → vrstni pridevniki/prebivalci → branje številk → preteklik brez osebka; *u5e* deležja in *u5f* debate fraze naj bodo minimalne ali po C4.
+- UI: uvedi le **Izpitni preizkus 20 nalog z % in B2 pragom** kot nadgradnjo obstoječega kviza; Kartice/Ujemanje parov naj se ne uvajajo kot nov tip, besedišče naj se prelije v `izbira`/`vnos`.
+- Govor/uporabne fraze naj se dodajo v obstoječi pogled Pisanje šele po C4, če čas dopušča; prednost ima vsebina.
+- Paket naj teče **pred Ciklom 4** kot hiter vsebinski sprint (1–2 iteraciji), C4 pa ostane za daljše bralne članke.
+
+#### Največje tveganje / slepa pega
+- Če se hkrati dodaja preveč novih UI modulov, se C4 zamakne; največja vrednost je v nalogah, ne v novem okvirju.
+- *ki/kar* in *kdor/kar* so pogosta past, a lahko hitro postanejo preveč abstraktne; nujno konkretni izpitni stavki z jasnim kontekstom in razlago napake.
+- Slepa pega: obstoječi tipi morda ne podpirajo dovolj dobro izpitnega načina brez posegov v `src/`; to je treba preveriti pred obljubo.
+
+#### Česa NE bi delali
+- Ne bi kopirali ali parafrazirali stavkov iz HTML; vse naloge avtorsko na novo.
+- Ne bi uvajali novih kompleksnih tipov (`match`, kartice) ali C1/F2 vsebin pred Ciklom 4.
+- Ne bi podvajali C4 bralnih člankov s kratkimi branji; kratka branja samo za številke/datume, če sploh.
+<!-- section:deepseek:k1:end -->
+
+### Codex — krog 1 (slepi)
+<!-- section:codex:k1:start -->
+#### Predlog
+- Predlagam **44 avtorskih nalog B2**: `kdor/kar` v različnih sklonih ter `ki/kar` (10), brezosebne zgradbe v pretekliku (8), tvorba velelnika (8), tvorba deležnika na `-n/-t` in njegova raba v trpniku (8), zapis številskih podatkov z besedami (6), utemeljeno strinjanje/nestrinjanje v ustreznem registru (4).
+- Uporabimo obstoječe tipe: `vnos` za tvorbo oblik, `izbira` za pomenske razlike, `popravek_napake` za ujemanje in `parafraza` za pretvorbe. Pri velelniku vključimo vikanje in zanikanje; pri brezosebnih zgradbah ločimo doživljalca od slovničnega osebka. Za ta paket ne dodajajmo sestavljank, ki že prevladujejo.
+- Vrstne pridevnike, poimenovanja prebivalcev in življenjepisne časovne zveze vključimo v teme člankov Cikla 4; dodatne ciljne vaje določimo po preverjanju obstoječe pokritosti. Deležnik na `-č` ima nižjo prednost od zgornjih vrzeli.
+- Najkoristnejši lahek UI dodatek je **»Govorna vaja« znotraj Pisanja**: 6 avtorskih iztočnic, uporabne fraze in samopregled »stališče–razlog–primer–odziv«. Časovnik je neobvezen; izvedba po Ciklu 4. Slovnične opomnike za zdaj vključimo v razlage odgovorov.
+- Paket naj teče **vzporedno s Ciklom 4**: Codex pripravi vsebino obstoječih tipov, Claude nadaljuje skupni prikaz članka in vprašanj. Paket se lahko zaključi prej po validaciji in neodvisnem pregledu, vendar ne sme postati pogoj za Cikel 4.
+
+#### Največje tveganje / slepa pega
+- Popis kaže domnevne vrzeli, ne dokazanih težav učenke; pred pripravo preverimo konkretne obstoječe naloge. Pri `ki/kar` mora kontekst določiti jasno razliko, pri pretvorbah in številskih zapisih pa moramo upoštevati pravilne različice odgovorov.
+- Več slovničnih postavk ne nadomesti povezanega branja, pisanja in govora. Zato ostaja Cikel 4 prednostna razvojna naloga; govorni samopregled pa ni objektivna ocena dosežene ravni.
+
+#### Česa NE bi delali
+- Ne uvajajmo novih pogledov za kartice in ujemanje parov: za zdaj ne upravičijo dodatne navigacije in vzdrževanja; besedišče vadimo v kontekstu z obstoječimi tipi.
+- Naključnega kviza 20 nalog ne poimenujmo »izpitni preizkus« in ne določajmo praga B2 brez ustrezne zasnove in preverjanja; sam odstotek slovničnih odgovorov tega ne dokazuje.
+- Ne pripravljajmo sistematičnega paketa deležij na `-č/-e/-aje`, arhaizmov ali C1 vsebin; prav tako ne prepisujmo primerov in razlag iz HTML vira.
+<!-- section:codex:k1:end -->
