@@ -192,3 +192,9 @@ Noben agent K1 ni vrnil `blokirano`; sinteza ne pušča nerazrešene blokade. Ed
 1. **B** — ker sta smaragd in bordo pri rdeče-zeleni barvni slepoti po odtenku in svetlosti preveč podobna; indigo + žgano oranžna ostaneta ločljiva, obvezni nebarvni znaki (✓/✗, črta, besedilo) pa ostanejo. Smaragd dopuščam le kot okras brez pomena stanja.
 2. **A** — ker so pri treh možnostih vse ravni vidne in izbirne z enim dotikom, native select pa izbrano raven skrije za dodaten korak. Dopolnitev po Codexu: polnoširinski preklopnik, segmenti ≥ 44 px, poln naziv ravni v `aria-label` in `title`, brez preliva na 320 px.
 <!-- section:deepseek:k3:end -->
+
+### Codex — krog 3 (razrešitev)
+<!-- section:codex:k3:start -->
+1. B — indigo + žgano oranžna zaradi dodatnega barvnega razlikovanja pri rdeče-zeleni barvni slepoti; ✓/✗, različna črta in besedilo ostanejo obvezni. Dejanske odtenke preverimo v obeh načinih.
+2. kompromis — polnoširinski segmentni preklopnik `Vse | B2 | C1`, ker omogoča neposredno izbiro vseh treh možnosti. Segmenti naj bodo visoki vsaj 44 px, pomen »Vse« vidno pojasnjen z »B2 + C1«, postavitev pa brez preliva pri 320 px.
+<!-- section:codex:k3:end -->
