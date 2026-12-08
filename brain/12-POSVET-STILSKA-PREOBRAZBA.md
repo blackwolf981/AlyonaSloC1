@@ -198,3 +198,11 @@ Noben agent K1 ni vrnil `blokirano`; sinteza ne pušča nerazrešene blokade. Ed
 1. B — indigo + žgano oranžna zaradi dodatnega barvnega razlikovanja pri rdeče-zeleni barvni slepoti; ✓/✗, različna črta in besedilo ostanejo obvezni. Dejanske odtenke preverimo v obeh načinih.
 2. kompromis — polnoširinski segmentni preklopnik `Vse | B2 | C1`, ker omogoča neposredno izbiro vseh treh možnosti. Segmenti naj bodo visoki vsaj 44 px, pomen »Vse« vidno pojasnjen z »B2 + C1«, postavitev pa brez preliva pri 320 px.
 <!-- section:codex:k3:end -->
+
+### Gemini — krog 3 (razrešitev)
+<!-- section:gemini:k3:start -->
+#### Končni sklep Vodje
+
+1. **Barvni par — izbrana možnost B (indigo + žgano oranžna z obveznimi nebarvnimi znaki):** Vsi sodelujoči agenti (Claude Code, DeepSeek, Codex) so se soglasno opredelili za indigo in žgano oranžno, ker ostane par ločljiv tudi pri rdeče-zeleni barvni slepoti, hkrati pa izpolnjuje usmeritev uporabnika ter ohranja obvezne nebarvne znake (✓/✗, polna/črtkana leva črta, besedilo) in preverjen WCAG AA kontrast v obeh načinih.
+2. **Mobilni izbirnik ravni — izbrana možnost A s Codexovo dopolnitvijo (polnoširinski segmentni preklopnik `Vse | B2 | C1`):** Polnoširinski enovrstični segmentni preklopnik omogoča neposredno izbiro vseh treh ravni z enim dotikom brez skrivanja v native select, z minimalno višino segmentov ≥ 44 px, polnimi nazivi v `aria-label`/`title` (in jasnim pojasnilom »B2 + C1« za možnost »Vse«) ter E2E preverbo brez preliva pri `320×568`.
+<!-- section:gemini:k3:end -->
