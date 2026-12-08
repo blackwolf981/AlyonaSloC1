@@ -18839,6 +18839,1053 @@
         "avtorsko",
         "urejanje_javnega_prostora"
       ]
+    },
+    {
+      "id": "C1-PRV-020",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilni zapis obeh praznikov za vrzeli po vrsti.",
+      "kontekst": "Podjetje bo za ___ zaprto, za ___ pa bo dežurna služba dosegljiva po telefonu.",
+      "moznosti": [
+        "božič; novo leto",
+        "Božič; Novo leto",
+        "božič; Novo leto"
+      ],
+      "pravilni_odgovor": "božič; novo leto",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Imena praznikov praviloma pišemo z malo začetnico. Primer: »Za božič ostanemo doma, za novo leto pa obiščemo sorodnike.«",
+      "tipicna_napaka": "Praznično voščilo ali obvestilo samo po sebi ne zahteva velike začetnice pri imenu praznika.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "paket_h16_b2",
+        "avtorsko",
+        "prazniki"
+      ]
+    },
+    {
+      "id": "C1-PRV-021",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilni zapis obeh praznikov za vrzeli po vrsti.",
+      "kontekst": "Mestno drsališče bo na ___ odprto brezplačno, za ___ pa bo zaprto.",
+      "moznosti": [
+        "prešernov dan; božič",
+        "Prešernov dan; božič",
+        "Prešernov Dan; Božič"
+      ],
+      "pravilni_odgovor": "Prešernov dan; božič",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V imenu »Prešernov dan« svojilni pridevnik ohrani veliko začetnico, ime »božič« pa pišemo z malo. Primer: »Na Prešernov dan bomo drsali, za božič pa ostali doma.«",
+      "tipicna_napaka": "Pravila o mali začetnici praznikov ne prenesite na pridevnik »Prešernov«, izpeljan iz priimka.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "paket_h16_b2",
+        "avtorsko",
+        "prazniki",
+        "svojilni_pridevnik"
+      ]
+    },
+    {
+      "id": "C1-PRV-022",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilni zapis celotnega uradnega imena ustanove.",
+      "kontekst": "Na sporazumu o sodelovanju je kot partnerica navedena ___.",
+      "moznosti": [
+        "univerza v Ljubljani",
+        "Univerza V Ljubljani",
+        "Univerza v Ljubljani"
+      ],
+      "pravilni_odgovor": "Univerza v Ljubljani",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V uradnem imenu ustanove pišemo prvo besedo in vključeno krajevno ime z veliko začetnico. Primer: »Univerza v Ljubljani sodeluje pri raziskavi.«",
+      "tipicna_napaka": "Vezne besede »v« sredi uradnega imena ne pišemo z veliko začetnico.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "paket_h16_b2",
+        "avtorsko",
+        "ustanove"
+      ]
+    },
+    {
+      "id": "C1-PRV-023",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "V vrzel vstavite pravilno zapisano uradno ime ministrstva Republike Slovenije.",
+      "kontekst": "Razpis za podporo kulturnim programom je objavilo ___.",
+      "moznosti": [
+        "Ministrstvo za kulturo",
+        "Ministrstvo za Kulturo",
+        "ministrstvo za kulturo"
+      ],
+      "pravilni_odgovor": "Ministrstvo za kulturo",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pri uradnem imenu »Ministrstvo za kulturo« je velika začetnica samo pri prvi besedi. Primer: »Vlogo pošljite na Ministrstvo za kulturo.«",
+      "tipicna_napaka": "Beseda »kultura« v tem imenu ni lastno ime in ne dobi velike začetnice.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "paket_h16_b2",
+        "avtorsko",
+        "ustanove"
+      ]
+    },
+    {
+      "id": "C1-PRV-024",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilni zapis obeh zemljepisnih imen za vrzeli po vrsti.",
+      "kontekst": "Na seznamu predlogov za izlet sta ___ in ___, odločitev pa je odvisna od vremena.",
+      "moznosti": [
+        "Šmarna Gora; Bohinjsko Jezero",
+        "Šmarna gora; Bohinjsko jezero",
+        "Šmarna gora; Bohinjsko Jezero"
+      ],
+      "pravilni_odgovor": "Šmarna gora; Bohinjsko jezero",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V teh imenih pišemo prvo besedo z veliko, občna dela gora in jezero pa z malo začetnico. Primer: »Bohinjsko jezero je priljubljen cilj izletov.«",
+      "tipicna_napaka": "Pri imenih gora in jezer ne pišemo samodejno vseh besed z veliko začetnico.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "paket_h16_b2",
+        "avtorsko",
+        "zemljepisna_imena"
+      ]
+    },
+    {
+      "id": "C1-PRV-025",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilen zapis imena ljubljanske ceste za vrzel.",
+      "kontekst": "Kot zbirno mesto za ogled mesta je v programu navedena ___.",
+      "moznosti": [
+        "slovenska cesta",
+        "Slovenska Cesta",
+        "Slovenska cesta"
+      ],
+      "pravilni_odgovor": "Slovenska cesta",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pri imenu ulice ali ceste pišemo prvo besedo z veliko, občno besedo cesta pa z malo začetnico. Primer: »Slovenska cesta je danes zaprta za promet.«",
+      "tipicna_napaka": "Beseda »cesta« sredi tega imena nima velike začetnice.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "paket_h16_b2",
+        "avtorsko",
+        "ulicna_imena"
+      ]
+    },
+    {
+      "id": "C1-PRV-026",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilni zapis imena prebivalke in vrstnega pridevnika za vrzeli po vrsti.",
+      "kontekst": "Srečanje bo povezovala ___, razprava pa bo namenjena prenovi ___ mestnega središča.",
+      "moznosti": [
+        "Celjanka; celjskega",
+        "celjanka; celjskega",
+        "Celjanka; Celjskega"
+      ],
+      "pravilni_odgovor": "Celjanka; celjskega",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ime prebivalke pišemo z veliko, vrstni pridevnik na -ski pa z malo začetnico. Primer: »Celjanka pozna celjske ulice.«",
+      "tipicna_napaka": "Pridevnik »celjski« ne označuje prebivalke, zato ga ne pišemo z veliko začetnico.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "paket_h16_b2",
+        "avtorsko",
+        "prebivalci_in_vrstni_pridevniki"
+      ]
+    },
+    {
+      "id": "C1-PRV-027",
+      "kategorija": "pravopis",
+      "podkategorija": "velika_zacetnica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilni zapis svojilnega in vrstnega pridevnika za vrzeli po vrsti.",
+      "kontekst": "Pri pouku smo brali ___ sonet, nato pa iskali ___ motive v sodobni pesmi.",
+      "moznosti": [
+        "prešernov; prešernovske",
+        "Prešernov; prešernovske",
+        "Prešernov; Prešernovske"
+      ],
+      "pravilni_odgovor": "Prešernov; prešernovske",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Svojilni pridevnik iz priimka pišemo z veliko, vrstnega na -ski pa z malo začetnico. Primer: »Prešernov verz lahko vsebuje prešernovski motiv.«",
+      "tipicna_napaka": "Ne enačite zapisa svojilnega pridevnika »Prešernov« z vrstnim pridevnikom »prešernovski«.",
+      "oznake": [
+        "MOD-09",
+        "velika_zacetnica",
+        "paket_h16_b2",
+        "avtorsko",
+        "svojilni_in_vrstni_pridevniki"
+      ]
+    },
+    {
+      "id": "C1-PRV-028",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite poved s pravilno postavljenima vejicama.",
+      "kontekst": "V zapisniku želimo poudariti, kateri predlog potrebuje dodatno presojo.",
+      "moznosti": [
+        "Predlog ki ga je poslala najemnica, bomo preverili jutri.",
+        "Predlog, ki ga je poslala najemnica bomo preverili jutri.",
+        "Predlog, ki ga je poslala najemnica, bomo preverili jutri."
+      ],
+      "pravilni_odgovor": "Predlog, ki ga je poslala najemnica, bomo preverili jutri.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Del povedi s »ki« je vstavljen v glavno poved, zato ga omejimo z dvema vejicama. Primer: »Račun, ki je prispel danes, bom plačala jutri.«",
+      "tipicna_napaka": "Ne pozabite na drugo vejico za koncem vstavljenega dela s »ki«.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "paket_h16_b2",
+        "avtorsko",
+        "odvisnik_ki"
+      ]
+    },
+    {
+      "id": "C1-PRV-029",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno ločeno pojasnilo o zamudi.",
+      "kontekst": "Vodja piše stranki, zakaj pošiljka še ni prispela.",
+      "moznosti": [
+        "Dostava bo zamujala, ker je cesta zaprta.",
+        "Dostava bo zamujala ker je cesta zaprta.",
+        "Dostava, bo zamujala, ker je cesta zaprta."
+      ],
+      "pravilni_odgovor": "Dostava bo zamujala, ker je cesta zaprta.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pred »ker« postavimo vejico, saj uvaja razlog. Primer: »Ostali smo doma, ker je deževalo.«",
+      "tipicna_napaka": "Vejica stoji pred »ker«, ne pa med osebkom »dostava« in povedkom »bo zamujala«.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "paket_h16_b2",
+        "avtorsko",
+        "odvisnik_ker"
+      ]
+    },
+    {
+      "id": "C1-PRV-030",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite poved s pravilnimi vejicami pred »da« in »če«.",
+      "kontekst": "Sodelavka sporoča, pod katerim pogojem bo prišla na sestanek.",
+      "moznosti": [
+        "Sporočila je da bo prišla, če se bo sestanek začel po deveti.",
+        "Sporočila je, da bo prišla, če se bo sestanek začel po deveti.",
+        "Sporočila je, da bo prišla če se bo sestanek začel po deveti."
+      ],
+      "pravilni_odgovor": "Sporočila je, da bo prišla, če se bo sestanek začel po deveti.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pred »da« in pred pogojnim »če« v tej povedi postavimo vejico. Primer: »Vem, da boš uspel, če boš vztrajal.«",
+      "tipicna_napaka": "Ne izpustite vejice pred »če« samo zato, ker poved že vsebuje vejico pred »da«.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "paket_h16_b2",
+        "avtorsko",
+        "odvisnik_da",
+        "pogoj"
+      ]
+    },
+    {
+      "id": "C1-PRV-031",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno ločeno odvisno vprašanje z izbiro med dvema možnostma.",
+      "kontekst": "Od organizatorke potrebujemo podatek o obliki sestanka.",
+      "moznosti": [
+        "Zanima me ali bo sestanek v živo ali po spletu.",
+        "Zanima me, ali bo sestanek v živo, ali po spletu.",
+        "Zanima me, ali bo sestanek v živo ali po spletu."
+      ],
+      "pravilni_odgovor": "Zanima me, ali bo sestanek v živo ali po spletu.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Prvi »ali« uvaja odvisno vprašanje, drugi pa povezuje dve možnosti brez vejice. Primer: »Vprašaj, ali pride peš ali z avtobusom.«",
+      "tipicna_napaka": "Ne postavite vejice pred vsak »ali«; pri izbiri med dvema možnostma je ne potrebujemo.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "paket_h16_b2",
+        "avtorsko",
+        "odvisno_vprasanje",
+        "priredje_ali"
+      ]
+    },
+    {
+      "id": "C1-PRV-032",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Prepišite celo poved in popravite samo vejice; ohranite vse besede in njihov vrstni red.",
+      "kontekst": "Čeprav smo naročilo oddali pravočasno je dobavitelj zamudil, in se nam opravičil.",
+      "moznosti": [],
+      "pravilni_odgovor": "Čeprav smo naročilo oddali pravočasno, je dobavitelj zamudil in se nam opravičil.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Del s »čeprav« ločimo z vejico, pred navadnim povezovalnim »in« pa je tu ne pišemo. Primer: »Čeprav je hitel, je zamudil in poklical sodelavce.«",
+      "tipicna_napaka": "Vejico za »pravočasno« dodajte, tisto pred »in« pa odstranite.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "paket_h16_b2",
+        "avtorsko",
+        "odvisnik_ceprav",
+        "priredje_in"
+      ]
+    },
+    {
+      "id": "C1-PRV-033",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Prepišite celo poved in dodajte samo dve vejici, ki omejujeta vrivek »kot kaže«.",
+      "kontekst": "Popravilo bo kot kaže trajalo dlje od načrtovanega.",
+      "moznosti": [],
+      "pravilni_odgovor": "Popravilo bo, kot kaže, trajalo dlje od načrtovanega.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Vrivek »kot kaže« prekinja glavno poved, zato ga omejimo z dvema vejicama. Primer: »Vlak bo, kot kaže, zamudil.«",
+      "tipicna_napaka": "Ne dodajte samo ene vejice; vrivek je treba ločiti na obeh straneh.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "paket_h16_b2",
+        "avtorsko",
+        "vrivek"
+      ]
+    },
+    {
+      "id": "C1-PRV-034",
+      "kategorija": "pravopis",
+      "podkategorija": "vejica",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Prepišite celo poved in odstranite edino odvečno vejico; drugih ločil ali besed ne spreminjajte.",
+      "kontekst": "Prosimo, da izpolnite obrazec, ter ga oddate na recepciji.",
+      "moznosti": [],
+      "pravilni_odgovor": "Prosimo, da izpolnite obrazec ter ga oddate na recepciji.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pred »da« vejico ohranimo, pred navadnim povezovalnim »ter« pa jo odstranimo. Primer: »Želim, da dokument podpišete ter ga vrnete.«",
+      "tipicna_napaka": "Vejica pred »ter« ni potrebna samo zato, ker ta povezuje dve opravili.",
+      "oznake": [
+        "MOD-09",
+        "vejica",
+        "paket_h16_b2",
+        "avtorsko",
+        "priredje_ter"
+      ]
+    },
+    {
+      "id": "C1-PRV-035",
+      "kategorija": "pravopis",
+      "podkategorija": "pravopis_skupaj_predlogi",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilen zapis obeh zvez za vrzeli po vrsti.",
+      "kontekst": "Ob prijavi navedite prehranske omejitve, ___ alergijo na oreščke, ___ pa sporočite, ali potrebujete prevoz.",
+      "moznosti": [
+        "na primer; prav tako",
+        "naprimer; prav tako",
+        "na primer; pravtako"
+      ],
+      "pravilni_odgovor": "na primer; prav tako",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Zvezi »na primer« in »prav tako« pišemo narazen. Primer: »Prinesite na primer sok, prav tako pa potrebujemo kozarce.«",
+      "tipicna_napaka": "Zvez »na primer« in »prav tako« ne združujte v eno besedo.",
+      "oznake": [
+        "MOD-09",
+        "pravopis_skupaj_predlogi",
+        "paket_h16_b2",
+        "avtorsko",
+        "pisanje_narazen"
+      ]
+    },
+    {
+      "id": "C1-PRV-036",
+      "kategorija": "pravopis",
+      "podkategorija": "pravopis_skupaj_predlogi",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilen zapis zveze, ki zapolni vrzel.",
+      "kontekst": "Prijav je manj, kot smo pričakovali, ___ pa bo delavnica potekala po načrtu.",
+      "moznosti": [
+        "kljubtemu",
+        "kljub temu",
+        "kljub-temu"
+      ],
+      "pravilni_odgovor": "kljub temu",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Zvezo »kljub temu« pišemo kot dve besedi. Primer: »Deževalo je, kljub temu pa smo odšli na izlet.«",
+      "tipicna_napaka": "Zveze »kljub temu« ne pišite skupaj ali z vezajem.",
+      "oznake": [
+        "MOD-09",
+        "pravopis_skupaj_predlogi",
+        "paket_h16_b2",
+        "avtorsko",
+        "pisanje_narazen"
+      ]
+    },
+    {
+      "id": "C1-PRV-037",
+      "kategorija": "pravopis",
+      "podkategorija": "pravopis_skupaj_predlogi",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilen zapis v pomenu »kljub temu«.",
+      "kontekst": "Čeprav bo treba na prost termin nekoliko počakati, bomo rezervacijo ___ obdržali.",
+      "moznosti": [
+        "vse eno",
+        "vse-eno",
+        "vseeno"
+      ],
+      "pravilni_odgovor": "vseeno",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "V pomenu »kljub temu« pišemo »vseeno« skupaj. Primer: »Utrujena sem, pa bom vseeno prišla.«",
+      "tipicna_napaka": "Zapisa »vse eno« ne uporabite, kadar beseda pomeni »kljub temu«.",
+      "oznake": [
+        "MOD-09",
+        "pravopis_skupaj_predlogi",
+        "paket_h16_b2",
+        "avtorsko",
+        "pisanje_skupaj"
+      ]
+    },
+    {
+      "id": "C1-PRV-038",
+      "kategorija": "pravopis",
+      "podkategorija": "pravopis_skupaj_predlogi",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno zapisani predlog v pomenu zamenjave.",
+      "kontekst": "Ker je vodja na službeni poti, bo sestanek ___ njega vodila njegova namestnica.",
+      "moznosti": [
+        "namesto",
+        "na mesto",
+        "na-mesto"
+      ],
+      "pravilni_odgovor": "namesto",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Predlog »namesto« pišemo skupaj, kadar pove, da nekdo drugega zamenja. Primer: »Namesto mene bo prišla sodelavka.«",
+      "tipicna_napaka": "Zveza »na mesto« ima drug pomen, na primer v povedi »Vrni stol na mesto.«",
+      "oznake": [
+        "MOD-09",
+        "pravopis_skupaj_predlogi",
+        "paket_h16_b2",
+        "avtorsko",
+        "pisanje_skupaj"
+      ]
+    },
+    {
+      "id": "C1-PRV-039",
+      "kategorija": "pravopis",
+      "podkategorija": "pravopis_skupaj_predlogi",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite manjkajoči zvezi po vrsti: samostalnikoma »avto« in »kolo« dodajte ustrezni predlog s/z in ju postavite v orodnik ednine. Odgovora ločite s podpičjem.",
+      "kontekst": "Do oddaljene podružnice se navadno peljem ___, do bližnje trgovine pa grem ___.",
+      "moznosti": [],
+      "pravilni_odgovor": "z avtom; s kolesom",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pred »avtom« uporabimo z, pred »kolesom« pa s. Primer: »V službo grem z avtom, na tržnico pa s kolesom.«",
+      "tipicna_napaka": "Pred k uporabimo s, zato je pravilno »s kolesom«, ne »z kolesom«.",
+      "oznake": [
+        "MOD-09",
+        "pravopis_skupaj_predlogi",
+        "paket_h16_b2",
+        "avtorsko",
+        "predlog_s_z"
+      ]
+    },
+    {
+      "id": "C1-PRV-040",
+      "kategorija": "pravopis",
+      "podkategorija": "pravopis_skupaj_predlogi",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite manjkajoči zvezi po vrsti: besedama »zdravnik« in »kolega« dodajte ustrezni predlog k/h in ju postavite v dajalnik ednine. Odgovora ločite s podpičjem.",
+      "kontekst": "Zaradi pregleda moram najprej ___, po potrdilo za delodajalca pa nato še ___.",
+      "moznosti": [],
+      "pravilni_odgovor": "k zdravniku; h kolegu",
+      "alternativni_odgovori": [
+        "k zdravniku; h kolegi"
+      ],
+      "slovnicna_razlaga": "Pred k in g uporabljamo h, pred z pa k. Primer: »Najprej grem k zdravniku, nato h kolegu.«",
+      "tipicna_napaka": "Pred »kolegu« izberite h, čeprav se beseda začne s k.",
+      "oznake": [
+        "MOD-09",
+        "pravopis_skupaj_predlogi",
+        "paket_h16_b2",
+        "avtorsko",
+        "predlog_k_h"
+      ]
+    },
+    {
+      "id": "C1-PRA-047",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "popravi_napacen_povzetek",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Povzetek vsebuje eno vsebinsko napako. Izberite popravek glede dneva pregleda.",
+      "kontekst": "Izvirno obvestilo:\nPregled ogrevalnih naprav v bloku je zaradi bolezni izvajalca prestavljen s torka na sredo. Izvajalec bo v stanovanjih med 8. in 11. uro. Če vas ne bo doma, pustite ključ pri hišniku; dostop mora biti zagotovljen v vsakem stanovanju.\n\nPovzetek:\nPregled ogrevalnih naprav bo v torek med 8. in 11. uro. Stanovalci, ki bodo odsotni, naj pustijo ključ pri hišniku.",
+      "moznosti": [
+        "Pregled bo v sredo med 11. in 14. uro.",
+        "Pregled bo v sredo, čas med 8. in 11. uro pa ostaja enak.",
+        "Pregled bo v torek, odsotnim stanovalcem pa ključa ni treba pustiti."
+      ],
+      "pravilni_odgovor": "Pregled bo v sredo, čas med 8. in 11. uro pa ostaja enak.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Obvestilo pregled prestavi s torka na sredo, ne spremeni pa ure. Primer: »V sredo zjutraj pustim ključ pri hišniku.«",
+      "tipicna_napaka": "Starega torkovega termina ne zamenjajte z novim sredinim terminom.",
+      "oznake": [
+        "MOD-08",
+        "popravi_napacen_povzetek",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_b",
+        "napacen_povzetek",
+        "sprememba_termina"
+      ]
+    },
+    {
+      "id": "C1-PRA-048",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "popravi_napacen_povzetek",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Povzetek vsebuje eno vsebinsko napako. Izberite popravek glede prevzema otroka.",
+      "kontekst": "Izvirno obvestilo:\nPo petkovem izletu se bodo otroci vrnili pred šolo ob 17. uri. Otroka lahko prevzamejo starši ali druga polnoletna oseba z njihovim pisnim pooblastilom. Učiteljica bo otroke predala pri glavnem vhodu.\n\nPovzetek:\nOtroci bodo pred šolo v petek ob 17. uri. Pri glavnem vhodu jih lahko prevzamejo samo starši.",
+      "moznosti": [
+        "Otroka sme prevzeti katerakoli polnoletna oseba brez pooblastila.",
+        "Pooblaščena oseba mora otroka prevzeti pri stranskem vhodu.",
+        "Otroka sme prevzeti tudi druga polnoletna oseba s pisnim pooblastilom staršev."
+      ],
+      "pravilni_odgovor": "Otroka sme prevzeti tudi druga polnoletna oseba s pisnim pooblastilom staršev.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Besedilo poleg staršev dovoljuje drugo polnoletno osebo s pisnim pooblastilom. Primer: »Otroka bo s pooblastilom prevzela teta.«",
+      "tipicna_napaka": "Beseda »samo« v povzetku neupravičeno izključi pooblaščene odrasle.",
+      "oznake": [
+        "MOD-08",
+        "popravi_napacen_povzetek",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_b",
+        "napacen_povzetek",
+        "pooblascena_oseba"
+      ]
+    },
+    {
+      "id": "C1-PRA-049",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "popravi_napacen_povzetek",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Povzetek vsebuje eno vsebinsko napako. Izberite popravek glede pogoja za odvoz.",
+      "kontekst": "Izvirno obvestilo:\nCenter ponovne uporabe ob četrtkih brezplačno prevzema ohranjene omare. Prevzem je mogoč samo v pritličju, zato morate omaro pred prihodom ekipe prenesti tja. Termin rezervirajte po telefonu najmanj dva dni prej.\n\nPovzetek:\nCenter ob četrtkih brezplačno prevzema ohranjene omare v kateremkoli nadstropju. Termin je treba po telefonu rezervirati najmanj dva dni prej.",
+      "moznosti": [
+        "Ekipa omaro prevzame le v pritličju, kamor jo morate prej prenesti.",
+        "Ekipa omaro prevzame v kateremkoli nadstropju, če doplačate prevoz.",
+        "Ekipa sprejme samo omare, za katere rezervirate termin isti dan."
+      ],
+      "pravilni_odgovor": "Ekipa omaro prevzame le v pritličju, kamor jo morate prej prenesti.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pogoj za brezplačni prevzem je, da je omara ob prihodu ekipe v pritličju. Primer: »Omara je v drugem nadstropju, zato jo moramo prej prenesti dol.«",
+      "tipicna_napaka": "Iz brezplačnega odvoza ne sklepajte, da ekipa omaro tudi prinese iz višjega nadstropja.",
+      "oznake": [
+        "MOD-08",
+        "popravi_napacen_povzetek",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_b",
+        "napacen_povzetek",
+        "pogoj_prevzema"
+      ]
+    },
+    {
+      "id": "C1-PRA-050",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "popravi_napacen_povzetek",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Povzetek vsebuje eno vsebinsko napako. Izberite popravek glede otroške vstopnine.",
+      "kontekst": "Izvirno obvestilo:\nVoden ogled sadovnjaka bo v nedeljo ob 10. uri. Vstopnina za odrasle znaša 6 evrov, otroci od 6. do vključno 14. leta pa plačajo 3 evre. Ogled traja eno uro, prijava ni potrebna.\n\nPovzetek:\nNedeljski ogled sadovnjaka se začne ob 10. uri in traja eno uro. Odrasli plačajo 6 evrov, otroci od 6. do vključno 14. leta pa imajo brezplačen vstop; prijava ni potrebna.",
+      "moznosti": [
+        "Otroci in odrasli za ogled plačajo po 6 evrov.",
+        "Otroci v navedeni starostni skupini plačajo 3 evre.",
+        "Otroci plačajo 3 evre samo ob predhodni prijavi."
+      ],
+      "pravilni_odgovor": "Otroci v navedeni starostni skupini plačajo 3 evre.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Otroška cena je 3 evre, kar je polovica odrasle cene in ne brezplačen vstop. Primer: »Za desetletnega sina plačam 3 evre.«",
+      "tipicna_napaka": "Znižane vstopnine ne zamenjajte z brezplačnim vstopom.",
+      "oznake": [
+        "MOD-08",
+        "popravi_napacen_povzetek",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_b",
+        "napacen_povzetek",
+        "cena_za_otroke"
+      ]
+    },
+    {
+      "id": "C1-PRA-051",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "popravi_napacen_povzetek",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Povzetek vsebuje eno vsebinsko napako. Izberite popravek glede opreme na delavnici.",
+      "kontekst": "Izvirno obvestilo:\nNa sobotni delavnici barvanja lesa dobite zaščitne rokavice na kraju samem. Predpasnik prinesite s seboj. Barve in čopiči so vključeni v ceno 18 evrov; delavnica se začne ob 9. uri.\n\nPovzetek:\nDelavnica barvanja lesa bo v soboto ob 9. uri in stane 18 evrov. Rokavice, predpasnik, barve in čopiči so zagotovljeni na delavnici.",
+      "moznosti": [
+        "Udeleženci morajo sami prinesti rokavice, predpasnik pa dobijo tam.",
+        "Za barve in čopiče morajo udeleženci doplačati.",
+        "Predpasnik morajo udeleženci prinesti sami."
+      ],
+      "pravilni_odgovor": "Predpasnik morajo udeleženci prinesti sami.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Organizator zagotovi rokavice, barve in čopiče, predpasnik pa prinese udeleženec. Primer: »V torbo dam svoj predpasnik.«",
+      "tipicna_napaka": "Seznama vključene opreme ne razširite na predpasnik, ki je izrecno naveden kot lastna oprema.",
+      "oznake": [
+        "MOD-08",
+        "popravi_napacen_povzetek",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_b",
+        "napacen_povzetek",
+        "lastna_oprema"
+      ]
+    },
+    {
+      "id": "C1-PRA-052",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "popravi_napacen_povzetek",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Povzetek vsebuje eno vsebinsko napako. Izberite popravek glede načina odpovedi.",
+      "kontekst": "Izvirno obvestilo:\nDan pred pregledom boste prejeli samodejno sporočilo SMS z opomnikom. Na to sporočilo ne odgovarjajte. Če termina ne morete izkoristiti, do 15. ure pokličite našo sprejemno pisarno.\n\nPovzetek:\nOpomnik boste prejeli dan pred pregledom. Če ne morete priti, do 15. ure odgovorite na prejeti SMS in tako odpovejte termin.",
+      "moznosti": [
+        "Termin odpoveste s klicem v sprejemno pisarno, ne z odgovorom na SMS.",
+        "Termin odpoveste z odgovorom na SMS po 15. uri.",
+        "Opomnik prejmete šele na dan pregleda in nato pokličete sprejemno pisarno."
+      ],
+      "pravilni_odgovor": "Termin odpoveste s klicem v sprejemno pisarno, ne z odgovorom na SMS.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "SMS je le opomnik, za odpoved pa obvestilo zahteva telefonski klic do 15. ure. Primer: »Termina ne morem izkoristiti, zato pokličem sprejemno pisarno.«",
+      "tipicna_napaka": "Kanala za prejem opomnika ne enačite s kanalom za odpoved termina.",
+      "oznake": [
+        "MOD-08",
+        "popravi_napacen_povzetek",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_b",
+        "napacen_povzetek",
+        "nacin_odpovedi"
+      ]
+    },
+    {
+      "id": "C1-PRA-053",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "popravi_napacen_povzetek",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Povzetek vsebuje eno vsebinsko napako. Izberite popravek glede izjeme pri zaprtju.",
+      "kontekst": "Izvirno obvestilo:\nZaradi tekmovanja bo bazen v soboto zaprt za rekreativno plavanje. Dopoldanska vodena vadba za nosečnice bo kljub temu potekala po običajnem urniku. Blagajna za rekreativne plavalce bo znova odprta v nedeljo ob 8. uri.\n\nPovzetek:\nBazen bo v soboto zaradi tekmovanja zaprt za rekreativno plavanje, odpovedana pa je tudi dopoldanska vadba za nosečnice. Rekreativci se lahko vrnejo v nedeljo od 8. ure.",
+      "moznosti": [
+        "V soboto bo poleg vadbe za nosečnice dovoljeno tudi rekreativno plavanje.",
+        "Dopoldanska vodena vadba za nosečnice v soboto ne bo odpovedana.",
+        "Blagajna za rekreativne plavalce bo odprta že v soboto ob 8. uri."
+      ],
+      "pravilni_odgovor": "Dopoldanska vodena vadba za nosečnice v soboto ne bo odpovedana.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Besedilo z zvezo »kljub temu« ohrani vadbo za nosečnice kot izjemo. Primer: »Na vodeno vadbo grem v soboto kot običajno.«",
+      "tipicna_napaka": "Zaprtja za rekreativne plavalce ne razširite na izrecno izvzeto vodeno vadbo.",
+      "oznake": [
+        "MOD-08",
+        "popravi_napacen_povzetek",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_b",
+        "napacen_povzetek",
+        "izjema_pri_zaprtju"
+      ]
+    },
+    {
+      "id": "C1-PRA-054",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "oseba_in_ponudba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite jezikovni tečaj, ki izpolnjuje vse tri Sarine pogoje.",
+      "kontekst": "Sara išče tečaj italijanščine. Srečanja se morajo začeti po 18. uri, celoten tečaj sme stati največ 90 evrov, pouk pa mora potekati v učilnici.\n\nPonudba A – Večerna skupina: Srečanja ob 18.30 v učilnici. Cena celotnega tečaja: 85 evrov.\n\nPonudba B – Na daljavo: Srečanja ob 19. uri po spletu. Cena celotnega tečaja: 75 evrov.\n\nPonudba C – Po službi: Srečanja ob 18.30 v učilnici. Cena celotnega tečaja: 105 evrov.",
+      "moznosti": [
+        "Ponudba A – Večerna skupina.",
+        "Ponudba B – Na daljavo.",
+        "Ponudba C – Po službi."
+      ],
+      "pravilni_odgovor": "Ponudba A – Večerna skupina.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "A se začne po 18. uri, stane 85 evrov in poteka v učilnici; B je spletni tečaj, C pa presega proračun. Primer: »Ob pol sedmih pridem v učilnico.«",
+      "tipicna_napaka": "Poznega začetka ne izberite kot edinega merila; preverite tudi kraj pouka in skupno ceno.",
+      "oznake": [
+        "MOD-08",
+        "oseba_in_ponudba",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_e",
+        "jezikovni_tecaj"
+      ]
+    },
+    {
+      "id": "C1-PRA-055",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "oseba_in_ponudba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite nastanitev, ki ustreza vsem trem Zoranovim pogojem.",
+      "kontekst": "Zoran išče nastanitev za dve noči, od petka do nedelje. V tem terminu mora biti prosta, omogočati mora bivanje s psom brez doplačila, skupna cena za obe noči pa ne sme preseči 160 evrov.\n\nPonudba A – Pri lipi: Prosto od petka do nedelje. Dve noči staneta skupaj 150 evrov; za psa je obvezno doplačilo 5 evrov na noč.\n\nPonudba B – Gorski oddih: Prosto od sobote do ponedeljka; od petka do sobote je zasedeno. Dve noči staneta skupaj 140 evrov; pes biva brez doplačila.\n\nPonudba C – Ob potoku: Prosto od petka do nedelje. Dve noči staneta skupaj 158 evrov; pes biva brez doplačila.",
+      "moznosti": [
+        "Ponudba A – Pri lipi.",
+        "Ponudba B – Gorski oddih.",
+        "Ponudba C – Ob potoku."
+      ],
+      "pravilni_odgovor": "Ponudba C – Ob potoku.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "C je prosta ob pravih datumih, pes biva brez doplačila, obe noči pa staneta skupaj 158 evrov. Primer: »Za vikend s psom plačam 158 evrov.«",
+      "tipicna_napaka": "Tudi če je skupna cena dovolj nizka, ponudba A ne izpolni zahteve po bivanju psa brez doplačila.",
+      "oznake": [
+        "MOD-08",
+        "oseba_in_ponudba",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_e",
+        "nastanitev_s_psom"
+      ]
+    },
+    {
+      "id": "C1-PRA-056",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "oseba_in_ponudba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite delovni prostor, ki izpolnjuje vse tri Irenine pogoje.",
+      "kontekst": "Irena potrebuje delovni prostor v torek od 9. do 12. ure. Dostop mora biti urejen za invalidski voziček, najem za vse tri ure skupaj pa lahko stane največ 15 evrov.\n\nPonudba A – Tiha soba: Prosto v torek od 9. do 12. ure. Vhod ima stopnice in nima klančine ali dvigala. Najem za tri ure: 12 evrov.\n\nPonudba B – Odprta pisarna: Prosto v torek od 9. do 12. ure. Dostop za invalidski voziček je urejen. Najem za tri ure: 15 evrov.\n\nPonudba C – Mestni kotiček: V torek je prostor prost šele od 10. do 13. ure. Dostop za invalidski voziček je urejen. Najem za tri ure: 12 evrov.",
+      "moznosti": [
+        "Ponudba A – Tiha soba.",
+        "Ponudba B – Odprta pisarna.",
+        "Ponudba C – Mestni kotiček."
+      ],
+      "pravilni_odgovor": "Ponudba B – Odprta pisarna.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "B ponuja ves zahtevani termin, urejen dostop in ceno 15 evrov za tri ure. Primer: »V torek delam od devetih do dvanajstih.«",
+      "tipicna_napaka": "Prostega termina od 10. ure ne enačite s potrebnim terminom od 9. ure.",
+      "oznake": [
+        "MOD-08",
+        "oseba_in_ponudba",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_e",
+        "dostopen_delovni_prostor"
+      ]
+    },
+    {
+      "id": "C1-PRA-057",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "oseba_in_ponudba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite izposojo orodja, ki ustreza vsem trem Amirjevim pogojem.",
+      "kontekst": "Amir si želi izposoditi akumulatorski vrtalnik. Prevzeti ga mora v soboto ob 9. uri, polna baterija mora biti vključena v izposojo, zahtevana varščina pa ne sme presegati 40 evrov.\n\nPonudba A – Domači mojster: Sobotni prevzem od 8. do 12. ure. Polna baterija je vključena. Varščina: 30 evrov.\n\nPonudba B – Vrtajmo: Sobotni prevzem od 8. do 12. ure. Polno baterijo je treba najeti posebej. Varščina: 30 evrov.\n\nPonudba C – Orodjarna: Sobotni prevzem od 8. do 12. ure. Polna baterija je vključena. Varščina: 60 evrov.",
+      "moznosti": [
+        "Ponudba A – Domači mojster.",
+        "Ponudba B – Vrtajmo.",
+        "Ponudba C – Orodjarna."
+      ],
+      "pravilni_odgovor": "Ponudba A – Domači mojster.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "A omogoča prevzem ob 9. uri, vključuje polno baterijo in zahteva 30 evrov varščine. Primer: »V soboto prevzamem pripravljen vrtalnik.«",
+      "tipicna_napaka": "Možnosti doplačila za baterijo ne zamenjajte z baterijo, vključeno v izposojo.",
+      "oznake": [
+        "MOD-08",
+        "oseba_in_ponudba",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_e",
+        "izposoja_orodja"
+      ]
+    },
+    {
+      "id": "C1-PRA-058",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "oseba_in_ponudba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite ogled, ki izpolnjuje vse tri Katjine pogoje.",
+      "kontekst": "Katja bi se ogledu razstave lahko pridružila v nedeljo natanko ob 15. uri. Vodenje mora biti v slovenščini, ogled pa sme trajati največ eno uro.\n\nPonudba A – Sledi mesta: Nedelja ob 15. uri. Vodenje v angleščini, trajanje 45 minut.\n\nPonudba B – Po razstavi: Nedelja ob 15. uri. Vodenje v slovenščini, trajanje 55 minut.\n\nPonudba C – Zgodbe predmetov: Nedelja ob 15. uri. Vodenje v slovenščini, trajanje 90 minut.",
+      "moznosti": [
+        "Ponudba A – Sledi mesta.",
+        "Ponudba B – Po razstavi.",
+        "Ponudba C – Zgodbe predmetov."
+      ],
+      "pravilni_odgovor": "Ponudba B – Po razstavi.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "B se začne v nedeljo ob 15. uri, poteka v slovenščini in traja 55 minut. Primer: »Ob štirih bo ogled že končan.«",
+      "tipicna_napaka": "Pravega jezika in ure ne obravnavajte kot dovolj; ponudba C preseže dovoljeno trajanje.",
+      "oznake": [
+        "MOD-08",
+        "oseba_in_ponudba",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_e",
+        "voden_ogled"
+      ]
+    },
+    {
+      "id": "C1-PRA-059",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "oseba_in_ponudba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite kosilo, ki ustreza vsem trem Borutovim pogojem.",
+      "kontekst": "Borut želi v sredo prevzeti pripravljeno kosilo ob 12.30. Obrok mora biti brez mleka in vseh mlečnih izdelkov, cena pa ne sme presegati 8 evrov.\n\nPonudba A – Vrtna kuhinja: Sredin prevzem od 12. do 13. ure. Zelenjavni riž brez mleka in mlečnih izdelkov. Cena: 8,50 evra.\n\nPonudba B – Topel krožnik: Sredin prevzem od 12. do 13. ure. Zelenjavna lazanja s sirom in brez masla. Cena: 7,50 evra.\n\nPonudba C – Domača malica: Sredin prevzem od 12. do 13. ure. Fižolova enolončnica brez mleka in mlečnih izdelkov. Cena: 7,80 evra.",
+      "moznosti": [
+        "Ponudba A – Vrtna kuhinja.",
+        "Ponudba B – Topel krožnik.",
+        "Ponudba C – Domača malica."
+      ],
+      "pravilni_odgovor": "Ponudba C – Domača malica.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "C omogoča prevzem ob 12.30, ne vsebuje mlečnih izdelkov in stane 7,80 evra. Primer: »Za enolončnico plačam manj kot osem evrov.«",
+      "tipicna_napaka": "Obroka brez masla ne enačite z obrokom brez mlečnih izdelkov; sir je mlečni izdelek.",
+      "oznake": [
+        "MOD-08",
+        "oseba_in_ponudba",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_e",
+        "prehranske_omejitve"
+      ]
+    },
+    {
+      "id": "C1-PRA-060",
+      "kategorija": "prakticna_besedila",
+      "podkategorija": "oseba_in_ponudba",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite vadbo, ki izpolnjuje vse tri Lejine pogoje.",
+      "kontekst": "Lea išče vadbo joge. Udeleži se je lahko samo v četrtek med 19. in 20. uro, izposoja blazine mora biti vključena v ceno, posamezen obisk pa sme stati največ 12 evrov.\n\nPonudba A – Mirni večer: Četrtek od 19. do 20. ure. Posamezen obisk: 12 evrov z vključeno izposojo blazine.\n\nPonudba B – Večerni razteg: Četrtek od 19. do 20. ure. Posamezen obisk: 10 evrov; lastna blazina je obvezna, izposoje ni.\n\nPonudba C – Počasen ritem: Četrtek od 19.30 do 20.30. Posamezen obisk: 11 evrov z vključeno izposojo blazine.",
+      "moznosti": [
+        "Ponudba A – Mirni večer.",
+        "Ponudba B – Večerni razteg.",
+        "Ponudba C – Počasen ritem."
+      ],
+      "pravilni_odgovor": "Ponudba A – Mirni večer.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "A se v celoti ujema s prostim časom, vključuje blazino in stane 12 evrov. Primer: »Na vadbo pridem brez svoje blazine.«",
+      "tipicna_napaka": "Začetek znotraj prostega časa ni dovolj, če se vadba konča po 20. uri.",
+      "oznake": [
+        "MOD-08",
+        "oseba_in_ponudba",
+        "paket_h16_b2",
+        "avtorsko",
+        "oblika_e",
+        "termin_in_oprema"
+      ]
+    },
+    {
+      "id": "C1-DVO-065",
+      "kategorija": "dvojina",
+      "podkategorija": "dajalnik_dvojine",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno dvojinsko obliko zveze »oba dežurna tehnika« za vrzel.",
+      "kontekst": "Pred začetkom izmene je mentor ___ izročil kartici za vstop v stavbo.",
+      "moznosti": [
+        "obema dežurnima tehnikoma",
+        "obeh dežurnih tehnikov",
+        "obema dežurnim tehnikom"
+      ],
+      "pravilni_odgovor": "obema dežurnima tehnikoma",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Na vprašanje »komu?« za dva moška odgovorimo z »obema dežurnima tehnikoma«. Primer: »Dvema sodelavcema je mentor izročil opremo.«",
+      "tipicna_napaka": "Pri dajalniku dvojine uporabite končnico -ma tudi pri pridevniku: »dežurnima«.",
+      "oznake": [
+        "MOD-05",
+        "dajalnik_dvojine",
+        "paket_h16_b2",
+        "avtorsko",
+        "oba_obe"
+      ]
+    },
+    {
+      "id": "C1-DVO-066",
+      "kategorija": "dvojina",
+      "podkategorija": "mestnik_dvojine",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite pravilno obliko za vrzel; obiskali smo natanko dve prijateljici.",
+      "kontekst": "Med obiskom pri ___ smo izvedeli, da bosta jeseni odprli skupno delavnico.",
+      "moznosti": [
+        "obema prijateljicama",
+        "obeh prijateljicah",
+        "obeh prijateljic"
+      ],
+      "pravilni_odgovor": "obeh prijateljicah",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Po »pri« uporabimo mestnik: »pri obeh prijateljicah«. Primer: »Pri obeh sosedah sem pustila obvestilo.«",
+      "tipicna_napaka": "Zveze »pri obeh prijateljicah« ne zamenjajte z orodnikom »z obema prijateljicama«.",
+      "oznake": [
+        "MOD-05",
+        "mestnik_dvojine",
+        "paket_h16_b2",
+        "avtorsko",
+        "obe",
+        "predlog_pri"
+      ]
+    },
+    {
+      "id": "C1-DVO-067",
+      "kategorija": "dvojina",
+      "podkategorija": "glagolsko_ujemanje_dvojina",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite obe glagolski obliki za vrzeli po vrsti; govorimo o dveh ženskah.",
+      "kontekst": "Arhitektki ___ načrt prenove, jutri pa ga ___ stanovalcem.",
+      "moznosti": [
+        "sta pripravila; bosta predstavila",
+        "so pripravile; bodo predstavile",
+        "sta pripravili; bosta predstavili"
+      ],
+      "pravilni_odgovor": "sta pripravili; bosta predstavili",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pri dveh ženskah uporabimo dvojino z oblikama »sta pripravili« in »bosta predstavili«. Primer: »Sodelavki sta preverili načrt in ga bosta poslali.«",
+      "tipicna_napaka": "Končnica -li pri dveh ženskah ne pomeni množine; število pokažeta tudi »sta« in »bosta«.",
+      "oznake": [
+        "MOD-05",
+        "glagolsko_ujemanje_dvojina",
+        "paket_h16_b2",
+        "avtorsko",
+        "zenski_par"
+      ]
+    },
+    {
+      "id": "C1-DVO-068",
+      "kategorija": "dvojina",
+      "podkategorija": "glagolsko_ujemanje_dvojina",
+      "raven": "B2",
+      "tip_naloge": "izbira",
+      "navodilo": "Izberite obe glagolski obliki za vrzeli po vrsti; Maja in Dejan tvorita mešani par.",
+      "kontekst": "Maja in Dejan ___ o vsebini prijave, zato jo ___ še pred iztekom roka.",
+      "moznosti": [
+        "sta se dogovorili; bosta oddali",
+        "so se dogovorili; bodo oddali",
+        "sta se dogovorila; bosta oddala"
+      ],
+      "pravilni_odgovor": "sta se dogovorila; bosta oddala",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za žensko in moškega uporabimo moško obliko dvojine. Primer: »Sestra in brat sta se prijavila ter bosta sodelovala.«",
+      "tipicna_napaka": "Pri mešanem paru ne uporabite ženske dvojine »sta se dogovorili« ali množine »so se dogovorili«.",
+      "oznake": [
+        "MOD-05",
+        "glagolsko_ujemanje_dvojina",
+        "paket_h16_b2",
+        "avtorsko",
+        "mesani_par"
+      ]
+    },
+    {
+      "id": "C1-DVO-069",
+      "kategorija": "dvojina",
+      "podkategorija": "orodnik_dvojine",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "Vpišite samo manjkajočo zvezo: dodajte predlog »z« in zvezo »dva nova projekta« postavite v orodnik dvojine. Ohranite vse navedene besede v tem zaporedju.",
+      "kontekst": "Po koncu razpisa se naša skupina hkrati ukvarja ___, zato bo potrebovala dodatno pomoč.",
+      "moznosti": [],
+      "pravilni_odgovor": "z dvema novima projektoma",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Za »ukvarjati se z« uporabimo orodnik; v dvojini je pravilno »z dvema novima projektoma«. Primer: »Ukvarjam se z dvema zahtevnima načrtoma.«",
+      "tipicna_napaka": "Ne uporabite množinskih oblik »z dvemi novimi projekti«, kadar govorimo o dveh projektih.",
+      "oznake": [
+        "MOD-05",
+        "orodnik_dvojine",
+        "paket_h16_b2",
+        "avtorsko",
+        "predlog_z"
+      ]
+    },
+    {
+      "id": "C1-DVO-070",
+      "kategorija": "dvojina",
+      "podkategorija": "oba_obe_obeh",
+      "raven": "B2",
+      "tip_naloge": "vnos",
+      "navodilo": "V prvo vrzel vpišite »oba« ali »obe« v pravilni obliki z veliko začetnico; v drugo vpišite ustrezno obliko iste besede za natanko dve poročili. Odgovora ločite s podpičjem.",
+      "kontekst": "___ poročili sta že potrjeni, zato bomo podatke iz ___ uporabili pri končnem pregledu.",
+      "moznosti": [],
+      "pravilni_odgovor": "Obe; obeh",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Ob samostalniku srednjega spola v dvojini uporabimo »obe«, po »iz« pa »obeh«. Primer: »Obe okni sta novi in iz obeh vidimo vrt.«",
+      "tipicna_napaka": "Za dve poročili rečemo »obe poročili«, po predlogu »iz« pa ne uporabimo »obema«.",
+      "oznake": [
+        "MOD-05",
+        "oba_obe_obeh",
+        "paket_h16_b2",
+        "avtorsko",
+        "srednji_spol",
+        "rodilnik_dvojine"
+      ]
+    },
+    {
+      "id": "C1-DVO-071",
+      "kategorija": "dvojina",
+      "podkategorija": "glagolsko_ujemanje_dvojina",
+      "raven": "B2",
+      "tip_naloge": "popravek_napake",
+      "navodilo": "Prepišite celo poved in popravite samo obe glagolski obliki, da bosta v dvojini; govorimo o natanko dveh moških. Drugih besed in njihovega vrstnega reda ne spreminjajte.",
+      "kontekst": "Oba serviserja so pregledali dvigalo in potrdili njegovo varnost.",
+      "moznosti": [],
+      "pravilni_odgovor": "Oba serviserja sta pregledala dvigalo in potrdila njegovo varnost.",
+      "alternativni_odgovori": [],
+      "slovnicna_razlaga": "Pri dveh moških uporabimo »sta pregledala« in »potrdila«. Primer: »Oba mojstra sta končala popravilo in pospravila orodje.«",
+      "tipicna_napaka": "Ob »oba serviserja« ne ohranite množinskih oblik »so pregledali« in »potrdili«.",
+      "oznake": [
+        "MOD-05",
+        "glagolsko_ujemanje_dvojina",
+        "paket_h16_b2",
+        "avtorsko",
+        "moski_par"
+      ]
     }
   ]
 }
