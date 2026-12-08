@@ -142,3 +142,25 @@ Poseg izvedemo kot **samostojen, omejen UX korak pred Ciklom 4** (le `src/` + un
 
 *Spornih točk za Krog 3 ni — naslednji korak po potrditvi veto revizorja je priprava kratkega briefa + E2E scenarijev za Claude Code.*
 <!-- section:gemini:k2:end -->
+
+### DeepSeek — krog 2 (veto revizorja)
+<!-- section:deepseek:k2-veto:start -->
+#### Presoja
+Vodja je večino razlik pravilno razrešil: 7 kategorij (Gemini K1, Claude K1, DeepSeek K1, Codex K1), enotna mehanika in ločen `razvrsti_dele` (vsi K1), izbirnik samo za sestavljanke (Gemini K1, DeepSeek K1), robni primer N=0 (Gemini K1, Claude K1, DeepSeek K1), dva vira resnice (DeepSeek K1) in uravnoteženo vzorčenje (Codex K1). Noben K1 ni vrnil `blokirano`, zato blokade ni.
+
+#### Zglajena razlika: trajnost izbire področij
+- Codex (K1): »Ohranimo ID-je nalog in zapis napredka; izbor naj bo sprva le stanje v pomnilniku.«
+- DeepSeek (K1): »Izbira se shrani v `localStorage` pod novo ključico (`puzzleFilter.v1`)«; Claude (K1): »Zadnji izbor shranimo pod nov, ločen ključ (npr. `sestavljanke-izbor`)«.
+- Sinteza (K2, Sklep 4) brez omembe Codexovega predloga določi shranjevanje v `localStorage` (`sestavljanke-izbor.v1`). To ni soglasje, ampak zglajena razlika med Codexovim »samo v pomnilniku« in DeepSeek/Claudeovim trajnim izborom. Zato gre v odprta vprašanja.
+
+#### K1 točke, ki jih sinteza ne vsebuje
+- Claude (K1): opcijski čip »Vprašanja (71)« kot dodatni filter, ne osma kategorija. Sinteza ga ne vključi; razlog (a) — Sklep 1 ga izrecno zavrne (»V v1 ne dodajamo filtra 'Vprašanja'«), ker je ortogonalen (Gemini K1, DeepSeek K1, Codex K1).
+- DeepSeek (K1): modal/bottom-sheet z vertikalnim seznamom kljukic namesto čipov; Gemini (K1) in Claude (K1): čipi. Sinteza izbere inline enostolpčni seznam s kljukicami; razlog (b) — UI podrobnost, ki jo sinteza razreši z dostopnostjo, 44 px in brez vodoravnega drsenja; ni vsebinska blokada.
+- Codex (K1): izbor naj bo sprva le stanje v pomnilniku — ni slogovna podrobnost, ker spreminja obnašanje med sejami; zato je uvrščeno zgoraj kot odprto vprašanje.
+- Codex (K1): Splošni kviz naj pozneje dobi podoben izbirnik z ločenima filtroma področja in tipa. Sinteza ga v v1 pušča enoklikovnega; razlog (b) — kasnejši obseg, ne nasprotuje K1.
+- Codex (K1): »Obsega posega brez pregleda kode ni mogoče zanesljivo oceniti.« Sinteza pogoj reši s Claudeovo (K1) potrditvijo minimalnega posega v `src/main.ts`; razlog (a) — upravičeno sklicevanje, ne zglajeno.
+- Codex (K1): več veljavnih slovenskih besednih redov. Sinteza to omeni v Ključnih tveganjih; razlog (a) — ni izpuščeno, ostaja znano tveganje in ni blokada.
+
+#### Zaključek
+Veto ni popoln le glede trajnosti izbire področij; predlog sicer ni blokiran, a zahteva odgovor v Krogu 3.
+<!-- section:deepseek:k2-veto:end -->
