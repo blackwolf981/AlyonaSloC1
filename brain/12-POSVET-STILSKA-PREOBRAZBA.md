@@ -185,3 +185,10 @@ Noben agent K1 ni vrnil `blokirano`; sinteza ne pušča nerazrešene blokade. Ed
    - Codexova dopolnitev: na 320–375 px se preklopnik raztegne čez vso širino, vsak segment je visok vsaj 44 px, polni naziv ravni pa je v `aria-label` in `title`.
    - Nov pogoj E2E na `320×568`: preklopnik je v eni vrstici in ne preliva (`scrollWidth <= clientWidth`).
 <!-- section:claude:k3:end -->
+
+### DeepSeek — krog 3 (razrešitev)
+<!-- section:deepseek:k3:start -->
+#### Opredelitev
+1. **B** — ker sta smaragd in bordo pri rdeče-zeleni barvni slepoti po odtenku in svetlosti preveč podobna; indigo + žgano oranžna ostaneta ločljiva, obvezni nebarvni znaki (✓/✗, črta, besedilo) pa ostanejo. Smaragd dopuščam le kot okras brez pomena stanja.
+2. **A** — ker so pri treh možnostih vse ravni vidne in izbirne z enim dotikom, native select pa izbrano raven skrije za dodaten korak. Dopolnitev po Codexu: polnoširinski preklopnik, segmenti ≥ 44 px, poln naziv ravni v `aria-label` in `title`, brez preliva na 320 px.
+<!-- section:deepseek:k3:end -->
